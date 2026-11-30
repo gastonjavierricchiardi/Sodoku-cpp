@@ -88,6 +88,7 @@ void subMenuBackDoor(int nivelAcceso) {
             cout << "[  8  ] Fijar celda por coordenada\n";
             cout << "[  9  ] Forzar guardado rápido\n";
             cout << "[ 16  ] Exportar datos a CSV\n";
+            cout << "[ 18  ] Habilitar permisos administrativos para pruebas ([2] y [8]).\n";
             cout << "Consulta de rankings: opcion [4] del menu principal (solo lectura).\n";
             cout << "\n[  0  ] Volver\n";
             cout << "=============================================" << endl;
@@ -103,7 +104,7 @@ void subMenuBackDoor(int nivelAcceso) {
             cout << "[  1  ] Mostrar MATRIZ\n";
             cout << "[  2  ] Mostrar CELDAFIJA\n";
             cout << "[  3  ] Mostrar MASCARA\n";
-            cout << "[ 17  ] Mostrar Matriz Resuelta (Requiere doble factor de autentificación)\n";
+            cout << "[ 17  ] Mostrar Matriz Resuelta\n";
             cout << "[  8  ] Fijar celda por coordenada\n";
             cout << "[ 10  ] Editar MATRIZ manualmente\n";
             cout << "[ 11  ] Editar CELDAFIJA\n";
@@ -122,7 +123,7 @@ void subMenuBackDoor(int nivelAcceso) {
             cout << "[  7  ] Borrado de tablero (no borra CELDAFIJA)\n";
             cout << "[ 13  ] Borrar tablero completo (hard reset)\n";
             cout << "[ 14  ] Asignar puntaje manual                         [EN DESARROLLO]\n";
-            cout << "[ 18  ] Habilita Ingresar al [2] Modo competitivo (con niveles) con [8] Resolver automáticamente.\n";
+            cout << "[ 18  ] Habilitar permisos administrativos para pruebas ([2] y [8]).\n";
             cout << "\n[ 100 ] SALIDA TOTAL\n";
             cout << "[  0  ] Volver\n";
             cout << "=============================================" << endl;
@@ -590,29 +591,28 @@ void subMenuBackDoor(int nivelAcceso) {
         case 16: // [ 16  ] Exportar datos a CSV
             exportarMatrizACSV();
             break;
-        case 17: // cout << "[ 17  ] Ver Matriz Resuelta (Requiere doble factor de autentificación)
-            if (nivelAcceso >= 1) {
+        case 17: // Mostrar Matriz Resuelta (nivel >= 2)
+            if (nivelAcceso >= 2) {
 
-                cout << "Ingrese doble factor de autentificación: " << endl;
                 mostrarMatriz(SOLUCION, "SOLUCIÓN DEL TABLERO");
                 MSGPAUSA();
             } else {
                 mostrarError("Nivel insuficiente para esta opción.");
             }
             break;
-        case 18: // cout << "[ 18  ] Habilita Ingresar al [2] Modo competitivo (con niveles) con [8] Resolver automáticamente.\n";
+        case 18: // Habilitar permisos administrativos para pruebas ([2] y [8]).
 
             if (nivelAcceso >= 1) {
-                cout << "Se habilita Ingresar al [2] 'Modo competitivo' habiendo usado el [8] 'Resolver automáticamente'." << endl;
+                cout << "Permiso habilitado para solicitar ingreso de pruebas en [2] cuando el tablero esté completo." << endl;
                 SODOKU_RESUELTO = false;
                 modoPruebasHabilitado = true;
                 resolucionAutomaticaHabilitada = true;
-                cout << "Se autoriza un intento de [8] Resolver automaticamente en el tablero actual.\n";
+                cout << "Permiso habilitado para un intento de [8] en contexto competitivo; se consume incluso si se cancela.\n";
                 resetColor();
+                MSGPAUSA();
             } else {
                 mostrarError("Nivel insuficiente para esta opción.");
             }
-            MSGPAUSA();
             break;
         case 19: // borrar scores.
             break;

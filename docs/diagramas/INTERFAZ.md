@@ -5,7 +5,9 @@ Estado: Fase C aprobada.
 - Base documental de trabajo: `docs/diagramas-sodoku`, commit **`79dd75bf9df0b7b4fce640ec0ec64482b82aec60`**.
 - Evidencia **H**: informe histórico del **19/11/2026**, código **`d9cc5c6904db2f79930b9d5757a04766cd67502d`**; [H metadatos, L1–L8](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1-L8).
 - Evidencia **I**: informe incremental del **24/11/2026**, código contrastado **`5c48cd4889ee3c94813ffea99269ae95ff6b80ee`**; [I §0, L7–L27](../informes/INFORME_ACTUALIZACION_ARQUITECTURA_5c48cd4.txt#L7-L27).
-- Fuentes técnicas exclusivas: esos dos TXT. Las referencias H conservan sus líneas históricas; I aporta la correspondencia actual de `varios.cpp`, con firmas y relaciones conservadas ([I §3–5, L108–L253](../informes/INFORME_ACTUALIZACION_ARQUITECTURA_5c48cd4.txt#L108-L253)).
+- Fuentes técnicas: los dos TXT históricos anteriores y, para la actualización local A+B de `[18]` sobre `main` `5f82994`, el [informe incremental del 26/11/2026, §1–2, L5–L36](../informes/INFORME_INCREMENTAL_BACKDOOR_18_AB_20261126.txt#L5-L36). Las referencias H conservan sus líneas históricas; I aporta la correspondencia actual de `varios.cpp`, con firmas y relaciones conservadas ([I §3–5, L108–L253](../informes/INFORME_ACTUALIZACION_ARQUITECTURA_5c48cd4.txt#L108-L253)). La revisión local C y la evidencia manual de Zorin se documentan en el [informe C, §1–3, L5–L45](../informes/INFORME_INCREMENTAL_BACKDOOR_18_C_REVISION_ZORIN_20261126.txt#L5-L45).
+- Evidencia complementaria **N**: [AUD-12, §2–3, L32–L93](../informes/INFORME_INCREMENTAL_AUD12_BACKDOOR_17.txt#L32-L93), para `[17]`. **AB** y **C** identifican los informes de `[18]` citados arriba; los resultados manuales anteriores no acreditan la integración actual.
+- Integración local: `integration/backdoor-17-18`, base `origin/main` **`a319687498754daab470ae0749254b43590ce212`**; combina `[17]` de `f4e4ded` y `[18]` de `6716918`. INT-D01–INT-D06 aplicadas documentalmente; contenido en revisión, sin commit propio. La validación del conjunto y su publicación e integración en `main` permanecen pendientes; las aprobaciones de las fases documentales anteriores se conservan.
 
 **COMPROBADO ESTÁTICAMENTE** identifica un camino o una asignación descritos por los informes. No acredita ejecución, comportamiento de una terminal ni exhaustividad de todas las combinaciones. **PENDIENTE** conserva los riesgos, la información no transcrita y los controles que necesitan verificación. Los nombres de vistas de este documento son identificadores documentales, no símbolos agregados al programa ([H §0, L39–L58](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L39-L58)).
 
@@ -190,8 +192,8 @@ ACCESO ADMINISTRATIVO — VISTA DOCUMENTAL
 HERRAMIENTAS PÚBLICAMENTE DESCRITAS — NO ES MENÚ LITERAL
   [15] Borrar ranking                 guardia: nivel >= 2
   [16] Exportar CSV                   sin guardia local documentada
-  [17] Mostrar solución               guardia: nivel >= 1
-  [18] Conceder excepciones           guardia: nivel >= 1
+  [17] Mostrar solución               guardia: nivel >= 2
+  [18] Habilitar permisos de pruebas  guardia: nivel >= 1
   [20] Fijar todas las celdas          guardia: nivel >= 2
   [100] Terminar proceso              guardia: nivel >= 2
   [14] / [19]                         sin implementación
@@ -199,7 +201,15 @@ HERRAMIENTAS PÚBLICAMENTE DESCRITAS — NO ES MENÚ LITERAL
 
 `[15]/[20]` pueden alcanzar sus `case` aun estando ocultas; las guardias operan antes del borrado/fijación. `[15]` autorizado confirma S/N y retorna al llamador; `[20]` usa `break` y redibuja el submenú. `[100]` autorizado termina el proceso.
 
-La visibilidad de `[17]` y su guardia no coinciden plenamente. No se muestra ni se afirma un segundo factor efectivo. `[16]` conserva el comportamiento registrado sin aplicar una corrección de permisos por conveniencia de la maqueta. No se transcriben credenciales, nombres de variables de autenticación, claves, valores de acceso ni la pantalla que los expone.
+En la integración local, `[17]` conserva la corrección AUD-12: se anuncia y se permite únicamente al nivel 2. El menú dice `[ 17  ] Mostrar Matriz Resuelta`; no hay mensaje ni validación de doble factor ([informe incremental AUD-12, §2, L32–L57](../informes/INFORME_INCREMENTAL_AUD12_BACKDOOR_17.txt#L32-L57)). `[16]` conserva el comportamiento registrado sin aplicar una corrección de permisos por conveniencia de la maqueta. No se transcriben credenciales, nombres de variables de autenticación, claves, valores de acceso ni la pantalla que los expone.
+
+`[18]` integrado — **textos A+B y visibilidad C**: los textos literales proceden de A+B sobre `main` `5f82994` ([AB §3, L38–L56](../informes/INFORME_INCREMENTAL_BACKDOOR_18_AB_20261126.txt#L38-L56)); la incorporación del anuncio al menú de nivel 1 procede de C sobre `e121e5e` ([C §1, L5–L12](../informes/INFORME_INCREMENTAL_BACKDOOR_18_C_REVISION_ZORIN_20261126.txt#L5-L12)):
+
+- Menú de niveles 1 y 2: `[ 18  ] Habilitar permisos administrativos para pruebas ([2] y [8]).`
+- Primer mensaje: `Permiso habilitado para solicitar ingreso de pruebas en [2] cuando el tablero esté completo.`
+- Segundo mensaje: `Permiso habilitado para un intento de [8] en contexto competitivo; se consume incluso si se cancela.`
+
+Los mensajes anuncian permisos, sin dar por realizadas esas operaciones. En la integración local se conserva C: `[18]` se anuncia en niveles 1 y 2 y permanece oculta y denegada en nivel 0; la guardia sigue siendo `nivelAcceso >= 1`. Los textos de A+B, las pausas y la vida de los permisos permanecen intactos ([informe C, §1, L5–L12](../informes/INFORME_INCREMENTAL_BACKDOOR_18_C_REVISION_ZORIN_20261126.txt#L5-L12)).
 
 La incidencia **INC-5C48CD4-01** permanece separada: los TXT no permiten asignar su doble salida a un `case` concreto ni declararla reproducida o duplicada de ARQ-14 ([I §8, L298–L322](../informes/INFORME_ACTUALIZACION_ARQUITECTURA_5c48cd4.txt#L298-L322)).
 
@@ -215,6 +225,12 @@ MENSAJE OPERATIVO — MAQUETA
 ```
 
 `mostrarError()` presenta color, restaura color y llama a `MSGPAUSA()`, incluso en algunos resultados exitosos. En `5c48cd4`, `MSGPAUSA()` está en `src/varios.cpp:106–111`; `ignore()` y `get()` dependen del contenido pendiente del stream. No se garantiza un único Enter para cualquier operación. Se conserva la retirada autorizada de las tres llamadas redundantes en `[15]/[20]`, sin uniformar los demás caminos.
+
+En la revisión local A+B, `[18]` realiza una llamada a pausa por rama: los niveles 1/2 muestran los mensajes, restauran color y llaman a `MSGPAUSA()`; el nivel 0 conserva el error existente y la pausa interna de `mostrarError()`, sin una pausa adicional posterior. Los helpers no cambian. La cantidad de Enter depende de `cin`; la causa de dos avisos percibidos en una rama permitida sigue pendiente de correlación ([informe incremental A+B, §5, L82–L96](../informes/INFORME_INCREMENTAL_BACKDOOR_18_AB_20261126.txt#L82-L96)).
+
+**Evidencia manual anterior de `[18]`, no validación de esta integración.** El usuario reportó en Zorin OS: nivel 0 denegado con una pausa; niveles 1 y 2 permitidos, con ambos mensajes correctos y una pausa. Se conservan como pruebas aprobadas por el usuario para acceso, mensajes y pausas de aquella revisión; no fueron ejecutadas por Codex. No se indicó SHA del binario probado ni comprobación del nuevo anuncio de C, por lo que esa visibilidad queda pendiente de prueba específica ([C §2, L25–L33](../informes/INFORME_INCREMENTAL_BACKDOOR_18_C_REVISION_ZORIN_20261126.txt#L25-L33)). Esos resultados y la conformidad previa con `[17]` no acreditan el funcionamiento del conjunto `[17]` + `[18]`; no se ejecutaron pruebas funcionales de la integración local.
+
+El TXT C menciona `INFORME_INCREMENTAL_BACKDOOR_18_VISIBILIDAD_C_20261126.txt` como antecedente externo ([C L21–L22](../informes/INFORME_INCREMENTAL_BACKDOOR_18_C_REVISION_ZORIN_20261126.txt#L21-L22)). Ese archivo no forma parte de los informes versionados de esta integración: no se incorpora ni se usa para ampliar la evidencia disponible. Se conserva íntegra la mención histórica en C.
 
 ## 10. UI-09 — Navegación desde el menú principal
 
@@ -260,7 +276,7 @@ Todos los registros siguientes permanecen **PENDIENTES**. Que un aspecto esté c
 | ARQ-08 · PENDIENTE | P2 | Validadores y resolvedor no son sanitizadores. | [H §11, L1411–L1417](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1411-L1417) |
 | ARQ-09 · PENDIENTE | P2 | Unicidad no garantizada. | [H §11, L1418–L1422](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1418-L1422) |
 | ARQ-10 · PENDIENTE | P2 | Discrepancia de permiso de exportación. | [H §11, L1423–L1425](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1423-L1425) |
-| ARQ-11 · PENDIENTE | P2 | Segundo factor anunciado sin verificación adicional. | [H §11, L1426–L1428](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1426-L1428) |
+| ARQ-11 · PENDIENTE | P2 | Antecedente histórico: segundo factor anunciado sin verificación adicional. Corrección AUD-12 publicada en `f4e4ded` e incorporada a la integración local: solo nivel 2, sin anuncio de doble factor; pendientes la validación del conjunto y su publicación e integración en `main` ([N L32–L57](../informes/INFORME_INCREMENTAL_AUD12_BACKDOOR_17.txt#L32-L57)). | [H §11, L1426–L1428](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1426-L1428) |
 | ARQ-12 · PENDIENTE | P2 | Fijación pública y administrativa. | [H §11, L1429–L1433](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1429-L1433) |
 | ARQ-13 · PENDIENTE | P3 | Opciones parciales y etiquetas. | [H §11, L1434–L1439](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1434-L1439) |
 | ARQ-14 · PENDIENTE | P3 | Contratos de pausas aún mixtos. | [H §11, L1440–L1446](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1440-L1446) |

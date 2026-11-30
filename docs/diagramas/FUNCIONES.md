@@ -5,10 +5,12 @@ Estado: Fase B aprobada
 - Versión declarada: **0.9.4**.
 - Commit del informe base: **`d9cc5c6904db2f79930b9d5757a04766cd67502d`** (`d9cc5c6`).
 - Fuente técnica base: [INFORME_ARQUITECTURA_SODOKU.txt](../informes/INFORME_ARQUITECTURA_SODOKU.txt), fechado **19/11/2026**; metadatos en [L1–L8](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1-L8).
-- Código actualizado contrastado: **`5c48cd4889ee3c94813ffea99269ae95ff6b80ee`**.
+- Código contrastado por el informe incremental histórico I: **`5c48cd4889ee3c94813ffea99269ae95ff6b80ee`**.
 - Evidencia incremental del **24/11/2026**: [§0, L7–L27](../informes/INFORME_ACTUALIZACION_ARQUITECTURA_5c48cd4.txt#L7-L27).
-- Estado de esta actualización: **aprobada para publicación en `docs/diagramas-sodoku`**.
-- Alcance: inventario y llamadas del TXT base, complementados con el contraste estático de `5c48cd4` documentado en el informe incremental. Las firmas y las relaciones se conservan; las ubicaciones de implementación de las tablas corresponden al código actualizado.
+- Estado de la actualización histórica a `5c48cd4`: **aprobada para publicación en `docs/diagramas-sodoku`**.
+- Alcance: inventario y llamadas del TXT base, complementados con el contraste estático de `5c48cd4` documentado en el informe incremental. Las firmas y las relaciones se conservan; las ubicaciones de implementación de las tablas corresponden al código actualizado. La revisión local A+B de `[18]` sobre `main` `5f82994` se documenta en el [informe incremental del 26/11/2026, §1–2, L5–L36](../informes/INFORME_INCREMENTAL_BACKDOOR_18_AB_20261126.txt#L5-L36); las tablas históricas permanecen intactas. La revisión local C sobre `e121e5e` se complementa con el [informe de revisión C y evidencia Zorin, §1–3, L5–L45](../informes/INFORME_INCREMENTAL_BACKDOOR_18_C_REVISION_ZORIN_20261126.txt#L5-L45).
+- Evidencia complementaria de BackDoor: **N**, [AUD-12, §2–3, L32–L93](../informes/INFORME_INCREMENTAL_AUD12_BACKDOOR_17.txt#L32-L93), para `[17]`; **AB** y **C** identifican los informes de `[18]` citados arriba. Los mapas de esas revisiones aisladas se conservan como antecedentes; el mapa integrado se identifica por separado en §4.
+- Integración local: `integration/backdoor-17-18`, base `origin/main` **`a319687498754daab470ae0749254b43590ce212`**; combina `[17]` de `f4e4ded` y `[18]` de `6716918`. INT-D01–INT-D06 aplicadas documentalmente; contenido en revisión, sin commit propio. La validación del conjunto y su publicación e integración en `main` permanecen pendientes; las aprobaciones de las fases documentales anteriores se conservan.
 
 ## 1. Cómo leer el inventario y los diagramas
 
@@ -524,6 +526,33 @@ flowchart LR
 | --- | --- | --- | --- | --- |
 | F33 · P | `void subMenuBackDoor(int nivelAcceso)` | `src/backdoor.cpp:48–634` | `src/Sodoku.h:58`; `src/backdoor.h:7` | §3, [L426–L442](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L426-L442) |
 | F34 · A | `int validarNivelDeAcceso()` | `src/backdoor.cpp:636–671` | `src/backdoor.h:8` | §3, [L443–L451](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L443-L451) |
+
+Actualización local AUD-12 sobre `main` `5f82994`: `subMenuBackDoor` pasa de `src/backdoor.cpp:48–634` a `48–633`; `validarNivelDeAcceso` de `636–671` a `635–670`. Firmas y llamadas conservadas. Correspondencia de sitios: [informe incremental AUD-12, §3, L60–L93](../informes/INFORME_INCREMENTAL_AUD12_BACKDOOR_17.txt#L60-L93). Las ubicaciones de `5c48cd4` y las etiquetas del TXT histórico se conservan.
+
+Actualización local de BackDoor `[18]` A+B sobre `main` `5f82994`: la llamada a `mostrarError()` pasa de `src/backdoor.cpp:613` a `614`, y la llamada a `MSGPAUSA()` de `615` a `612`, dentro de la rama autorizada y después de `resetColor()` en `611`. Las firmas, rangos de definición y pares de llamadas se conservan; las etiquetas `L433`, `L434` y `L436` siguen refiriéndose al TXT histórico. Véase [informe incremental A+B, §4, L58–L80](../informes/INFORME_INCREMENTAL_BACKDOOR_18_AB_20261126.txt#L58-L80).
+
+El informe incremental se conserva íntegro como instantánea de A+B anterior a la actualización del comentario de `src/backdoor.cpp:603` autorizada en aquel cierre. Ese ajuste de comentario no modifica llamadas, rangos ni comportamiento. La revisión histórica A+B no incorporaba AUD-12; la integración local actual sí conserva la corrección de `[17]` junto con A+B+C de `[18]`.
+
+Actualización local C sobre `e121e5e`: se añade el anuncio de `[18]` al menú de nivel 1 en `src/backdoor.cpp:91`. Las líneas anteriores desde `91` se desplazan `+1`; `subMenuBackDoor(int nivelAcceso)` pasa de `48–634` a `48–635`, y `validarNivelDeAcceso()` de `636–671` a `637–672`. La llamada a `MSGPAUSA()` de `[18]` pasa de `612` a `613`, la de `mostrarError()` de `614` a `615` y la de `resetColor()` de `611` a `612`. Firmas y relaciones conservadas; las etiquetas `Lnnn` del TXT histórico no cambian ([informe C, §3, L35–L45](../informes/INFORME_INCREMENTAL_BACKDOOR_18_C_REVISION_ZORIN_20261126.txt#L35-L45)). Las tablas históricas y la nota A+B se conservan como evidencia anterior.
+
+**Mapa de la integración local `[17]` + `[18]`, base `a319687`.** Combina AUD-12 `f4e4ded5e6f97d24efed07cd8121f259c66ea6d7` y A+B+C `671691875b4b403dae190546755a84000d59e63b`, sin commit integrado. La adición de C en `src/backdoor.cpp:91` y la eliminación de la línea del segundo factor de AUD-12 compensan su desplazamiento a partir de esa eliminación; los mapas de cada rama aislada anteriores no son las ubicaciones del conjunto ([N §3, L60–L93](../informes/INFORME_INCREMENTAL_AUD12_BACKDOOR_17.txt#L60-L93); [AB §4, L58–L80](../informes/INFORME_INCREMENTAL_BACKDOOR_18_AB_20261126.txt#L58-L80); [C §3, L35–L45](../informes/INFORME_INCREMENTAL_BACKDOOR_18_C_REVISION_ZORIN_20261126.txt#L35-L45)).
+
+| ID | Firma completa conservada | Implementación integrada | Declaración(es) compatible(s), sin cambios |
+| --- | --- | --- | --- |
+| F33 | `void subMenuBackDoor(int nivelAcceso)` | `src/backdoor.cpp:48–634` | `void subMenuBackDoor(int nivel);` en `src/backdoor.h:7` y `src/Sodoku.h:58` |
+| F34 | `int validarNivelDeAcceso()` | `src/backdoor.cpp:636–671` | `int validarNivelDeAcceso();` en `src/backdoor.h:8` |
+
+| Sitio en `src/backdoor.cpp` integrado | Líneas |
+| --- | --- |
+| Anuncio `[17]`, solo en menú de nivel 2 | 107 |
+| Anuncios `[18]`, menús de niveles 1 y 2 | 91 y 126 |
+| `case 17`, guardia nivel ≥2 y `break` | 594–602; guardia 595; `break` 602 |
+| `[17]`: `mostrarMatriz`, `MSGPAUSA`, `mostrarError` | 597, 598 y 600 |
+| `case 18`, guardia nivel ≥1 y `break` | 603–616; guardia 605; `break` 616 |
+| `[18]`: mensajes y asignaciones conservadas de banderas | mensajes 606/610; asignaciones 607–609 |
+| `[18]`: `resetColor`, `MSGPAUSA`, `mostrarError` | 611, 612 y 614 |
+
+La consolidación no modifica firmas, llamadas ni el cuerpo de autenticación. Los rangos integrados complementan las tablas históricas; las etiquetas `Lnnn` de los 35 diagramas siguen apuntando a los TXT originales.
 
 ### B1. Administración y autenticación: llamadas públicas
 
