@@ -151,7 +151,13 @@ YYYYMMDD-HHMMSS.txt
 
 Proveer acceso especial para desarrolladores/testers: inspección, edición y debugging.
 
-### 🔑 Niveles de acceso
+### 🔑 Acceso autenticado y niveles internos
+
+BD-01, base `ad8f06c`: el acceso normal acepta exclusivamente la credencial de SuperUsuario y devuelve 2; el resto devuelve -1. `0000` se rechaza, no cancela. Las variables y declaraciones externas de los perfiles retirados se conservan deshabilitadas; no se publican sus valores ni la clave activa. La tabla siguiente describe niveles **internos conservados**, no perfiles que sigan autenticándose. No retirar sus guardias ni confundir esos niveles con la dificultad del Sudoku.
+
+EOF se trata solo en autenticación, opción principal, opción general del BackDoor y fila de jugada. La validación numérica de contraseña incluye toda la línea; espacios finales permitidos, sufijos y tokens adicionales rechazados. [INC-EOF-01](incidencias/INC-EOF-01.md) conserva los grupos A–F postergados con prioridad ALTA y estado PENDIENTE.
+
+### Niveles internos históricos
 
 | Nivel | Rol             | Alcance                   |
 | ----- | --------------- | ------------------------- |

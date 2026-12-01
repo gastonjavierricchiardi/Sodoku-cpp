@@ -7,9 +7,11 @@ Estado: Fase C aprobada.
 - Evidencia **I**: informe incremental del **24/11/2026**, código contrastado **`5c48cd4889ee3c94813ffea99269ae95ff6b80ee`**; [I §0, L7–L27](../informes/INFORME_ACTUALIZACION_ARQUITECTURA_5c48cd4.txt#L7-L27).
 - Fuentes técnicas: los dos TXT históricos anteriores y, para la actualización local A+B de `[18]` sobre `main` `5f82994`, el [informe incremental del 26/11/2026, §1–2, L5–L36](../informes/INFORME_INCREMENTAL_BACKDOOR_18_AB_20261126.txt#L5-L36). Las referencias H conservan sus líneas históricas; I aporta la correspondencia actual de `varios.cpp`, con firmas y relaciones conservadas ([I §3–5, L108–L253](../informes/INFORME_ACTUALIZACION_ARQUITECTURA_5c48cd4.txt#L108-L253)).
 - Evidencia complementaria de BackDoor: **N**, [AUD-12, §2–3, L32–L93](../informes/INFORME_INCREMENTAL_AUD12_BACKDOOR_17.txt#L32-L93), para `[17]`; **C**, [visibilidad de `[18]` y evidencia manual anterior, §1–3, L5–L45](../informes/INFORME_INCREMENTAL_BACKDOOR_18_C_REVISION_ZORIN_20261126.txt#L5-L45). **AB** identifica el informe A+B citado arriba.
-- Integración local: `integration/backdoor-17-18`, base `origin/main` **`a319687498754daab470ae0749254b43590ce212`**; combina `[17]` de `f4e4ded` y `[18]` de `6716918`. INT-D01–INT-D06 aplicadas documentalmente; contenido en revisión, sin commit propio. La validación del conjunto y su publicación e integración en `main` permanecen pendientes; las aprobaciones de las fases documentales anteriores se conservan.
+- Integración histórica de `[17]` y `[18]`: publicada en `ad8f06c13ae40d2659453a6a36cda9e79acff549`, base `a319687498754daab470ae0749254b43590ce212`. Las notas de INT-D01–INT-D06 y las fases aprobadas se conservan como antecedentes; la revisión local BD-01 se identifica por separado.
 
 **COMPROBADO ESTÁTICAMENTE** identifica un camino o una asignación descritos por los informes. No acredita ejecución, comportamiento de una terminal ni exhaustividad de todas las combinaciones. **PENDIENTE** conserva los riesgos, la información no transcrita y los controles que necesitan verificación. Los nombres de vistas de este documento son identificadores documentales, no símbolos agregados al programa ([H §0, L39–L58](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L39-L58)).
+
+**BD-01 — implementación local verificada el 01/12/2026 sobre `ad8f06c13ae40d2659453a6a36cda9e79acff549`.** La autenticación admite exclusivamente SuperUsuario (resultado `2`) o rechazo/EOF (`-1`); no muestra contraseñas y valida la entrada numérica completa. Se conservan los niveles internos y sus guardias. EOF se protege únicamente en autenticación, opción principal, opción general de BackDoor y lectura de fila. Los grupos A–F quedan fuera de aceptación y registrados en [INC-EOF-01](../incidencias/INC-EOF-01.md), prioridad **ALTA**, **PENDIENTE**. Los 19 pendientes históricos se conservan; la incidencia nueva es independiente (20 registros pendientes en conjunto). BD-01 no corrige ARQ-01. Verificación del 01/12/2026: 69 casos automatizados aprobados, 64 con comparación directa del estado en funciones reales y 5 sobre la aplicación completa; compilación GCC C++17 sin advertencias. Los 35 Mermaid se validan por sintaxis y renderizado; la interacción manual de terminal en Zorin sigue pendiente. No hay commit propio ni publicación de BD-01.
 
 ## 1. Alcance y lectura
 
@@ -35,6 +37,7 @@ flowchart LR
     menu --> admin["Autenticar y entrar a BackDoor"]
     menu --> salida["Opción de salida: revocar permiso de resolución"]
     salida --> fin["Fin del menú"]
+    menu -->|"EOF en lectura de opción: sin pausa ni reset de partida"| fin
 ```
 
 Al retornar de una operación normal se retoma el bucle del menú. El TXT no transcribe en esta sección todos los literales ni los números de las opciones de configuración, acceso administrativo y salida; no se les asigna uno. BackDoor `[100]` autorizado finaliza el proceso, según FL-11. No hay carga automática al iniciar.
@@ -54,7 +57,7 @@ flowchart TD
     mascara --> dibujar
     resultado -->|"BACKDOOR"| autenticar["Autenticar; submenú si el acceso es válido"]
     autenticar --> mascara
-    resultado -->|"ERROR_SALIR"| volver["Retornar; revocar permiso de resolución al salir de [1]"]
+    resultado -->|"ERROR_SALIR: 0 o EOF en fila"| volver["Retornar; revocar permiso de resolución al salir de [1]"]
 ```
 
 Este contexto no cambia por sí mismo `modoCompetitivo` a `false`, no comprueba victoria y no registra ranking. `CANCELAR` puede llegar después de borrar una celda o de incrementar fallos por un error lógico; no significa siempre ausencia de cambios ([H §7.5, L1097–L1110](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1097-L1110)).
@@ -119,7 +122,7 @@ flowchart TD
     estado -->|"CANCELAR"| bucle
     estado -->|"BACKDOOR"| admin["Acceso administrativo; volver al bucle"]
     admin --> bucle
-    estado -->|"ERROR_SALIR"| salir["Retornar conservando datos; acumular duración"]
+    estado -->|"ERROR_SALIR: 0 o EOF en fila"| salir["Retornar conservando datos; acumular duración"]
     estado -->|"OK"| escribir["Escribir jugada en MATRIZ"]
     escribir --> completa{"Comparación posterior MATRIZ / SOLUCION completa"}
     completa -->|"No"| bucle
@@ -136,8 +139,10 @@ COMPROBADO ESTÁTICAMENTE; alcance: [H §7.5, L1097–L1110](../informes/INFORME
 
 ```mermaid
 flowchart TD
-    entrada["Etapa de lectura de fila/columna"] --> salida{"Fila o columna igual a 0"}
-    salida -->|"Sí"| retornar["ERROR_SALIR"]
+    entrada["Lectura de fila"] --> eofFila{"EOF al leer fila"}
+    eofFila -->|"Sí"| retornar["ERROR_SALIR sin pausa ni intento"]
+    eofFila -->|"No: continúa lectura y validación"| salida{"Fila o columna igual a 0"}
+    salida -->|"Sí"| retornar
     salida -->|"No"| formato{"Extracción o rango inválidos"}
     formato -->|"Sí"| cancelar["CANCELAR"]
     formato -->|"No"| proteccion["Marcar máscara y proteger CELDAFIJA"]
@@ -154,6 +159,8 @@ flowchart TD
     fallar --> cancelar
     controles -->|"Ingreso aceptado"| ok["OK: fila, columna y valor por referencia"]
 ```
+
+La rama EOF nueva corresponde **solo a la lectura de fila**. Columna, decisión y valor conservan sus tratamientos anteriores, pendientes en INC-EOF-01; no se afirma cobertura general de EOF.
 
 Es una vista de etapas, no una afirmación de que un rechazo de celda fija continúe hacia la lectura de valor. El TXT no detalla aquí todas las ramas de esa protección: la flecha está condicionada a que el ingreso continúe. Los códigos del prompt de valor no se trasladan a fila/columna. El llamador escribe la jugada tras `OK`; el borrado es una mutación previa y distinta. No se equiparan los invariantes de una partida con validación de formato.
 
@@ -254,14 +261,19 @@ COMPROBADO ESTÁTICAMENTE; alcance: [H §7.11, L1179–L1187](../informes/INFORM
 ```mermaid
 flowchart TD
     origen["Menú, manual o competitivo: autenticar"] --> nivel{"Resultado de validarNivelDeAcceso"}
-    nivel -->|"Rechazo"| volver["Retorno al contexto llamador"]
-    nivel -->|"0, 1 o 2"| presentar["Presentar submenú según nivel"]
-    presentar --> opcion["Leer opción y ejecutar su switch"]
+    nivel -->|"-1: rechazo o EOF"| volver["Retorno al contexto llamador"]
+    nivel -->|"2: SuperUsuario"| presentar["Presentar submenú de nivel 2"]
+    presentar --> lectura{"Lectura general de opción"}
+    lectura -->|"EOF: restaurar color, sin error ni pausa"| volver
+    lectura -->|"Error no EOF: recuperación existente"| presentar
+    lectura -->|"Entrada válida"| opcion["Ejecutar su switch"]
     opcion --> protegida["Despachar case; comprobar guardia cuando exista"]
     protegida -->|"break"| presentar
     protegida -->|"return"| volver
     opcion -->|"[100] y nivel ≥ 2"| fin["exit(0): terminar proceso"]
 ```
+
+BD-01: las claves retiradas y `0000` se rechazan; el menú principal ya no duplica el rechazo. EOF detectado en autenticación no concede acceso. Si se encuentra EOF durante su pausa, tampoco se devuelve nivel 2; el aviso previo no equivale a apertura del submenú. Al volver a manual/competitivo, el EOF de la siguiente lectura de fila produce `ERROR_SALIR`; la lectura principal del menú termina ordenadamente. Otros campos, herramientas y pausas se mantienen en [INC-EOF-01](../incidencias/INC-EOF-01.md).
 
 Ocultar una opción no evita que llegue a su `case`. El nivel se pasa como parámetro; no hay un rol global de sesión reutilizado automáticamente. Los retornos no se normalizan como vuelta al menú principal: dependen del llamador. En la integración local, la corrección AUD-12 conserva para `[17]` la guardia nivel >= 2 antes de mostrar `SOLUCION`; los niveles 0/1 reciben el error existente. No se anuncia ni solicita doble factor. La rama conserva su pausa y redibuja BackDoor mediante `break` ([informe incremental AUD-12, §2, L32–L57](../informes/INFORME_INCREMENTAL_AUD12_BACKDOOR_17.txt#L32-L57)).
 

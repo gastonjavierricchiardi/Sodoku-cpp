@@ -60,11 +60,11 @@ Además de la prueba de modificación/borrado de celdas, conviene cubrir al meno
 
 1. Desde el menú principal, ingresar código 98 (backdoor).
 
-   * Debe pedir clave, mostrar submenú según nivel, y respetar permisos.
+   * BD-01: debe aceptar exclusivamente SuperUsuario (2); rechazar las claves retiradas y `0000`, sin mostrar credenciales. Conservar las guardias internas de permisos.
 2. En submenú, ejecutar el case 18 para habilitar `SODOKU_RESUELTO`.
 
    * Debe cambiar la bandera, mostrarse mensaje de éxito y permitir luego entrar a opción 2 para resolver.
-3. Intentar “salida total” con nivel insuficiente (0/1).
+3. Verificar internamente “salida total” con nivel insuficiente (0/1); esos perfiles ya no son autenticables mediante la interfaz de BD-01.
 
    * Debe mostrar “Nivel insuficiente” y no salir del programa.
 
@@ -149,3 +149,10 @@ Además de la prueba de modificación/borrado de celdas, conviene cubrir al meno
 4. No crear commits, hacer push, abrir PR ni integrar ramas sin autorizacion. Conservar la rama principal estable y mantener documentacion y codigo trazables a commits concretos.
 
 **Regla general:** cambio de codigo -> informe TXT incremental -> control de impacto -> propuesta y aprobacion -> actualizacion documental -> verificacion -> publicacion autorizada. Si el impacto es nulo, dejar constancia expresa del motivo.
+
+
+### 7.4. BD-01 — aceptación acotada y EOF pendiente (30/11/2026)
+
+Base `ad8f06c13ae40d2659453a6a36cda9e79acff549`. Probar SuperUsuario desde menú, manual y competitivo; claves retiradas, `0000`, letras, sufijos, tokens adicionales y desbordamientos; comprobar una sola notificación y pausa ante rechazo ordinario. EOF en autenticación no concede acceso. EOF en opción general del BackDoor retorna sin error ni pausa; EOF al leer fila retorna `ERROR_SALIR` sin incrementar intentos; EOF en opción principal termina el bucle. Comparar directamente matrices, banderas y nivel, considerando los efectos preexistentes de entrada al juego; no declarar resuelto ARQ-01.
+
+Las pruebas deben usar un único directorio aislado y no alterar partidas ni rankings originales. Registrar mensajes y datos; no aprobar por ausencia de crash. Validación manual en Zorin pendiente. La cobertura transversal A–F queda expresamente fuera de BD-01 y registrada en [INC-EOF-01](incidencias/INC-EOF-01.md), **ALTA**, **PENDIENTE**, independiente de los 19 pendientes históricos. No modificar el helper de pausa ni las herramientas para resolverla durante BD-01.

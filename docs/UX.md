@@ -48,8 +48,10 @@
 * **Pasos**:
 
   1. Invocar `validarNivelDeAcceso()`
-  2. Si nivel válido, `subMenuBackDoor(nivel)`
-  3. Limpiar máscara y regresar al bucle principal de partida
+  2. BD-01: solo la autenticación de SuperUsuario devuelve 2 y abre `subMenuBackDoor(nivel)`; las claves retiradas y `0000` se rechazan. No se muestran contraseñas.
+  3. Desde manual/competitivo, limpiar máscara y regresar al mismo bucle; desde el menú principal, volver al menú. El rechazo ordinario tiene un solo aviso y una pausa, sin rechazo duplicado del menú.
+  4. EOF de autenticación no concede acceso; EOF en lector general del BackDoor retorna sin pausa. La siguiente lectura de fila con EOF devuelve `ERROR_SALIR`; EOF en opción principal finaliza ordenadamente. No se alteran las banderas de continuidad ni se corrige ARQ-01.
+  5. El alcance acotado no protege las restantes entradas: [INC-EOF-01](incidencias/INC-EOF-01.md), **ALTA**, **PENDIENTE**, conserva íntegros los grupos A–F. No es cancelación por `0000` ni cobertura general de EOF.
 
 ---
 

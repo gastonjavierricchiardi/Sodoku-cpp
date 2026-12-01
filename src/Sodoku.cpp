@@ -629,6 +629,8 @@ void menuPrincipal() {
         cout << "=====================================" << endl;
         cout << "Seleccione una opción: ";
         std::cin >> opcion;
+        if (std::cin.eof())
+            break;
         if (std::cin.fail()) {
             std::cin.clear();
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
@@ -862,8 +864,6 @@ void menuPrincipal() {
             int nivel = validarNivelDeAcceso();
             if (nivel != -1) {
                 subMenuBackDoor(nivel);
-            } else {
-                mostrarError("Acceso denegado.");
             }
             // Al terminar el BackDoor, limpiamos y salimos del menú
             resetColor();
@@ -880,6 +880,8 @@ IngresoStatus procesarIngresoUsuario(int& fila, int& columna, int& valor) {
     // Fila
     cout << "Ingrese la fila (1 a " << TAM << "): ";
     cin >> fila;
+    if (cin.eof())
+        return IngresoStatus::ERROR_SALIR;
     if (cin.fail() || fila < 0 || fila > TAM) {
         cin.clear();
         cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');

@@ -6,9 +6,11 @@ Estado: Fase C aprobada.
 - Evidencia **H**: informe histórico del **19/11/2026**, código **`d9cc5c6904db2f79930b9d5757a04766cd67502d`**; [H metadatos, L1–L8](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1-L8).
 - Evidencia **I**: informe incremental del **24/11/2026**, código contrastado **`5c48cd4889ee3c94813ffea99269ae95ff6b80ee`**; [I §0, L7–L27](../informes/INFORME_ACTUALIZACION_ARQUITECTURA_5c48cd4.txt#L7-L27).
 - Fuentes técnicas: H e I, complementados para BackDoor por **N**, [AUD-12, §2–3, L32–L93](../informes/INFORME_INCREMENTAL_AUD12_BACKDOOR_17.txt#L32-L93); **AB**, [textos y permisos conservados de `[18]`, §3–5, L38–L96](../informes/INFORME_INCREMENTAL_BACKDOOR_18_AB_20261126.txt#L38-L96); y **C**, [visibilidad y alcance de la evidencia anterior, §1–3, L5–L45](../informes/INFORME_INCREMENTAL_BACKDOOR_18_C_REVISION_ZORIN_20261126.txt#L5-L45). Las referencias H conservan sus líneas históricas; I aporta la correspondencia de `varios.cpp`, con firmas y relaciones conservadas ([I §3–5, L108–L253](../informes/INFORME_ACTUALIZACION_ARQUITECTURA_5c48cd4.txt#L108-L253)).
-- Integración local: `integration/backdoor-17-18`, base `origin/main` **`a319687498754daab470ae0749254b43590ce212`**; combina `[17]` de `f4e4ded` y `[18]` de `6716918`. INT-D01–INT-D06 aplicadas documentalmente; contenido en revisión, sin commit propio. La validación del conjunto y su publicación e integración en `main` permanecen pendientes; las aprobaciones de las fases documentales anteriores se conservan.
+- Integración histórica de `[17]` y `[18]`: publicada en `ad8f06c13ae40d2659453a6a36cda9e79acff549`, base `a319687498754daab470ae0749254b43590ce212`. Las notas de INT-D01–INT-D06 y las fases aprobadas se conservan como antecedentes; la revisión local BD-01 se identifica por separado.
 
 **COMPROBADO ESTÁTICAMENTE** identifica un camino o una asignación descritos por los informes. No acredita ejecución, comportamiento de una terminal ni exhaustividad de todas las combinaciones. **PENDIENTE** conserva los riesgos, la información no transcrita y los controles que necesitan verificación. Los nombres de vistas de este documento son identificadores documentales, no símbolos agregados al programa ([H §0, L39–L58](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L39-L58)).
+
+**BD-01 — implementación local verificada el 01/12/2026 sobre `ad8f06c13ae40d2659453a6a36cda9e79acff549`.** La autenticación admite exclusivamente SuperUsuario (resultado `2`) o rechazo/EOF (`-1`); no muestra contraseñas y valida la entrada numérica completa. Se conservan los niveles internos y sus guardias. EOF se protege únicamente en autenticación, opción principal, opción general de BackDoor y lectura de fila. Los grupos A–F quedan fuera de aceptación y registrados en [INC-EOF-01](../incidencias/INC-EOF-01.md), prioridad **ALTA**, **PENDIENTE**. Los 19 pendientes históricos se conservan; la incidencia nueva es independiente (20 registros pendientes en conjunto). BD-01 no corrige ARQ-01. Verificación del 01/12/2026: 69 casos automatizados aprobados, 64 con comparación directa del estado en funciones reales y 5 sobre la aplicación completa; compilación GCC C++17 sin advertencias. Los 35 Mermaid se validan por sintaxis y renderizado; la interacción manual de terminal en Zorin sigue pendiente. No hay commit propio ni publicación de BD-01.
 
 ## 1. Modelo descriptivo y ejes separados
 
@@ -64,13 +66,14 @@ stateDiagram-v2
     [*] --> E00
     E00 --> Menu: main
     Menu --> E01: [1]
-    E01 --> Menu: ERROR_SALIR
+    E01 --> Menu: ERROR_SALIR por 0 o EOF en fila
     Menu --> Seleccion: ruta nueva de [2]
     Seleccion --> E02: dificultad aceptada
     Seleccion --> Menu: cancelar, sin restaurar flags
     Menu --> E03: reanudación aceptada
-    E02 --> Menu: salida por 0
-    E03 --> Menu: salida por 0
+    E02 --> Menu: salida por 0 o EOF en fila
+    E03 --> Menu: salida por 0 o EOF en fila
+    Menu --> [*]: EOF en opción principal
 ```
 
 Esta vista omite carga, resolución y submenús para separar los ejes. Las condiciones de ingreso a `[2]` siguen siendo las de FL-03 en [FLUJOS.md](FLUJOS.md). La copia local `esReanudar` no es una variable global nueva. No hay una transición de victoria solo por entrar a un tablero completo.
@@ -141,7 +144,7 @@ COMPROBADO ESTÁTICAMENTE; alcance: [H §9, L1295–L1299](../informes/INFORME_A
 
 ```mermaid
 flowchart TD
-    evento["Evento documentado"] --> concesion["BackDoor [18] con nivel ≥ 1"]
+    evento["Evento documentado"] --> concesion["BackDoor [18]: SU autenticado; guardia interna ≥ 1"]
     concesion --> E09["E09: pruebas=true; resolución automática=true; SODOKU_RESUELTO=false"]
     evento --> ambos["Carga aceptada o ruta nueva por menú"]
     ambos --> cero["Ambos permisos=false"]
@@ -152,6 +155,8 @@ flowchart TD
     evento --> administrativos["Tablero de prueba o hard reset de BackDoor"]
     administrativos --> revocar["Permiso de resolución automática=false; otros efectos según cada operación"]
 ```
+
+BD-01 no añade un estado ni una bandera de sesión autenticada. Login, rechazo y los controles EOF acotados no escriben las banderas de partida. La salida competitiva conserva la contabilidad temporal existente y la diferencia E02/E03 de ARQ-01; no debe declararse reparada la reanudación. La guardia interna de `[18]` permanece `>=1` aunque la autenticación normal solo devuelva 2. [INC-EOF-01](../incidencias/INC-EOF-01.md) sigue pendiente y no se representa como cobertura resuelta.
 
 Este diagrama agrupa eventos por asignación documentada; no impone un orden ni inventa combinaciones alcanzables de los dos booleanos. Un tablero completo con permiso de pruebas puede entrar por `[2]` tras aceptar `S`; `N` conserva el estado de esa rama, y la victoria requiere una jugada posterior ([H §9, L1321–L1322](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1321-L1322)).
 

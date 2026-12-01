@@ -10,7 +10,9 @@ Estado: Fase B aprobada
 - Estado de la actualización histórica a `5c48cd4`: **aprobada para publicación en `docs/diagramas-sodoku`**.
 - Alcance: inventario y llamadas del TXT base, complementados con el contraste estático de `5c48cd4` documentado en el informe incremental. Las firmas y las relaciones se conservan; las ubicaciones de implementación de las tablas corresponden al código actualizado. La revisión local A+B de `[18]` sobre `main` `5f82994` se documenta en el [informe incremental del 26/11/2026, §1–2, L5–L36](../informes/INFORME_INCREMENTAL_BACKDOOR_18_AB_20261126.txt#L5-L36); las tablas históricas permanecen intactas. La revisión local C sobre `e121e5e` se complementa con el [informe de revisión C y evidencia Zorin, §1–3, L5–L45](../informes/INFORME_INCREMENTAL_BACKDOOR_18_C_REVISION_ZORIN_20261126.txt#L5-L45).
 - Evidencia complementaria de BackDoor: **N**, [AUD-12, §2–3, L32–L93](../informes/INFORME_INCREMENTAL_AUD12_BACKDOOR_17.txt#L32-L93), para `[17]`; **AB** y **C** identifican los informes de `[18]` citados arriba. Los mapas de esas revisiones aisladas se conservan como antecedentes; el mapa integrado se identifica por separado en §4.
-- Integración local: `integration/backdoor-17-18`, base `origin/main` **`a319687498754daab470ae0749254b43590ce212`**; combina `[17]` de `f4e4ded` y `[18]` de `6716918`. INT-D01–INT-D06 aplicadas documentalmente; contenido en revisión, sin commit propio. La validación del conjunto y su publicación e integración en `main` permanecen pendientes; las aprobaciones de las fases documentales anteriores se conservan.
+- Integración histórica de `[17]` y `[18]`: publicada en `ad8f06c13ae40d2659453a6a36cda9e79acff549`, base `a319687498754daab470ae0749254b43590ce212`. Las notas de INT-D01–INT-D06 y las fases aprobadas se conservan como antecedentes; la revisión local BD-01 se identifica por separado.
+
+**BD-01 — implementación local verificada el 01/12/2026 sobre `ad8f06c13ae40d2659453a6a36cda9e79acff549`.** La autenticación admite exclusivamente SuperUsuario (resultado `2`) o rechazo/EOF (`-1`); no muestra contraseñas y valida la entrada numérica completa. Se conservan los niveles internos y sus guardias. EOF se protege únicamente en autenticación, opción principal, opción general de BackDoor y lectura de fila. Los grupos A–F quedan fuera de aceptación y registrados en [INC-EOF-01](../incidencias/INC-EOF-01.md), prioridad **ALTA**, **PENDIENTE**. Los 19 pendientes históricos se conservan; la incidencia nueva es independiente (20 registros pendientes en conjunto). BD-01 no corrige ARQ-01. Verificación del 01/12/2026: 69 casos automatizados aprobados, 64 con comparación directa del estado en funciones reales y 5 sobre la aplicación completa; compilación GCC C++17 sin advertencias. Los 35 Mermaid se validan por sintaxis y renderizado; la interacción manual de terminal en Zorin sigue pendiente. No hay commit propio ni publicación de BD-01.
 
 ## 1. Cómo leer el inventario y los diagramas
 
@@ -535,7 +537,7 @@ El informe incremental se conserva íntegro como instantánea de A+B anterior a 
 
 Actualización local C sobre `e121e5e`: se añade el anuncio de `[18]` al menú de nivel 1 en `src/backdoor.cpp:91`. Las líneas anteriores desde `91` se desplazan `+1`; `subMenuBackDoor(int nivelAcceso)` pasa de `48–634` a `48–635`, y `validarNivelDeAcceso()` de `636–671` a `637–672`. La llamada a `MSGPAUSA()` de `[18]` pasa de `612` a `613`, la de `mostrarError()` de `614` a `615` y la de `resetColor()` de `611` a `612`. Firmas y relaciones conservadas; las etiquetas `Lnnn` del TXT histórico no cambian ([informe C, §3, L35–L45](../informes/INFORME_INCREMENTAL_BACKDOOR_18_C_REVISION_ZORIN_20261126.txt#L35-L45)). Las tablas históricas y la nota A+B se conservan como evidencia anterior.
 
-**Mapa de la integración local `[17]` + `[18]`, base `a319687`.** Combina AUD-12 `f4e4ded5e6f97d24efed07cd8121f259c66ea6d7` y A+B+C `671691875b4b403dae190546755a84000d59e63b`, sin commit integrado. La adición de C en `src/backdoor.cpp:91` y la eliminación de la línea del segundo factor de AUD-12 compensan su desplazamiento a partir de esa eliminación; los mapas de cada rama aislada anteriores no son las ubicaciones del conjunto ([N §3, L60–L93](../informes/INFORME_INCREMENTAL_AUD12_BACKDOOR_17.txt#L60-L93); [AB §4, L58–L80](../informes/INFORME_INCREMENTAL_BACKDOOR_18_AB_20261126.txt#L58-L80); [C §3, L35–L45](../informes/INFORME_INCREMENTAL_BACKDOOR_18_C_REVISION_ZORIN_20261126.txt#L35-L45)).
+**Mapa histórico de la integración `[17]` + `[18]`, publicado en `ad8f06c`, base `a319687`.** Combina AUD-12 `f4e4ded5e6f97d24efed07cd8121f259c66ea6d7` y A+B+C `671691875b4b403dae190546755a84000d59e63b`. La adición de C en `src/backdoor.cpp:91` y la eliminación de la línea del segundo factor de AUD-12 compensan su desplazamiento a partir de esa eliminación; los mapas de cada rama aislada anteriores no son las ubicaciones del conjunto ([N §3, L60–L93](../informes/INFORME_INCREMENTAL_AUD12_BACKDOOR_17.txt#L60-L93); [AB §4, L58–L80](../informes/INFORME_INCREMENTAL_BACKDOOR_18_AB_20261126.txt#L58-L80); [C §3, L35–L45](../informes/INFORME_INCREMENTAL_BACKDOOR_18_C_REVISION_ZORIN_20261126.txt#L35-L45)).
 
 | ID | Firma completa conservada | Implementación integrada | Declaración(es) compatible(s), sin cambios |
 | --- | --- | --- | --- |
@@ -553,6 +555,24 @@ Actualización local C sobre `e121e5e`: se añade el anuncio de `[18]` al menú 
 | `[18]`: `resetColor`, `MSGPAUSA`, `mostrarError` | 611, 612 y 614 |
 
 La consolidación no modifica firmas, llamadas ni el cuerpo de autenticación. Los rangos integrados complementan las tablas históricas; las etiquetas `Lnnn` de los 35 diagramas siguen apuntando a los TXT originales.
+
+**Mapa vigente de BD-01 local sobre `ad8f06c`** (contraste con fuentes; los mapas anteriores identifican sus revisiones históricas):
+
+| ID | Firma completa conservada | Rango BD-01 | Declaración compatible conservada |
+| --- | --- | --- | --- |
+| F33 | `void subMenuBackDoor(int nivelAcceso)` | `src/backdoor.cpp:48–636` | `void subMenuBackDoor(int nivel);` en `src/backdoor.h:7` y `src/Sodoku.h:58` |
+| F34 | `int validarNivelDeAcceso()` | `src/backdoor.cpp:638–685` | `int validarNivelDeAcceso();` en `src/backdoor.h:8` |
+| F18 | `void menuPrincipal()` | `src/Sodoku.cpp:602–877` | `src/Sodoku.h:57` |
+| F19 | `IngresoStatus procesarIngresoUsuario(int& fila, int& columna, int& valor)` | `src/Sodoku.cpp:879–1025` | `src/Sodoku.h:62–65` |
+| F20 | `void configurarGameOver()` | `src/Sodoku.cpp:1029–1074` | `src/Sodoku.h:68` |
+| F21 | `int main()` | `src/Sodoku.cpp:1079–1085` | `src/Sodoku.h:59` |
+
+- Autenticación/submenú desde manual: `src/Sodoku.cpp:174/176`; competitivo: `421/423`; menú: `864/866`. Los dos primeros llamadores permanecen idénticos; el menú retira únicamente su rechazo duplicado.
+- EOF en fila: `src/Sodoku.cpp:883–884`; EOF en opción principal: `632–633`; EOF en opción de BackDoor: `src/backdoor.cpp:137–141`. No cambian matrices ni banderas por esos controles.
+- Herramientas completas y guardias de BackDoor conservadas: las ubicaciones de sus cuerpos se desplazan `+2` frente a `ad8f06c`; `[17]` queda en `596–604` y `[18]` en `605–618`, con pausa autorizada en `614`, error en `616` y `resetColor` en `613`.
+- F34 conserva los pares de llamadas a consola y pausa; valida y descarta el resto de la línea mediante operaciones de `cin`, sin símbolos propios nuevos. Los sitios léxicos y rangos cambian; las etiquetas `L448–L451` continúan identificando el TXT histórico y no son un censo de sitios de BD-01.
+- Sitios propios de F34 en BD-01: `limpiarPantalla` 639; `colorTexto` 640/643/670/680; `resetColor` 648/663/674/682; `MSGPAUSA` 672/683, todos en `src/backdoor.cpp`. El par de llamada se conserva aunque cambie la cantidad de sitios.
+- La cobertura EOF fuera de esos lectores no se implementa: [INC-EOF-01](../incidencias/INC-EOF-01.md), grupos A–F, conserva sus referencias a `ad8f06c`.
 
 ### B1. Administración y autenticación: llamadas públicas
 
@@ -574,8 +594,8 @@ flowchart LR
     F27["F27 sudokuValido<br/>archivos.cpp"]:::externa
     F28["F28 exportarMatrizACSV<br/>archivos.cpp"]:::externa
     F32["F32 resetScores<br/>archivos.cpp"]:::externa
-    F33["F33 subMenuBackDoor"]:::principal
-    F34["F34 validarNivelDeAcceso"]:::auxiliar
+    F33["F33 subMenuBackDoor<br/>EOF de opción: return"]:::principal
+    F34["F34 validarNivelDeAcceso<br/>BD-01: 2 o -1"]:::auxiliar
     F41["F41 limpiarPantalla<br/>varios.cpp"]:::externa
     F42["F42 MSGPAUSA<br/>varios.cpp"]:::externa
     F43["F43 colorTexto<br/>varios.cpp"]:::externa

@@ -150,3 +150,8 @@ El informe histórico permanece intacto. El código de `main` se integró median
 - Las **18 observaciones ARQ-01–ARQ-18 siguen pendientes**. La nueva **INC-5C48CD4-01** se registra como **PENDIENTE DE VERIFICACIÓN**, separada de ARQ-14 y sin declarar duplicación o resolución: [§8, L298–L322](../informes/INFORME_ACTUALIZACION_ARQUITECTURA_5c48cd4.txt#L298-L322).
 
 La actualización fue aprobada para publicación; la Fase C permanece sin iniciar.
+
+
+## 5. BD-01 — alcance y registro independiente
+
+BD-01 sobre `ad8f06c` conserva módulos, firmas, dependencias y variables compartidas; los dos grafos arquitectónicos no cambian. El acceso administrativo normal pasa a SuperUsuario exclusivamente, sin retirar guardias internas. El tratamiento de EOF es acotado y no equivale a cobertura transversal. Los 19 pendientes históricos se conservan; se agrega por separado [INC-EOF-01](../incidencias/INC-EOF-01.md), prioridad **ALTA**, **PENDIENTE**, con los grupos A–F del diagnóstico consolidado. No se reescriben los informes históricos ni se declara resuelta ARQ-01.

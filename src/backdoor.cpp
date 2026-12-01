@@ -22,9 +22,9 @@ using std::endl;
 #include "pantalla.h"
 #include "varios.h" // usa colorTexto, MSGPAUSA, etc.
 
-// Claves de BACKDOOR: en backdoor.h
-int CLAVE_NIVEL_0 = 1234;
-int CLAVE_NIVEL_1 = 5678;
+// Claves de BACKDOOR definidas aqui; declaraciones externas en backdoor.h.
+int CLAVE_NIVEL_0 = 0000;
+int CLAVE_NIVEL_1 = 0000;
 int CLAVE_NIVEL_2 = 1111;
 
 //***********************
@@ -96,8 +96,6 @@ void subMenuBackDoor(int nivelAcceso) {
         case 2:
             cout << "Ingreso con nivel de acceso: " << nivelAcceso << endl;
             cout << "=============================================" << endl;
-            cout << "=  🔐 BACKDOOR – Nivel 0 (Usuario Inicial)  =\n";
-            cout << "=  🔐 BACKDOOR – Nivel 1 (Usuario Medio)    =\n";
             cout << "=  🔐 BACKDOOR – Nivel 2 (SuperUsuario)     =\n";
             cout << "=============================================" << endl;
             cout << "🕹️  TABLERO Y CELDAS\n";
@@ -136,7 +134,11 @@ void subMenuBackDoor(int nivelAcceso) {
         // Opción para volver
         cout << "Seleccione una opción: " << std::flush;
 
-        if (!(cin >> opcion)) {
+        if (!(cin >> opcion) || cin.eof()) {
+            if (cin.eof()) {
+                resetColor();
+                return;
+            }
             cin.clear();
             cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
             mostrarError("Entrada inválida, ingrese un número.");
@@ -636,30 +638,42 @@ void subMenuBackDoor(int nivelAcceso) {
 int validarNivelDeAcceso() {
     limpiarPantalla();
     colorTexto("verde");
-    cout << "Validación de ingreso de usuario: " << endl;
-    cout << "🔐 BACKDOOR – Nivel 0 (Usuario Inicial): " << CLAVE_NIVEL_0 << " \n";
-    cout << "🔐 BACKDOOR – Nivel 1 (Usuario Medio)  : " << CLAVE_NIVEL_1 << " \n";
-    cout << "🔐 BACKDOOR – Nivel 2 (SuperUsuario)   : " << endl;
+    cout << "Validación de ingreso de SuperUsuario: " << endl;
     cout << "Contraseña: ";
     colorTexto("rojo");
 
-    int clave;
-    cin >> clave;
-    colorTexto("verde");
+    int clave = 0;
+    if (!(cin >> clave)) {
+        if (cin.eof() || cin.bad()) {
+            resetColor();
+            return -1;
+        }
+        cin.clear();
+        clave = 0;
+    } else {
+        while (cin.peek() == ' ' || cin.peek() == '\t' || cin.peek() == '\r')
+            cin.get();
+        if (cin.peek() != '\n')
+            clave = 0;
+    }
 
-    if (clave == CLAVE_NIVEL_0) {
-        cout << "✅ Acceso concedido como Usuario Inicial.\n";
-        MSGPAUSA();
-        return 0;
+    // Validar toda la entrada y dejar el salto de linea para la pausa.
+    while (cin.peek() != '\n') {
+        if (cin.eof() || cin.fail()) {
+            resetColor();
+            return -1;
+        }
+        cin.get();
     }
-    if (clave == CLAVE_NIVEL_1) {
-        cout << "✅ Acceso concedido como Usuario Medio.\n";
-        MSGPAUSA();
-        return 1;
-    }
-    if (clave == CLAVE_NIVEL_2) {
+
+    if (clave != 0 && clave == CLAVE_NIVEL_2) {
+        colorTexto("verde");
         cout << "✅ Acceso concedido como SuperUsuario.\n";
         MSGPAUSA();
+        if (cin.eof() || cin.fail()) {
+            resetColor();
+            return -1;
+        }
         return 2;
     }
 

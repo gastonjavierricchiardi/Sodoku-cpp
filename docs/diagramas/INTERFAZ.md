@@ -7,9 +7,11 @@ Estado: Fase C aprobada.
 - Evidencia **I**: informe incremental del **24/11/2026**, código contrastado **`5c48cd4889ee3c94813ffea99269ae95ff6b80ee`**; [I §0, L7–L27](../informes/INFORME_ACTUALIZACION_ARQUITECTURA_5c48cd4.txt#L7-L27).
 - Fuentes técnicas: los dos TXT históricos anteriores y, para la actualización local A+B de `[18]` sobre `main` `5f82994`, el [informe incremental del 26/11/2026, §1–2, L5–L36](../informes/INFORME_INCREMENTAL_BACKDOOR_18_AB_20261126.txt#L5-L36). Las referencias H conservan sus líneas históricas; I aporta la correspondencia actual de `varios.cpp`, con firmas y relaciones conservadas ([I §3–5, L108–L253](../informes/INFORME_ACTUALIZACION_ARQUITECTURA_5c48cd4.txt#L108-L253)). La revisión local C y la evidencia manual de Zorin se documentan en el [informe C, §1–3, L5–L45](../informes/INFORME_INCREMENTAL_BACKDOOR_18_C_REVISION_ZORIN_20261126.txt#L5-L45).
 - Evidencia complementaria **N**: [AUD-12, §2–3, L32–L93](../informes/INFORME_INCREMENTAL_AUD12_BACKDOOR_17.txt#L32-L93), para `[17]`. **AB** y **C** identifican los informes de `[18]` citados arriba; los resultados manuales anteriores no acreditan la integración actual.
-- Integración local: `integration/backdoor-17-18`, base `origin/main` **`a319687498754daab470ae0749254b43590ce212`**; combina `[17]` de `f4e4ded` y `[18]` de `6716918`. INT-D01–INT-D06 aplicadas documentalmente; contenido en revisión, sin commit propio. La validación del conjunto y su publicación e integración en `main` permanecen pendientes; las aprobaciones de las fases documentales anteriores se conservan.
+- Integración histórica de `[17]` y `[18]`: publicada en `ad8f06c13ae40d2659453a6a36cda9e79acff549`, base `a319687498754daab470ae0749254b43590ce212`. Las notas de INT-D01–INT-D06 y las fases aprobadas se conservan como antecedentes; la revisión local BD-01 se identifica por separado.
 
 **COMPROBADO ESTÁTICAMENTE** identifica un camino o una asignación descritos por los informes. No acredita ejecución, comportamiento de una terminal ni exhaustividad de todas las combinaciones. **PENDIENTE** conserva los riesgos, la información no transcrita y los controles que necesitan verificación. Los nombres de vistas de este documento son identificadores documentales, no símbolos agregados al programa ([H §0, L39–L58](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L39-L58)).
+
+**BD-01 — implementación local verificada el 01/12/2026 sobre `ad8f06c13ae40d2659453a6a36cda9e79acff549`.** La autenticación admite exclusivamente SuperUsuario (resultado `2`) o rechazo/EOF (`-1`); no muestra contraseñas y valida la entrada numérica completa. Se conservan los niveles internos y sus guardias. EOF se protege únicamente en autenticación, opción principal, opción general de BackDoor y lectura de fila. Los grupos A–F quedan fuera de aceptación y registrados en [INC-EOF-01](../incidencias/INC-EOF-01.md), prioridad **ALTA**, **PENDIENTE**. Los 19 pendientes históricos se conservan; la incidencia nueva es independiente (20 registros pendientes en conjunto). BD-01 no corrige ARQ-01. Verificación del 01/12/2026: 69 casos automatizados aprobados, 64 con comparación directa del estado en funciones reales y 5 sobre la aplicación completa; compilación GCC C++17 sin advertencias. Los 35 Mermaid se validan por sintaxis y renderizado; la interacción manual de terminal en Zorin sigue pendiente. No hay commit propio ni publicación de BD-01.
 
 ## 1. Alcance de las maquetas
 
@@ -187,7 +189,7 @@ Evidencia: [H §3, L443–L451](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L443
 ```text
 ACCESO ADMINISTRATIVO — VISTA DOCUMENTAL
   <contenido de autenticación y pantallas sensibles omitidos>
-  Resultado público: rol 0 / 1 / 2, o rechazo
+  Resultado público BD-01: SuperUsuario (2), o rechazo/EOF (-1)
 
 HERRAMIENTAS PÚBLICAMENTE DESCRITAS — NO ES MENÚ LITERAL
   [15] Borrar ranking                 guardia: nivel >= 2
@@ -203,11 +205,13 @@ HERRAMIENTAS PÚBLICAMENTE DESCRITAS — NO ES MENÚ LITERAL
 
 En la integración local, `[17]` conserva la corrección AUD-12: se anuncia y se permite únicamente al nivel 2. El menú dice `[ 17  ] Mostrar Matriz Resuelta`; no hay mensaje ni validación de doble factor ([informe incremental AUD-12, §2, L32–L57](../informes/INFORME_INCREMENTAL_AUD12_BACKDOOR_17.txt#L32-L57)). `[16]` conserva el comportamiento registrado sin aplicar una corrección de permisos por conveniencia de la maqueta. No se transcriben credenciales, nombres de variables de autenticación, claves, valores de acceso ni la pantalla que los expone.
 
-`[18]` integrado — **textos A+B y visibilidad C**: los textos literales proceden de A+B sobre `main` `5f82994` ([AB §3, L38–L56](../informes/INFORME_INCREMENTAL_BACKDOOR_18_AB_20261126.txt#L38-L56)); la incorporación del anuncio al menú de nivel 1 procede de C sobre `e121e5e` ([C §1, L5–L12](../informes/INFORME_INCREMENTAL_BACKDOOR_18_C_REVISION_ZORIN_20261126.txt#L5-L12)):
+**Antecedente de `[18]` hasta `ad8f06c` — textos A+B y visibilidad C**: los textos literales proceden de A+B sobre `main` `5f82994` ([AB §3, L38–L56](../informes/INFORME_INCREMENTAL_BACKDOOR_18_AB_20261126.txt#L38-L56)); la incorporación del anuncio al menú de nivel 1 procede de C sobre `e121e5e` ([C §1, L5–L12](../informes/INFORME_INCREMENTAL_BACKDOOR_18_C_REVISION_ZORIN_20261126.txt#L5-L12)):
 
 - Menú de niveles 1 y 2: `[ 18  ] Habilitar permisos administrativos para pruebas ([2] y [8]).`
 - Primer mensaje: `Permiso habilitado para solicitar ingreso de pruebas en [2] cuando el tablero esté completo.`
 - Segundo mensaje: `Permiso habilitado para un intento de [8] en contexto competitivo; se consume incluso si se cancela.`
+
+BD-01 mantiene esos menús internos y sus guardias como compatibilidad; la entrada normal solo autentica nivel 2. Los ensayos anteriores de perfiles 0/1 son evidencia histórica, no accesos públicos vigentes.
 
 Los mensajes anuncian permisos, sin dar por realizadas esas operaciones. En la integración local se conserva C: `[18]` se anuncia en niveles 1 y 2 y permanece oculta y denegada en nivel 0; la guardia sigue siendo `nivelAcceso >= 1`. Los textos de A+B, las pausas y la vida de los permisos permanecen intactos ([informe C, §1, L5–L12](../informes/INFORME_INCREMENTAL_BACKDOOR_18_C_REVISION_ZORIN_20261126.txt#L5-L12)).
 
@@ -223,6 +227,8 @@ MENSAJE OPERATIVO — MAQUETA
   <aviso de pausa cuando corresponde>
   <lectura de entrada pendiente y/o Enter según el contexto>
 ```
+
+En BD-01, una contraseña numérica incorrecta o una línea inválida terminada normalmente produce un único aviso de rechazo y una pausa de autenticación, también desde el menú principal. `0000` es rechazo, nunca cancelación. EOF detectado antes de esa pausa retorna sin conceder acceso; si el EOF se descubre durante la pausa se retorna -1 y no se abre el BackDoor. El helper compartido no cambia y sus otros usos siguen pendientes en [INC-EOF-01](../incidencias/INC-EOF-01.md). Las pruebas aisladas verifican llamadas/mensajes y estado; la interacción de terminal en Zorin permanece pendiente.
 
 `mostrarError()` presenta color, restaura color y llama a `MSGPAUSA()`, incluso en algunos resultados exitosos. En `5c48cd4`, `MSGPAUSA()` está en `src/varios.cpp:106–111`; `ignore()` y `get()` dependen del contenido pendiente del stream. No se garantiza un único Enter para cualquier operación. Se conserva la retirada autorizada de las tres llamadas redundantes en `[15]/[20]`, sin uniformar los demás caminos.
 
@@ -247,15 +253,17 @@ flowchart LR
     menu --> guarda["[6] Guardado"]
     menu --> resolver["[8] Resolución"]
     menu --> acceso["Acceso administrativo desde menú"]
-    acceso -->|"Acceso válido"| admin["BackDoor"]
-    admin -->|"return al llamador de esta vista"| menu
+    acceso -->|"Solo nivel 2"| admin["BackDoor"]
+    acceso -->|"Rechazo o EOF de autenticación"| menu
+    admin -->|"return normal o EOF del lector general"| menu
     admin -->|"[100] autorizado"| fin["Proceso terminado"]
-    manual -->|"Retorno normal"| menu
-    juego -->|"Retorno normal"| menu
+    manual -->|"Retorno normal o EOF en fila"| menu
+    juego -->|"Retorno normal o EOF en fila"| menu
     ranking --> menu
     carga --> menu
     guarda --> menu
     resolver --> menu
+    menu -->|"EOF en opción principal"| fin
 ```
 
 Es una proyección de rutas desde el menú, no un inventario de todas las salidas. BackDoor también se invoca desde los modos manual y competitivo y retorna a su llamador; esas rutas se describen en [FLUJOS.md](FLUJOS.md). Los efectos sobre banderas se separan en [ESTADOS.md](ESTADOS.md). Volver al menú no borra automáticamente tablero, modo o intentos.
