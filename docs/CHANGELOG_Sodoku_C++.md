@@ -6,16 +6,18 @@
 
 ---
 
-### BD-01 — 01/12/2026 — implementación local de v0.9.4 (autorizada el 30/11/2026)
+### BD-01 — 01/12/2026 — cierre formal aprobado de v0.9.4
 
-Base `ad8f06c13ae40d2659453a6a36cda9e79acff549`, rama `integration/backdoor-17-18`; sin commit ni publicación de BD-01.
+Implementación publicada y validada: `e7eb362374e95b62f75fe529415673d9d73d7bfc`, rama `integration/backdoor-17-18`; base `ad8f06c13ae40d2659453a6a36cda9e79acff549`. Fecha de aprobación: **01/12/2026**.
 
 - Acceso BackDoor exclusivamente de SuperUsuario; perfiles 0/1 deshabilitados, declaraciones conservadas y credenciales no visibles.
 - Entrada numérica completa: rechazo de `0000`, sufijos, tokens adicionales, letras y desbordamientos; recuperación local de errores.
 - Un solo rechazo/pausa desde los tres llamadores; sin modificar los dos llamadores de jugabilidad.
 - EOF acotado en autenticación, fila, menú principal y opción general del BackDoor; sin nuevas funciones, tipos, constantes o variables ni cambios en guardias o herramientas.
 - Grupos A–F registrados, sin implementar, en [INC-EOF-01](incidencias/INC-EOF-01.md), prioridad **ALTA**, **PENDIENTE**. Se conservan los 19 pendientes históricos y no se corrige ARQ-01.
-- Verificación del 01/12/2026: GCC 14.2.0, C++17, `-Wall -Wextra -pthread`, sin errores ni advertencias. Pasaron 69 casos automatizados: 64 con comparación directa del estado y 5 de la aplicación completa. Los 35 Mermaid se validan por sintaxis y renderizado; la validación manual en Zorin queda pendiente.
+- Verificación del 01/12/2026: GCC 14.2.0, C++17, `-Wall -Wextra -pthread`, sin errores ni advertencias. Pasaron 69 casos automatizados: 64 con comparación directa del estado y 5 de la aplicación completa. Los 35/35 diagramas Mermaid están validados y las firmas y declaraciones son compatibles.
+- Validación manual confirmada por el autor: **22/22 comprobaciones satisfactorias en Zorin OS** y compilación correcta, sin errores ni advertencias, sobre el commit validado. Es evidencia comunicada por el autor; no una nueva ejecución de Codex en Zorin.
+- Estado definitivo: **BD-01 100 % — implementada, probada y aprobada dentro de su alcance acotado**. El cierre no resuelve INC-EOF-01 ni las 19 observaciones históricas.
 
 ---
 
