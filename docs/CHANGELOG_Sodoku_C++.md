@@ -6,6 +6,18 @@
 
 ---
 
+### BD-02.1 — 01/12/2026 — simplificación local de niveles deshabilitados (v0.9.4)
+
+Base `67779d2a11c548e15c1a3a953d5624ee1e8defdb`, rama `integration/backdoor-17-18`; cambio local sin commit ni publicación.
+
+- Los niveles administrativos 0/1 muestran su identificación, el error de nivel deshabilitado y retornan antes del selector de herramientas. Se reservan para futuros niveles.
+- El menú de SuperUsuario, la autenticación BD-01, las herramientas, las guardias, las variables y la visibilidad de `[98]` permanecen intactos.
+- `backdoor.cpp` se reduce de 685 a 654 líneas (31 menos). Los mapas históricos se conservan y se incorpora la correspondencia nueva de F33/F34.
+- Evidencia, compilación, control documental y pruebas pendientes: [informe incremental BD-02.1](informes/INFORME_INCREMENTAL_BD_02_01_20261201.txt). No se ejecuta el juego; no se trasladan los resultados manuales de BD-01 a esta revisión.
+- Se conservan INC-EOF-01 **ALTA/PENDIENTE** y las 19 observaciones históricas, sin implementar otras incidencias.
+
+---
+
 ### BD-01 — 01/12/2026 — cierre formal aprobado de v0.9.4
 
 Implementación publicada y validada: `e7eb362374e95b62f75fe529415673d9d73d7bfc`, rama `integration/backdoor-17-18`; base `ad8f06c13ae40d2659453a6a36cda9e79acff549`. Fecha de aprobación: **01/12/2026**.

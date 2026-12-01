@@ -211,9 +211,25 @@ En la integración local, `[17]` conserva la corrección AUD-12: se anuncia y se
 - Primer mensaje: `Permiso habilitado para solicitar ingreso de pruebas en [2] cuando el tablero esté completo.`
 - Segundo mensaje: `Permiso habilitado para un intento de [8] en contexto competitivo; se consume incluso si se cancela.`
 
-BD-01 mantiene esos menús internos y sus guardias como compatibilidad; la entrada normal solo autentica nivel 2. Los ensayos anteriores de perfiles 0/1 son evidencia histórica, no accesos públicos vigentes.
+BD-01 mantuvo esos menús internos y sus guardias como compatibilidad; la entrada normal solo autentica nivel 2. BD-02.1 sustituye los menús internos 0/1 por las salidas reservadas indicadas debajo, conservando las guardias de las herramientas. Los ensayos anteriores de perfiles 0/1 son evidencia histórica, no accesos públicos vigentes.
 
-Los mensajes anuncian permisos, sin dar por realizadas esas operaciones. En la integración local se conserva C: `[18]` se anuncia en niveles 1 y 2 y permanece oculta y denegada en nivel 0; la guardia sigue siendo `nivelAcceso >= 1`. Los textos de A+B, las pausas y la vida de los permisos permanecen intactos ([informe C, §1, L5–L12](../informes/INFORME_INCREMENTAL_BACKDOOR_18_C_REVISION_ZORIN_20261126.txt#L5-L12)).
+Los mensajes anuncian permisos, sin dar por realizadas esas operaciones. Como antecedente de la integración, C anunciaba `[18]` en niveles 1 y 2, oculta y denegada en nivel 0. En BD-02.1 su anuncio solo permanece en el menú de nivel 2 (`src/backdoor.cpp:93`); los niveles 0/1 retornan antes de cualquier herramienta. La guardia de `[18]` sigue siendo `nivelAcceso >= 1`. Los textos de A+B, las pausas y la vida de los permisos permanecen intactos ([informe C, §1, L5–L12](../informes/INFORME_INCREMENTAL_BACKDOOR_18_C_REVISION_ZORIN_20261126.txt#L5-L12)).
+
+**BD-02.1 — salida interna reservada, base `67779d2`, 01/12/2026.** Si una llamada interna pasa directamente 0 o 1, se muestra exclusivamente la identificación correspondiente y el error, seguido de la pausa existente de `mostrarError()`; después se retorna al llamador sin selector. Los textos literales son:
+
+```text
+BACKDOOR - Nivel 0 (Usuario Inicial)
+Nivel de acceso deshabilitado.
+Presione Enter para continuar...
+```
+
+```text
+BACKDOOR - Nivel 1 (Usuario Medio)
+Nivel de acceso deshabilitado.
+Presione Enter para continuar...
+```
+
+Ubicaciones: `src/backdoor.cpp:55–64`, `src/archivos.cpp:30–35` y `src/varios.cpp:106–111`. No se agrega una pausa: se reutiliza la del helper, sin garantizar cuántos Enter consume ni resolver EOF. El menú de SuperUsuario (`src/backdoor.cpp:65–97`), la autenticación y la visibilidad de `[98]` no cambian. UI-NAV conserva la ruta autenticada nivel 2. Evidencia y pruebas mínimas pendientes: [informe incremental BD-02.1](../informes/INFORME_INCREMENTAL_BD_02_01_20261201.txt).
 
 La incidencia **INC-5C48CD4-01** permanece separada: los TXT no permiten asignar su doble salida a un `case` concreto ni declararla reproducida o duplicada de ARQ-14 ([I §8, L298–L322](../informes/INFORME_ACTUALIZACION_ARQUITECTURA_5c48cd4.txt#L298-L322)).
 

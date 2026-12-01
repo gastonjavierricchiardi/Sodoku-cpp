@@ -52,6 +52,7 @@
   3. Desde manual/competitivo, limpiar máscara y regresar al mismo bucle; desde el menú principal, volver al menú. El rechazo ordinario tiene un solo aviso y una pausa, sin rechazo duplicado del menú.
   4. EOF de autenticación no concede acceso; EOF en lector general del BackDoor retorna sin pausa. La siguiente lectura de fila con EOF devuelve `ERROR_SALIR`; EOF en opción principal finaliza ordenadamente. No se alteran las banderas de continuidad ni se corrige ARQ-01.
   5. El alcance acotado no protege las restantes entradas: [INC-EOF-01](incidencias/INC-EOF-01.md), **ALTA**, **PENDIENTE**, conserva íntegros los grupos A–F. No es cancelación por `0000` ni cobertura general de EOF.
+  6. BD-02.1, base `67779d2`: si una llamada interna pasa nivel 0/1 directamente al submenú, se muestra la identificación del nivel y “Nivel de acceso deshabilitado.” mediante `mostrarError()`, con su pausa existente, y se retorna al llamador sin selector ni herramientas. La autenticación normal sigue admitiendo solo SuperUsuario; el menú de nivel 2 y la visibilidad de `[98]` no cambian. Evidencia y pruebas pendientes: [informe incremental BD-02.1](informes/INFORME_INCREMENTAL_BD_02_01_20261201.txt).
 
 ---
 

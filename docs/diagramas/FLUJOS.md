@@ -263,6 +263,8 @@ flowchart TD
     origen["Menú, manual o competitivo: autenticar"] --> nivel{"Resultado de validarNivelDeAcceso"}
     nivel -->|"-1: rechazo o EOF"| volver["Retorno al contexto llamador"]
     nivel -->|"2: SuperUsuario"| presentar["Presentar submenú de nivel 2"]
+    interno["Llamada interna directa con nivel 0 o 1; no autenticación BD-01"] -.-> reservado["Identificar nivel; mostrarError de nivel deshabilitado con pausa existente"]
+    reservado -->|"return antes de leer herramientas"| volver
     presentar --> lectura{"Lectura general de opción"}
     lectura -->|"EOF: restaurar color, sin error ni pausa"| volver
     lectura -->|"Error no EOF: recuperación existente"| presentar
@@ -275,9 +277,13 @@ flowchart TD
 
 BD-01: las claves retiradas y `0000` se rechazan; el menú principal ya no duplica el rechazo. EOF detectado en autenticación no concede acceso. Si se encuentra EOF durante su pausa, tampoco se devuelve nivel 2; el aviso previo no equivale a apertura del submenú. Al volver a manual/competitivo, el EOF de la siguiente lectura de fila produce `ERROR_SALIR`; la lectura principal del menú termina ordenadamente. Otros campos, herramientas y pausas se mantienen en [INC-EOF-01](../incidencias/INC-EOF-01.md).
 
-Ocultar una opción no evita que llegue a su `case`. El nivel se pasa como parámetro; no hay un rol global de sesión reutilizado automáticamente. Los retornos no se normalizan como vuelta al menú principal: dependen del llamador. En la integración local, la corrección AUD-12 conserva para `[17]` la guardia nivel >= 2 antes de mostrar `SOLUCION`; los niveles 0/1 reciben el error existente. No se anuncia ni solicita doble factor. La rama conserva su pausa y redibuja BackDoor mediante `break` ([informe incremental AUD-12, §2, L32–L57](../informes/INFORME_INCREMENTAL_AUD12_BACKDOOR_17.txt#L32-L57)).
+**BD-02.1 — revisión local del 01/12/2026, base `67779d2`.** Los niveles 0/1 retornan en `src/backdoor.cpp:59/64`, tras su identificación y `mostrarError()` en `58/63`. No llegan al prompt `104`, la lectura `106` ni al switch de herramientas `134`. La pausa procede de `mostrarError()` → `MSGPAUSA()`; el helper y sus riesgos de INC-EOF-01 no cambian. Evidencia incremental: [informe BD-02.1](../informes/INFORME_INCREMENTAL_BD_02_01_20261201.txt). La rama punteada representa una invocación interna directa, no un perfil que BD-01 pueda autenticar.
+
+Ocultar una opción dentro del menú habilitado no evita que llegue a su `case`. El nivel se pasa como parámetro; no hay un rol global de sesión reutilizado automáticamente. Los retornos no se normalizan como vuelta al menú principal: dependen del llamador. La corrección AUD-12 conserva para `[17]` la guardia nivel >= 2 antes de mostrar `SOLUCION`; el error de su rama 0/1 queda conservado, pero esos niveles ya retornan antes del selector en BD-02.1. No se anuncia ni solicita doble factor. La rama autorizada conserva su pausa y redibuja BackDoor mediante `break` ([informe incremental AUD-12, §2, L32–L57](../informes/INFORME_INCREMENTAL_AUD12_BACKDOOR_17.txt#L32-L57)).
 
 ### FL-12. Protecciones de [15], [20] y excepción [18]
+
+BD-02.1 conserva este diagrama de guardias de herramientas. Sus ramas de nivel insuficiente no describen accesos desde los niveles reservados 0/1: estos retornan antes del selector, como se indica en FL-11. El acceso normal es nivel 2; la guardia interna `>=1` de `[18]` no cambia.
 
 COMPROBADO ESTÁTICAMENTE; alcance: [H §10, L1340–L1361](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1340-L1361); [H §9, L1295–L1299](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1295-L1299); [H §7.11–7.12, L1183–L1197](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1183-L1197).
 

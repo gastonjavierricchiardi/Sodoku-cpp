@@ -53,46 +53,15 @@ void subMenuBackDoor(int nivelAcceso) {
         colorTexto("verde");
         switch (nivelAcceso) {
         case 0:
-            cout << "Ingreso con nivel de acceso: " << nivelAcceso << endl;
-            cout << "=============================================" << endl;
-            cout << "=  🔐 BACKDOOR – Nivel 0 (Usuario Inicial)  =\n";
-            cout << "=============================================" << endl;
-            cout << "🕹️  TABLERO Y CELDAS\n";
-            cout << "[  1  ] Mostrar MATRIZ\n";
-            cout << "[  2  ] Mostrar CELDAFIJA\n";
-            cout << "[  3  ] Mostrar MASCARA\n";
-            cout << "\n✔️  DIAGNÓSTICO Y TESTEOS\n";
-            cout << "[  4  ] Validar tablero actual (sudokuValido)\n";
-            cout << "\n💾  ARCHIVOS Y GUARDADO\n";
-            cout << "[ 16  ] Exportar datos a CSV\n";
-            cout << "Consulta de rankings: opcion [4] del menu principal (solo lectura).\n";
-            cout << "\n[  0  ] Volver al menú principal\n";
-            cout << "=============================================" << endl;
-            break;
+            // 2026-12-01: Reservado para futuros niveles de usuario.
+            cout << "BACKDOOR - Nivel 0 (Usuario Inicial)\n";
+            mostrarError("Nivel de acceso deshabilitado.");
+            return;
         case 1:
-            cout << "Ingreso con nivel de acceso: " << nivelAcceso << endl;
-            cout << "=============================================" << endl;
-            cout << "=  🔐 BACKDOOR – Nivel 0 (Usuario Inicial)  =\n";
-            cout << "=  🔐 BACKDOOR – Nivel 1 (Usuario Medio)    =\n";
-            cout << "=============================================" << endl;
-            cout << "🕹️  TABLERO Y CELDAS\n";
-            cout << "[  1  ] Mostrar MATRIZ\n";
-            cout << "[  2  ] Mostrar CELDAFIJA\n";
-            cout << "[  3  ] Mostrar MASCARA\n";
-            cout << "\n✔️  DIAGNÓSTICO Y TESTEOS\n";
-            cout << "[  4  ] Validar tablero actual (sudokuValido)\n";
-            cout << "[  6  ] Inyectar error lógico (repetidos)\n";
-            cout << "\n💾  ARCHIVOS Y GUARDADO\n";
-            cout << "[  5  ] Cargar tablero de prueba predefinido\n";
-            cout << "[  7  ] Borrado de tablero (no borra CELDAFIJA)\n";
-            cout << "[  8  ] Fijar celda por coordenada\n";
-            cout << "[  9  ] Forzar guardado rápido\n";
-            cout << "[ 16  ] Exportar datos a CSV\n";
-            cout << "[ 18  ] Habilitar permisos administrativos para pruebas ([2] y [8]).\n";
-            cout << "Consulta de rankings: opcion [4] del menu principal (solo lectura).\n";
-            cout << "\n[  0  ] Volver\n";
-            cout << "=============================================" << endl;
-            break;
+            // 2026-12-01: Reservado para futuros niveles de usuario.
+            cout << "BACKDOOR - Nivel 1 (Usuario Medio)\n";
+            mostrarError("Nivel de acceso deshabilitado.");
+            return;
         case 2:
             cout << "Ingreso con nivel de acceso: " << nivelAcceso << endl;
             cout << "=============================================" << endl;

@@ -576,6 +576,19 @@ La consolidación no modifica firmas, llamadas ni el cuerpo de autenticación. L
 
 ### B1. Administración y autenticación: llamadas públicas
 
+**BD-02.1 — mapa local del 01/12/2026, base `67779d2`.** Este mapa sustituye las ubicaciones vigentes de BackDoor sin reescribir los mapas anteriores ni las etiquetas históricas `Lnnn`. Evidencia: [informe incremental BD-02.1](../informes/INFORME_INCREMENTAL_BD_02_01_20261201.txt).
+
+| ID | Firma conservada | Implementación BD-02.1 | Declaraciones compatibles, sin cambios |
+| --- | --- | --- | --- |
+| F33 | `void subMenuBackDoor(int nivelAcceso)` | `src/backdoor.cpp:48–605` | `void subMenuBackDoor(int nivel);`, `src/backdoor.h:7` y `src/Sodoku.h:58` |
+| F34 | `int validarNivelDeAcceso()` | `src/backdoor.cpp:607–654` | `int validarNivelDeAcceso();`, `src/backdoor.h:8` |
+
+- Niveles reservados: `case 0` en `55–59`, `case 1` en `60–64`; nuevas llamadas a `mostrarError()` en `58/63`, seguidas de `return` en `59/64`. No se alcanza el prompt `104`, la lectura `106` ni el despacho `134` desde esos niveles.
+- `case 2` conserva exactamente su contenido, ahora en `65–97` (antes `96–128`). Desde el antiguo `96` hasta el final del archivo, todas las líneas se desplazan `-31`, sin otros cambios de código.
+- `[17]` queda en `565–573`; `[18]` en `574–587`, con `resetColor` en `582`, `MSGPAUSA` en `583` y `mostrarError` en `585`. Las guardias y los cuerpos permanecen intactos; el anuncio de `[18]` solo permanece en el menú de nivel 2, línea `93`.
+- F34 es idéntica a BD-01: `limpiarPantalla` `608`; `colorTexto` `609/612/639/649`; `resetColor` `617/632/643/651`; `MSGPAUSA` `641/652`. Sus llamadores en `Sodoku.cpp` no se desplazan.
+- B1 conserva los 16 pares de llamadas y los 14 nodos: los dos nuevos sitios F33→F22 no incorporan un par nuevo. Las funciones, prototipos, variables y dependencias son los existentes.
+
 14 nodos representados; 16 pares de llamadas. Fichas de las llamadoras o funciones aisladas: F33 ([L426–L442](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L426-L442)), F34 ([L443–L451](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L443-L451)).
 
 ```mermaid

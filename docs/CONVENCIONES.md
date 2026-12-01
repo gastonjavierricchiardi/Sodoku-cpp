@@ -159,6 +159,8 @@ EOF se trata solo en autenticación, opción principal, opción general del Back
 
 ### Niveles internos históricos
 
+**BD-02.1 — revisión local del 01/12/2026, base `67779d2`.** La tabla describe el alcance histórico y las guardias conservadas de las herramientas. Los niveles 0/1 están reservados: `subMenuBackDoor()` muestra su identificación, llama a `mostrarError("Nivel de acceso deshabilitado.")` y retorna antes del selector. No permiten usar herramientas mediante una llamada directa. El nivel 2, las variables existentes y la autenticación BD-01 no cambian. Evidencia y ubicaciones: [informe incremental BD-02.1](informes/INFORME_INCREMENTAL_BD_02_01_20261201.txt).
+
 | Nivel | Rol             | Alcance                   |
 | ----- | --------------- | ------------------------- |
 | `0`   | Usuario inicial | Solo lectura e inspección |

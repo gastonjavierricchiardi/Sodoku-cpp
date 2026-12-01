@@ -14,6 +14,8 @@ Estado: Fase C aprobada.
 
 ## 1. Modelo descriptivo y ejes separados
 
+**BD-02.1 — revisión local del 01/12/2026, base `67779d2`: sin cambio de estados de partida.** Una invocación directa de `subMenuBackDoor(0/1)` identifica el nivel, muestra el error de nivel deshabilitado y retorna antes de seleccionar herramientas (`src/backdoor.cpp:55–64`). No modifica matrices, banderas ni permisos; la pausa compartida conserva los riesgos pendientes de INC-EOF-01. El acceso autenticado sigue siendo nivel 2. ED-04 mantiene las asignaciones y la guardia interna `>=1` de `[18]`, alcanzable por la ruta normal con SuperUsuario. Los seis diagramas de estados no requieren cambios. Evidencia: [informe incremental BD-02.1](../informes/INFORME_INCREMENTAL_BD_02_01_20261201.txt).
+
 `E00`–`E10` son las etiquetas del informe histórico, no un `enum` ni una máquina única implementada. Pantalla, contenido del tablero, modo protegido, reanudación, resolución, permisos e intentos/tiempo son ejes distintos. Un mismo tablero puede verse desde el menú o desde ingreso manual sin perder su contexto competitivo ([H §9, L1246–L1262](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1246-L1262)).
 
 Las vistas siguientes son proyecciones parciales de esos ejes. Volver al nodo «Menú» no representa reinicialización global ni transición a E00. E09 es una concesión de permisos que puede coexistir con otros estados de datos, no un estado exclusivo del tablero.

@@ -64,9 +64,9 @@ Además de la prueba de modificación/borrado de celdas, conviene cubrir al meno
 2. En submenú, ejecutar el case 18 para habilitar `SODOKU_RESUELTO`.
 
    * Debe cambiar la bandera, mostrarse mensaje de éxito y permitir luego entrar a opción 2 para resolver.
-3. Verificar internamente “salida total” con nivel insuficiente (0/1); esos perfiles ya no son autenticables mediante la interfaz de BD-01.
+3. BD-02.1: verificar mediante una invocación interna aislada de `subMenuBackDoor(0)` y `subMenuBackDoor(1)` que se muestre la identificación del nivel, “Nivel de acceso deshabilitado.” y se retorne antes del selector de herramientas. Esos perfiles ya no son autenticables mediante BD-01. La guardia interna de “salida total” se conserva, pero no se alcanza desde esos niveles.
 
-   * Debe mostrar “Nivel insuficiente” y no salir del programa.
+   * No debe leerse una opción, ejecutarse una herramienta ni salir del programa. `mostrarError()` conserva su pausa compartida; no se garantiza un único Enter ni cobertura EOF adicional. Estas pruebas quedan propuestas, sin ejecución, en el [informe incremental BD-02.1](informes/INFORME_INCREMENTAL_BD_02_01_20261201.txt).
 
 ---
 
