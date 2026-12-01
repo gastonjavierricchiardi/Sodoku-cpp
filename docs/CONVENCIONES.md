@@ -167,6 +167,12 @@ EOF se trata solo en autenticación, opción principal, opción general del Back
 | `1`   | Usuario medio   | Testeo y pre-carga        |
 | `2`   | SuperUsuario    | Edición y control total   |
 
+### Auxiliar interna y compatibilidad Windows — BD-02.2.A
+
+Revisión local del 01/12/2026, base `16fd1c4cb85fb2072f860231a28edd88747f8552`. `static void mostrarCeldasFijas(char simboloFija)` se define solo en `backdoor.cpp`, antes del submenú. Su linkage interno excluye añadir un prototipo a headers o ampliar la API pública; consulta `CELDAFIJA` sin escribirla. La firma y los bucles locales son exclusivamente los autorizados. Se mantienen las 50 firmas públicas y sus 52 prototipos compatibles, con una auxiliar interna adicional (51 implementaciones).
+
+La protección `(std::numeric_limits<std::streamsize>::max)()` se aplica únicamente a la recuperación general de BackDoor; no configura `NOMINMAX` ni modifica otras unidades. Hay otras nueve ocurrencias susceptibles en `Sodoku.cpp`, documentadas sin corregir. Compilar en Linux y comprobar una macro sintética no sustituye la validación en OMEN/Windows 11. [Evidencia incremental y alcance](informes/INFORME_INCREMENTAL_BD_02_02_A_20261201.txt#L28-L236). Las 20 incidencias permanecen pendientes.
+
 ### Estructura del `subMenuBackDoor(int nivelAcceso)`
 
 ```cpp

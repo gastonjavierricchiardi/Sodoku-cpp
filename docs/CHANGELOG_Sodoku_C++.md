@@ -6,6 +6,28 @@
 
 ---
 
+### Compatibilidad Windows — 01/12/2026 — ajuste local de `max` (v0.9.4)
+
+Base `16fd1c4cb85fb2072f860231a28edd88747f8552`, rama `integration/backdoor-17-18`; sin commit ni publicación.
+
+- Se protege exclusivamente la llamada `cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');` de BackDoor: línea base 112, línea final 131 tras la extracción posterior.
+- Una comprobación de compilación aislada con macro funcional `max(a,b)` rechaza la forma anterior y acepta la protegida. El módulo de esta etapa compila sin errores ni advertencias; no acredita una compilación completa en Windows.
+- Se identifican otras nueve ocurrencias susceptibles en `src/Sodoku.cpp`, sin modificarlas. Evidencia, límites y pruebas propuestas para OMEN/Windows 11: [informe incremental](informes/INFORME_INCREMENTAL_BD_02_02_A_20261201.txt#L28-L73).
+
+---
+
+### BD-02.2.A — 01/12/2026 — extracción visual local de CELDAFIJA (v0.9.4)
+
+Base `16fd1c4cb85fb2072f860231a28edd88747f8552`; no se reorganiza el menú ni se alteran autenticación, niveles reservados, operaciones sobre celdas o guardias.
+
+- Se incorpora únicamente `static void mostrarCeldasFijas(char simboloFija)`, con linkage interno en `src/backdoor.cpp`. Se sustituyen cuatro bloques: [2] usa `'F'`; [8], [11] y [12] usan `'1'`.
+- Equivalencia verificada estáticamente por encabezado de coordenadas, separador, orden de filas/columnas y tokens de cada celda. Encabezados específicos, colores, pausas y confirmaciones permanecen fuera del auxiliar y sin cambios.
+- Archivo: 654 -> 631 líneas lógicas, reducción neta **23**; API pública conservada (50 firmas únicas y 52 prototipos compatibles), más una auxiliar interna: **51 implementaciones** en total.
+- Compilación GCC C++17 `-Wall -Wextra -pthread` correcta, sin errores ni advertencias. No se ejecutó el juego ni el auxiliar; la equivalencia visual en OMEN/Windows 11 queda pendiente de prueba.
+- Se conservan 35 bloques Mermaid; se actualiza B1 para la llamada interna. Permanecen las 20 incidencias pendientes, incluida INC-EOF-01 ALTA/PENDIENTE. [Informe de ambas intervenciones](informes/INFORME_INCREMENTAL_BD_02_02_A_20261201.txt#L75-L217).
+
+---
+
 ### BD-02.1 — 01/12/2026 — cierre definitivo aprobado (v0.9.4)
 
 Implementación publicada y validada: `43ffc871e12138d63b7c61d11643f07340ed976e`, rama `integration/backdoor-17-18`; base `67779d2a11c548e15c1a3a953d5624ee1e8defdb`. Cierre aprobado el **01/12/2026**.

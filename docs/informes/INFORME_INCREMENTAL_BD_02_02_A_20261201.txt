@@ -1,0 +1,343 @@
+INFORME_INCREMENTAL_BD_02_02_A_20261201.txt
+SODOKU C++ v0.9.4 — Compatibilidad Windows + BD-02.2.A
+Fecha: 01/12/2026 (America/Buenos_Aires).
+Rama inicial y final: integration/backdoor-17-18.
+Base y HEAD: 16fd1c4cb85fb2072f860231a28edd88747f8552.
+Modalidad: implementación local autorizada; sin commit ni publicación.
+No se ejecutaron el juego, el auxiliar ni ejecutables de prueba del proyecto.
+
+1. EVIDENCIA Y ORDEN DE LAS INTERVENCIONES
+
+Se verificaron rama, base y estado limpio de archivos versionados antes de editar.
+AUDITORIA_SODOKU_094.txt era el único archivo sin seguimiento y no se modificó.
+Se aplicó primero el ajuste Windows, conservando una instantánea aislada.
+Después se extrajo exclusivamente el dibujo de CELDAFIJA en cuatro cases.
+Ambas intervenciones se verificaron por separado mediante comparación estática.
+
+Antecedentes documentales, preservados sin reescribir:
+- INFORME_ARQUITECTURA_SODOKU.txt, L426–L451: F33 y F34; L1179–L1197:
+  administración, retorno y pausas. Sus ubicaciones son históricas de d9cc5c6.
+- INFORME_INCREMENTAL_BD_02_01_20261201.txt, secciones 3–6: niveles reservados,
+  mapa de F33/F34 y selector de herramientas de la base anterior.
+- INFORME_VALIDACION_FUNCIONAL_BD_02_01_20261201.txt, L19–L26 y L63–L83:
+  batería y límites de BD-02.1. Su aprobación no valida esta nueva revisión.
+Los tres informes están en docs/informes/.
+La autorización actual permite el contraste estático con la fuente de 16fd1c4.
+No se transcriben credenciales ni se modifican sus definiciones.
+
+2. ETAPA 1 — COMPATIBILIDAD WINDOWS
+
+Archivo: src/backdoor.cpp. Ubicación antes de extraer: L112.
+Antes:
+    cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+Después:
+    cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
+Ubicación final después de la Etapa 2: L131.
+
+Se sustituyó una única expresión; la etapa no agrega ni elimina líneas.
+La forma protegida impide que una macro funcional max(a,b) interprete
+max() como invocación de macro. Se invoca el mismo miembro de numeric_limits,
+con el mismo límite, delimitador y camino de recuperación de entrada.
+No se define NOMINMAX, no se modifica un header ni se cambia un helper.
+Antecedente local: MSGPAUSA usa ya la forma protegida en src/varios.cpp:L109.
+
+Comprobaciones ejecutadas, solo compilación:
+- Instantánea de backdoor.cpp tras Etapa 1: compilación de objeto C++17,
+  -Wall -Wextra -pthread, código 0 y sin errores ni advertencias.
+- Control sintético externo, con macro max(a,b) definida después de los headers:
+  forma anterior rechazada (código 1 esperado: conflicto de argumentos de max);
+  forma protegida aceptada (código 0, sin diagnósticos).
+- El control anterior es una reproducción deliberada del conflicto de macro;
+  no es un fallo de la compilación del proyecto ni una ejecución funcional.
+No acredita una compilación nativa en Windows ni la compatibilidad global.
+
+3. OTRAS OCURRENCIAS SUSCEPTIBLES — INFORMADAS SIN MODIFICAR
+
+Todas mantienen sus ubicaciones en src/Sodoku.cpp:
+    L212  — recuperación al seleccionar dificultad.
+    L477  — descarte de entrada si la longitud de iniciales no es tres.
+    L636  — recuperación de opción del menú principal.
+    L887  — recuperación de fila de jugada.
+    L905  — recuperación de columna de jugada.
+    L937  — recuperación de decisión en una celda ocupada.
+    L961  — recuperación del valor de jugada.
+    L1044 — recuperación del menú de configuración de Game Over.
+    L1052 — descarte de línea en esa configuración.
+Patrón común: numeric_limits<std::streamsize>::max() sin paréntesis protectores.
+Total: nueve ocurrencias. No se detectaron otras llamadas max()/min() no
+protegidas en los .cpp/.h de src al completar la búsqueda.
+
+Son susceptibles cuando la macro funcional correspondiente está activa.
+No se prueba que fallen en todas las configuraciones de Windows ni se declara
+corregida su compatibilidad: el alcance autorizado modifica solo BackDoor.
+Sodoku.cpp permanece idéntico a la base. No se abre ni se cierra otra incidencia.
+
+4. ETAPA 2 — AUXILIAR INTERNA Y CUATRO REEMPLAZOS
+
+Firma nueva y única autorizada:
+    static void mostrarCeldasFijas(char simboloFija)
+Definición: src/backdoor.cpp:L48–L65; separador en L66.
+La definición previa a los usos también declara la función en esta unidad.
+Tiene linkage interno; no se agrega prototipo en un .h ni se amplía la API.
+Los locales col/fila y el parámetro son exactamente los del auxiliar autorizado.
+
+Código incorporado:
+static void mostrarCeldasFijas(char simboloFija)
+{
+    cout << "     ";
+
+    for (int col = 0; col < TAM; col++)
+        cout << " " << col + 1 << " ";
+
+    cout << "\n    ---------------------------\n";
+
+    for (int fila = 0; fila < TAM; fila++) {
+        cout << " " << fila + 1 << " |";
+
+        for (int col = 0; col < TAM; col++)
+            cout << " " << (CELDAFIJA[fila][col] ? simboloFija : '.') << " ";
+
+        cout << "\n";
+    }
+}
+
+El auxiliar consulta CELDAFIJA y TAM y escribe en cout; no escribe celdas,
+no lee cin, no cambia colores o banderas, no pausa y no confirma operaciones.
+No llama a funciones propias ni es recursivo. Tiene una llamadora, F33,
+con cuatro sitios. No se crea otro módulo ni se agrega otro símbolo propio.
+
+Case | Bloque sustituido en base | Llamada final | Guardia local conservada
+[2]  | L142–L157 (16 líneas)    | L161: mostrarCeldasFijas('F'); | sin if local
+[8]  | L286–L295 (10 líneas)    | L290: mostrarCeldasFijas('1'); | nivelAcceso >= 1
+[11] | L401–L410 (10 líneas)    | L396: mostrarCeldasFijas('1'); | nivelAcceso >= 2
+[12] | L450–L459 (10 líneas)    | L436: mostrarCeldasFijas('1'); | nivelAcceso >= 2
+[2] sigue dentro del selector habilitado; no se agrega ni retira su guardia.
+Los niveles 0/1 reservados mantienen su retorno antes de ese selector.
+
+5. EQUIVALENCIA ESTÁTICA DE LAS REPRESENTACIONES
+
+Invariantes comunes antes y después:
+- Prefijo del encabezado de coordenadas: cinco espacios.
+- Columnas 1..TAM: exactamente un espacio, número y un espacio por columna.
+- Después de columnas: salto, cuatro espacios, los mismos 27 guiones y salto.
+- Filas 1..TAM, en el mismo orden: espacio, número de fila y " |".
+- Celdas recorridas en orden fila/columna, con un espacio a cada lado.
+- Un salto de línea al terminar cada fila.
+TAM continúa en 9; no se modifica constantes.h.
+
+Tabla de tokens por celda:
+    Vista [2], CELDAFIJA=true: " F "; false: " . ".
+    Vistas [8]/[11]/[12], true: " 1 "; false: " . ".
+El símbolo char del auxiliar produce el mismo único carácter que el string
+literal anterior; la rama falsa conserva el punto y ambos espacios.
+Para cada una de las 81 celdas se cubren ambos valores booleanos; como el orden,
+los límites y el resto de la salida son iguales, el argumento aplica a cualquier
+combinación de CELDAFIJA, no solo a tableros de muestra.
+Es una comprobación estática de las expresiones y los bucles, no una ejecución
+ni una comparación capturada del juego, y no certifica el renderizado del terminal.
+Los títulos específicos, colores, pausas y confirmaciones quedan en los cases.
+
+6. CONTROL DE ALCANCE Y CONSERVACIÓN
+
+Prueba de aislamiento de la Etapa 1: al revertir solo la expresión de max,
+la instantánea resulta idéntica a src/backdoor.cpp de la base.
+Prueba de aislamiento de la Etapa 2: se retiró virtualmente el auxiliar y se
+expandieron sus cuatro llamadas con los bloques originales; el texto resultante
+es idéntico, byte por byte, a la instantánea de la Etapa 1.
+No se hizo esa reversión sobre archivos del proyecto.
+
+Se conservan exactamente las 14 condiciones de control de nivel y sus umbrales.
+El menú de nivel 2, los cases reservados 0/1 y el cuerpo de validarNivelDeAcceso
+permanecen idénticos a la base. No se reorganiza el menú ni se altera [98].
+Todas las operaciones originales sobre CELDAFIJA permanecen fuera del auxiliar
+y sin cambios, al igual que lecturas, confirmaciones, errores, pausas y retornos.
+No se modifica MATRIZ, SOLUCION, MASCARA, niveles, ranking ni banderas de partida.
+La conservación de esas operaciones se verifica en el código; no se ejecutaron
+comparaciones de estado en memoria durante esta entrega.
+No se implementa cobertura de EOF pendiente ni se corrigen otras auditorías.
+
+7. UBICACIONES, FIRMAS Y LINKAGE
+
+Función o sitio                 | Base 16fd1c4 | Revisión local
+subMenuBackDoor(int nivelAcceso)| L48–L605     | L67–L582
+validarNivelDeAcceso()          | L607–L654    | L584–L631
+mostrarCeldasFijas(char)        | no existía   | L48–L65, static
+Presentación de niveles 0/1    | L55–L64      | L74–L83
+Menú de nivel 2                | L65–L97      | L84–L116
+Prompt / lectura / despacho    | L104/106/134 | L123/125/153
+Expresión max protegida        | L112         | L131
+case 2 de herramientas         | L139–L160    | L158–L164
+case 8                        | L272–L342    | L276–L337
+case 11                       | L389–L435    | L384–L421
+case 12                       | L436–L491    | L422–L468
+case 17                       | L565–L573    | L542–L550
+case 18                       | L574–L587    | L551–L564
+
+Firmas públicas conservadas:
+    void subMenuBackDoor(int nivelAcceso)
+    Prototipos: void subMenuBackDoor(int nivel);
+    src/backdoor.h:L7 y src/Sodoku.h:L58.
+    int validarNivelDeAcceso()
+    Prototipo: int validarNivelDeAcceso(); en src/backdoor.h:L8.
+Los llamadores en Sodoku.cpp no se desplazan ni se modifican.
+No cambia ninguna declaración ni firma pública en el proyecto.
+
+Inspección de símbolos con nm -C, sin ejecutar el binario:
+    t mostrarCeldasFijas(char): símbolo de texto local.
+    T subMenuBackDoor(int): símbolo externo.
+    T validarNivelDeAcceso(): símbolo externo.
+Se verifica así la separación entre auxiliar interna y funciones públicas.
+
+Mapa de líneas originales conservadas, sin aplicarlo a los bloques eliminados:
+    L1–L47: sin desplazamiento.
+    L48–L141: +19 (L112 cambia además su expresión).
+    L158–L285: +4.
+    L296–L400: -5.
+    L411–L449: -14.
+    L460–L654: -23.
+No se reetiquetan líneas Lnnn de los informes históricos.
+
+8. REDUCCIÓN DE CÓDIGO E INVENTARIO
+
+Etapa 1: +1 / -1, saldo 0 líneas.
+Etapa 2: se sustituyen 46 líneas por cuatro llamadas: -42;
+se agregan 18 líneas de función y un separador: +19; saldo -23.
+Diff combinado del código: +24 / -47; saldo -23.
+Archivo completo: 654 -> 631 líneas lógicas. Se conserva la terminación
+original del archivo sin salto de línea final.
+
+Inventario histórico de API: 50 firmas únicas y 52 ocurrencias de prototipos,
+compatibles y sin cambios (100 % de correspondencia preservada).
+Se agrega una definición/declaración de alcance interno, previa a sus usos.
+Inventario actual de implementaciones: 50 existentes + 1 interna = 51.
+No se interpreta 51/50 como un defecto de correspondencia: la auxiliar no debe
+exportarse a un header. Tampoco se confunde la métrica con cobertura funcional.
+B1 pasa de 14 a 15 nodos y de 16 a 17 pares: F33 -> BD-AUX-01 es el único nuevo.
+Sus cuatro sitios no equivalen a cuatro pares. Las métricas de H/I se conservan
+explícitamente como históricas; no se inventa un censo global nuevo de sitios.
+
+9. COMPILACIÓN Y LIMITACIONES
+
+Compilador: g++ (Debian 14.2.0-19) 14.2.0, Linux x86_64.
+Proyecto final:
+g++ -std=c++17 -Wall -Wextra -pthread src/Sodoku.cpp src/archivos.cpp \
+    src/backdoor.cpp src/pantalla.cpp src/varios.cpp \
+    -o /tmp/sodoku-bd02-02-a-09ymng2_/sodoku
+Resultado: código 0; sin errores ni advertencias.
+Se compilan y enlazan los cinco módulos reales del proyecto.
+La Etapa 1 también se compiló como objeto aislado con los mismos indicadores.
+Los controles de macro solo usan -fsyntax-only y no generan un ejecutable.
+El rechazo esperado del control anterior no se cuenta como error del producto.
+No se ejecutaron el binario final, un juego ni un arnés funcional.
+
+No se realizó compilación nativa o cruzada de Windows ni prueba en OMEN.
+Las otras nueve ocurrencias pueden requerir autorización posterior si provocan
+fallos en su configuración; no se corrigen ni se consideran resueltas aquí.
+No se instalan herramientas ni se cambia configuración del entorno.
+
+10. CONTROL DOCUMENTAL — DIRECTIVAS.MD SECCIÓN 7
+
+ARQUITECTURA.md: SIN IMPACTO; no modificado. El auxiliar es interno al módulo
+existente: mismos módulos, dependencias entre módulos, globales y persistencia.
+FUNCIONES.md: ACTUALIZAR; realizado. Firma/linkage del auxiliar, cuatro sitios,
+mapa actual, inventario separado y B1 con un nuevo nodo y una llamada interna.
+Las métricas históricas quedan identificadas, sin renumerar F01–F50.
+FLUJOS.md: ACTUALIZAR nota y ubicaciones; realizado. El dibujo delegado no agrega
+decisiones, entrada, permisos ni retornos. Sus 12 Mermaid no se modifican.
+ESTADOS.md: SIN IMPACTO; no modificado. El auxiliar no cambia estado y el ajuste
+Windows no altera transiciones; permanecen las mismas banderas y condiciones.
+INTERFAZ.md: ACTUALIZAR nota y ubicaciones; realizado. Se documenta equivalencia
+estática, símbolos F/1 y límites por terminal. UI-NAV no se modifica.
+
+Apoyo documental:
+- CHANGELOG: dos entradas diferenciadas, Windows y BD-02.2.A, ambas locales.
+- CONVENCIONES: auxiliar static sin header; protección Windows limitada al sitio.
+- DIRECTIVAS, §7.5: pruebas mínimas propuestas para OMEN/Windows 11.
+- UX.md: SIN IMPACTO; no cambia la navegación o salida visible prevista.
+Este informe es evidencia incremental nueva; ningún TXT anterior se reescribe.
+La actualización documental está autorizada en la solicitud de esta tarea.
+
+11. MERMAID, REFERENCIAS E INCIDENCIAS
+
+35 bloques conservados: ARQUITECTURA 2, FUNCIONES 14, FLUJOS 12,
+ESTADOS 6 e INTERFAZ 1. Solo cambia B1 (bloque 12 de FUNCIONES); 34 idénticos.
+Validación ejecutada: 35/35 parseados y renderizados mediante Mermaid en
+Chromium; 35 SVG verificados como XML válido. Navegador y servidor cerrados.
+Todas las etiquetas históricas Lnnn se conservan. La flecha nueva identifica
+BD-02.2.A, no una línea inexistente del TXT histórico.
+Las referencias relativas y sus rangos se verifican contra los archivos destino.
+Las 19 filas ARQ-01–ARQ-18 e INC-5C48CD4-01 se conservan exactamente.
+INC-EOF-01 permanece ALTA/PENDIENTE, con sus grupos A–F sin implementar.
+Total: 20 incidencias pendientes, sin altas, cierres ni cambios de prioridad.
+La observación de nueve expresiones susceptibles se informa dentro de esta
+compatibilidad; no se altera el inventario de incidencias.
+
+12. PRUEBAS MÍNIMAS PROPUESTAS — OMEN, WINDOWS 11
+
+Todas pendientes, sin ejecución en esta entrega; usar copias de datos originales.
+OMEN-01: compilar con GCC/MinGW C++17 -Wall -Wextra -pthread. Registrar versión,
+macro max activa o no y todos los errores/avisos. Verificar el sitio protegido;
+si otras ocurrencias fallan, informar sin corregir fuera de autorización.
+OMEN-02: comparar la vista [2] antes/después con patrón libre, fijo y alternado.
+Mismos espacios, coordenadas, títulos, color, pausa; F para fija y punto para libre.
+OMEN-03: [8], comparar el dibujo con 1/punto, salida 0 0 y confirmaciones ya
+existentes al fijar una celda vacía o no vacía; verificar solo las mutaciones
+anteriores de CELDAFIJA, sin cambios por la mera visualización.
+OMEN-04: [11], comparar dibujo, alternar una celda fija/libre y salir 0 0;
+observar coordenadas, pausa y el resto de matrices/banderas.
+OMEN-05: [12], comparar dibujo y respuestas 0 confirmar, 1 cancelar, 2 salir;
+solo la confirmación debe conservar su operación anterior de desfijar celdas.
+OMEN-06: verificar acceso SuperUsuario y retorno al contexto, reserva de niveles
+0/1, entrada inválida seguida de opción válida y los umbrales preservados.
+No asumir que una pausa implica un único Enter ni ampliar cobertura de EOF.
+No modificar scores o partidas originales durante esas pruebas futuras.
+
+13. ARCHIVOS Y RANGOS DEL DIFF
+
+Los valores Lx,n de los hunks indican inicio y cantidad, no un rango inclusivo.
+docs/CHANGELOG_Sodoku_C++.md
+    base L8,0 -> actual L9,22
+docs/CONVENCIONES.md
+    base L169,0 -> actual L170,6
+docs/DIRECTIVAS.md
+    base L158,0 -> actual L159,12
+docs/diagramas/FLUJOS.md
+    base L285,0 -> actual L286,2
+docs/diagramas/FUNCIONES.md
+    base L30 -> actual L30; base L577 -> actual L577; base L594 -> actual L594,16; base L613,0 -> actual L629; base L618,0 -> actual L635; base L763,0 -> actual L781,2; base L793,0 -> actual L813,2
+docs/diagramas/INTERFAZ.md
+    base L235,0 -> actual L236,2
+src/backdoor.cpp
+    base L47,0 -> actual L48,19; base L112 -> actual L131; base L142,16 -> actual L161; base L286,10 -> actual L290; base L401,10 -> actual L396; base L450,10 -> actual L436
+
+Nuevo: docs/informes/INFORME_INCREMENTAL_BD_02_02_A_20261201.txt completo.
+Resumen de archivos versionados (excluye el nuevo TXT sin seguimiento):
+ docs/CHANGELOG_Sodoku_C++.md | 22 ++++++++++++++
+ docs/CONVENCIONES.md         |  6 ++++
+ docs/DIRECTIVAS.md           | 12 ++++++++
+ docs/diagramas/FLUJOS.md     |  2 ++
+ docs/diagramas/FUNCIONES.md  | 27 +++++++++++++++--
+ docs/diagramas/INTERFAZ.md   |  2 ++
+ src/backdoor.cpp             | 71 +++++++++++++++-----------------------------
+ 7 files changed, 92 insertions(+), 50 deletions(-)
+Se añade este informe completo; auditoría preexistente excluida.
+
+14. ESTADO FINAL Y CUMPLIMIENTO
+
+IMPLEMENTADO: ajuste único Windows y extracción autorizada en cuatro sitios.
+VERIFICADO: aislamiento de cambios, equivalencia estática, guardias, firmas,
+linkage, compilación GCC sin diagnósticos y 35 diagramas Mermaid válidos.
+PENDIENTE: compilación Windows real y comparación funcional/visual en OMEN.
+No se trasladan las pruebas aprobadas de BD-01 o BD-02.1 a esta revisión.
+
+Único .cpp modificado: src/backdoor.cpp. Ningún .h u otro .cpp cambiado.
+No se modifica código de autenticación, niveles reservados, datos, constantes
+de versión, ranking, ramas, .gitignore ni las incidencias pendientes.
+No se agregan símbolos propios distintos de la función y sus locales autorizados.
+Todos los cambios permanecen sin stage. HEAD y referencias se conservan.
+AUDITORIA_SODOKU_094.txt permanece sin seguimiento, intacto y ajeno a la entrega.
+Los artefactos de compilación y validación documental quedan solo en /tmp/sodoku-bd02-02-a-09ymng2_.
+git diff --check: correcto; el TXT nuevo se verifica también por separado.
+No se realizaron commits, push, PR, merge ni cambios de rama.
+No se ejecutó el juego. No se inició otra intervención.
+Se entrega para revisión y autorización posterior.

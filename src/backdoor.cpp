@@ -45,6 +45,25 @@ int CLAVE_NIVEL_2 = 1111;
 */
 // Consultar rankings: opcion [4] del menu principal, disponible desde nivel 0.
 
+static void mostrarCeldasFijas(char simboloFija)
+{
+    cout << "     ";
+
+    for (int col = 0; col < TAM; col++)
+        cout << " " << col + 1 << " ";
+
+    cout << "\n    ---------------------------\n";
+
+    for (int fila = 0; fila < TAM; fila++) {
+        cout << " " << fila + 1 << " |";
+
+        for (int col = 0; col < TAM; col++)
+            cout << " " << (CELDAFIJA[fila][col] ? simboloFija : '.') << " ";
+
+        cout << "\n";
+    }
+}
+
 void subMenuBackDoor(int nivelAcceso) {
     colorTexto("verde");
     int opcion;
@@ -109,7 +128,7 @@ void subMenuBackDoor(int nivelAcceso) {
                 return;
             }
             cin.clear();
-            cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
             mostrarError("Entrada inválida, ingrese un número.");
             continue;
         }
@@ -139,22 +158,7 @@ void subMenuBackDoor(int nivelAcceso) {
         case 2: // [  2  ] Mostrar CELDAFIJA
             colorTexto("amarillo");
             cout << "🔒 CELDAS FIJAS (F = fija, . = libre):\n\n";
-            // Encabezado columnas
-            cout << "     ";
-            for (int col = 0; col < TAM; col++)
-                cout << " " << col + 1 << " ";
-            cout << "\n    ---------------------------\n";
-
-            for (int fila = 0; fila < TAM; fila++) {
-                cout << " " << fila + 1 << " |";
-                for (int col = 0; col < TAM; col++) {
-                    if (CELDAFIJA[fila][col])
-                        cout << " F ";
-                    else
-                        cout << " . ";
-                }
-                cout << "\n";
-            }
+            mostrarCeldasFijas('F');
             resetColor();
             MSGPAUSA();
             break;
@@ -283,16 +287,7 @@ void subMenuBackDoor(int nivelAcceso) {
 
                     // Mostrar matriz de celdas fijas
                     cout << "\n🔒 Estado de CELDAFIJA (celdas fijas = 1):\n\n";
-                    cout << "     ";
-                    for (int col = 0; col < TAM; col++)
-                        cout << " " << col + 1 << " ";
-                    cout << "\n    ---------------------------\n";
-                    for (int f = 0; f < TAM; f++) {
-                        cout << " " << f + 1 << " |";
-                        for (int c = 0; c < TAM; c++)
-                            cout << " " << (CELDAFIJA[f][c] ? "1" : ".") << " ";
-                        cout << "\n";
-                    }
+                    mostrarCeldasFijas('1');
 
                     cout << "\nIngrese Fila (1–9): ";
                     cin >> fila;
@@ -398,16 +393,7 @@ void subMenuBackDoor(int nivelAcceso) {
                     mostrarMatriz(MATRIZ, "MATRIZ EN JUEGO");
                     // Mostrar matriz de celdas fijas
                     cout << "\n🔒 Estado de CELDAFIJA (celdas fijas = 1):\n\n";
-                    cout << "     ";
-                    for (int col = 0; col < TAM; col++)
-                        cout << " " << col + 1 << " ";
-                    cout << "\n    ---------------------------\n";
-                    for (int f = 0; f < TAM; f++) {
-                        cout << " " << f + 1 << " |";
-                        for (int c = 0; c < TAM; c++)
-                            cout << " " << (CELDAFIJA[f][c] ? "1" : ".") << " ";
-                        cout << "\n";
-                    }
+                    mostrarCeldasFijas('1');
                     cout << "\nIngrese Fila (1–9): ";
                     cin >> fila;
                     cout << "Ingrese Columna (1–9): ";
@@ -447,16 +433,7 @@ void subMenuBackDoor(int nivelAcceso) {
 
                     // Mostrar matriz de celdas fijas
                     cout << "\n🔒 Estado de CELDAFIJA (celdas fijas = 1):\n\n";
-                    cout << "     ";
-                    for (int col = 0; col < TAM; col++)
-                        cout << " " << col + 1 << " ";
-                    cout << "\n    ---------------------------\n";
-                    for (int f = 0; f < TAM; f++) {
-                        cout << " " << f + 1 << " |";
-                        for (int c = 0; c < TAM; c++)
-                            cout << " " << (CELDAFIJA[f][c] ? "1" : ".") << " ";
-                        cout << "\n";
-                    }
+                    mostrarCeldasFijas('1');
 
                     cout << "\n¿Desea DESFIJAR todas las celdas del tablero?\n";
                     cout << "[0 = Sí / 1 = No / 2 = Salir]: ";

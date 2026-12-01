@@ -27,7 +27,7 @@ En los diagramas:
 - Los nodos amarillos son las auxiliares sin llamada entrante propia registrada en el informe.
 - Una flecha continua es una llamada dentro del mismo módulo; una flecha discontinua es una llamada entre módulos. **Ambas son relaciones verificadas estáticamente**, no hipótesis.
 - Cada etiqueta **Lnnn** remite a esa línea exacta del TXT base, que enumera los sitios de llamada en el código. Los enlaces junto a cada diagrama cubren las fichas de sus llamadoras.
-- Un par llamadora→llamada se dibuja una vez, aunque tenga varios sitios en el código. Los nodos pueden repetirse entre vistas; siguen siendo las mismas 50 funciones.
+- Un par llamadora→llamada se dibuja una vez, aunque tenga varios sitios en el código. Los nodos F01–F50 pueden repetirse entre vistas y corresponden a las 50 funciones del informe histórico. BD-02.2.A añade la auxiliar interna BD-AUX-01, sin renumerarlas: 51 implementaciones actuales, de las cuales 50 conservan su interfaz pública.
 - Cada arista se ubica en el módulo de su llamadora. Las entradas procedentes de otros módulos se ven en sus respectivos diagramas; la ausencia de una flecha en una vista parcial no implica ausencia en el grafo completo.
 - Las flechas no indican orden temporal ni certifican la ejecución de todos los caminos. STL, sistema, inicialización global y acceso a datos quedan fuera del grafo de funciones propias ([L143–L148](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L143-L148); §5.5, [L956–L964](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L956-L964)).
 
@@ -574,7 +574,7 @@ La consolidación no modifica firmas, llamadas ni el cuerpo de autenticación. L
 - Sitios propios de F34 en BD-01: `limpiarPantalla` 639; `colorTexto` 640/643/670/680; `resetColor` 648/663/674/682; `MSGPAUSA` 672/683, todos en `src/backdoor.cpp`. El par de llamada se conserva aunque cambie la cantidad de sitios.
 - La cobertura EOF fuera de esos lectores no se implementa: [INC-EOF-01](../incidencias/INC-EOF-01.md), grupos A–F, conserva sus referencias a `ad8f06c`.
 
-### B1. Administración y autenticación: llamadas públicas
+### B1. Administración y autenticación: funciones públicas y auxiliar interno
 
 **BD-02.1 — mapa publicado y validado en `43ffc871e12138d63b7c61d11643f07340ed976e`, cierre aprobado el 01/12/2026; base `67779d2`.** Este mapa sustituye las ubicaciones vigentes de BackDoor sin reescribir los mapas anteriores ni las etiquetas históricas `Lnnn`. Evidencia: [informe incremental BD-02.1](../informes/INFORME_INCREMENTAL_BD_02_01_20261201.txt).
 
@@ -591,7 +591,22 @@ La consolidación no modifica firmas, llamadas ni el cuerpo de autenticación. L
 - F34 es idéntica a BD-01: `limpiarPantalla` `608`; `colorTexto` `609/612/639/649`; `resetColor` `617/632/643/651`; `MSGPAUSA` `641/652`. Sus llamadores en `Sodoku.cpp` no se desplazan.
 - B1 conserva los 16 pares de llamadas y los 14 nodos: los dos nuevos sitios F33→F22 no incorporan un par nuevo. Las funciones, prototipos, variables y dependencias son los existentes.
 
-14 nodos representados; 16 pares de llamadas. Fichas de las llamadoras o funciones aisladas: F33 ([L426–L442](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L426-L442)), F34 ([L443–L451](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L443-L451)).
+**BD-02.2.A y Windows — revisión local del 01/12/2026, base `16fd1c4cb85fb2072f860231a28edd88747f8552`.** Los mapas anteriores conservan las ubicaciones de sus propios commits. Este mapa identifica la revisión actual, sin cambiar etiquetas históricas `Lnnn`. Evidencia: [informe incremental de ambas intervenciones](../informes/INFORME_INCREMENTAL_BD_02_02_A_20261201.txt#L75-L217).
+
+| Identificador documental y alcance | Firma completa | Ubicación actual | Declaración compatible |
+| --- | --- | --- | --- |
+| BD-AUX-01 · A, linkage interno | `static void mostrarCeldasFijas(char simboloFija)` | `src/backdoor.cpp:48–65` | Su definición previa a F33 declara la función; no requiere prototipo en un `.h` |
+| F33 · P, linkage externo | `void subMenuBackDoor(int nivelAcceso)` | `src/backdoor.cpp:67–582` | `void subMenuBackDoor(int nivel);`, `src/backdoor.h:7` y `src/Sodoku.h:58`, sin cambios |
+| F34 · A, linkage externo | `int validarNivelDeAcceso()` | `src/backdoor.cpp:584–631` | `int validarNivelDeAcceso();`, `src/backdoor.h:8`, sin cambios |
+
+- F33 llama al auxiliar cuatro veces: [2] `161`, con `'F'`; [8] `290`, [11] `396` y [12] `436`, con `'1'`. El auxiliar solo consulta `CELDAFIJA` y escribe en `cout`; no llama a funciones propias, no es recursivo y recibe llamadas de F33.
+- Los 16 pares públicos de B1 se conservan y se suma un par interno F33→BD-AUX-01: 17 pares y 15 nodos. BD-AUX-01 es un identificador documental; no renumera F01–F50 ni agrega un símbolo al proyecto.
+- Desplazamientos de líneas base conservadas: 48–141, `+19`; 158–285, `+4`; 296–400, `-5`; 411–449, `-14`; 460–654, `-23`. Los cuatro bloques sustituidos se identifican en el informe.
+- Recuperación general de entrada: base `112` -> actual `131`; solo cambia la protección de `max` frente a la macro de Windows. Selector: prompt `123`, lectura `125`, despacho `153`.
+- Niveles reservados: base `55–64` -> actual `74–83`, sin cambios. Menú de nivel 2: base `65–97` -> actual `84–116`, idéntico. Las 14 condiciones de nivel mantienen sus umbrales.
+- [17] actual `542–550`; [18] `551–564`, con `resetColor` `559`, `MSGPAUSA` `560` y `mostrarError` `562`. La autenticación se desplaza `-23` y conserva íntegro su cuerpo. Los llamadores de `Sodoku.cpp` no se modifican.
+
+15 nodos representados; 17 pares de llamadas en BD-02.2.A. Fichas históricas de las llamadoras públicas: F33 ([L426–L442](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L426-L442)), F34 ([L443–L451](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L443-L451)).
 
 ```mermaid
 ---
@@ -611,11 +626,13 @@ flowchart LR
     F32["F32 resetScores<br/>archivos.cpp"]:::externa
     F33["F33 subMenuBackDoor<br/>EOF de opción: return"]:::principal
     F34["F34 validarNivelDeAcceso<br/>BD-01: 2 o -1"]:::auxiliar
+    BD_AUX_01["BD-AUX-01 mostrarCeldasFijas<br/>static; backdoor.cpp"]:::auxiliar
     F41["F41 limpiarPantalla<br/>varios.cpp"]:::externa
     F42["F42 MSGPAUSA<br/>varios.cpp"]:::externa
     F43["F43 colorTexto<br/>varios.cpp"]:::externa
     F44["F44 resetColor<br/>varios.cpp"]:::externa
 
+    F33 -->|"BD-02.2.A: cuatro sitios"| BD_AUX_01
     F33 -.->|L431| F43
     F33 -.->|L432| F41
     F33 -.->|L433| F22
@@ -761,6 +778,8 @@ Los ciclos entre módulos descritos en §5.4 ([L945–L954](../informes/INFORME_
 
 ## 8. Cobertura, correspondencia y pendientes
 
+**Las métricas siguientes pertenecen al informe histórico H/I.** La revisión local BD-02.2.A conserva las 50 firmas públicas únicas y sus 52 prototipos compatibles (100 %) y añade una definición/declaración interna previa a sus cuatro usos: 51 implementaciones en total. La ausencia de prototipo de la auxiliar en headers es intencional por su linkage interno. El incremento local de B1 es de un nodo y un par interno; las cifras históricas de sitios no constituyen un censo actualizado de todas las revisiones.
+
 | Módulo de la llamadora | Funciones implementadas | Pares de llamadas representados | Diagramas |
 | --- | ---: | ---: | --- |
 | `Sodoku.cpp` | 21 | 94 | S1–S8 |
@@ -790,6 +809,8 @@ Los controles de inventario, enlaces y Mermaid son documentales. No se compila n
 - La visualización específica en GitHub no se comprobó en esta sesión. La actualización actual fue aprobada para su publicación; la validación local no certifica otra versión del renderizador.
 
 ## 10. Continuidad del grafo y actualización incremental
+
+**Alcance histórico de los párrafos siguientes:** describen la sincronización de `5c48cd4`. La revisión local BD-02.2.A actualiza solamente B1 para representar la auxiliar y conserva los otros 34 bloques de los cinco documentos, así como todas las etiquetas `Lnnn`. El nuevo mapa se consulta en §4 y en el informe incremental de BD-02.2.A.
 
 Se conservan íntegros los **14 bloques Mermaid** de este documento y los dos de `ARQUITECTURA.md`: **16 en total**. No cambian nodos, relaciones ni etiquetas `Lnnn`. La continuidad de métricas se documenta en [§7, L279–L296](../informes/INFORME_ACTUALIZACION_ARQUITECTURA_5c48cd4.txt#L279-L296).
 
