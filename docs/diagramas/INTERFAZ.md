@@ -215,7 +215,7 @@ BD-01 mantuvo esos menús internos y sus guardias como compatibilidad; la entrad
 
 Los mensajes anuncian permisos, sin dar por realizadas esas operaciones. Como antecedente de la integración, C anunciaba `[18]` en niveles 1 y 2, oculta y denegada en nivel 0. En BD-02.1 su anuncio solo permanece en el menú de nivel 2 (`src/backdoor.cpp:93`); los niveles 0/1 retornan antes de cualquier herramienta. La guardia de `[18]` sigue siendo `nivelAcceso >= 1`. Los textos de A+B, las pausas y la vida de los permisos permanecen intactos ([informe C, §1, L5–L12](../informes/INFORME_INCREMENTAL_BACKDOOR_18_C_REVISION_ZORIN_20261126.txt#L5-L12)).
 
-**BD-02.1 — salida interna reservada, base `67779d2`, 01/12/2026.** Si una llamada interna pasa directamente 0 o 1, se muestra exclusivamente la identificación correspondiente y el error, seguido de la pausa existente de `mostrarError()`; después se retorna al llamador sin selector. Los textos literales son:
+**BD-02.1 — salida interna reservada publicada y validada en `43ffc871e12138d63b7c61d11643f07340ed976e`, cierre aprobado el 01/12/2026; base `67779d2`.** Si una llamada interna pasa directamente 0 o 1, se muestra exclusivamente la identificación correspondiente y el error, seguido de la pausa existente de `mostrarError()`; después se retorna al llamador sin selector. Los textos literales son:
 
 ```text
 BACKDOOR - Nivel 0 (Usuario Inicial)
@@ -229,7 +229,9 @@ Nivel de acceso deshabilitado.
 Presione Enter para continuar...
 ```
 
-Ubicaciones: `src/backdoor.cpp:55–64`, `src/archivos.cpp:30–35` y `src/varios.cpp:106–111`. No se agrega una pausa: se reutiliza la del helper, sin garantizar cuántos Enter consume ni resolver EOF. El menú de SuperUsuario (`src/backdoor.cpp:65–97`), la autenticación y la visibilidad de `[98]` no cambian. UI-NAV conserva la ruta autenticada nivel 2. Evidencia y pruebas mínimas pendientes: [informe incremental BD-02.1](../informes/INFORME_INCREMENTAL_BD_02_01_20261201.txt).
+Ubicaciones: `src/backdoor.cpp:55–64`, `src/archivos.cpp:30–35` y `src/varios.cpp:106–111`. No se agrega una pausa: se reutiliza la del helper, sin garantizar cuántos Enter consume ni resolver EOF. El menú de SuperUsuario (`src/backdoor.cpp:65–97`), la autenticación y la visibilidad de `[98]` no cambian. UI-NAV conserva la ruta autenticada nivel 2. Evidencia de implementación y propuesta histórica de pruebas: [informe incremental BD-02.1](../informes/INFORME_INCREMENTAL_BD_02_01_20261201.txt).
+
+**Cierre de BD-02.1 aprobado el 01/12/2026: 100 % dentro de su alcance.** Commit validado `43ffc871e12138d63b7c61d11643f07340ed976e`. [Validación funcional, L19–L26](../informes/INFORME_VALIDACION_FUNCIONAL_BD_02_01_20261201.txt#L19-L26): 28/28 casos aislados aprobados, 0 fallidos; P08 conserva estados y datos en esas mismas 28/28 invocaciones. P04–P07 no se ejecutaron en esa batería. Las 5/5 comprobaciones manuales en Zorin fueron confirmadas por el autor, sin asignarlas a P04–P07. Compilación sin errores ni advertencias; firmas compatibles 100 %, Mermaid 35/35 y reducción de 31 líneas. El menú de SuperUsuario mantiene su verificación estática. Los 35 bloques no cambian en este cierre; se conservan INC-EOF-01 ALTA/PENDIENTE y las 19 observaciones históricas. El informe se incorpora íntegro como evidencia previa al cierre; sus notas finales describen aquella sesión.
 
 La incidencia **INC-5C48CD4-01** permanece separada: los TXT no permiten asignar su doble salida a un `case` concreto ni declararla reproducida o duplicada de ARQ-14 ([I §8, L298–L322](../informes/INFORME_ACTUALIZACION_ARQUITECTURA_5c48cd4.txt#L298-L322)).
 

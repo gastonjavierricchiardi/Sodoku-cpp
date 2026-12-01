@@ -576,7 +576,9 @@ La consolidación no modifica firmas, llamadas ni el cuerpo de autenticación. L
 
 ### B1. Administración y autenticación: llamadas públicas
 
-**BD-02.1 — mapa local del 01/12/2026, base `67779d2`.** Este mapa sustituye las ubicaciones vigentes de BackDoor sin reescribir los mapas anteriores ni las etiquetas históricas `Lnnn`. Evidencia: [informe incremental BD-02.1](../informes/INFORME_INCREMENTAL_BD_02_01_20261201.txt).
+**BD-02.1 — mapa publicado y validado en `43ffc871e12138d63b7c61d11643f07340ed976e`, cierre aprobado el 01/12/2026; base `67779d2`.** Este mapa sustituye las ubicaciones vigentes de BackDoor sin reescribir los mapas anteriores ni las etiquetas históricas `Lnnn`. Evidencia: [informe incremental BD-02.1](../informes/INFORME_INCREMENTAL_BD_02_01_20261201.txt).
+
+**Cierre de BD-02.1 aprobado el 01/12/2026: 100 % dentro de su alcance.** Commit validado `43ffc871e12138d63b7c61d11643f07340ed976e`. [Validación funcional, L19–L26](../informes/INFORME_VALIDACION_FUNCIONAL_BD_02_01_20261201.txt#L19-L26): 28/28 casos aislados aprobados, 0 fallidos; P08 conserva estados y datos en esas mismas 28/28 invocaciones. P04–P07 no se ejecutaron en esa batería. Las 5/5 comprobaciones manuales en Zorin fueron confirmadas por el autor, sin asignarlas a P04–P07. Compilación sin errores ni advertencias; firmas compatibles 100 %, Mermaid 35/35 y reducción de 31 líneas. El menú de SuperUsuario mantiene su verificación estática. Los 35 bloques no cambian en este cierre; se conservan INC-EOF-01 ALTA/PENDIENTE y las 19 observaciones históricas. El informe se incorpora íntegro como evidencia previa al cierre; sus notas finales describen aquella sesión.
 
 | ID | Firma conservada | Implementación BD-02.1 | Declaraciones compatibles, sin cambios |
 | --- | --- | --- | --- |

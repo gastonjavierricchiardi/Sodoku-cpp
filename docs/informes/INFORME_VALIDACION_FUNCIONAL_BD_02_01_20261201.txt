@@ -1,0 +1,83 @@
+INFORME_VALIDACION_FUNCIONAL_BD_02_01_20261201.txt
+SODOKU C++ v0.9.4 — BD-02.1
+Fecha: 01/12/2026 (America/Buenos_Aires).
+Rama: integration/backdoor-17-18.
+Commit probado: 43ffc871e12138d63b7c61d11643f07340ed976e.
+Referencia: INFORME_INCREMENTAL_BD_02_01_20261201.txt, sección 10.
+
+ENTORNO Y MÉTODO
+Sistema de pruebas: Linux x86_64.
+Compilador: g++ (Debian 14.2.0-19) 14.2.0.
+Compilación del arnés: C++17, -Wall -Wextra -pthread -O0 -g;
+cinco módulos reales enlazados, sin errores ni advertencias.
+El main del proyecto se renombró solo en un objeto externo y no se invocó.
+Se ejecutaron únicamente llamadas reales a subMenuBackDoor(0/1),
+mediante arnés externo, salida capturada y entradas controladas sin EOF.
+Cada ejecución tuvo un límite de 5 segundos; ningún timeout.
+No se modificaron fuentes ni se incorporaron símbolos al código del proyecto.
+
+RESULTADOS: 28/28 APROBADAS; 0 FALLIDAS
+P01: nivel 0, dos perfiles de estado: 2/2 APROBADAS.
+P02: nivel 1, dos perfiles de estado: 2/2 APROBADAS.
+P03: 2 niveles x 3 opciones (17,18,100) x 2 posiciones de entrada
+     x 2 perfiles de estado: 24/24 APROBADAS.
+P08: comparación directa antes/después en las 28 invocaciones: 28/28 conforme.
+P08 es un control de esas mismas invocaciones, no 28 casos adicionales.
+No se ejecutaron P04, P05, P06 ni P07.
+
+MENSAJES, PAUSAS Y RETORNO
+En nivel 0 apareció literalmente: "BACKDOOR - Nivel 0 (Usuario Inicial)".
+En nivel 1 apareció literalmente: "BACKDOOR - Nivel 1 (Usuario Medio)".
+En ambos: Nivel de acceso deshabilitado.
+Seguido de: Presione Enter para continuar...
+Se comprobó la salida completa, quitando únicamente las secuencias ANSI.
+Cada invocación mostró un aviso y una pausa, retornó normalmente y no
+mostró el prompt del selector ni ejecutó herramientas, incluida [100].
+
+LECTURAS: PAUSA FRENTE A SELECTOR
+Se interceptó MSGPAUSA solo al enlazar el arnés, delegando en su cuerpo real;
+se midieron las posiciones de entrada antes/después de la pausa y al retornar.
+Una sonda num_get, calibrada positivamente con operator>>(int), contó
+cero conversiones numéricas durante cada llamada real al submenú.
+No hubo consumo de entrada fuera de la única llamada real a MSGPAUSA.
+- Entrada base: dos saltos de línea consumidos; AFTER quedó pendiente.
+- Opción antes de la pausa: ignore descartó 17/18/100 y su salto de línea;
+  get consumió el siguiente salto. Se consumieron 4/4/5 caracteres,
+  respectivamente. AFTER quedó pendiente; no fue lectura del selector.
+- Opción después de la pausa: solo se consumieron dos saltos de línea;
+  17/18/100 quedaron íntegramente pendientes al retornar.
+No se equipara una pausa con una cantidad universal de Enter en una terminal.
+
+INTEGRIDAD DIRECTAMENTE OBSERVADA
+Sin cambios en MATRIZ, SOLUCION, CELDAFIJA, MASCARA, CARACTERPAUSA,
+endGame, partidaEnCurso, nivelCargado, SODOKU_RESUELTO,
+modoPruebasHabilitado, modoCompetitivo, resolucionAutomaticaHabilitada,
+intentosFallidos, esPartidaNueva, tsSesionInicio, duracionAcumulada,
+los 15 registros de scores en memoria, rng y las variables de acceso.
+Son 19 categorías comparadas directamente en cada una de las 28 invocaciones.
+Los dos perfiles alternan todas las banderas y usan tableros sintéticos.
+No se muestran valores de credenciales en los resultados ni en este informe.
+Los siete TXT originales (seis partidas y scores.txt) conservan sus SHA-256;
+sus siete copias aisladas también permanecen idénticas tras cada ejecución.
+
+EVIDENCIA Y ALCANCE
+Arnés, compilación, entradas y resultados detallados:
+/tmp/sodoku-bd02-01-funcional-cevvl5vi
+Resumen: resumen.json; detalle por caso: resultados/; integridad: verificacion_final.json.
+Las cinco comprobaciones manuales satisfactorias en Zorin fueron comunicadas
+por el autor. No fueron repetidas ni contabilizadas entre estas 28 pruebas.
+El menú de SuperUsuario conserva la verificación estática anterior;
+no se invocó el nivel 2 durante esta batería acotada.
+INC-EOF-01 sigue ALTA/PENDIENTE y se conservan las 19 observaciones históricas.
+Estas pruebas no acreditan cobertura transversal de EOF ni corrigen incidencias.
+
+ESTADO FINAL
+Los 50 archivos preexistentes del repositorio conservan sus SHA-256.
+Fuentes, documentación, diagramas y datos originales sin modificaciones.
+Rama, HEAD, referencias e índice sin cambios. git diff --check: correcto.
+Sin diferencias versionadas; únicamente AUDITORIA_SODOKU_094.txt permanece
+sin seguimiento, preexistente, intacto y excluido.
+Arnés, objetos y ejecutable están fuera del repositorio; este informe también.
+No se realizaron commits, push, PR, merge ni cambios de rama o de main.
+No se inició BD-02.2. Resultados entregados para revisión;
+el cierre definitivo de BD-02.1 queda a la espera de aprobación.

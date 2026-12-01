@@ -6,14 +6,17 @@
 
 ---
 
-### BD-02.1 — 01/12/2026 — simplificación local de niveles deshabilitados (v0.9.4)
+### BD-02.1 — 01/12/2026 — cierre definitivo aprobado (v0.9.4)
 
-Base `67779d2a11c548e15c1a3a953d5624ee1e8defdb`, rama `integration/backdoor-17-18`; cambio local sin commit ni publicación.
+Implementación publicada y validada: `43ffc871e12138d63b7c61d11643f07340ed976e`, rama `integration/backdoor-17-18`; base `67779d2a11c548e15c1a3a953d5624ee1e8defdb`. Cierre aprobado el **01/12/2026**.
 
 - Los niveles administrativos 0/1 muestran su identificación, el error de nivel deshabilitado y retornan antes del selector de herramientas. Se reservan para futuros niveles.
 - El menú de SuperUsuario, la autenticación BD-01, las herramientas, las guardias, las variables y la visibilidad de `[98]` permanecen intactos.
 - `backdoor.cpp` se reduce de 685 a 654 líneas (31 menos). Los mapas históricos se conservan y se incorpora la correspondencia nueva de F33/F34.
-- Evidencia, compilación, control documental y pruebas pendientes: [informe incremental BD-02.1](informes/INFORME_INCREMENTAL_BD_02_01_20261201.txt). No se ejecuta el juego; no se trasladan los resultados manuales de BD-01 a esta revisión.
+- Evidencia de implementación y compilación sin errores ni advertencias: [informe incremental BD-02.1](informes/INFORME_INCREMENTAL_BD_02_01_20261201.txt). Validación funcional: [informe aprobado, L19–L26](informes/INFORME_VALIDACION_FUNCIONAL_BD_02_01_20261201.txt#L19-L26), incorporado íntegramente como instantánea de la batería anterior al cierre.
+- Pruebas aisladas: **28/28 aprobadas, 0 fallidas** (P01: 2/2; P02: 2/2; P03: 24/24). P08 verificó integridad de estados y datos en esas mismas **28/28** invocaciones; no son casos adicionales. **P04–P07 no se ejecutaron en esa batería**.
+- El autor confirmó **5/5 comprobaciones manuales satisfactorias en Zorin**; no se asignan esos resultados a P04–P07 ni se trasladan pruebas de BD-01. Menú de SuperUsuario conservado por verificación estática; firmas compatibles **100 %**, Mermaid **35/35** y reducción de código de **31 líneas**.
+- Estado definitivo: **BD-02.1 100 % — aprobada dentro de su alcance**, con fecha **01/12/2026**. El cierre no acredita cobertura transversal de EOF ni inicia BD-02.2.
 - Se conservan INC-EOF-01 **ALTA/PENDIENTE** y las 19 observaciones históricas, sin implementar otras incidencias.
 
 ---

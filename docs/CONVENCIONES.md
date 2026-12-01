@@ -159,7 +159,7 @@ EOF se trata solo en autenticación, opción principal, opción general del Back
 
 ### Niveles internos históricos
 
-**BD-02.1 — revisión local del 01/12/2026, base `67779d2`.** La tabla describe el alcance histórico y las guardias conservadas de las herramientas. Los niveles 0/1 están reservados: `subMenuBackDoor()` muestra su identificación, llama a `mostrarError("Nivel de acceso deshabilitado.")` y retorna antes del selector. No permiten usar herramientas mediante una llamada directa. El nivel 2, las variables existentes y la autenticación BD-01 no cambian. Evidencia y ubicaciones: [informe incremental BD-02.1](informes/INFORME_INCREMENTAL_BD_02_01_20261201.txt).
+**BD-02.1 — cierre aprobado el 01/12/2026, commit validado `43ffc871e12138d63b7c61d11643f07340ed976e`; base `67779d2`.** La tabla describe el alcance histórico y las guardias conservadas de las herramientas. Los niveles 0/1 están reservados: `subMenuBackDoor()` muestra su identificación, llama a `mostrarError("Nivel de acceso deshabilitado.")` y retorna antes del selector. No permiten usar herramientas mediante una llamada directa. El nivel 2, las variables existentes y la autenticación BD-01 no cambian. Evidencia y ubicaciones: [informe incremental BD-02.1](informes/INFORME_INCREMENTAL_BD_02_01_20261201.txt). [Validación aprobada, L19–L26](informes/INFORME_VALIDACION_FUNCIONAL_BD_02_01_20261201.txt#L19-L26): 28/28 casos aislados y 28/28 controles de integridad sobre las mismas invocaciones; P04–P07 no se ejecutaron en esa batería. El autor confirmó 5/5 comprobaciones manuales en Zorin. BD-02.1 queda cerrada al 100 % de su alcance, con 20 incidencias pendientes conservadas.
 
 | Nivel | Rol             | Alcance                   |
 | ----- | --------------- | ------------------------- |
