@@ -62,6 +62,8 @@ flowchart TD
 
 Este contexto no cambia por sí mismo `modoCompetitivo` a `false`, no comprueba victoria y no registra ranking. `CANCELAR` puede llegar después de borrar una celda o de incrementar fallos por un error lógico; no significa siempre ausencia de cambios ([H §7.5, L1097–L1110](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1097-L1110)).
 
+BD-02.3: FL-02 mantiene su grafo. `BACKDOOR` puede llegar ahora desde FILA, COLUMNA o VALOR; el llamador conserva autenticación, limpieza y retorno a FILA (`src/Sodoku.cpp:173–178`).
+
 ### FL-03. Entrada a [2], tablero completo y reanudación
 
 COMPROBADO ESTÁTICAMENTE; alcance: [H §7.3, L1071–L1083](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1071-L1083); [H §11, L1377–L1382](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1377-L1382).
@@ -106,7 +108,7 @@ flowchart TD
     fijas --> bucle
 ```
 
-La generación duplicada se conserva; no se simplifica ni se garantiza unicidad de solución. **Revisión local del 02/12/2026, base `2a69a16a51a24868323cdd3bfd9589104399dffc`:** la propuesta A elimina el descenso de curso al entrar, y la B limpia las marcas solo después del éxito de la generación. Una reanudación mantiene `true` y omite esa preparación; una nueva parte de su propia máscara. Las referencias H/I describen el antecedente; evidencia nueva: [implementación ARQ-01/INC-JUG-01](../informes/INFORME_IMPLEMENTACION_ARQ_01_INC_JUG_01_20261202.txt#L33-L104).
+La generación duplicada se conserva; no se simplifica ni se garantiza unicidad de solución. **Corrección aprobada el 02/12/2026, base de implementación `2a69a16a51a24868323cdd3bfd9589104399dffc`:** la propuesta A elimina el descenso de curso al entrar, y la B limpia las marcas solo después del éxito de la generación. Una reanudación mantiene `true` y omite esa preparación; una nueva parte de su propia máscara. Las referencias H/I describen el antecedente; evidencia nueva: [implementación ARQ-01/INC-JUG-01](../informes/INFORME_IMPLEMENTACION_ARQ_01_INC_JUG_01_20261202.txt#L33-L104).
 
 ### FL-05. Bucle competitivo, Game Over y victoria
 
@@ -130,7 +132,9 @@ flowchart TD
     iniciales --> ranking["cargarScores; actualizarScores; guardarScores; mostrarScores"]
 ```
 
-En la revisión local ARQ-01, la salida ordinaria conserva `partidaEnCurso=true`; victoria y Game Over conservan `false`, y el descarte N se registra antes de iniciar otra partida. Las ramas de salida, cancelación y BackDoor evitan el chequeo posterior a `OK`. Game Over conserva tablero y contador. La victoria de esta ruta no asigna `SODOKU_RESUELTO=true`. Los llamadores revocan el permiso de resolución al regresar del juego. La corrección de las horas y de los fallos de persistencia sigue pendiente.
+Tras el cierre ARQ-01, la salida ordinaria conserva `partidaEnCurso=true`; victoria y Game Over conservan `false`, y el descarte N se registra antes de iniciar otra partida. Las ramas de salida, cancelación y BackDoor evitan el chequeo posterior a `OK`. Game Over conserva tablero y contador. La victoria de esta ruta no asigna `SODOKU_RESUELTO=true`. Los llamadores revocan el permiso de resolución al regresar del juego. La corrección de las horas y de los fallos de persistencia sigue pendiente.
+
+BD-02.3: FL-05 mantiene su grafo y el control de Game Over previo al formulario. El resultado `BACKDOOR` desde los tres campos no pasa por `OK`, no escribe ni cuenta intento; vuelve al ingreso de FILA (`src/Sodoku.cpp:419–424`).
 
 ### FL-06. Etapas y resultados de validación de una jugada
 
@@ -138,30 +142,53 @@ COMPROBADO ESTÁTICAMENTE; alcance: [H §7.5, L1097–L1110](../informes/INFORME
 
 ```mermaid
 flowchart TD
-    entrada["Lectura de fila"] --> eofFila{"EOF al leer fila"}
-    eofFila -->|"Sí"| retornar["ERROR_SALIR sin pausa ni intento"]
-    eofFila -->|"No: continúa lectura y validación"| salida{"Fila o columna igual a 0"}
-    salida -->|"Sí"| retornar
-    salida -->|"No"| formato{"Extracción o rango inválidos"}
-    formato -->|"Sí"| cancelar["CANCELAR"]
-    formato -->|"No"| proteccion["Marcar máscara y proteger CELDAFIJA"]
-    proteccion -->|"Si continúa el ingreso"| ocupada{"Celda ocupada"}
-    ocupada -->|"Sí"| editar{"Cancelar o borrar la celda"}
-    editar -->|"Cancelar"| cancelar
-    editar -->|"Borrar"| borrado["El borrado modifica MATRIZ y retorna CANCELAR"]
-    ocupada -->|"No / continúa"| valor["Prompt de valor: reconoce 98, 99 y 0"]
-    valor -->|"Comando"| comando["Resultado BACKDOOR, CANCELAR o salida según comando"]
-    valor -->|"Valor de jugada"| objetivo{"Objetivo de la celda en SOLUCION no es cero y el valor ingresado no coincide"}
-    objetivo -->|"Sí: valor incorrecto"| fallar
-    objetivo -->|"No: objetivo cero o coincidencia"| controles["Agotamiento y subcuadro; luego fila, columna y recuadro"]
-    controles -->|"Error lógico"| fallar["Incrementar intentosFallidos en la rama lógica"]
-    fallar --> cancelar
-    controles -->|"Ingreso aceptado"| ok["OK: fila, columna y valor por referencia"]
+    entrada["Leer FILA: 1 a 9, 98 administrativo"] --> eofFila{"EOF al leer fila"}
+    eofFila -->|"Sí"| retornar["ERROR_SALIR"]
+    eofFila -->|"No"| bdFila{"cin.good y FILA = 98"}
+    bdFila -->|"Sí"| backdoor["BACKDOOR: autentica el llamador; limpia máscara y vuelve a FILA"]
+    bdFila -->|"No"| rangoFila{"Extracción fallida o FILA fuera de 0 a 9"}
+    rangoFila -->|"Sí"| cancelar["CANCELAR; error y pausa según la rama"]
+    rangoFila -->|"No"| ceroFila{"FILA = 0"}
+    ceroFila -->|"Sí"| retornar
+    ceroFila -->|"No"| columna["Marcar fila y redibujar; leer COLUMNA: 1 a 9, 98 administrativo"]
+    columna --> bdCol{"cin.good y COLUMNA = 98"}
+    bdCol -->|"Sí"| backdoor
+    bdCol -->|"No"| rangoCol{"Extracción fallida o COLUMNA fuera de 0 a 9"}
+    rangoCol -->|"Sí"| cancelar
+    rangoCol -->|"No"| ceroCol{"COLUMNA = 0"}
+    ceroCol -->|"Sí"| retornar
+    ceroCol -->|"No"| proteccion["Marcar columna/intersección; redibujar"]
+    proteccion --> fija{"CELDAFIJA"}
+    fija -->|"Sí: rechazar antes de VALOR"| cancelar
+    fija -->|"No"| ocupada{"Celda ocupada"}
+    ocupada -->|"Sí"| editar{"Selector existente: 0 cancelar, 1 modificar, 2 borrar"}
+    editar -->|"Inválido: incluye 98"| cancelar
+    editar -->|"0"| cancelarSinError["CANCELAR sin error"]
+    editar -->|"2"| borrado["Borrar MATRIZ; CANCELAR"]
+    editar -->|"1"| valor["Leer VALOR: 1 a 9, 99 cancelar, 98 administrativo, 0 salir"]
+    ocupada -->|"No"| valor
+    valor --> falloValor{"Extracción fallida"}
+    falloValor -->|"Sí"| cancelar
+    falloValor -->|"No"| comando98{"VALOR = 98"}
+    comando98 -->|"Sí"| backdoor
+    comando98 -->|"No"| comando99{"VALOR = 99"}
+    comando99 -->|"Sí"| cancelarSinError
+    comando99 -->|"No"| comando0{"VALOR = 0"}
+    comando0 -->|"Sí"| retornar
+    comando0 -->|"No"| rangoValor{"VALOR fuera de 1 a 9"}
+    rangoValor -->|"Sí"| cancelar
+    rangoValor -->|"No"| objetivo{"SOLUCION no es cero y VALOR no coincide"}
+    objetivo -->|"Sí"| fallar["Incrementar intentosFallidos; CANCELAR"]
+    objetivo -->|"No"| controles["Agotamiento y subcuadro; luego fila, columna y recuadro"]
+    controles -->|"Error lógico"| fallar
+    controles -->|"Aceptado"| ok["OK: fila, columna y valor por referencia"]
 ```
 
 La rama EOF nueva corresponde **solo a la lectura de fila**. Columna, decisión y valor conservan sus tratamientos anteriores, pendientes en INC-EOF-01; no se afirma cobertura general de EOF.
 
-Es una vista de etapas, no una afirmación de que un rechazo de celda fija continúe hacia la lectura de valor. El TXT no detalla aquí todas las ramas de esa protección: la flecha está condicionada a que el ingreso continúe. Los códigos del prompt de valor no se trasladan a fila/columna. El llamador escribe la jugada tras `OK`; el borrado es una mutación previa y distinta. No se equiparan los invariantes de una partida con validación de formato.
+Es una vista de etapas, no una afirmación de que un rechazo de celda fija continúe hacia la lectura de valor. El grafo actualizado muestra el retorno de fija anterior a VALOR; el TXT histórico conserva su alcance original. En BD-02.3, 98 se reconoce también en FILA/COLUMNA antes del rango; 99 sigue reservado a VALOR. La evidencia H conserva el comportamiento anterior, sin trasladar sus ubicaciones al código actual. `cin.good()` exige ausencia de error y EOF solo para reconocer el comando temprano; no añade una salida EOF de columna ni resuelve INC-EOF-01. El llamador escribe la jugada tras `OK`; el borrado es una mutación previa y distinta. No se equiparan los invariantes de una partida con validación de formato.
+
+Evidencia vigente de P3: `src/Sodoku.cpp:878–1028`, comandos tempranos `884–885/904–905` y VALOR `970–971`; el ajuste respeta la condición contra SOLUCION de FL-06 ya aprobada. **BD-02.3 / INC-JUG-02 — implementación local autorizada del 02/12/2026, base `98276630dc90cd17782a6f1ad52a2d7cf1d6d6b5`.** `procesarIngresoUsuario()` reconoce 98 en FILA y COLUMNA, después de la extracción numérica y antes del rango, solo con `cin.good()`. FILA conserva su retorno previo ante EOF; COLUMNA no añade recuperación de EOF. VALOR conserva su reconocimiento existente. Los llamadores autentican, limpian MASCARA y regresan a FILA. No se amplía a selectores, confirmaciones, contraseñas ni herramientas. **INC-JUG-02 permanece PENDIENTE de validación manual en Zorin OS.** [Diagnóstico íntegro](../informes/INFORME_DIAGNOSTICO_BD_02_03_INC_JUG_02_20261202.txt); [implementación y verificaciones](../informes/INFORME_IMPLEMENTACION_BD_02_03_INC_JUG_02_20261202.txt).
 
 ### FL-07. Guardado de una partida
 
@@ -284,6 +311,8 @@ Ocultar una opción dentro del menú habilitado no evita que llegue a su `case`.
 
 **BD-02.2.A y Windows — revisión local, base `16fd1c4cb85fb2072f860231a28edd88747f8552`, 01/12/2026.** FL-11 y FL-12 conservan sus decisiones, retornos y guardias. La recuperación no EOF usa ahora la expresión protegida de `max` en `src/backdoor.cpp:131`; prompt/lectura/despacho están en `123/125/153`. Los niveles reservados retornan en `78/83`. Los cuatro dibujos de celdas se delegan en `mostrarCeldasFijas(char)` (`48–65`), con llamadas en `161/290/396/436`; esta delegación no lee entrada ni altera estados, por lo que no añade decisiones al flujo. [17] queda en `542–550` y [18] en `551–564`, sin cambiar pausas ni permisos. Las referencias de BD-02.1 anteriores siguen identificando aquel commit. Evidencia y pruebas propuestas, sin ejecución: [informe incremental](../informes/INFORME_INCREMENTAL_BD_02_02_A_20261201.txt#L140-L198).
 
+BD-02.3: FL-11 conserva autenticación, guardias y retornos. Se amplían únicamente los puntos que producen el resultado `BACKDOOR` dentro del formulario; no se amplían sus selectores ni herramientas.
+
 ### FL-12. Protecciones de [15], [20] y excepción [18]
 
 BD-02.1 conserva este diagrama de guardias de herramientas. Sus ramas de nivel insuficiente no describen accesos desde los niveles reservados 0/1: estos retornan antes del selector, como se indica en FL-11. El acceso normal es nivel 2; la guardia interna `>=1` de `[18]` no cambia.
@@ -314,13 +343,13 @@ Actualización local A+B de `[18]` sobre `main` `5f82994`: el menú y los mensaj
 
 En la rama autorizada, `resetColor()` va seguido de `MSGPAUSA()`; en la denegada, `mostrarError()` incluye su pausa y no hay otra llamada común posterior. El `break` conserva el redibujado del submenú. Es una llamada a pausa por rama, sin garantizar un único Enter ni explicar por sí sola dos avisos observados en una ejecución permitida ([§5, L82–L96](../informes/INFORME_INCREMENTAL_BACKDOOR_18_AB_20261126.txt#L82-L96)). ARQ-14 y la incidencia independiente conservan su estado pendiente. El párrafo anterior distingue el antecedente histórico de `[17]` de su guardia integrada; H y sus etiquetas conservan el contenido original.
 
-## Registro de los 19 pendientes conservados
+## Registro histórico y balance después del cierre ARQ-01
 
-Todos los registros siguientes permanecen **PENDIENTES**. Que un aspecto esté comprobado estáticamente no cierra su observación ni demuestra su impacto en ejecución. Se conservan las 18 observaciones heredadas (13 P2 y 5 P3) y una incidencia independiente; no se crean issues ni se considera duplicada la incidencia nueva ([I §7–8, L279–L322](../informes/INFORME_ACTUALIZACION_ARQUITECTURA_5c48cd4.txt#L279-L322)).
+Los 19 registros históricos se conservan como trazabilidad: ARQ-01 queda **RESUELTA** por el cierre aprobado del 02/12/2026; los otros 18 siguen **PENDIENTES**. INC-EOF-01, registrada aparte, conserva **ALTA/PENDIENTE**; son 19 pendientes al incluirla. No se cierran otras incidencias ni se considera duplicada la incidencia independiente ([I §7–8, L279–L322](../informes/INFORME_ACTUALIZACION_ARQUITECTURA_5c48cd4.txt#L279-L322)).
 
 | Registro | Prioridad heredada | Observación o incidencia | Evidencia |
 | --- | --- | --- | --- |
-| ARQ-01 · PENDIENTE | P2 | Antecedente de bandera no uniforme; corrección local y pruebas del 02/12/2026 implementadas, pendientes de revisión y cierre. [Evidencia nueva](../informes/INFORME_IMPLEMENTACION_ARQ_01_INC_JUG_01_20261202.txt#L9-L31). | [H §11, L1372–L1376](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1372-L1376) |
+| ARQ-01 · RESUELTA | P2 histórica | Cierre aprobado el 02/12/2026; corrección publicada en `98276630dc90cd17782a6f1ad52a2d7cf1d6d6b5` y pruebas manuales satisfactorias comunicadas por el autor en Zorin OS. Tiempos y demás observaciones continúan pendientes. [Evidencia nueva](../informes/INFORME_IMPLEMENTACION_ARQ_01_INC_JUG_01_20261202.txt#L9-L31). | [H §11, L1372–L1376](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1372-L1376) |
 | ARQ-02 · PENDIENTE | P2 | Cancelar dificultad no conserva todos los flags. | [H §11, L1377–L1382](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1377-L1382) |
 | ARQ-03 · PENDIENTE | P2 | "Resuelto" no tiene un indicador único. | [H §11, L1383–L1386](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1383-L1386) |
 | ARQ-04 · PENDIENTE | P2 | Variantes de limpieza conservan datos distintos. | [H §11, L1387–L1391](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1387-L1391) |
@@ -360,3 +389,9 @@ Se comprobaron los enlaces y la trazabilidad a ambos TXT; las vistas se contrast
 **Mermaid 11.12.1: sintaxis y renderizado SVG validados localmente en Chromium para los 12 diagramas de este documento.**
 
 No se compila ni se ejecuta el juego o un ejecutable de prueba. No se modifican los TXT, los documentos existentes, el código, las partidas ni los rankings. La Fase C fue revisada y aprobada; su publicación en `docs/diagramas-sodoku` está autorizada.
+
+**Cierre ARQ-01 e INC-JUG-01 aprobado el 02/12/2026. Commit validado: `98276630dc90cd17782a6f1ad52a2d7cf1d6d6b5`.** El autor confirmó en Zorin OS más de cinco reanudaciones sin regenerar, conservación de tablero/dificultad/celdas fijas, fijación administrativa de vacías, protección de fijas, nuevas partidas sin marcas heredadas y guardado/recuperación de MATRIZ, SOLUCION y CELDAFIJA. Esta validación manual fue comunicada por el autor; complementa los resultados aislados del [informe de implementación](../informes/INFORME_IMPLEMENTACION_ARQ_01_INC_JUG_01_20261202.txt#L138-L226), que se conserva íntegro como evidencia previa al cierre. Los problemas de tiempos acumulados y persistidos, la doble generación y las restantes incidencias continúan pendientes. No se modifica el formato de partidas.
+
+**Balance actual de la línea base:** ARQ-01 queda RESUELTA; ARQ-02–ARQ-18 siguen PENDIENTES, junto con INC-5C48CD4-01 e INC-EOF-01 (esta última ALTA/PENDIENTE): 19 pendientes de esos 20 registros. INC-JUG-01 queda cerrada por separado. Las cifras anteriores corresponden a sus revisiones históricas y no se reescriben los TXT originales.
+
+Los 12 bloques Mermaid, incluido FL-04 corregido y aprobado, se conservan íntegros en este cierre documental; no se cambia ninguna decisión ni relación.

@@ -658,7 +658,7 @@ flowchart LR
 
 Las llamadas a `validarNivelDeAcceso()` y `subMenuBackDoor()` proceden de los modos y el menú de `Sodoku.cpp`. No se dibuja una llamada entre ambas funciones: sus fichas no la registran. Tampoco se agrega la antigua llamada de BackDoor a `mostrarScores()`, expresamente descartada por §5.4, [L945–L954](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L945-L954). No se reproducen credenciales, valores de acceso ni datos de autenticación.
 
-## Revisión local ARQ-01 e INC-JUG-01 — 02/12/2026
+## ARQ-01 e INC-JUG-01 — cierre aprobado el 02/12/2026
 
 Base `2a69a16a51a24868323cdd3bfd9589104399dffc`. Los mapas precedentes conservan sus commits. Se elimina una línea de `Sodoku.cpp` y se añaden dos a `varios.cpp`; no cambian firmas, declaraciones, llamadas, parámetros ni linkage. Las 51 implementaciones siguen siendo 50 funciones externas y la auxiliar interna de BD-02.2.A, con 52 prototipos públicos compatibles (100 %). Los 14 diagramas de llamadas permanecen idénticos. [Diagnóstico](../informes/INFORME_REVISION_ARQ_01_INC_JUG_01_20261202.txt); [cambios y pruebas](../informes/INFORME_IMPLEMENTACION_ARQ_01_INC_JUG_01_20261202.txt#L106-L136).
 
@@ -814,7 +814,7 @@ Los recuentos por llamadora se obtienen de las fichas de §3. Los 149 pares incl
 
 El inventario coincide con las métricas del informe: **50 implementaciones**, **50 firmas únicas declaradas** y **52 ocurrencias de prototipos compatibles**. Correspondencia: **50/50 = 100 % por firma única** y **52/52 = 100 % por ocurrencia**, con cero diferencias de retorno, tipos, `const` o referencias detectadas en esos pares ([L1570–L1598](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1570-L1598)). Las dos declaraciones adicionales corresponden a F33 y F45, consignadas en sus fichas. Estos porcentajes no equivalen a cobertura funcional.
 
-**Las 18 observaciones técnicas ARQ-01–ARQ-18 permanecen pendientes**, con la clasificación del informe: 13 P2 y 5 P3. Este documento no corrige código ni cierra observaciones ([L1600–L1604](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1600-L1604)).
+**Estado del informe histórico H:** las 18 observaciones ARQ-01–ARQ-18 figuraban pendientes, clasificadas en 13 P2 y 5 P3. Ese antecedente no se reescribe; el cierre actual de ARQ-01 se registra por separado ([L1600–L1604](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1600-L1604)).
 
 Relaciones verificadas: firmas, ubicaciones, declaraciones y llamadas registradas en el TXT para el commit analizado. Pendientes: comportamiento en ejecución por plataforma y por camino, efectos completos de alias/parámetros (§6, [L1032–L1035](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1032-L1035)) y vigencia de las relaciones en revisiones posteriores a `5c48cd4`. No se crean aristas hipotéticas para esos pendientes; la limitación de revisión se mantiene según §15, [L1654–L1662](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1654-L1662).
 
@@ -840,3 +840,28 @@ En V1, trece de los catorce sitios de llamada de `varios.cpp` cambian de número
 Las **18 observaciones técnicas heredadas permanecen pendientes**. La nueva incidencia **INC-5C48CD4-01** se mantiene **PENDIENTE DE VERIFICACIÓN**, con causa y relación con ARQ-14 por determinar. No se declara resuelta ni duplicada: [§8, L298–L322](../informes/INFORME_ACTUALIZACION_ARQUITECTURA_5c48cd4.txt#L298-L322).
 
 Los bloques Mermaid son idénticos a los previamente validados; esta sincronización verifica su conservación y no repite el renderizador. No se compila ni se ejecuta el juego. La publicación de esta actualización está autorizada; el comienzo de la Fase C requiere autorización.
+
+**Cierre ARQ-01 e INC-JUG-01 aprobado el 02/12/2026. Commit validado: `98276630dc90cd17782a6f1ad52a2d7cf1d6d6b5`.** El autor confirmó en Zorin OS más de cinco reanudaciones sin regenerar, conservación de tablero/dificultad/celdas fijas, fijación administrativa de vacías, protección de fijas, nuevas partidas sin marcas heredadas y guardado/recuperación de MATRIZ, SOLUCION y CELDAFIJA. Esta validación manual fue comunicada por el autor; complementa los resultados aislados del [informe de implementación](../informes/INFORME_IMPLEMENTACION_ARQ_01_INC_JUG_01_20261202.txt#L138-L226), que se conserva íntegro como evidencia previa al cierre. Los problemas de tiempos acumulados y persistidos, la doble generación y las restantes incidencias continúan pendientes. No se modifica el formato de partidas.
+
+**Balance actual de la línea base:** ARQ-01 queda RESUELTA; ARQ-02–ARQ-18 siguen PENDIENTES, junto con INC-5C48CD4-01 e INC-EOF-01 (esta última ALTA/PENDIENTE): 19 pendientes de esos 20 registros. INC-JUG-01 queda cerrada por separado. Las cifras anteriores corresponden a sus revisiones históricas y no se reescriben los TXT originales.
+
+Las 50 firmas externas, los 52 prototipos públicos y la auxiliar interna conservan su correspondencia. Este cierre no desplaza líneas de código ni altera los 14 diagramas de llamadas; el mapa ARQ-01 anterior corresponde también al commit validado.
+
+**BD-02.3 / INC-JUG-02 — implementación local autorizada del 02/12/2026, base `98276630dc90cd17782a6f1ad52a2d7cf1d6d6b5`.** `procesarIngresoUsuario()` reconoce 98 en FILA y COLUMNA, después de la extracción numérica y antes del rango, solo con `cin.good()`. FILA conserva su retorno previo ante EOF; COLUMNA no añade recuperación de EOF. VALOR conserva su reconocimiento existente. Los llamadores autentican, limpian MASCARA y regresan a FILA. No se amplía a selectores, confirmaciones, contraseñas ni herramientas. **INC-JUG-02 permanece PENDIENTE de validación manual en Zorin OS.** [Diagnóstico íntegro](../informes/INFORME_DIAGNOSTICO_BD_02_03_INC_JUG_02_20261202.txt); [implementación y verificaciones](../informes/INFORME_IMPLEMENTACION_BD_02_03_INC_JUG_02_20261202.txt).
+
+Mapa vigente sobre la base indicada más P3 local; no reemplaza los mapas históricos ni las etiquetas Lnnn:
+
+| Función | Ubicación vigente | Declaración intacta |
+| --- | --- | --- |
+| F19 `IngresoStatus procesarIngresoUsuario(int& fila, int& columna, int& valor)` | `src/Sodoku.cpp:878–1028` | `src/Sodoku.h:62–65` |
+| `void configurarGameOver()` | `src/Sodoku.cpp:1032–1077` | `src/Sodoku.h:68` |
+| `int main()` | `src/Sodoku.cpp:1082–1088` | `src/Sodoku.h:59` |
+| F06 `void modoIngresoManual()` | `src/Sodoku.cpp:149–190` | `src/Sodoku.h:45` |
+| F09 `void jugarPartida(int nivel)` | `src/Sodoku.cpp:303–502` | `src/Sodoku.h:48` |
+| F18 `void menuPrincipal()` | `src/Sodoku.cpp:601–876` | `src/Sodoku.h:57` |
+| F33 `void subMenuBackDoor(int nivelAcceso)` | `src/backdoor.cpp:67–582` | `src/backdoor.h:7`; `src/Sodoku.h:58` |
+| F34 `int validarNivelDeAcceso()` | `src/backdoor.cpp:584–631` | `src/backdoor.h:8` |
+
+No cambian firmas, declaraciones, constancia, referencias ni linkage: 50 funciones externas, 52 prototipos públicos compatibles y una auxiliar interna (51 implementaciones). `cin.good()` es un método de la biblioteca estándar, no un símbolo propio nuevo. Los 14 grafos de funciones y sus aristas se conservan.
+
+Desplazamientos frente al diagnóstico incorporado: cuatro líneas añadidas; después de las dos líneas de FILA, los sitios siguientes se desplazan +2 hasta la nueva guardia de COLUMNA; desde el antiguo control de COLUMNA L902, +4. Llamadas vigentes de F19: `mostrarError` 889/909/924/941/965/978/987/996/1002/1010/1014/1018; `limpiarMascara` 890/910/925/942/946/951/966/979/989/998/1004/1023; `marcarFila` 896; `limpiarPantalla` 897/918; `autor` 898/919; `DibujarPantalla` 899/920; `marcarColumna` 916; `marcarInterseccion` 917; `numeroAgotadoGlobal` 995; `numeroPresenteEnCuadro` 1001; `validaHorizontal` 1009; `validaVertical` 1013; `validaRecuadro` 1017. Los llamadores conservan autenticación en 174/420/863 y submenú en 176/422/865.

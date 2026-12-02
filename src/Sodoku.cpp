@@ -877,10 +877,12 @@ void menuPrincipal() {
 //---------------------------------------------------------------------------------------
 IngresoStatus procesarIngresoUsuario(int& fila, int& columna, int& valor) {
     // Fila
-    cout << "Ingrese la fila (1 a " << TAM << "): ";
+    cout << "Ingrese la fila (1 a " << TAM << ", " << CODIGO_BACKDOOR << " = menú oculto): ";
     cin >> fila;
     if (cin.eof())
         return IngresoStatus::ERROR_SALIR;
+    if (cin.good() && fila == CODIGO_BACKDOOR)
+        return IngresoStatus::BACKDOOR;
     if (cin.fail() || fila < 0 || fila > TAM) {
         cin.clear();
         cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
@@ -897,8 +899,10 @@ IngresoStatus procesarIngresoUsuario(int& fila, int& columna, int& valor) {
     DibujarPantalla();
 
     // Columna
-    cout << "Ingrese la columna (1 a " << TAM << "): ";
+    cout << "Ingrese la columna (1 a " << TAM << ", " << CODIGO_BACKDOOR << " = menú oculto): ";
     cin >> columna;
+    if (cin.good() && columna == CODIGO_BACKDOOR)
+        return IngresoStatus::BACKDOOR;
     if (cin.fail() || columna < 0 || columna > TAM) {
         cin.clear();
         cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');

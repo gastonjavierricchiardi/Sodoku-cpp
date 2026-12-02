@@ -82,8 +82,8 @@ Evidencia: [H §3, L196–L215](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L196
 
 ```text
 INGRESO — MAQUETA
-  Fila:     <entrada>
-  Columna:  <entrada>
+  Ingrese la fila (1 a 9, 98 = menú oculto): <entrada>
+  Ingrese la columna (1 a 9, 98 = menú oculto): <entrada>
   Valor:    <entrada o comando reconocido en este prompt>
 
 DIFICULTAD — MAQUETA
@@ -97,9 +97,9 @@ GAME OVER — MAQUETA DE SU CONFIGURACIÓN
 
 | Campo o situación | Regla comprobada | Límite de la maqueta |
 | --- | --- | --- |
-| Fila / columna | `0` retorna `ERROR_SALIR`; extracción o rango inválidos retornan `CANCELAR`. | No se trasladan los comandos especiales de valor a esos campos. |
+| Fila / columna | `98` con `cin.good()` retorna `BACKDOOR` antes del rango; `0` conserva `ERROR_SALIR`; extracción o rango inválidos conservan `CANCELAR`. | Solo se amplía 98: 99 sigue fuera de rango en estos campos. No implica cobertura EOF adicional. |
 | Valor | Reconoce `98`, `99` y `0`; el comando 99 no incrementa fallos por sí mismo. | El código no se presenta como credencial de acceso: la autenticación de BackDoor sigue siendo independiente. |
-| Celda fija | El ingreso protege `CELDAFIJA`. | No se reconstruye un texto literal de rechazo ni cada detalle de su rama. |
+| Celda fija | Conserva el rechazo antes de VALOR. FILA/COLUMNA admiten 98 sin seleccionar una celda modificable. | El acceso administrativo no habilita una escritura ordinaria sobre la fija. |
 | Celda ocupada | Puede cancelar o borrar; el borrado modifica el tablero y retorna `CANCELAR`. | Cancelar una operación no equivale siempre a conservar todos los datos. |
 | Error lógico | Incrementa `intentosFallidos` en la rama correspondiente. | No se cuenta igual un error de formato, cancelación o salida. |
 | Jugada aceptada | `OK` retorna fila/columna/valor por referencia; el llamador escribe. | En manual no se comprueba victoria; en competitivo sí se compara tras `OK`. |
@@ -260,7 +260,7 @@ El TXT C menciona `INFORME_INCREMENTAL_BACKDOOR_18_VISIBILIDAD_C_20261126.txt` c
 
 ## 10. UI-09 — Navegación desde el menú principal
 
-## Reanudación y persistencia — revisión local del 02/12/2026
+## Reanudación y persistencia — cierre aprobado el 02/12/2026
 
 Base `2a69a16a51a24868323cdd3bfd9589104399dffc`. [2] conserva la oferta de reanudación a lo largo de cinco ciclos consecutivos en cada dificultad; 0 dentro del juego suspende y mantiene el estado. N a la oferta descarta antes de iniciar otro tablero. Una nueva generación reconstruye las pistas y deja cero vacías fijas; las fijaciones administrativas posteriores se conservan al reanudar y cargar. No se cambia BackDoor, su autenticación, permisos, textos ni el auxiliar visual.
 
@@ -294,13 +294,13 @@ flowchart LR
 
 Es una proyección de rutas desde el menú, no un inventario de todas las salidas. BackDoor también se invoca desde los modos manual y competitivo y retorna a su llamador; esas rutas se describen en [FLUJOS.md](FLUJOS.md). Los efectos sobre banderas se separan en [ESTADOS.md](ESTADOS.md). Volver al menú no borra automáticamente tablero, modo o intentos.
 
-## Registro de los 19 pendientes conservados
+## Registro histórico y balance después del cierre ARQ-01
 
-Todos los registros siguientes permanecen **PENDIENTES**. Que un aspecto esté comprobado estáticamente no cierra su observación ni demuestra su impacto en ejecución. Se conservan las 18 observaciones heredadas (13 P2 y 5 P3) y una incidencia independiente; no se crean issues ni se considera duplicada la incidencia nueva ([I §7–8, L279–L322](../informes/INFORME_ACTUALIZACION_ARQUITECTURA_5c48cd4.txt#L279-L322)).
+Los 19 registros históricos se conservan como trazabilidad: ARQ-01 queda **RESUELTA** por el cierre aprobado del 02/12/2026; los otros 18 siguen **PENDIENTES**. INC-EOF-01, registrada aparte, conserva **ALTA/PENDIENTE**; son 19 pendientes al incluirla. No se cierran otras incidencias ni se considera duplicada la incidencia independiente ([I §7–8, L279–L322](../informes/INFORME_ACTUALIZACION_ARQUITECTURA_5c48cd4.txt#L279-L322)).
 
 | Registro | Prioridad heredada | Observación o incidencia | Evidencia |
 | --- | --- | --- | --- |
-| ARQ-01 · PENDIENTE | P2 | Antecedente de bandera no uniforme; corrección local y pruebas del 02/12/2026 implementadas, pendientes de revisión y cierre. [Evidencia nueva](../informes/INFORME_IMPLEMENTACION_ARQ_01_INC_JUG_01_20261202.txt#L9-L31). | [H §11, L1372–L1376](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1372-L1376) |
+| ARQ-01 · RESUELTA | P2 histórica | Cierre aprobado el 02/12/2026; corrección publicada en `98276630dc90cd17782a6f1ad52a2d7cf1d6d6b5` y pruebas manuales satisfactorias comunicadas por el autor en Zorin OS. Tiempos y demás observaciones continúan pendientes. [Evidencia nueva](../informes/INFORME_IMPLEMENTACION_ARQ_01_INC_JUG_01_20261202.txt#L9-L31). | [H §11, L1372–L1376](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1372-L1376) |
 | ARQ-02 · PENDIENTE | P2 | Cancelar dificultad no conserva todos los flags. | [H §11, L1377–L1382](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1377-L1382) |
 | ARQ-03 · PENDIENTE | P2 | "Resuelto" no tiene un indicador único. | [H §11, L1383–L1386](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1383-L1386) |
 | ARQ-04 · PENDIENTE | P2 | Variantes de limpieza conservan datos distintos. | [H §11, L1387–L1391](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1387-L1391) |
@@ -338,3 +338,13 @@ Se comprobaron los enlaces, la correspondencia de los elementos públicos con lo
 **Mermaid 11.12.1: sintaxis y renderizado SVG validados localmente en Chromium para el diagrama de este documento.**
 
 No se compila ni se ejecuta el juego o un ejecutable de prueba. No se modifican los TXT, los documentos existentes, el código, las partidas ni los rankings. La Fase C fue revisada y aprobada; su publicación en `docs/diagramas-sodoku` está autorizada.
+
+**Cierre ARQ-01 e INC-JUG-01 aprobado el 02/12/2026. Commit validado: `98276630dc90cd17782a6f1ad52a2d7cf1d6d6b5`.** El autor confirmó en Zorin OS más de cinco reanudaciones sin regenerar, conservación de tablero/dificultad/celdas fijas, fijación administrativa de vacías, protección de fijas, nuevas partidas sin marcas heredadas y guardado/recuperación de MATRIZ, SOLUCION y CELDAFIJA. Esta validación manual fue comunicada por el autor; complementa los resultados aislados del [informe de implementación](../informes/INFORME_IMPLEMENTACION_ARQ_01_INC_JUG_01_20261202.txt#L138-L226), que se conserva íntegro como evidencia previa al cierre. Los problemas de tiempos acumulados y persistidos, la doble generación y las restantes incidencias continúan pendientes. No se modifica el formato de partidas.
+
+**Balance actual de la línea base:** ARQ-01 queda RESUELTA; ARQ-02–ARQ-18 siguen PENDIENTES, junto con INC-5C48CD4-01 e INC-EOF-01 (esta última ALTA/PENDIENTE): 19 pendientes de esos 20 registros. INC-JUG-01 queda cerrada por separado. Las cifras anteriores corresponden a sus revisiones históricas y no se reescriben los TXT originales.
+
+UI-NAV se conserva íntegro. La evidencia manual anterior se limita a los seis comportamientos comunicados por el autor.
+
+**BD-02.3 / INC-JUG-02 — implementación local autorizada del 02/12/2026, base `98276630dc90cd17782a6f1ad52a2d7cf1d6d6b5`.** `procesarIngresoUsuario()` reconoce 98 en FILA y COLUMNA, después de la extracción numérica y antes del rango, solo con `cin.good()`. FILA conserva su retorno previo ante EOF; COLUMNA no añade recuperación de EOF. VALOR conserva su reconocimiento existente. Los llamadores autentican, limpian MASCARA y regresan a FILA. No se amplía a selectores, confirmaciones, contraseñas ni herramientas. **INC-JUG-02 permanece PENDIENTE de validación manual en Zorin OS.** [Diagnóstico íntegro](../informes/INFORME_DIAGNOSTICO_BD_02_03_INC_JUG_02_20261202.txt); [implementación y verificaciones](../informes/INFORME_IMPLEMENTACION_BD_02_03_INC_JUG_02_20261202.txt).
+
+Los dos mensajes anteriores son literales vigentes; VALOR conserva su texto. Tras autenticación aceptada y salida [0] del BackDoor, o tras rechazo de autenticación, manual/competitivo vuelven a FILA con máscara limpia. Las pruebas aisladas y PTY no sustituyen la validación manual pendiente de estos nuevos recorridos en Zorin. UI-NAV y su único Mermaid no cambian.

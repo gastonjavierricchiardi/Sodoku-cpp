@@ -4,12 +4,12 @@
 
 ## 1. Ingreso simple
 
-* **Prompt**: “Ingrese la fila (1–9):”
+* **Prompts vigentes BD-02.3**: “Ingrese la fila (1 a 9, 98 = menú oculto): ” y “Ingrese la columna (1 a 9, 98 = menú oculto): ”.
 * **Códigos especiales**:
 
-  * `0` = salir
-  * `99` = cancelar
-  * `98` = backdoor
+  * `0` = salir desde FILA, COLUMNA o VALOR.
+  * `99` = cancelar desde VALOR; en FILA/COLUMNA sigue siendo rango inválido.
+  * `98` = solicitar autenticación BackDoor desde FILA/COLUMNA con lectura numérica sin error ni EOF, o desde VALOR según su regla existente.
 * **Validaciones**:
 
   * Verificar rango 1–9 y `cin.fail()`
@@ -38,13 +38,13 @@
 ## 3. Cancelar ingreso
 
 * **Código**: 99
-* **Comportamiento**: retorna estatus `CANCELAR`, `intentosFallidos++`, limpia máscara, vuelve a prompt de fila
+* **Comportamiento vigente del comando 99 en VALOR**: retorna `CANCELAR`, no incrementa `intentosFallidos`; el llamador limpia máscara y vuelve a FILA. En FILA/COLUMNA 99 conserva el error de rango, sin contar intento.
 
 ---
 
 ## 4. Backdoor
 
-* **Código**: 98
+* **Código**: 98 en FILA, COLUMNA o VALOR del formulario; no en el selector contextual, confirmaciones, contraseñas ni herramientas. Una fija conserva el rechazo antes de VALOR, pero ya no impide acceder mediante FILA/COLUMNA.
 * **Pasos**:
 
   1. Invocar `validarNivelDeAcceso()`
@@ -73,7 +73,7 @@
 
 ---
 
-**Revisión local ARQ-01/INC-JUG-01, 02/12/2026, base `2a69a16a51a24868323cdd3bfd9589104399dffc`:** nueva generada, activa, suspendida y reanudada mantienen curso `true`; al elegir N se descarta con curso `false` antes de iniciar otra. Se comprobaron cinco reanudaciones seguidas por dificultad, con y sin BackDoor. La generación nueva elimina marcas anteriores; cargar y reanudar conserva marcas administrativas. [Informe](informes/INFORME_IMPLEMENTACION_ARQ_01_INC_JUG_01_20261202.txt#L138-L160).
+**ARQ-01/INC-JUG-01: cierre aprobado el 02/12/2026 sobre `98276630dc90cd17782a6f1ad52a2d7cf1d6d6b5` (base de implementación `2a69a16a51a24868323cdd3bfd9589104399dffc`):** nueva generada, activa, suspendida y reanudada mantienen curso `true`; al elegir N se descarta con curso `false` antes de iniciar otra. Se comprobaron cinco reanudaciones seguidas por dificultad, con y sin BackDoor. La generación nueva elimina marcas anteriores; cargar y reanudar conserva marcas administrativas. [Informe](informes/INFORME_IMPLEMENTACION_ARQ_01_INC_JUG_01_20261202.txt#L138-L160).
 
 ## 6. Reanudar Partida Guardada
 
@@ -101,7 +101,7 @@
 
 ---
 
-**Persistencia verificada en la revisión local:** guardado real y proceso lector nuevo, con igualdad de los cinco campos de datos y cinco reanudaciones posteriores sin regenerar. Un legado compatible con `Nivel` y 18 filas, sin bloque interno, inicializa SOLUCION/fallos en cero; un archivo de solo 18 filas sin cabecera no es compatible con el cargador actual. Las cargas inválidas preservan el estado anterior y las resueltas no entran al juego ordinario. `DURACION_S: 0` e `INICIO` siguen sin restaurar los tiempos; no se modifica ese formato ni se declara resuelta la persistencia temporal. [Resultados](informes/INFORME_IMPLEMENTACION_ARQ_01_INC_JUG_01_20261202.txt#L162-L226).
+**Persistencia comprobada por pruebas aisladas y validación manual comunicada por el autor en Zorin OS:** guardado real y proceso lector nuevo, con igualdad de los cinco campos de datos y cinco reanudaciones posteriores sin regenerar. Un legado compatible con `Nivel` y 18 filas, sin bloque interno, inicializa SOLUCION/fallos en cero; un archivo de solo 18 filas sin cabecera no es compatible con el cargador actual. Las cargas inválidas preservan el estado anterior y las resueltas no entran al juego ordinario. `DURACION_S: 0` e `INICIO` siguen sin restaurar los tiempos; no se modifica ese formato ni se declara resuelta la persistencia temporal. [Resultados](informes/INFORME_IMPLEMENTACION_ARQ_01_INC_JUG_01_20261202.txt#L162-L226).
 
 ## 7. Game Over y Victoria
 
@@ -181,3 +181,9 @@
   * Evitar que se intente iniciar juego con dificultad inválida tras cancelación
 
 ---
+
+El autor confirmó más de cinco reanudaciones sin regenerar, conservación de tablero, dificultad y fijas, fijación y protección administrativa de vacías, generación sin marcas heredadas y guardado/recuperación de MATRIZ, SOLUCION y CELDAFIJA. ARQ-01 e INC-JUG-01 quedan cerradas dentro de ese alcance. Los tiempos acumulados y persistidos permanecen pendientes; este cierre no extiende la cobertura de EOF ni modifica otras incidencias.
+
+**BD-02.3 / INC-JUG-02 — implementación local autorizada del 02/12/2026, base `98276630dc90cd17782a6f1ad52a2d7cf1d6d6b5`.** `procesarIngresoUsuario()` reconoce 98 en FILA y COLUMNA, después de la extracción numérica y antes del rango, solo con `cin.good()`. FILA conserva su retorno previo ante EOF; COLUMNA no añade recuperación de EOF. VALOR conserva su reconocimiento existente. Los llamadores autentican, limpian MASCARA y regresan a FILA. No se amplía a selectores, confirmaciones, contraseñas ni herramientas. **INC-JUG-02 permanece PENDIENTE de validación manual en Zorin OS.** [Diagnóstico íntegro](informes/INFORME_DIAGNOSTICO_BD_02_03_INC_JUG_02_20261202.txt); [implementación y verificaciones](informes/INFORME_IMPLEMENTACION_BD_02_03_INC_JUG_02_20261202.txt).
+
+Las pausas compartidas y la cobertura transversal de EOF conservan sus límites. Ni el acceso ni su rechazo incrementan fallos o modifican los datos de partida; los efectos previos de iniciar/reanudar y la contabilidad temporal de la salida siguen siendo operaciones separadas.

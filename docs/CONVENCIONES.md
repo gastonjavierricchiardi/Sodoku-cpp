@@ -217,11 +217,11 @@ else
 
 ---
 
-## Contrato de continuidad y máscara nueva — revisión local del 02/12/2026
+## Contrato de continuidad y máscara nueva — cierre aprobado el 02/12/2026
 
 Base `2a69a16a51a24868323cdd3bfd9589104399dffc`. `partidaEnCurso` se conserva en la entrada reanudada y en suspensión. Las asignaciones existentes de victoria, Game Over y descarte permanecen. No se confunden suspensión por 0 con abandono N, ni los niveles administrativos con la dificultad.
 
-Solo la generación exitosa de un nuevo tablero pone `CELDAFIJA=false` durante la copia de `SOLUCION`; luego se fijan las pistas existentes. `fijarCeldasActuales()` conserva su semántica acumulativa. Reanudación, carga y BackDoor [8] no eliminan marcas vacías deliberadas. No se cambia formato ni se corrigen la doble generación o los tiempos persistidos. [Informe de implementación](informes/INFORME_IMPLEMENTACION_ARQ_01_INC_JUG_01_20261202.txt#L33-L104). Las demás incidencias permanecen pendientes; el cierre de estas correcciones requiere revisión.
+Solo la generación exitosa de un nuevo tablero pone `CELDAFIJA=false` durante la copia de `SOLUCION`; luego se fijan las pistas existentes. `fijarCeldasActuales()` conserva su semántica acumulativa. Reanudación, carga y BackDoor [8] no eliminan marcas vacías deliberadas. No se cambia formato ni se corrigen la doble generación o los tiempos persistidos. [Informe de implementación](informes/INFORME_IMPLEMENTACION_ARQ_01_INC_JUG_01_20261202.txt#L33-L104). ARQ-01 e INC-JUG-01 quedan cerradas el 02/12/2026 sobre `98276630dc90cd17782a6f1ad52a2d7cf1d6d6b5`, tras la validación manual satisfactoria en Zorin OS comunicada por el autor. Se verificaron reanudaciones, conservación de tablero/dificultad/marcas, fijaciones administrativas y su protección, generación limpia y recuperación de las tres matrices. Las demás incidencias, incluidos los tiempos acumulados/persistidos e INC-EOF-01 ALTA/PENDIENTE, permanecen pendientes.
 
 ## 🧩 CONVENCIÓN AMPLIADA – MODO COMPETITIVO (v:0.8.6)
 
@@ -293,3 +293,9 @@ void resetScores();
 8. 🧪 Documentar en **DIRECTIVAS.md** la “Prueba mínima: Modificar/Borrar celda ocupada”.
 
 ---
+
+## BD-02.3 — reconocimiento temprano de 98
+
+**BD-02.3 / INC-JUG-02 — implementación local autorizada del 02/12/2026, base `98276630dc90cd17782a6f1ad52a2d7cf1d6d6b5`.** `procesarIngresoUsuario()` reconoce 98 en FILA y COLUMNA, después de la extracción numérica y antes del rango, solo con `cin.good()`. FILA conserva su retorno previo ante EOF; COLUMNA no añade recuperación de EOF. VALOR conserva su reconocimiento existente. Los llamadores autentican, limpian MASCARA y regresan a FILA. No se amplía a selectores, confirmaciones, contraseñas ni herramientas. **INC-JUG-02 permanece PENDIENTE de validación manual en Zorin OS.** [Diagnóstico íntegro](informes/INFORME_DIAGNOSTICO_BD_02_03_INC_JUG_02_20261202.txt); [implementación y verificaciones](informes/INFORME_IMPLEMENTACION_BD_02_03_INC_JUG_02_20261202.txt).
+
+`cin.good()` condiciona solo el reconocimiento temprano, sin introducir un parser distinto ni una variable local. Se conserva el tratamiento de extracción/rango y EOF existente de cada campo. No se desplaza la protección de CELDAFIJA ni se generalizan comandos a otros selectores.

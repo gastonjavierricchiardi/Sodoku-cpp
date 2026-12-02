@@ -6,19 +6,32 @@
 
 ---
 
-### ARQ-01 — 02/12/2026 — continuidad corregida localmente (v0.9.4)
+### BD-02.3 / INC-JUG-02 — 02/12/2026 — acceso desde FILA/COLUMNA (v0.9.4)
 
-Base `2a69a16a51a24868323cdd3bfd9589104399dffc`, rama `integration/backdoor-17-18`; sin commit ni publicación. Implementación pendiente de revisión y aprobación de cierre.
+Base `98276630dc90cd17782a6f1ad52a2d7cf1d6d6b5`, rama `integration/backdoor-17-18`; implementación local, sin commit ni publicación. **Pendiente de validación manual en Zorin OS; no se cierra INC-JUG-02.**
+
+- `procesarIngresoUsuario()` reconoce 98 con lectura sin error ni EOF en FILA/COLUMNA antes del rango; ambos prompts lo anuncian. VALOR, códigos 0/99 y protección de fijas conservan su contrato.
+- Los llamadores autentican obligatoriamente, limpian MASCARA y vuelven a FILA. No se amplían selectores contextuales, confirmaciones, contraseñas ni herramientas. No cambian firmas, símbolos propios, permisos, tiempos, persistencia o rankings.
+- El diagnóstico de 669 líneas se incorpora íntegro y se distingue del informe de implementación. Se actualiza FL-06; se revisan FL-02, FL-05 y FL-11 sin cambiar sus grafos. Se conservan los 35 Mermaid y el cierre aprobado ARQ-01/INC-JUG-01.
+- [Diagnóstico](informes/INFORME_DIAGNOSTICO_BD_02_03_INC_JUG_02_20261202.txt); [implementación, pruebas y límites](informes/INFORME_IMPLEMENTACION_BD_02_03_INC_JUG_02_20261202.txt). Las incidencias de tiempo e INC-EOF-01 ALTA/PENDIENTE permanecen pendientes. BD-02.2.B no iniciada.
+
+---
+
+### ARQ-01 — 02/12/2026 — cierre aprobado en Zorin OS (v0.9.4)
+
+Base de implementación `2a69a16a51a24868323cdd3bfd9589104399dffc`, rama `integration/backdoor-17-18`. Corrección publicada y validada en `98276630dc90cd17782a6f1ad52a2d7cf1d6d6b5`. Cierre documental aprobado por el autor el 02/12/2026 tras las pruebas manuales satisfactorias en Zorin OS.
 
 - Se elimina únicamente el descenso de `partidaEnCurso` al entrar en `jugarPartida()`. Nueva, activa, suspendida y reanudada conservan `true`; victoria, Game Over y descarte deliberado mantienen sus asignaciones existentes a `false`.
 - Cinco reanudaciones por dificultad, con y sin BackDoor: matrices, dificultad e intentos conservados, sin regeneraciones. Carga y persistencia entre procesos verificadas con datos aislados.
+- Validación manual comunicada por el autor: más de cinco reanudaciones sin regenerar y conservación de tablero, dificultad y celdas fijas. ARQ-01 queda RESUELTA dentro de ese alcance.
 - Las otras observaciones históricas no se cierran. [Diagnóstico original preservado](informes/INFORME_REVISION_ARQ_01_INC_JUG_01_20261202.txt); [implementación y resultados](informes/INFORME_IMPLEMENTACION_ARQ_01_INC_JUG_01_20261202.txt#L9-L31).
 
 ---
 
-### INC-JUG-01 — 02/12/2026 — máscara propia de cada nueva partida (v0.9.4)
+### INC-JUG-01 — 02/12/2026 — cierre aprobado de la inicialización de celdas fijas (v0.9.4)
 
 - En `generarTableroAleatorio()`, tras comprobar el éxito, la copia de `SOLUCION` reinicia `CELDAFIJA` con los índices existentes. `fijarCeldasActuales()` conserva su cuerpo; BackDoor [8], la carga y la reanudación conservan marcas administrativas, incluidas celdas vacías fijas.
+- INC-JUG-01 queda cerrada el 02/12/2026 sobre `98276630dc90cd17782a6f1ad52a2d7cf1d6d6b5`. El autor confirmó nuevas partidas sin marcas heredadas, fijación administrativa de vacías, protección de fijas y guardado/recuperación de MATRIZ, SOLUCION y CELDAFIJA en Zorin OS.
 - Las nueve combinaciones de dificultad y máscara previa produjeron cero vacías fijas; pistas iniciales 41/31/21. No se normalizan archivos ni se cambia el formato de guardado.
 - Verificación conjunta: 52 escenarios instrumentados y tres procesos de la aplicación completa; 70 ciclos de reanudación observados directamente. Tres guardados recuperados en procesos nuevos conservaron los cinco campos exigidos.
 - Tiempo persistido, fuera de corrección: se sigue escribiendo `DURACION_S: 0` y no se restauran `INICIO`/duración. Los 128 segundos simulados del escritor quedaron en 0 al cargar. La doble generación y las demás incidencias permanecen sin corrección.

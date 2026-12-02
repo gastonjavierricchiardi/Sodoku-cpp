@@ -1,0 +1,775 @@
+INFORME_IMPLEMENTACION_BD_02_03_INC_JUG_02_20261202.txt
+SODOKU C++ v0.9.4 — BD-02.3 / INC-JUG-02, propuesta P3.
+Fecha: 02/12/2026 (America/Buenos_Aires).
+Repositorio: gastonjavierricchiardi/Sodoku-cpp.
+Rama conservada: integration/backdoor-17-18.
+Commit base y HEAD final: 98276630dc90cd17782a6f1ad52a2d7cf1d6d6b5.
+Revision nueva: cambios locales sin commit ni publicacion.
+Estado INC-JUG-02: IMPLEMENTADA, PENDIENTE DE CIERRE Y VALIDACION MANUAL ZORIN.
+
+1. RESULTADO Y ALCANCE
+=====================
+Se implementa exclusivamente el reconocimiento temprano de CODIGO_BACKDOOR
+para FILA y COLUMNA en procesarIngresoUsuario(), y sus dos mensajes.
+VALOR conserva integro su reconocimiento anterior. Los dos modos comparten
+la funcion, por lo que ambos obtienen el nuevo acceso sin cambiar llamadores.
+No se extiende a selectores contextuales, confirmaciones, contrasenas ni
+herramientas administrativas. No se modifica la autenticacion o sus guardias.
+
+Cambio de fuente: 6 lineas agregadas y 2 eliminadas, neto +4, en un solo .cpp.
+Son dos lineas de condicion/retorno por campo y dos reemplazos de prompt.
+No hay funciones, variables, tipos ni constantes propias nuevas.
+No cambian .h, backdoor.cpp, archivos.cpp, varios.cpp ni pantalla.cpp.
+No cambian tiempos, persistencia, rankings, permisos o versiones.
+
+Se preservan los diez Markdown del cierre ARQ-01/INC-JUG-01: sus 51 lineas
+no vacias introducidas por aquel cierre siguen presentes literalmente.
+Las actualizaciones nuevas documentan solo P3; aquellos cierres permanecen
+aprobados sobre 9827663. Tiempos e INC-EOF-01 siguen pendientes.
+
+Pruebas anteriores repetidas: 72/72 APROBADAS.
+Solo se modifican expectativas de 98 en FILA/COLUMNA: 8 casos directos y
+14 casos PTY. Las otras 50 expectativas se conservan.
+Ampliacion: 108 casos de estado directo, 108 casos de aplicacion completa
+con PTY y 30 casos de limites/contratos: todos APROBADOS.
+Repeticiones con ASan/UBSan: 166/166 APROBADAS, sin diagnosticos.
+Total: 484 invocaciones conformes, 0 fallidas en las baterias finales.
+Son 318 entradas de bateria normal y 166 repeticiones instrumentadas; los
+controles por capas se solapan y no se presentan como 318 caminos unicos.
+
+Compilacion GCC C++17 -Wall -Wextra -pthread: sin errores ni advertencias.
+35/35 diagramas Mermaid analizados y renderizados; solo FL-06 cambia.
+git diff --check y revision de los dos TXT nuevos: correctos.
+No se declara cerrado INC-JUG-02: falta la validacion manual del autor en Zorin.
+
+2. ESTADO INICIAL, EVIDENCIA E INTEGRIDAD
+======================================
+Estado inicial: diez Markdown modificados por el cierre aprobado y
+AUDITORIA_SODOKU_094.txt no versionado. No habia cambios de fuente o indice.
+Los cambios previos no se descartaron, normalizaron ni sobrescribieron.
+Se guardaron instantaneas y hashes fuera del repositorio antes de editar.
+
+Diagnostico incorporado integro:
+  docs/informes/INFORME_DIAGNOSTICO_BD_02_03_INC_JUG_02_20261202.txt
+  Origen: /workspace/INFORME_DIAGNOSTICO_BD_02_03_INC_JUG_02_20261202.txt
+  Longitud: 669 lineas, 39256 bytes, UTF-8.
+  SHA-256: e18e563e7a1fe3d1ad66ac40090296324f98c7b81bd4a79f826704002d2bc38e.
+  La copia es identica byte a byte; no se reescribe el antecedente.
+
+Referencias del diagnostico original:
+  L10-L41: conclusion y limites de acceso anteriores.
+  L125-L149: firmas/declaraciones y metrica historica.
+  L151-L240: orden de validaciones, llamadores y autenticacion.
+  L242-L306: estado y tabla comparativa anterior.
+  L308-L336: diferencias del arnes anterior.
+  L338-L460: 72 casos y limites del controlador.
+  L508-L551: propuestas, incluido P3.
+Las referencias Lnnn de otros informes conservan sus commits originales.
+El diagnostico incluye una referencia amplia L450-L455 del cargador; el cierre
+real de esa funcion en esta base es archivos.cpp:L453. No se corrige el TXT
+historico para ajustar esa referencia; archivos.cpp permanece intacto.
+
+La interpretacion actual NO sustituye el diagnostico por un nuevo resultado
+historico: FILA/COLUMNA antes rechazaban 98 y ahora devuelven BACKDOOR.
+El bloqueo general previo de Zorin no se dio por demostrado ni por cerrado;
+P3 implementa la ampliacion aprobada y queda sujeto a validacion manual.
+
+3. DIFERENCIA EXACTA DEL CODIGO
+===============================
+Diff completo del unico archivo fuente, generado con git diff --unified=0.
+No se omite ninguna adicion/eliminacion; se suprime solo contexto inalterado:
+diff --git a/src/Sodoku.cpp b/src/Sodoku.cpp
+index ab8b418..833ee79 100644
+--- a/src/Sodoku.cpp
++++ b/src/Sodoku.cpp
+@@ -880 +880 @@ IngresoStatus procesarIngresoUsuario(int& fila, int& columna, int& valor) {
+-    cout << "Ingrese la fila (1 a " << TAM << "): ";
++    cout << "Ingrese la fila (1 a " << TAM << ", " << CODIGO_BACKDOOR << " = menú oculto): ";
+@@ -883,0 +884,2 @@ IngresoStatus procesarIngresoUsuario(int& fila, int& columna, int& valor) {
++    if (cin.good() && fila == CODIGO_BACKDOOR)
++        return IngresoStatus::BACKDOOR;
+@@ -900 +902 @@ IngresoStatus procesarIngresoUsuario(int& fila, int& columna, int& valor) {
+-    cout << "Ingrese la columna (1 a " << TAM << "): ";
++    cout << "Ingrese la columna (1 a " << TAM << ", " << CODIGO_BACKDOOR << " = menú oculto): ";
+@@ -901,0 +904,2 @@ IngresoStatus procesarIngresoUsuario(int& fila, int& columna, int& valor) {
++    if (cin.good() && columna == CODIGO_BACKDOOR)
++        return IngresoStatus::BACKDOOR;
+Codigo anterior: src/Sodoku.cpp de la base, L878-L910:
+IngresoStatus procesarIngresoUsuario(int& fila, int& columna, int& valor) {
+    // Fila
+    cout << "Ingrese la fila (1 a " << TAM << "): ";
+    cin >> fila;
+    if (cin.eof())
+        return IngresoStatus::ERROR_SALIR;
+    if (cin.fail() || fila < 0 || fila > TAM) {
+        cin.clear();
+        cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        mostrarError("Fila inválida.");
+        limpiarMascara(MASCARA);
+        return IngresoStatus::CANCELAR; // no cuenta intento
+    }
+    if (fila == 0)
+        return IngresoStatus::ERROR_SALIR;
+
+    marcarFila(fila - 1);
+    limpiarPantalla();
+    autor();
+    DibujarPantalla();
+
+    // Columna
+    cout << "Ingrese la columna (1 a " << TAM << "): ";
+    cin >> columna;
+    if (cin.fail() || columna < 0 || columna > TAM) {
+        cin.clear();
+        cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        mostrarError("Columna inválida.");
+        limpiarMascara(MASCARA);
+        return IngresoStatus::CANCELAR; // no cuenta intento
+    }
+    if (columna == 0)
+        return IngresoStatus::ERROR_SALIR;
+Codigo posterior: src/Sodoku.cpp local, L878-L914:
+IngresoStatus procesarIngresoUsuario(int& fila, int& columna, int& valor) {
+    // Fila
+    cout << "Ingrese la fila (1 a " << TAM << ", " << CODIGO_BACKDOOR << " = menú oculto): ";
+    cin >> fila;
+    if (cin.eof())
+        return IngresoStatus::ERROR_SALIR;
+    if (cin.good() && fila == CODIGO_BACKDOOR)
+        return IngresoStatus::BACKDOOR;
+    if (cin.fail() || fila < 0 || fila > TAM) {
+        cin.clear();
+        cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        mostrarError("Fila inválida.");
+        limpiarMascara(MASCARA);
+        return IngresoStatus::CANCELAR; // no cuenta intento
+    }
+    if (fila == 0)
+        return IngresoStatus::ERROR_SALIR;
+
+    marcarFila(fila - 1);
+    limpiarPantalla();
+    autor();
+    DibujarPantalla();
+
+    // Columna
+    cout << "Ingrese la columna (1 a " << TAM << ", " << CODIGO_BACKDOOR << " = menú oculto): ";
+    cin >> columna;
+    if (cin.good() && columna == CODIGO_BACKDOOR)
+        return IngresoStatus::BACKDOOR;
+    if (cin.fail() || columna < 0 || columna > TAM) {
+        cin.clear();
+        cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        mostrarError("Columna inválida.");
+        limpiarMascara(MASCARA);
+        return IngresoStatus::CANCELAR; // no cuenta intento
+    }
+    if (columna == 0)
+        return IngresoStatus::ERROR_SALIR;
+4. CRITERIO DE LECTURA, EOF E INDICES
+====================================
+FILA: L880 anuncia 98; L881 lee; L882-L883 conservan EOF -> ERROR_SALIR.
+L884-L885 reconocen 98 solo con cin.good(), antes del rango L886.
+El retorno sucede antes de marcarFila(fila-1) en L896. Nunca se usa 98-1
+como indice de fila al devolver BACKDOOR desde este campo.
+
+COLUMNA: L902 anuncia 98; L903 lee; L904-L905 reconocen el comando antes del
+rango L906 y de marcarColumna/interseccion en L916-L917.
+FILA ya paso su validacion antes de alcanzar la lectura de columna.
+No se indexa CELDAFIJA o MATRIZ con columna=98; se retorna antes.
+La mascara de fila puede haber sido marcada, como antes: el llamador la
+limpia al terminar la autenticacion/submenu y vuelve al prompt FILA.
+
+cin.good() exige que el flujo no tenga failbit, badbit ni eofbit. No se compara
+una referencia que quedo inutilizable por una extraccion fallida para abrir
+BackDoor. No se agregan variables temporales ni un parser de linea nuevo.
+Se conserva la semantica numerica de operator>>; no se implementa aqui una
+validacion de tokens completos diferente de la lectura previa del formulario.
+La autenticacion conserva su propia validacion completa ya aprobada.
+
+No se agrega una salida EOF a COLUMNA. Un 98 al final de un archivo sin salto
+de linea no activa el comando temprano: cin.good() es false. Conserva el
+rechazo/ruta existente de esa lectura. FILA con EOF conserva ERROR_SALIR.
+Esto NO resuelve ni amplia los grupos A-F de INC-EOF-01; no se proclama
+cobertura general de EOF, ni cambios en MSGPAUSA o recuperacion del flujo.
+
+VALOR: prompt L958-L960 y lectura L961, reconocimiento L970-L971 intactos.
+Se mantiene despues de la proteccion CELDAFIJA (L923-L927) y del selector
+contextual de ocupada. La comparacion contra SOLUCION sigue en L985-L990.
+El 98 de VALOR no llega al rango ni incrementa intentosFallidos.
+
+Los llamadores BACKDOOR no leen indices/valor sin completar:
+- modoIngresoManual, L173-L178: autentica L174; submenu L176;
+  limpiarMascara L177; continue L178.
+- jugarPartida, L419-L424: autentica L420; submenu L422;
+  limpiarMascara L423; continue L424.
+Esas ramas no escriben MATRIZ y no pasan por OK/victoria/contadores.
+El retorno de autenticacion fallida tambien limpia y vuelve a FILA.
+Salir [0] del submenu retorna a esos mismos llamadores; no se cambia su codigo.
+El acceso por [98] del menu principal, L861-L870, no se modifica.
+
+5. FIRMAS, UBICACIONES Y LLAMADAS
+================================
+Firma | Implementacion vigente | Declaracion intacta
+IngresoStatus procesarIngresoUsuario(int& fila, int& columna, int& valor) | src/Sodoku.cpp:L878-L1028 | src/Sodoku.h:L62-L65
+void modoIngresoManual() | src/Sodoku.cpp:L149-L190 | src/Sodoku.h:L45
+void jugarPartida(int nivel) | src/Sodoku.cpp:L303-L502 | src/Sodoku.h:L48
+void menuPrincipal() | src/Sodoku.cpp:L601-L876 | src/Sodoku.h:L57
+void configurarGameOver() | src/Sodoku.cpp:L1032-L1077 | src/Sodoku.h:L68
+int main() | src/Sodoku.cpp:L1082-L1088 | src/Sodoku.h:L59
+int validarNivelDeAcceso() | src/backdoor.cpp:L584-L631 | src/backdoor.h:L8
+void subMenuBackDoor(int nivelAcceso) | src/backdoor.cpp:L67-L582 | src/backdoor.h:L7 y src/Sodoku.h:L58 (parametro nivel)
+
+No cambia ninguna firma, retorno, parametro, referencia, constancia o linkage.
+Se conservan las 50 firmas externas, 52 prototipos publicos compatibles (100 %)
+y la auxiliar interna existente: 51 implementaciones en total. No se agrega
+un simbolo propio; cin.good() pertenece a la biblioteca estandar.
+El enlace contra los headers reales comprobo compatibilidad en ambos builds.
+Esto no equivale a cobertura funcional de todas las funciones del programa.
+
+Mapa de llamadas de procesarIngresoUsuario en esta revision:
+  mostrarError: L889, L909, L924, L941, L965, L978, L987, L996, L1002, L1010, L1014, L1018.
+  limpiarMascara: L890, L910, L925, L942, L946, L951, L966, L979, L989, L998, L1004, L1023.
+  marcarFila: L896.
+  limpiarPantalla: L897, L918.
+  autor: L898, L919.
+  DibujarPantalla: L899, L920.
+  marcarColumna: L916.
+  marcarInterseccion: L917.
+  numeroAgotadoGlobal: L995.
+  numeroPresenteEnCuadro: L1001.
+  validaHorizontal: L1009.
+  validaVertical: L1013.
+  validaRecuadro: L1017.
+No se agregan ni eliminan llamadas a funciones propias. Los 14 grafos de
+funciones conservan sus aristas; los mapas historicos no se renumeran.
+Las lineas hasta la primera guardia no cambian; despues de FILA se desplazan
++2 hasta la guardia COLUMNA; desde el control anterior de COLUMNA L902, +4.
+Desde configurarGameOver hasta main, el desplazamiento neto es +4.
+
+Variables existentes leidas por el cambio: referencias fila y columna;
+CODIGO_BACKDOOR; TAM y cin. VALOR conserva su flujo anterior.
+MATRIZ, SOLUCION, CELDAFIJA, dificultad, intentos y banderas no reciben
+asignaciones nuevas por P3. MASCARA conserva sus cambios visuales existentes
+y su limpieza por los llamadores, sin una variable global de sesion nueva.
+
+6. ENTORNO, COMPILACION Y AISLAMIENTO
+====================================
+Entorno: Linux 6.18.64 x86_64, fecha de entrega 02/12/2026.
+Compilador: g++ (Debian 14.2.0-19) 14.2.0.
+Opciones de proyecto: -std=c++17 -Wall -Wextra -pthread.
+Se compilaron los cinco .cpp y se enlazo la aplicacion completa: codigo 0,
+sin errores ni advertencias. Tambien se compilaron objetos del arnes contra
+los mismos .cpp sin cambiar los archivos fuente del proyecto.
+
+Build instrumentado adicional: -fsanitize=address,undefined
+-fno-omit-frame-pointer -fno-pie -no-pie -g, conservando C++17 y advertencias.
+Compilacion/enlace instrumentados: correctos, sin errores ni advertencias.
+No se certifica en esta entrega la compilacion Windows ni su interfaz visual.
+No se modifican las nueve ocurrencias adicionales de max() de Sodoku.cpp.
+
+Directorio unico de trabajo aislado:
+/tmp/sodoku-impl-bd02-03-2c_a_mng
+Los binarios, objetos, arneses y capturas se guardan exclusivamente alli.
+Cada proceso usa un cwd de prueba propio y una copia de scores.txt; las
+partidas cargadas son fixtures sinteticas. No se guarda ni se sobrescribe
+una partida original, ni se normalizan celdas fijas guardadas.
+Los snapshots inicial/final verifican integridad de todos los archivos
+originales salvo los once archivos expresamente editados de esta tarea.
+No hay binarios ni temporales dentro del repositorio.
+
+La aplicacion PTY se ejecuta desde main() real, con entradas sincronizadas
+por prompts, no por una secuencia ciega de valores. Cada caso exige mensajes,
+autenticacion esperada, submenu real cuando corresponde y retorno a FILA.
+Se desactiva el eco de la PTY del arnes para que las credenciales no aparezcan
+en capturas; no se cambia el comportamiento de la aplicacion en Zorin.
+La credencial existente se usa en memoria, sin argumentos, logs o env.
+No se escribe ni reproduce su valor en este informe.
+
+Los arneses se crean fuera del proyecto. Sus simbolos de control no se agregan
+al codigo ni a los headers del repositorio. Un wrapper de enlace cuenta las
+generaciones; los modos, procesador, autenticacion, submenu y cargador reales
+se ejecutan sin sustituir sus resultados por un exito simulado.
+No se altera el reloj para esta entrega: los tiempos se comparan antes y
+despues de la autenticacion, separando el efecto temporal de suspender/salir.
+
+7. REPETICION DE LAS 72 PRUEBAS DEL DIAGNOSTICO
+=============================================
+7.1 Casos directos D01-D28. Las mismas entradas, banderas y clases de celda.
+Se adaptan solo las expectativas de fila98/columna98. Los prompts reconocidos
+por el controlador se actualizan a los dos mensajes autorizados.
+Los ocho resultados que pasan de CANCELAR a BACKDOOR son D01/D02, D08/D09,
+D15/D16 y D22/D23. Se repiten tambien con sanitizadores.
+
+ID | modoCompetitivo | partidaEnCurso | Caso | Esperado = observado | RAM igual | Normal/ASan-UBSan
+D01 | 0 | 0 | row | BACKDOOR | SI | APROBADA/APROBADA
+D02 | 0 | 0 | col | BACKDOOR | SI | APROBADA/APROBADA
+D03 | 0 | 0 | value-empty | BACKDOOR | SI | APROBADA/APROBADA
+D04 | 0 | 0 | value-occupied | BACKDOOR | SI | APROBADA/APROBADA
+D05 | 0 | 0 | fixed-empty | CANCELAR | SI | APROBADA/APROBADA
+D06 | 0 | 0 | fixed-occupied | CANCELAR | SI | APROBADA/APROBADA
+D07 | 0 | 0 | context98 | CANCELAR | SI | APROBADA/APROBADA
+D08 | 0 | 1 | row | BACKDOOR | SI | APROBADA/APROBADA
+D09 | 0 | 1 | col | BACKDOOR | SI | APROBADA/APROBADA
+D10 | 0 | 1 | value-empty | BACKDOOR | SI | APROBADA/APROBADA
+D11 | 0 | 1 | value-occupied | BACKDOOR | SI | APROBADA/APROBADA
+D12 | 0 | 1 | fixed-empty | CANCELAR | SI | APROBADA/APROBADA
+D13 | 0 | 1 | fixed-occupied | CANCELAR | SI | APROBADA/APROBADA
+D14 | 0 | 1 | context98 | CANCELAR | SI | APROBADA/APROBADA
+D15 | 1 | 0 | row | BACKDOOR | SI | APROBADA/APROBADA
+D16 | 1 | 0 | col | BACKDOOR | SI | APROBADA/APROBADA
+D17 | 1 | 0 | value-empty | BACKDOOR | SI | APROBADA/APROBADA
+D18 | 1 | 0 | value-occupied | BACKDOOR | SI | APROBADA/APROBADA
+D19 | 1 | 0 | fixed-empty | CANCELAR | SI | APROBADA/APROBADA
+D20 | 1 | 0 | fixed-occupied | CANCELAR | SI | APROBADA/APROBADA
+D21 | 1 | 0 | context98 | CANCELAR | SI | APROBADA/APROBADA
+D22 | 1 | 1 | row | BACKDOOR | SI | APROBADA/APROBADA
+D23 | 1 | 1 | col | BACKDOOR | SI | APROBADA/APROBADA
+D24 | 1 | 1 | value-empty | BACKDOOR | SI | APROBADA/APROBADA
+D25 | 1 | 1 | value-occupied | BACKDOOR | SI | APROBADA/APROBADA
+D26 | 1 | 1 | fixed-empty | CANCELAR | SI | APROBADA/APROBADA
+D27 | 1 | 1 | fixed-occupied | CANCELAR | SI | APROBADA/APROBADA
+D28 | 1 | 1 | context98 | CANCELAR | SI | APROBADA/APROBADA
+RAM comparada directamente: MATRIZ, SOLUCION, CELDAFIJA, modo, curso, resuelto,
+nueva, permisos, fallos, nivel y tiempos. MASCARA es visual y no se exige
+inmutable al marcar fila/columna; su limpieza se verifica en los llamadores.
+D01-D28 no acreditan autenticacion por si solos: devuelven un enum y las
+capas siguientes comprueban la autenticacion real.
+
+7.2 Repeticion PTY01-PTY44. Se conservan sus contextos y tipos de entrada.
+Solo fila98/columna98 pasan de INPUT_REJECT a BACKDOOR_LEVEL_2:
+PTY01/02/04/05/11/12/16/17/24/25/33/34/36/37 (14 casos).
+BACKDOOR_LEVEL_2 exige acceso concedido, menu SuperUsuario, consulta [2],
+salida [0] y nuevo prompt FILA (o menu principal en su control propio).
+AUTH_REJECT exige un rechazo y ausencia de submenu; el llamador vuelve a FILA.
+NO_VALUE_PROMPT_FIXED mantiene el rechazo de fija antes de VALOR.
+INPUT_REJECT en context98 mantiene el rechazo del selector contextual.
+
+ID | Contexto | Campo/ruta | Esperado = observado | Estado
+PTY01 | manual-fresh | row | BACKDOOR_LEVEL_2 | APROBADA
+PTY02 | manual-fresh | col | BACKDOOR_LEVEL_2 | APROBADA
+PTY03 | manual-fresh | value-empty | BACKDOOR_LEVEL_2 | APROBADA
+PTY04 | manual-loaded | row | BACKDOOR_LEVEL_2 | APROBADA
+PTY05 | manual-loaded | col | BACKDOOR_LEVEL_2 | APROBADA
+PTY06 | manual-loaded | value-empty | BACKDOOR_LEVEL_2 | APROBADA
+PTY07 | manual-loaded | value-occupied | BACKDOOR_LEVEL_2 | APROBADA
+PTY08 | manual-loaded | fixed-empty | NO_VALUE_PROMPT_FIXED | APROBADA
+PTY09 | manual-loaded | fixed-occupied | NO_VALUE_PROMPT_FIXED | APROBADA
+PTY10 | manual-loaded | context98 | INPUT_REJECT | APROBADA
+PTY11 | competitive-new | row | BACKDOOR_LEVEL_2 | APROBADA
+PTY12 | competitive-new | col | BACKDOOR_LEVEL_2 | APROBADA
+PTY13 | competitive-new | value-empty | BACKDOOR_LEVEL_2 | APROBADA
+PTY14 | competitive-new | fixed-occupied | NO_VALUE_PROMPT_FIXED | APROBADA
+PTY15 | competitive-new | wrong-key | AUTH_REJECT | APROBADA
+PTY16 | competitive-resumed | row | BACKDOOR_LEVEL_2 | APROBADA
+PTY17 | competitive-resumed | col | BACKDOOR_LEVEL_2 | APROBADA
+PTY18 | competitive-resumed | value-empty | BACKDOOR_LEVEL_2 | APROBADA
+PTY19 | competitive-resumed | value-occupied | BACKDOOR_LEVEL_2 | APROBADA
+PTY20 | competitive-resumed | fixed-empty | NO_VALUE_PROMPT_FIXED | APROBADA
+PTY21 | competitive-resumed | fixed-occupied | NO_VALUE_PROMPT_FIXED | APROBADA
+PTY22 | competitive-resumed | context98 | INPUT_REJECT | APROBADA
+PTY23 | competitive-resumed | wrong-key | AUTH_REJECT | APROBADA
+PTY24 | competitive-loaded | row | BACKDOOR_LEVEL_2 | APROBADA
+PTY25 | competitive-loaded | col | BACKDOOR_LEVEL_2 | APROBADA
+PTY26 | competitive-loaded | value-empty | BACKDOOR_LEVEL_2 | APROBADA
+PTY27 | competitive-loaded | value-occupied | BACKDOOR_LEVEL_2 | APROBADA
+PTY28 | competitive-loaded | fixed-empty | NO_VALUE_PROMPT_FIXED | APROBADA
+PTY29 | competitive-loaded | fixed-occupied | NO_VALUE_PROMPT_FIXED | APROBADA
+PTY30 | competitive-loaded | context98 | INPUT_REJECT | APROBADA
+PTY31 | competitive-loaded | wrong-key | AUTH_REJECT | APROBADA
+PTY32 | main | main-access | BACKDOOR_LEVEL_2 | APROBADA
+PTY33 | competitive-new-L1 | row | BACKDOOR_LEVEL_2 | APROBADA
+PTY34 | competitive-new-L1 | col | BACKDOOR_LEVEL_2 | APROBADA
+PTY35 | competitive-new-L1 | value-empty | BACKDOOR_LEVEL_2 | APROBADA
+PTY36 | competitive-new-L2 | row | BACKDOOR_LEVEL_2 | APROBADA
+PTY37 | competitive-new-L2 | col | BACKDOOR_LEVEL_2 | APROBADA
+PTY38 | competitive-new-L2 | value-empty | BACKDOOR_LEVEL_2 | APROBADA
+PTY39 | competitive-new-resumed-L0 | value-empty | BACKDOOR_LEVEL_2 | APROBADA
+PTY40 | competitive-new-resumed-L0 | fixed-occupied | NO_VALUE_PROMPT_FIXED | APROBADA
+PTY41 | competitive-new-resumed-L1 | value-empty | BACKDOOR_LEVEL_2 | APROBADA
+PTY42 | competitive-new-resumed-L1 | fixed-occupied | NO_VALUE_PROMPT_FIXED | APROBADA
+PTY43 | competitive-new-resumed-L2 | value-empty | BACKDOOR_LEVEL_2 | APROBADA
+PTY44 | competitive-new-resumed-L2 | fixed-occupied | NO_VALUE_PROMPT_FIXED | APROBADA
+Resultado de repeticion: 72/72 normales aprobadas; 28 directas repetidas
+con ASan/UBSan. En las 44 PTY se observaron 28 accesos concedidos y
+3 rechazos de autenticacion; archivos aislados sin cambios, 44/44.
+
+8. MATRIZ AMPLIADA: MODOS, CONTEXTOS, DIFICULTADES Y AUTENTICACION
+===============================================================
+Combinaciones: 2 modos x 3 contextos x 3 dificultades x 3 campos x 2 claves
+(validacion correcta/incorrecta, sin registrar valores) = 108.
+Cada combinacion se ejecuta en tres capas:
+- Estado: funciones reales y comparacion directa de RAM antes del comando y
+  en el primer prompt FILA posterior a la autenticacion/submenu.
+- Instrumentada: la misma prueba de estado con AddressSanitizer y UBSan.
+- PTY: aplicacion completa desde menu, validacion visible y retorno a FILA.
+No se computan como tres condiciones logicas distintas, sino tres ejecuciones.
+
+Dificultad L0/L1/L2 = facil/media/dificil, no nivel administrativo.
+new/resumed generan tableros naturales; resumed suspende y vuelve a entrar.
+loaded usa cargarPartidaDesdeArchivo real y datos de prueba Nivel:1/2/3.
+En manual nuevo/reanudado se abre manual sobre el tablero competitivo creado
+o reanudado desde el menu; eso conserva el contexto de modo existente.
+El manual inicial libre tambien se conserva en la repeticion PTY01-03.
+
+Los fixtures tienen SOLUCION valida, INTENTOS:1 y una celda vacia fija
+administrativa, conservada al cargar. En PTY se elige una vacia libre leyendo
+el tablero real; para FILA/COLUMNA el comando ya no exige llegar a esa celda.
+Los casos de mascara totalmente fija se comprueban ademas en E29/E30.
+
+En los 108 casos de estado se comparan todas las entradas de MATRIZ/SOLUCION/
+CELDAFIJA, dificultad, fallos, partidaEnCurso, esPartidaNueva, SODOKU_RESUELTO,
+modoCompetitivo, ambos permisos, endGame, tiempos y datos de scores en memoria.
+Las 108 repeticiones instrumentadas comparan los mismos datos.
+MASCARA debe quedar limpia en el prompt FILA de retorno.
+El contador de generaciones no aumenta durante autenticacion/submenu/retorno.
+Las diferencias previas de iniciar/reanudar no se confunden con mutaciones
+producidas por autenticar. La suspension final sigue su contabilidad existente.
+En PTY no se inspecciona RAM: se compara tablero visible, mensajes, retorno y
+hashes de archivos. La igualdad directa de SOLUCION/banderas procede del arnes,
+no se infiere de la mera visualizacion del tablero ni de exit code 0.
+
+ID combinado | Resultado esperado | Estado RAM | ASan/UBSan | PTY | Mascara limpia / sin regenerar
+manual-new-L0-row-good | BACKDOOR_LEVEL_2 | APROBADA | APROBADA | APROBADA | SI/SI
+manual-new-L0-row-bad | AUTH_REJECT | APROBADA | APROBADA | APROBADA | SI/SI
+manual-new-L0-col-good | BACKDOOR_LEVEL_2 | APROBADA | APROBADA | APROBADA | SI/SI
+manual-new-L0-col-bad | AUTH_REJECT | APROBADA | APROBADA | APROBADA | SI/SI
+manual-new-L0-value-good | BACKDOOR_LEVEL_2 | APROBADA | APROBADA | APROBADA | SI/SI
+manual-new-L0-value-bad | AUTH_REJECT | APROBADA | APROBADA | APROBADA | SI/SI
+manual-new-L1-row-good | BACKDOOR_LEVEL_2 | APROBADA | APROBADA | APROBADA | SI/SI
+manual-new-L1-row-bad | AUTH_REJECT | APROBADA | APROBADA | APROBADA | SI/SI
+manual-new-L1-col-good | BACKDOOR_LEVEL_2 | APROBADA | APROBADA | APROBADA | SI/SI
+manual-new-L1-col-bad | AUTH_REJECT | APROBADA | APROBADA | APROBADA | SI/SI
+manual-new-L1-value-good | BACKDOOR_LEVEL_2 | APROBADA | APROBADA | APROBADA | SI/SI
+manual-new-L1-value-bad | AUTH_REJECT | APROBADA | APROBADA | APROBADA | SI/SI
+manual-new-L2-row-good | BACKDOOR_LEVEL_2 | APROBADA | APROBADA | APROBADA | SI/SI
+manual-new-L2-row-bad | AUTH_REJECT | APROBADA | APROBADA | APROBADA | SI/SI
+manual-new-L2-col-good | BACKDOOR_LEVEL_2 | APROBADA | APROBADA | APROBADA | SI/SI
+manual-new-L2-col-bad | AUTH_REJECT | APROBADA | APROBADA | APROBADA | SI/SI
+manual-new-L2-value-good | BACKDOOR_LEVEL_2 | APROBADA | APROBADA | APROBADA | SI/SI
+manual-new-L2-value-bad | AUTH_REJECT | APROBADA | APROBADA | APROBADA | SI/SI
+manual-resumed-L0-row-good | BACKDOOR_LEVEL_2 | APROBADA | APROBADA | APROBADA | SI/SI
+manual-resumed-L0-row-bad | AUTH_REJECT | APROBADA | APROBADA | APROBADA | SI/SI
+manual-resumed-L0-col-good | BACKDOOR_LEVEL_2 | APROBADA | APROBADA | APROBADA | SI/SI
+manual-resumed-L0-col-bad | AUTH_REJECT | APROBADA | APROBADA | APROBADA | SI/SI
+manual-resumed-L0-value-good | BACKDOOR_LEVEL_2 | APROBADA | APROBADA | APROBADA | SI/SI
+manual-resumed-L0-value-bad | AUTH_REJECT | APROBADA | APROBADA | APROBADA | SI/SI
+manual-resumed-L1-row-good | BACKDOOR_LEVEL_2 | APROBADA | APROBADA | APROBADA | SI/SI
+manual-resumed-L1-row-bad | AUTH_REJECT | APROBADA | APROBADA | APROBADA | SI/SI
+manual-resumed-L1-col-good | BACKDOOR_LEVEL_2 | APROBADA | APROBADA | APROBADA | SI/SI
+manual-resumed-L1-col-bad | AUTH_REJECT | APROBADA | APROBADA | APROBADA | SI/SI
+manual-resumed-L1-value-good | BACKDOOR_LEVEL_2 | APROBADA | APROBADA | APROBADA | SI/SI
+manual-resumed-L1-value-bad | AUTH_REJECT | APROBADA | APROBADA | APROBADA | SI/SI
+manual-resumed-L2-row-good | BACKDOOR_LEVEL_2 | APROBADA | APROBADA | APROBADA | SI/SI
+manual-resumed-L2-row-bad | AUTH_REJECT | APROBADA | APROBADA | APROBADA | SI/SI
+manual-resumed-L2-col-good | BACKDOOR_LEVEL_2 | APROBADA | APROBADA | APROBADA | SI/SI
+manual-resumed-L2-col-bad | AUTH_REJECT | APROBADA | APROBADA | APROBADA | SI/SI
+manual-resumed-L2-value-good | BACKDOOR_LEVEL_2 | APROBADA | APROBADA | APROBADA | SI/SI
+manual-resumed-L2-value-bad | AUTH_REJECT | APROBADA | APROBADA | APROBADA | SI/SI
+manual-loaded-L0-row-good | BACKDOOR_LEVEL_2 | APROBADA | APROBADA | APROBADA | SI/SI
+manual-loaded-L0-row-bad | AUTH_REJECT | APROBADA | APROBADA | APROBADA | SI/SI
+manual-loaded-L0-col-good | BACKDOOR_LEVEL_2 | APROBADA | APROBADA | APROBADA | SI/SI
+manual-loaded-L0-col-bad | AUTH_REJECT | APROBADA | APROBADA | APROBADA | SI/SI
+manual-loaded-L0-value-good | BACKDOOR_LEVEL_2 | APROBADA | APROBADA | APROBADA | SI/SI
+manual-loaded-L0-value-bad | AUTH_REJECT | APROBADA | APROBADA | APROBADA | SI/SI
+manual-loaded-L1-row-good | BACKDOOR_LEVEL_2 | APROBADA | APROBADA | APROBADA | SI/SI
+manual-loaded-L1-row-bad | AUTH_REJECT | APROBADA | APROBADA | APROBADA | SI/SI
+manual-loaded-L1-col-good | BACKDOOR_LEVEL_2 | APROBADA | APROBADA | APROBADA | SI/SI
+manual-loaded-L1-col-bad | AUTH_REJECT | APROBADA | APROBADA | APROBADA | SI/SI
+manual-loaded-L1-value-good | BACKDOOR_LEVEL_2 | APROBADA | APROBADA | APROBADA | SI/SI
+manual-loaded-L1-value-bad | AUTH_REJECT | APROBADA | APROBADA | APROBADA | SI/SI
+manual-loaded-L2-row-good | BACKDOOR_LEVEL_2 | APROBADA | APROBADA | APROBADA | SI/SI
+manual-loaded-L2-row-bad | AUTH_REJECT | APROBADA | APROBADA | APROBADA | SI/SI
+manual-loaded-L2-col-good | BACKDOOR_LEVEL_2 | APROBADA | APROBADA | APROBADA | SI/SI
+manual-loaded-L2-col-bad | AUTH_REJECT | APROBADA | APROBADA | APROBADA | SI/SI
+manual-loaded-L2-value-good | BACKDOOR_LEVEL_2 | APROBADA | APROBADA | APROBADA | SI/SI
+manual-loaded-L2-value-bad | AUTH_REJECT | APROBADA | APROBADA | APROBADA | SI/SI
+competitive-new-L0-row-good | BACKDOOR_LEVEL_2 | APROBADA | APROBADA | APROBADA | SI/SI
+competitive-new-L0-row-bad | AUTH_REJECT | APROBADA | APROBADA | APROBADA | SI/SI
+competitive-new-L0-col-good | BACKDOOR_LEVEL_2 | APROBADA | APROBADA | APROBADA | SI/SI
+competitive-new-L0-col-bad | AUTH_REJECT | APROBADA | APROBADA | APROBADA | SI/SI
+competitive-new-L0-value-good | BACKDOOR_LEVEL_2 | APROBADA | APROBADA | APROBADA | SI/SI
+competitive-new-L0-value-bad | AUTH_REJECT | APROBADA | APROBADA | APROBADA | SI/SI
+competitive-new-L1-row-good | BACKDOOR_LEVEL_2 | APROBADA | APROBADA | APROBADA | SI/SI
+competitive-new-L1-row-bad | AUTH_REJECT | APROBADA | APROBADA | APROBADA | SI/SI
+competitive-new-L1-col-good | BACKDOOR_LEVEL_2 | APROBADA | APROBADA | APROBADA | SI/SI
+competitive-new-L1-col-bad | AUTH_REJECT | APROBADA | APROBADA | APROBADA | SI/SI
+competitive-new-L1-value-good | BACKDOOR_LEVEL_2 | APROBADA | APROBADA | APROBADA | SI/SI
+competitive-new-L1-value-bad | AUTH_REJECT | APROBADA | APROBADA | APROBADA | SI/SI
+competitive-new-L2-row-good | BACKDOOR_LEVEL_2 | APROBADA | APROBADA | APROBADA | SI/SI
+competitive-new-L2-row-bad | AUTH_REJECT | APROBADA | APROBADA | APROBADA | SI/SI
+competitive-new-L2-col-good | BACKDOOR_LEVEL_2 | APROBADA | APROBADA | APROBADA | SI/SI
+competitive-new-L2-col-bad | AUTH_REJECT | APROBADA | APROBADA | APROBADA | SI/SI
+competitive-new-L2-value-good | BACKDOOR_LEVEL_2 | APROBADA | APROBADA | APROBADA | SI/SI
+competitive-new-L2-value-bad | AUTH_REJECT | APROBADA | APROBADA | APROBADA | SI/SI
+competitive-resumed-L0-row-good | BACKDOOR_LEVEL_2 | APROBADA | APROBADA | APROBADA | SI/SI
+competitive-resumed-L0-row-bad | AUTH_REJECT | APROBADA | APROBADA | APROBADA | SI/SI
+competitive-resumed-L0-col-good | BACKDOOR_LEVEL_2 | APROBADA | APROBADA | APROBADA | SI/SI
+competitive-resumed-L0-col-bad | AUTH_REJECT | APROBADA | APROBADA | APROBADA | SI/SI
+competitive-resumed-L0-value-good | BACKDOOR_LEVEL_2 | APROBADA | APROBADA | APROBADA | SI/SI
+competitive-resumed-L0-value-bad | AUTH_REJECT | APROBADA | APROBADA | APROBADA | SI/SI
+competitive-resumed-L1-row-good | BACKDOOR_LEVEL_2 | APROBADA | APROBADA | APROBADA | SI/SI
+competitive-resumed-L1-row-bad | AUTH_REJECT | APROBADA | APROBADA | APROBADA | SI/SI
+competitive-resumed-L1-col-good | BACKDOOR_LEVEL_2 | APROBADA | APROBADA | APROBADA | SI/SI
+competitive-resumed-L1-col-bad | AUTH_REJECT | APROBADA | APROBADA | APROBADA | SI/SI
+competitive-resumed-L1-value-good | BACKDOOR_LEVEL_2 | APROBADA | APROBADA | APROBADA | SI/SI
+competitive-resumed-L1-value-bad | AUTH_REJECT | APROBADA | APROBADA | APROBADA | SI/SI
+competitive-resumed-L2-row-good | BACKDOOR_LEVEL_2 | APROBADA | APROBADA | APROBADA | SI/SI
+competitive-resumed-L2-row-bad | AUTH_REJECT | APROBADA | APROBADA | APROBADA | SI/SI
+competitive-resumed-L2-col-good | BACKDOOR_LEVEL_2 | APROBADA | APROBADA | APROBADA | SI/SI
+competitive-resumed-L2-col-bad | AUTH_REJECT | APROBADA | APROBADA | APROBADA | SI/SI
+competitive-resumed-L2-value-good | BACKDOOR_LEVEL_2 | APROBADA | APROBADA | APROBADA | SI/SI
+competitive-resumed-L2-value-bad | AUTH_REJECT | APROBADA | APROBADA | APROBADA | SI/SI
+competitive-loaded-L0-row-good | BACKDOOR_LEVEL_2 | APROBADA | APROBADA | APROBADA | SI/SI
+competitive-loaded-L0-row-bad | AUTH_REJECT | APROBADA | APROBADA | APROBADA | SI/SI
+competitive-loaded-L0-col-good | BACKDOOR_LEVEL_2 | APROBADA | APROBADA | APROBADA | SI/SI
+competitive-loaded-L0-col-bad | AUTH_REJECT | APROBADA | APROBADA | APROBADA | SI/SI
+competitive-loaded-L0-value-good | BACKDOOR_LEVEL_2 | APROBADA | APROBADA | APROBADA | SI/SI
+competitive-loaded-L0-value-bad | AUTH_REJECT | APROBADA | APROBADA | APROBADA | SI/SI
+competitive-loaded-L1-row-good | BACKDOOR_LEVEL_2 | APROBADA | APROBADA | APROBADA | SI/SI
+competitive-loaded-L1-row-bad | AUTH_REJECT | APROBADA | APROBADA | APROBADA | SI/SI
+competitive-loaded-L1-col-good | BACKDOOR_LEVEL_2 | APROBADA | APROBADA | APROBADA | SI/SI
+competitive-loaded-L1-col-bad | AUTH_REJECT | APROBADA | APROBADA | APROBADA | SI/SI
+competitive-loaded-L1-value-good | BACKDOOR_LEVEL_2 | APROBADA | APROBADA | APROBADA | SI/SI
+competitive-loaded-L1-value-bad | AUTH_REJECT | APROBADA | APROBADA | APROBADA | SI/SI
+competitive-loaded-L2-row-good | BACKDOOR_LEVEL_2 | APROBADA | APROBADA | APROBADA | SI/SI
+competitive-loaded-L2-row-bad | AUTH_REJECT | APROBADA | APROBADA | APROBADA | SI/SI
+competitive-loaded-L2-col-good | BACKDOOR_LEVEL_2 | APROBADA | APROBADA | APROBADA | SI/SI
+competitive-loaded-L2-col-bad | AUTH_REJECT | APROBADA | APROBADA | APROBADA | SI/SI
+competitive-loaded-L2-value-good | BACKDOOR_LEVEL_2 | APROBADA | APROBADA | APROBADA | SI/SI
+competitive-loaded-L2-value-bad | AUTH_REJECT | APROBADA | APROBADA | APROBADA | SI/SI
+Resultado ampliado: 108/108 normales de estado, 108/108 instrumentadas y
+108/108 PTY. En PTY: 54 accesos concedidos y 54 rechazos, cada uno con una
+sola llamada de autenticacion. Los archivos aislados permanecen intactos.
+Los casos de estado validan directamente que no aumentan intentosFallidos,
+no cambian las banderas y no se regenera por usar o rechazar BackDoor.
+
+9. BORDES, CODIGOS, FIJAS Y SELECTORES
+=====================================
+Cada caso se ejecuta normal y con ASan/UBSan: 30 + 30.
+Las referencias fila/columna/valor del arnes se inicializan a 98 para verificar
+que una extraccion fallida no reutilice un valor previo para conceder acceso.
+Se comprueba el estado antes/despues del procesador sin llamar a autenticacion.
+La identificacion BACKDOOR no se considera permiso administrativo concedido.
+
+ID | Entrada/caso | Esperado = observado | RAM e intentos conservados | Normal/ASan-UBSan
+E01 | row-0 | ERROR_SALIR | SI | APROBADA/APROBADA
+E02 | row-99 | CANCELAR | SI | APROBADA/APROBADA
+E03 | row--1 | CANCELAR | SI | APROBADA/APROBADA
+E04 | row-10 | CANCELAR | SI | APROBADA/APROBADA
+E05 | row-100 | CANCELAR | SI | APROBADA/APROBADA
+E06 | row-abc | CANCELAR | SI | APROBADA/APROBADA
+E07 | row-2147483648 | CANCELAR | SI | APROBADA/APROBADA
+E08 | col-0 | ERROR_SALIR | SI | APROBADA/APROBADA
+E09 | col-99 | CANCELAR | SI | APROBADA/APROBADA
+E10 | col--1 | CANCELAR | SI | APROBADA/APROBADA
+E11 | col-10 | CANCELAR | SI | APROBADA/APROBADA
+E12 | col-100 | CANCELAR | SI | APROBADA/APROBADA
+E13 | col-abc | CANCELAR | SI | APROBADA/APROBADA
+E14 | col-2147483648 | CANCELAR | SI | APROBADA/APROBADA
+E15 | value-0 | ERROR_SALIR | SI | APROBADA/APROBADA
+E16 | value-99 | CANCELAR | SI | APROBADA/APROBADA
+E17 | value--1 | CANCELAR | SI | APROBADA/APROBADA
+E18 | value-10 | CANCELAR | SI | APROBADA/APROBADA
+E19 | value-100 | CANCELAR | SI | APROBADA/APROBADA
+E20 | value-abc | CANCELAR | SI | APROBADA/APROBADA
+E21 | value-2147483648 | CANCELAR | SI | APROBADA/APROBADA
+E22 | fixed-empty | CANCELAR | SI | APROBADA/APROBADA
+E23 | fixed-occupied | CANCELAR | SI | APROBADA/APROBADA
+E24 | context98 | CANCELAR | SI | APROBADA/APROBADA
+E25 | context0 | CANCELAR | SI | APROBADA/APROBADA
+E26 | eof-row-empty | ERROR_SALIR | SI | APROBADA/APROBADA
+E27 | eof-row98 | ERROR_SALIR | SI | APROBADA/APROBADA
+E28 | eof-col98 | CANCELAR | SI | APROBADA/APROBADA
+E29 | row98-allfixed | BACKDOOR | SI | APROBADA/APROBADA
+E30 | col98-allfixed | BACKDOOR | SI | APROBADA/APROBADA
+Contratos observados:
+- 0 en FILA, COLUMNA y VALOR: ERROR_SALIR; no suma fallos.
+- 99 en VALOR: CANCELAR sin sumar fallos. FILA/COLUMNA: error de rango,
+  CANCELAR y sin sumar fallos. No se anuncia 99 como comando de esos campos.
+- -1/10/100, letras y desbordamientos: CANCELAR, sin autenticacion ni fallos.
+- Fija vacia/ocupada: rechazo antes del prompt VALOR; no se modifica la celda.
+- Selector contextual 98: rechazo; contextual 0: cancelacion, sin autenticacion.
+- EOF en FILA, incluida lectura 98 sin salto de linea: ERROR_SALIR.
+- EOF al extraer 98 en COLUMNA: no comando temprano; rechazo anterior conservado.
+  Es una prueba directa finita, no certifica seguridad EOF del bucle completo.
+- Tablero totalmente fijo: FILA98/COLUMNA98 devuelven BACKDOOR sin indices
+  invalidos, sin quitar marcas y sin habilitar escritura ordinaria.
+No se prueban ni extienden codigos administrativos dentro de contrasenas,
+confirmaciones o herramientas, cuyos archivos y ramas permanecen intactos.
+
+10. INTEGRIDAD, ADVERTENCIAS Y LIMITES
+=====================================
+ASan/UBSan: 166 ejecuciones instrumentadas, 0 errores detectados, stderr vacio.
+Cobertura: 28 directas repetidas, 108 de estados y 30 de bordes.
+La instrumentacion no es una prueba exhaustiva de ausencia de cualquier defecto,
+pero alcanza los retornos tempranos de indices incompletos y los llamadores.
+
+No se encontraron errores de compilacion ni advertencias con las opciones
+exigidas. Las pruebas completas exigen el prompt y resultado esperado; no se
+aprueban por ausencia de crash. No hubo timeouts en estas baterias finales.
+Los controladores anteriores se adaptaron a los mensajes nuevos y las rutas
+administrativas ahora aceptadas, no a valores de credenciales diferentes.
+
+La proteccion de celdas fijas y el selector contextual son identicos a la base.
+Solo se evita depender de una celda modificable para abrir autenticacion desde
+FILA/COLUMNA. Las herramientas aun exigen los mismos controles de acceso.
+No se cambia el acceso [98] del menu principal ni se redefine la opcion [18].
+No se modifica ni se declara resuelta la cobertura EOF transversal.
+No se cierra la incidencia de tiempos acumulados/persistidos, doble generacion,
+ARQ-14 u otras observaciones historicas. No se inicia BD-02.2.B.
+Los resultados Linux/PTY no sustituyen la validacion manual pendiente de Zorin.
+
+11. IMPACTO DOCUMENTAL — DIRECTIVAS SECCION 7
+============================================
+Autorizacion: P3 y mensajes, actualizacion documental y pruebas concedidas por
+el usuario en esta tarea. No se requirio una ampliacion de alcance.
+Se conserva el diagnostico original y se agrega evidencia incremental.
+Las referencias historicas Lnnn identifican informes/commits originales.
+
+Documento | Estatus | Cambio y justificacion
+ARQUITECTURA.md | ACTUALIZAR notas; SIN IMPACTO en grafos | Misma arquitectura, dependencias y estado compartido; se agrega trazabilidad P3, no un modulo ni permiso.
+FUNCIONES.md | ACTUALIZAR | Firma F19 intacta, mapa L878-L1028 y desplazamiento de funciones posteriores; sitios de llamadas calculados del codigo; 14 grafos intactos.
+FLUJOS.md | ACTUALIZAR | FL-06 representa reconocimiento temprano de 98 en FILA/COLUMNA, VALOR existente, fijas y selectores sin ampliacion. FL-02/FL-05/FL-11 revisados: conservan sus grafos y reciben notas de las nuevas procedencias BACKDOOR.
+ESTADOS.md | ACTUALIZAR nota; SIN IMPACTO en transiciones | Mismos estados y banderas de partida; retorno a FILA no agrega un estado de juego. Seis bloques intactos.
+INTERFAZ.md | ACTUALIZAR | Mensajes literales de FILA/COLUMNA, limite de 99, acceso independiente de fija mediante esos campos y retorno al formulario. UI-NAV intacto.
+UX.md | ACTUALIZAR | Entrada 98 en tres campos; 0/99 por contrato; autenticacion obligatoria y retorno. Se corrige la descripcion de 99 que mencionaba un incremento inexistente, sin cambiar codigo.
+DIRECTIVAS.md | ACTUALIZAR | Seccion 7.7 registra prueba minima acotada, matrices/modos/contextos, guardias y EOF pendiente; cierre ARQ anterior conservado.
+CONVENCIONES.md | ACTUALIZAR | Se describe el reconocimiento con cin.good sin simbolos propios, ni parser nuevo, ni extension a otros selectores.
+CHANGELOG | ACTUALIZAR | Entrada separada BD-02.3, revision local y cierre manual pendiente; entradas aprobadas ARQ-01/INC-JUG-01 conservadas.
+README diagramas | ACTUALIZAR | Enlaces a diagnostico/implementacion, un Mermaid cambiado y PENDIENTE Zorin; fases y cierres anteriores conservados.
+
+Mermaid: 35 bloques antes y despues; 34 identicos byte a byte a la instantanea
+inicial, unico bloque modificado: FLUJOS, sexto bloque, FL-06.
+Conteo: ARQUITECTURA 2; FUNCIONES 14; FLUJOS 12; ESTADOS 6; INTERFAZ 1.
+Se verificaron sintaxis con mermaid.parse y renderizado real con mermaid.render
+11.12.1 en Chromium sin interfaz, 35 SVG con dimensiones positivas y 0 errores.
+No se sustituyeron los grafos por imagenes ni se versionan los SVG de prueba.
+Las decisiones de SOLUCION de FL-06 siguen la condicion aprobada: objetivo no
+cero y valor distinto produce error; objetivo cero o coincidencia continua.
+Las notas nuevas distinguen la implementacion local de sus antecedentes.
+Se verificaron 522 referencias locales en los diez Markdown: destino existente
+y limites de las anclas Lx-Ly cuando corresponden; los sitios de llamadas
+nuevos se contrastaron contra las lineas reales de Sodoku.cpp.
+
+Los 51 renglones no vacios del cierre documental previo se conservan
+literalmente en sus diez Markdown; verificacion contra instantanea inicial.
+ARQ-01 e INC-JUG-01 permanecen cerradas por validacion del autor el 02/12/2026.
+De los 20 registros anteriores, ARQ-01 esta resuelta y quedan 19 pendientes;
+INC-JUG-02 se registra por separado como pendiente: 20 pendientes al incluirla.
+INC-EOF-01 mantiene ALTA/PENDIENTE y su documento permanece intacto.
+Ningun TXT historico fue reescrito para cambiar estados o referencias.
+
+12. ARCHIVOS Y RANGOS ACTUALES
+==============================
+Fuente autorizada:
+  src/Sodoku.cpp: L880, L884-L885, L902, L904-L905.
+  Firma de ingreso L878; cuerpo hasta L1028.
+Documentos: rangos cambiados por BD-02.3 frente a la instantanea del cierre
+aprobado (no frente a HEAD, que todavia no contiene ese cierre):
+docs/CHANGELOG_Sodoku_C++.md: L6-L16.
+docs/CONVENCIONES.md: L296-L301.
+docs/DIRECTIVAS.md: L184-L189.
+docs/UX.md: L7, L10-L12, L41, L47, L186-L189.
+docs/diagramas/ARQUITECTURA.md: L166-L169.
+docs/diagramas/ESTADOS.md: L251-L254.
+docs/diagramas/FLUJOS.md: L64-L65, L137-L138, L145-L184, L189-L191, L314-L315.
+docs/diagramas/FUNCIONES.md: L849-L867.
+docs/diagramas/INTERFAZ.md: L85-L86, L100, L102, L347-L350.
+docs/diagramas/README.md: L53-L58.
+Informes nuevos:
+  docs/informes/INFORME_DIAGNOSTICO_BD_02_03_INC_JUG_02_20261202.txt (copia integra, 669 lineas).
+  docs/informes/INFORME_IMPLEMENTACION_BD_02_03_INC_JUG_02_20261202.txt (esta entrega completa).
+Se entrega tambien copia identica de este informe fuera del repositorio:
+  /workspace/INFORME_IMPLEMENTACION_BD_02_03_INC_JUG_02_20261202.txt
+
+Resumen combinado git diff contra HEAD (incluye el cierre ya aprobado):
+ docs/CHANGELOG_Sodoku_C++.md   | 19 ++++++++--
+ docs/CONVENCIONES.md           | 12 ++++--
+ docs/DIRECTIVAS.md             | 12 ++++--
+ docs/UX.md                     | 24 +++++++-----
+ docs/diagramas/ARQUITECTURA.md | 12 ++++++
+ docs/diagramas/ESTADOS.md      | 22 +++++++----
+ docs/diagramas/FLUJOS.md       | 85 +++++++++++++++++++++++++++++-------------
+ docs/diagramas/FUNCIONES.md    | 29 +++++++++++++-
+ docs/diagramas/INTERFAZ.md     | 26 +++++++++----
+ docs/diagramas/README.md       | 16 ++++++--
+ src/Sodoku.cpp                 |  8 +++-
+ 11 files changed, 200 insertions(+), 65 deletions(-)
+Los dos TXT nuevos aun no versionados no aparecen en ese --stat; se listan
+expresamente arriba. Total de la entrega pendiente: 11 archivos existentes
+modificados (10 Markdown + 1 cpp) y 2 TXT nuevos, no preparados en el indice.
+AUDITORIA_SODOKU_094.txt sigue preexistente, sin cambios y fuera de la entrega.
+
+13. PRUEBAS MANUALES MINIMAS PENDIENTES — ZORIN OS
+=================================================
+M01. Compilar la revision local con C++17 -Wall -Wextra -pthread; registrar
+     version de GCC, resultado y hash del binario, sin publicar credenciales.
+M02. En manual inicial, usar 98 en FILA; autenticar, consultar [2] y volver [0].
+     Debe regresar a FILA. Repetir con COLUMNA y VALOR de una vacia libre.
+M03. Competitiva nueva facil/media/dificil: repetir los tres puntos de acceso;
+     verificar mensajes de FILA/COLUMNA y que no aumentan los fallos.
+M04. Suspender/reanudar cada dificultad y repetir; guardar una copia aislada,
+     reiniciar/cargarla y repetir. No debe regenerarse ni perderse el tablero.
+M05. Rechazar la autenticacion desde los tres campos: un rechazo de la
+     autenticacion, sin submenu; retorno a FILA con mascara limpia. No contar
+     pausas previas de generar/fijar/cargar como rechazos de autenticacion.
+M06. Probar fija ocupada y vacia fija administrativa: siguen protegidas en
+     jugada; el acceso por FILA/COLUMNA no las desfija ni permite escribir.
+M07. 0 en FILA/COLUMNA/VALOR conserva salida; 99 cancela solo como comando
+     VALOR. En FILA/COLUMNA sigue error de rango, sin sumar fallos.
+M08. En ocupada libre, el selector 0/1/2 sigue rechazando 98; solo [1] conduce
+     al VALOR que admite 98. No introducir 98 en confirmaciones/herramientas
+     como si se hubiera ampliado su significado.
+M09. Contrastar matrices, nivel, intentos y banderas antes/despues, separando
+     el tiempo que transcurre y el acumulado de la suspension final.
+No se cierra INC-JUG-02 hasta recibir esa validacion manual satisfactoria.
+
+14. CUMPLIMIENTO Y ESTADO FINAL
+===============================
+Rama/HEAD/referencias: conservadas, sin cambios de rama ni operaciones remotas.
+Indice: vacio; ningun commit creado. No push, PR ni merge.
+main y las ramas originales no fueron modificadas.
+Codigo: cambio exacto autorizado, solo src/Sodoku.cpp.
+Autenticacion, permisos, guardias, herramientas, fijas y llamadores: intactos.
+No se introducen funciones, variables, tipos, constantes ni includes propios.
+Los archivos originales de partidas y scores.txt: hashes conservados.
+Los diez Markdown del cierre aprobado: preservados con actualizacion P3.
+Informe diagnostico: copia integra y hash verificado.
+Compilacion: correcta sin advertencias, normal e instrumentada.
+Repeticion de 72 casos: conforme; solo 22 expectativas modificadas por P3.
+484 invocaciones finales: APROBADAS; 166 con ASan/UBSan sin diagnosticos.
+35 Mermaid: sintaxis y renderizado correctos; 34 bloques intactos y FL-06 vigente.
+git diff --check: salida vacia, codigo 0; TXT nuevos comprobados sin hacer stage.
+No se declara resuelto EOF general ni problemas de tiempo/persistencia.
+INC-JUG-02: implementada y probada de forma aislada, PENDIENTE de cierre Zorin.
+BD-02.2.B: no iniciada. No se corrigen otras incidencias.
+
+Estado git status --short de esta entrega:
+ M docs/CHANGELOG_Sodoku_C++.md
+ M docs/CONVENCIONES.md
+ M docs/DIRECTIVAS.md
+ M docs/UX.md
+ M docs/diagramas/ARQUITECTURA.md
+ M docs/diagramas/ESTADOS.md
+ M docs/diagramas/FLUJOS.md
+ M docs/diagramas/FUNCIONES.md
+ M docs/diagramas/INTERFAZ.md
+ M docs/diagramas/README.md
+ M src/Sodoku.cpp
+?? AUDITORIA_SODOKU_094.txt
+?? docs/informes/INFORME_DIAGNOSTICO_BD_02_03_INC_JUG_02_20261202.txt
+?? docs/informes/INFORME_IMPLEMENTACION_BD_02_03_INC_JUG_02_20261202.txt
+Artefactos aislados de comprobacion (no versionados):
+  baseline.json y snapshots/: estado previo al cambio.
+  build.json: compilaciones y advertencias de los dos builds.
+  raw_results.json: 28 casos, normal y sanitizado.
+  pty_results.json: repeticion de los 44 casos de aplicacion completa.
+  state_results.json: 108 combinaciones, normal y sanitizada, snapshots RAM.
+  pty_matrix.json: las mismas 108 combinaciones en la aplicacion completa.
+  edge_results.json: 30 limites/contratos, normal y sanitizado.
+  render/results.json y diagram_*.svg: 35 analisis/renderizados reales.
+  verification.json: referencias, hashes, alcance, Git y diff --check.
+No se publican binarios, arneses o datos de prueba.
+
+FIN DEL INFORME. Esperar autorizacion; no publicar ni cerrar INC-JUG-02.

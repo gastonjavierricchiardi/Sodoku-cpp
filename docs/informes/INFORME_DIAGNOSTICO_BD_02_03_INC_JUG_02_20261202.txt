@@ -1,0 +1,669 @@
+INFORME_DIAGNOSTICO_BD_02_03_INC_JUG_02_20261202.txt
+SODOKU C++ v0.9.4
+Fecha: 02/12/2026 (America/Buenos_Aires).
+Repositorio: gastonjavierricchiardi/Sodoku-cpp.
+Rama: integration/backdoor-17-18.
+Commit de codigo analizado y probado: 98276630dc90cd17782a6f1ad52a2d7cf1d6d6b5.
+Modalidad: cierre documental ARQ-01/INC-JUG-01; diagnostico INC-JUG-02.
+NO se implementan cambios de acceso mediante 98.
+
+1. CONCLUSION Y LIMITES
+======================
+ARQ-01 e INC-JUG-01 quedan cerradas documentalmente el 02/12/2026, conforme
+al resultado manual satisfactorio comunicado por el autor en Zorin OS.
+La correccion aprobada corresponde al commit indicado, no a un commit nuevo.
+Las incidencias de tiempos acumulados/persistidos continúan PENDIENTES.
+
+El supuesto bloqueo general del BackDoor en modo competitivo NO se reproduce
+con el codigo de este commit en la aplicacion completa ejecutada en PTY Linux.
+Se observaron 14 accesos autenticados, con presentacion real del submenu,
+consulta [2] de CELDAFIJA y retorno al contexto original. No se considero
+suficiente obtener BACKDOOR en una funcion aislada ni terminar sin crash.
+
+Se confirman tres limites diferentes:
+- FILA y COLUMNA rechazan 98 por rango, antes de autenticar.
+- Una celda fija cancela antes de que exista el prompt VALOR.
+- Una celda ocupada no fija exige elegir [1] Modificar antes de VALOR.
+  El 98 introducido en ese selector contextual tambien se rechaza.
+VALOR=98 en una celda no fija devuelve BACKDOOR antes del rango 1..9 y de
+las comprobaciones contra SOLUCION. Los llamadores autentican al usuario.
+
+INC-JUG-02 permanece PENDIENTE DE CORRELACION con la prueba de Zorin:
+no se conoce el hash del ejecutable utilizado ni la secuencia exacta de
+prompts, coordenadas y marcas. No se atribuye el resultado manual a una
+causa no observada. No se declaran incorrectas las pruebas del autor.
+No se demuestra un fallo de autenticacion ni una regresion por ARQ-01.
+
+Resultados de esta bateria: 72 escenarios finales APROBADOS, 0 FALLIDOS:
+28 sobre el procesador real y 44 sobre el ejecutable completo en PTY.
+APROBADO significa que se comprobo el comportamiento actual esperado,
+incluidos rechazos; NO significa que se haya corregido o cerrado INC-JUG-02.
+La validacion de esos recorridos en Zorin sigue pendiente.
+
+2. ESTADO INICIAL, ENTORNO Y AISLAMIENTO
+======================================
+HEAD inicial/final: 98276630dc90cd17782a6f1ad52a2d7cf1d6d6b5.
+Rama inicial/final: integration/backdoor-17-18, sin cambio de rama.
+Estado inicial: solamente ?? AUDITORIA_SODOKU_094.txt, conservado sin cambios.
+Indice inicial y final: vacio.
+No se ejecutaron operaciones Git de escritura en referencias, commits o remoto.
+
+Entorno: Linux 6.18.64, x86_64.
+Compilador: g++ (Debian 14.2.0-19) 14.2.0.
+Configuracion: -std=c++17 -Wall -Wextra -pthread.
+Compilacion de los cinco .cpp y enlace completo: correctos; 0 advertencias.
+Compilacion del arnes aislado: correcta; 0 advertencias en su revision final.
+La primera preparacion del arnes requirio renombrar en el propio arnes la
+inclusion de la declaracion int main() de Sodoku.h para no colisionar con su
+main(argc,argv). No se cambio el header ni otra unidad del proyecto.
+
+Directorio unico de pruebas: /tmp/sodoku-bd02-03-2mok0jiz.
+Binario aislado: /tmp/sodoku-bd02-03-2mok0jiz/build/sodoku.
+SHA-256 del binario: e3e5c6a070c9d5deaeaacb1d04b8d983ec8ae9eec6b587955caffbe94e94fba5.
+Comando de aplicacion, ejecutado con salida -o fuera del repositorio:
+  g++ -std=c++17 -Wall -Wextra -pthread src/*.cpp -o <directorio>/build/sodoku
+Los cinco objetos para el arnes usan las mismas opciones; solo en la
+compilacion externa de Sodoku.cpp se renombra main mediante -Dmain.
+No hay cambios ni simbolos nuevos en los archivos del proyecto.
+
+Cada invocacion completa tuvo cwd propio en pty/PTYnn. Se copio scores.txt
+como dato de prueba; las partidas usadas fueron sinteticas y aisladas.
+No se utilizo ni sobrescribio una partida original. Cada carpeta verifico
+SHA-256 de sus datos antes/despues: 44/44 sin cambios.
+Se comprobaron tambien los hashes de los archivos originales del repositorio.
+No se guardaron partidas, scores o ejecutables en el arbol versionado.
+
+La PTY conserva disciplina de terminal canonica y entrega cada entrada solo
+al observar su prompt. Se desactivo ECHO en esa PTY para que la credencial
+no apareciera en las capturas. La credencial existente se obtuvo en memoria,
+sin escribirla en argumentos, informes, archivos o variables de entorno.
+Este ajuste de eco del arnes no constituye una correccion de enmascaramiento
+de la aplicacion ni acredita ese comportamiento en una terminal de Zorin.
+Los limites de espera fueron 8 segundos por prompt y 5 al finalizar.
+Las ejecuciones de ajuste del controlador no forman parte de los 72 finales.
+
+3. CIERRE DOCUMENTAL ARQ-01 / INC-JUG-01
+=====================================
+Evidencia manual comunicada por el autor, no ejecutada por Codex en Zorin:
+- Mas de cinco reanudaciones consecutivas sin regeneraciones.
+- Conservacion del tablero, dificultad y celdas fijas.
+- Fijacion administrativa deliberada de celdas vacias.
+- Proteccion efectiva de celdas fijas.
+- Generacion de partidas nuevas sin marcas heredadas.
+- Guardado y recuperacion de MATRIZ, SOLUCION y CELDAFIJA.
+
+Se registra fecha 02/12/2026 y commit validado completo en CHANGELOG y en
+las notas actuales de los documentos afectados. Los TXT anteriores quedan
+integros como evidencia de la etapa anterior a publicacion y cierre.
+No se reescriben los resultados anteriores ni se convierten los hallazgos
+de tiempos en verificaciones satisfactorias.
+
+Contrato aprobado que permanece en el codigo:
+  Nueva generada, activa, suspendida y reanudada: partidaEnCurso=true.
+  Victoria, Game Over y abandono deliberado: partidaEnCurso=false.
+  Nueva generacion exitosa: reinicio de CELDAFIJA durante copia de SOLUCION.
+  Carga/reanudacion: conservacion de las marcas, incluidas vacias fijas.
+No se modifica este contrato ni el codigo durante esta entrega.
+
+Evidencia preservada:
+- docs/informes/INFORME_REVISION_ARQ_01_INC_JUG_01_20261202.txt: 428 lineas.
+  SHA-256: 9a252a001d90fefdae1cd6e8ca30549a068b1858ef4c5aeb9d1fa2b64b4cb4bb.
+- docs/informes/INFORME_IMPLEMENTACION_ARQ_01_INC_JUG_01_20261202.txt: 398 lineas.
+  SHA-256: 0bf86530491c8caf2cd21476754e20b5d5f551892a75c8d29449c0aef79a6ddc.
+  Secciones pertinentes: L9-L31 (alcance), L33-L104 (codigo),
+  L106-L136 (firmas), L138-L226 (pruebas, persistencia y limites temporales).
+
+Balance del registro: de los 20 registros previos (18 ARQ, INC-5C48CD4-01 e
+INC-EOF-01), ARQ-01 pasa a RESUELTA y permanecen 19 pendientes.
+INC-JUG-01, seguimiento independiente, queda cerrada. INC-JUG-02 se investiga
+por separado en este informe y sigue pendiente; al contarla adicionalmente
+hay 20 pendientes identificados. No se cierran ni se duplican otros registros.
+INC-EOF-01 mantiene ALTA/PENDIENTE, con su documento intacto.
+
+4. INVENTARIO DE FUNCIONES Y DECLARACIONES
+========================================
+Todas las ubicaciones de codigo siguientes pertenecen al commit 9827663.
+Los nombres de parametros de un prototipo no alteran su tipo o firma.
+
+Firma | Implementacion | Declaracion
+IngresoStatus procesarIngresoUsuario(int& fila, int& columna, int& valor) | src/Sodoku.cpp:L878-L1024 | src/Sodoku.h:L62-L65
+void jugarPartida(int nivel) | src/Sodoku.cpp:L303-L502 | src/Sodoku.h:L48
+void modoIngresoManual() | src/Sodoku.cpp:L149-L190 | src/Sodoku.h:L45
+int validarNivelDeAcceso() | src/backdoor.cpp:L584-L631 | src/backdoor.h:L8
+void subMenuBackDoor(int nivelAcceso) | src/backdoor.cpp:L67-L582 | src/backdoor.h:L7 y src/Sodoku.h:L58 (parametro nivel)
+void menuPrincipal() | src/Sodoku.cpp:L601-L876 | src/Sodoku.h:L57
+void iniciarJuego() | src/Sodoku.cpp:L235-L299 | src/Sodoku.h:L47
+int seleccionarDificultad() | src/Sodoku.cpp:L192-L232 | src/Sodoku.h:L46
+void cargarPartidaDesdeArchivo() | src/archivos.cpp:L184-L453 | src/archivos.h:L14
+void fijarCeldasActuales() | src/Sodoku.cpp:L542-L549 | src/Sodoku.h:L52
+void MSGPAUSA() | src/varios.cpp:L106-L111 | src/varios.h:L27
+void mostrarError(string mensaje) | src/archivos.cpp:L30-L35 | src/archivos.h:L12
+
+IngresoStatus y sus cuatro resultados existentes: src/Sodoku.h:L32-L37.
+CODIGO_BACKDOOR=98: src/constantes.h:L18; no se crea otro codigo.
+No cambian retornos, parametros por referencia, declaraciones o linkage.
+El censo previo conserva 50 funciones externas / 52 prototipos compatibles,
+mas la auxiliar interna de dibujo: 51 implementaciones en total.
+La compatibilidad de las firmas implicadas se comprobo tambien por enlace
+contra las unidades reales. No equivale a cobertura de todas las funciones.
+
+5. ORDEN REAL DE VALIDACIONES Y FRAGMENTOS
+========================================
+5.1 FILA: src/Sodoku.cpp:L880-L892.
+La lectura se hace antes de validar EOF y rango; 98 supera TAM=9.
+
+  cin >> fila;
+  if (cin.eof())
+      return IngresoStatus::ERROR_SALIR;
+  if (cin.fail() || fila < 0 || fila > TAM) {
+      cin.clear();
+      cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+      mostrarError("Fila inválida.");
+      limpiarMascara(MASCARA);
+      return IngresoStatus::CANCELAR;
+  }
+
+No existe deteccion de CODIGO_BACKDOOR en este campo. 0 es salida.
+98 no incrementa intentosFallidos: el rechazo es de formato/rango.
+
+5.2 COLUMNA: src/Sodoku.cpp:L900-L910.
+  cin >> columna;
+  if (cin.fail() || columna < 0 || columna > TAM) {
+      cin.clear();
+      cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+      mostrarError("Columna inválida.");
+      limpiarMascara(MASCARA);
+      return IngresoStatus::CANCELAR;
+  }
+
+Tampoco hay deteccion de 98. Se requiere una fila valida para llegar aqui.
+La gestion transversal de EOF de columna sigue fuera del alcance actual.
+
+5.3 PROTECCION DE CELDA: src/Sodoku.cpp:L912-L923.
+Tras marcar fila/columna/interseccion y redibujar, se evalua:
+  if (CELDAFIJA[fila - 1][columna - 1]) {
+      mostrarError("Celda fija: no se puede modificar.");
+      limpiarMascara(MASCARA);
+      return IngresoStatus::CANCELAR;
+  }
+La comprobacion no depende de MATRIZ!=0: protege tambien una vacia fija.
+NO se presenta el prompt VALOR y por tanto no se lee su codigo 98.
+Una entrada escrita durante la pausa no es entrada del campo VALOR.
+
+5.4 OCUPADA NO FIJA: src/Sodoku.cpp:L926-L951.
+Si MATRIZ!=0, el selector local acepta solo 0, 1 y 2.
+  [1] Modificar valor -> continua al prompt VALOR.
+  [2] Borrar valor -> cambia MATRIZ a cero y retorna CANCELAR.
+  [0] Cancelar -> CANCELAR.
+El 98 en el selector produce "Opción inválida." y CANCELAR (L934-L939).
+Ese selector no es el campo VALOR. No se uso el borrado en las pruebas.
+
+5.5 VALOR: src/Sodoku.cpp:L954-L986.
+El literal ofrecido se construye en L954-L956:
+  Ingrese valor (1-9, 99 = cancelar, 98 = menú oculto):
+Lectura y tratamiento del fallo: L957-L964.
+Despues, ANTES de rango y de SOLUCION:
+  if (valor == CODIGO_BACKDOOR)
+      return IngresoStatus::BACKDOOR;
+  if (valor == CODIGO_SALIR)
+      return IngresoStatus::CANCELAR;
+  if (valor == CODIGO_SALIR_MENU)
+      return IngresoStatus::ERROR_SALIR;
+El rango 1..9 esta en L973-L977; la comparacion contra SOLUCION en L980-L987.
+Los controles de numeros agotados, cuadro, fila/columna/recuadro son posteriores,
+L990-L1021. No intervienen cuando ya se retorno BACKDOOR.
+
+5.6 LLAMADORES Y RETORNO.
+Manual: src/Sodoku.cpp:L160 y L173-L178:
+  int nivelBD = validarNivelDeAcceso();
+  if (nivelBD != -1)
+      subMenuBackDoor(nivelBD);
+  limpiarMascara(MASCARA);
+  continue;
+Competitivo: L396 y L419-L424: misma secuencia; no hay filtro adicional de modo.
+La defensa de fija de jugarPartida, L400-L404, pertenece a OK, no a BACKDOOR.
+Menu principal: L861-L870; autentica en L863, llama en L865 y conserva el menu.
+Volver [0] del BackDoor: src/backdoor.cpp:L136-L140; return al llamador.
+Tras un acceso desde jugada, continue vuelve a FILA, sin generar tablero.
+
+5.7 AUTENTICACION Y MENU ADMINISTRATIVO.
+validarNivelDeAcceso(): src/backdoor.cpp:L584-L631.
+Mensajes de identificacion/prompt: L587-L588; lectura y linea completa: L591-L613.
+Solo admite SuperUsuario y devuelve 2, o rechazo/EOF -1.
+Exito: mensaje L617, MSGPAUSA L618; error de stream tras pausa L619-L622.
+Rechazo: mensaje L627 y pausa L629. No se muestran valores de credenciales.
+Se mantuvieron todas las comprobaciones aprobadas en BD-01.
+
+subMenuBackDoor(): niveles 0/1 deshabilitados en L74-L83; nivel 2 L84-L116.
+Lectura general L123-L134; EOF restaura color y retorna sin pausa L126-L129.
+Salida [0] L136-L140 y guardia [100] L143-L151, sin modificaciones.
+Selector de herramientas L153; consulta usada en pruebas [2] L158-L164.
+Las guardias internas de las herramientas siguen intactas.
+
+6. INFLUENCIA DEL ESTADO Y CONTEXTOS
+==================================
+modoCompetitivo, partidaEnCurso y CELDAFIJA se definen en src/Sodoku.cpp:L45-L62;
+CELDAFIJA L47, partidaEnCurso L51 y modoCompetitivo L55.
+procesarIngresoUsuario() NO consulta modoCompetitivo ni partidaEnCurso.
+Tampoco los consulta validarNivelDeAcceso(). CELDAFIJA si condiciona la ruta
+antes de VALOR (L919), por lo que es determinante para alcanzar ese prompt.
+SOLUCION se consulta despues de reconocer 98, no para autorizar BackDoor.
+
+Partida nueva: menuPrincipal [2] L650-L718 -> iniciarJuego L235-L299 ->
+jugarPartida L303-L341. Se activa modoCompetitivo L304 y se conserva curso
+con el contrato corregido L311/L337-L341. La generacion fija las pistas;
+las vacias normales no son fijas, salvo una intervencion administrativa.
+
+Hay una pausa al fijar pistas: jugarPartida L340 -> fijarCeldasActuales L548 ->
+mostrarError L34 -> MSGPAUSA. Todavia no se ha presentado FILA en ese punto.
+Introducir 98 en esa pausa tampoco constituye una orden de jugada.
+
+Reanudacion: menuPrincipal L692-L705 consulta partidaEnCurso y S/s llama a
+jugarPartida(nivelCargado). Con curso true, L337 no regenera.
+El 98 tiene exactamente las mismas condiciones que en una nueva partida.
+Se probaron reanudaciones de nuevas naturales en las tres dificultades y
+de una partida cargada con cuatro clases de celda.
+
+Carga: cargarPartidaDesdeArchivo L410-L426 aplica MATRIZ, CELDAFIJA,
+SOLUCION, curso, dificultad, fallos y modo derivado de Nivel; revoca permisos.
+No invoca jugarPartida: el retorno L450-L455 deja esa accion al menu.
+Al seleccionar [2] y aceptar S, la carga incompleta entra por reanudacion.
+Una vacia fija guardada sigue siendo fija y bloquea antes de VALOR.
+El legado sin internos pone SOLUCION y fallos en cero (L398-L407); la deteccion
+98 esta antes de SOLUCION. Este ultimo caso se verifico estaticamente aqui,
+no mediante una nueva ejecucion de legado en esta bateria.
+
+Ingreso manual: comparte la funcion; su entrada no convierte necesariamente
+modoCompetitivo a false. Se probo tanto desde estado inicial como tras una
+carga competitiva: ninguno de esos dos estados cambia el reconocimiento.
+
+Restricciones anteriores al formulario: Game Over se evalua en L358-L387,
+antes de L396; un tablero resuelto encuentra controles en menuPrincipal
+L652-L691. Si no se entra al formulario, no hay campo donde leer 98.
+Estos controles son rutas existentes y no se modificaron ni se probaron
+nuevamente como finales de partida en esta bateria.
+
+7. TABLA COMPARATIVA DE ACCESIBILIDAD ACTUAL
+==========================================
+Convenciones: A = llega a autenticacion (requiere credencial valida y pausa).
+R = rechaza por rango/selector. F = fija: cancela antes de mostrar VALOR.
+M = requiere primero [1] Modificar. No hay bypass de autenticacion.
+
+Contexto | FILA 98 | COLUMNA 98 | VALOR vacia libre | VALOR ocupada libre | Celda fija
+Manual inicial | R | R | A | M+A (estatico) | F (estatico)
+Manual sobre competitiva cargada | R | R | A | M+A | F, vacia u ocupada
+Competitiva nueva facil | R | R | A | M+A si luego editada (estatico) | F
+Competitiva nueva media/dificil | R | R | A | M+A si luego editada (estatico) | F (media/dificil: reanudadas)
+Competitiva reanudada nueva, niveles 0/1/2 | R (codigo compartido) | R (codigo compartido) | A | M+A (estatico) | F
+Competitiva recuperada de archivo | R | R | A | M+A | F, vacia u ocupada
+Recuperada y suspendida/reanudada otra vez | R | R | A | M+A | F, vacia u ocupada
+Menu principal | no aplica | no aplica | no aplica | no aplica | 98 es opcion propia: A
+Selector de celda ocupada | no aplica | no aplica | no aplica | 98 en selector: R | no llega al selector
+
+En las filas se indica explicitamente cuando una celda combina evidencia
+estatica con pruebas de la misma ruta, sin atribuirle una ejecucion no hecha.
+La dificultad 0/1/2 corresponde a facil/media/dificil, no al nivel de acceso.
+
+8. DIFERENCIAS CON EL ARNES ANTERIOR
+===================================
+Se inspeccionaron los artefactos conservados de la sesion de implementacion:
+  /tmp/sodoku-impl-arq01-incjug01-vcn39ynd/harness.cpp
+  /tmp/sodoku-impl-arq01-incjug01-vcn39ynd/results.json
+  /tmp/sodoku-impl-arq01-incjug01-vcn39ynd/native_cli.json
+Son evidencia local auxiliar, no archivos versionados ni un nuevo contrato.
+Referencia versionada: informe de implementacion ARQ/INC-JUG L138-L226.
+
+El arnes anterior selecciona en findFree() L65-L67 una celda que cumple
+MATRIZ==0 y !CELDAFIJA. Envia coordenadas validas L79-L89, entrega 98 solo al
+reconocer el prompt VALOR L90-L94 y entrega la credencial existente al
+observar el prompt de autenticacion L75. El submenu usa herramientas reales.
+No era una sustitucion del validador por un retorno exitoso.
+
+El flujo anterior usa ControlledInput, std::streambuf, L119-L125, y salida
+capturada, no una terminal humana. Ademas prepara estados/controla reloj y
+contabiliza generaciones. Sus tres procesos nativos usaban pipes, no PTY.
+Por eso sus resultados positivos acreditaban VALOR de una vacia libre;
+NO acreditaban FILA=98, COLUMNA=98 ni acceso atravesando una celda fija.
+
+La bateria actual agrega el ejecutable completo desde main(), una PTY,
+lectura del tablero natural y entradas sincronizadas por prompts reales.
+La comprobacion de acceso exige mensaje concedido, menu SuperUsuario,
+consulta de CELDAFIJA, salida [0] y nuevo prompt del contexto llamador.
+No se infiere exito administrativo de un mero enum BACKDOOR.
+
+No se encontro contradiccion entre ambos resultados para la misma precondicion:
+VALOR=98 de celda libre funciono en ambos. El reporte manual de imposibilidad
+general sigue sin reproducirse cuando se garantiza esa precondicion.
+
+9. PRUEBAS AISLADAS EJECUTADAS
+=============================
+9.1 Procesador real: 28 casos, 7 rutas x 4 combinaciones de banderas.
+Se compararon directamente MATRIZ, SOLUCION, CELDAFIJA, curso, modo, resuelto,
+nueva, permisos, fallos, dificultad y tiempos antes/despues: 28/28 iguales.
+MASCARA no se exige inmutable: marcar fila/columna es una operacion visual
+legitima; los llamadores limpian la mascara al volver del BackDoor.
+No se probo autenticacion en esta capa: el resultado BACKDOOR solo delega.
+
+ID | modoCompetitivo | partidaEnCurso | Caso | Resultado observado | Integridad | Estado
+D01 | 0 | 0 | row | CANCELAR; prompt VALOR=False | igual=True | APROBADA
+D02 | 0 | 0 | col | CANCELAR; prompt VALOR=False | igual=True | APROBADA
+D03 | 0 | 0 | value-empty | BACKDOOR; prompt VALOR=True | igual=True | APROBADA
+D04 | 0 | 0 | value-occupied | BACKDOOR; prompt VALOR=True | igual=True | APROBADA
+D05 | 0 | 0 | fixed-empty | CANCELAR; prompt VALOR=False | igual=True | APROBADA
+D06 | 0 | 0 | fixed-occupied | CANCELAR; prompt VALOR=False | igual=True | APROBADA
+D07 | 0 | 0 | context98 | CANCELAR; prompt VALOR=False | igual=True | APROBADA
+D08 | 0 | 1 | row | CANCELAR; prompt VALOR=False | igual=True | APROBADA
+D09 | 0 | 1 | col | CANCELAR; prompt VALOR=False | igual=True | APROBADA
+D10 | 0 | 1 | value-empty | BACKDOOR; prompt VALOR=True | igual=True | APROBADA
+D11 | 0 | 1 | value-occupied | BACKDOOR; prompt VALOR=True | igual=True | APROBADA
+D12 | 0 | 1 | fixed-empty | CANCELAR; prompt VALOR=False | igual=True | APROBADA
+D13 | 0 | 1 | fixed-occupied | CANCELAR; prompt VALOR=False | igual=True | APROBADA
+D14 | 0 | 1 | context98 | CANCELAR; prompt VALOR=False | igual=True | APROBADA
+D15 | 1 | 0 | row | CANCELAR; prompt VALOR=False | igual=True | APROBADA
+D16 | 1 | 0 | col | CANCELAR; prompt VALOR=False | igual=True | APROBADA
+D17 | 1 | 0 | value-empty | BACKDOOR; prompt VALOR=True | igual=True | APROBADA
+D18 | 1 | 0 | value-occupied | BACKDOOR; prompt VALOR=True | igual=True | APROBADA
+D19 | 1 | 0 | fixed-empty | CANCELAR; prompt VALOR=False | igual=True | APROBADA
+D20 | 1 | 0 | fixed-occupied | CANCELAR; prompt VALOR=False | igual=True | APROBADA
+D21 | 1 | 0 | context98 | CANCELAR; prompt VALOR=False | igual=True | APROBADA
+D22 | 1 | 1 | row | CANCELAR; prompt VALOR=False | igual=True | APROBADA
+D23 | 1 | 1 | col | CANCELAR; prompt VALOR=False | igual=True | APROBADA
+D24 | 1 | 1 | value-empty | BACKDOOR; prompt VALOR=True | igual=True | APROBADA
+D25 | 1 | 1 | value-occupied | BACKDOOR; prompt VALOR=True | igual=True | APROBADA
+D26 | 1 | 1 | fixed-empty | CANCELAR; prompt VALOR=False | igual=True | APROBADA
+D27 | 1 | 1 | fixed-occupied | CANCELAR; prompt VALOR=False | igual=True | APROBADA
+D28 | 1 | 1 | context98 | CANCELAR; prompt VALOR=False | igual=True | APROBADA
+9.2 Aplicacion completa: 44 casos con PTY y datos aislados.
+Fixture: 20261202-000000.txt, Nivel:1, solucion completa valida ciclica,
+INTENTOS:1, VICTORIA:0, cabecera y datos internos validos.
+Celdas: (1,1) vacia libre; (1,2) vacia fija; (1,3) ocupada libre;
+(1,4) ocupada fija. Las otras posiciones estan vacias y libres.
+Para nueva/reanudada natural se detectaron las coordenadas a partir del
+tablero generado por el programa, no se modificaron sus datos en memoria.
+Cada caso uso una copia de scores.txt en su cwd aislado, sin escritura.
+
+Codigos de esperado/observado:
+INPUT_REJECT: mensaje especifico, pausa, retorno a FILA; no autenticacion.
+NO_VALUE_PROMPT_FIXED: mensaje de fija, sin prompt VALOR ni autenticacion.
+BACKDOOR_LEVEL_2: autenticar, observar menu, consultar [2], volver al origen.
+AUTH_REJECT: entrada numerica 0 rechazada, un aviso y una pausa de autenticacion,
+sin menu administrativo; retorno al origen. Una pausa previa de carga o de
+fijacion de pistas no es una segunda pausa de rechazo de autenticacion.
+
+ID | Contexto | Entrada/ruta | Esperado = observado | Estado
+PTY01 | manual-fresh | row | INPUT_REJECT | APROBADA
+PTY02 | manual-fresh | col | INPUT_REJECT | APROBADA
+PTY03 | manual-fresh | value-empty | BACKDOOR_LEVEL_2 | APROBADA
+PTY04 | manual-loaded | row | INPUT_REJECT | APROBADA
+PTY05 | manual-loaded | col | INPUT_REJECT | APROBADA
+PTY06 | manual-loaded | value-empty | BACKDOOR_LEVEL_2 | APROBADA
+PTY07 | manual-loaded | value-occupied | BACKDOOR_LEVEL_2 | APROBADA
+PTY08 | manual-loaded | fixed-empty | NO_VALUE_PROMPT_FIXED | APROBADA
+PTY09 | manual-loaded | fixed-occupied | NO_VALUE_PROMPT_FIXED | APROBADA
+PTY10 | manual-loaded | context98 | INPUT_REJECT | APROBADA
+PTY11 | competitive-new | row | INPUT_REJECT | APROBADA
+PTY12 | competitive-new | col | INPUT_REJECT | APROBADA
+PTY13 | competitive-new | value-empty | BACKDOOR_LEVEL_2 | APROBADA
+PTY14 | competitive-new | fixed-occupied | NO_VALUE_PROMPT_FIXED | APROBADA
+PTY15 | competitive-new | wrong-key | AUTH_REJECT | APROBADA
+PTY16 | competitive-resumed | row | INPUT_REJECT | APROBADA
+PTY17 | competitive-resumed | col | INPUT_REJECT | APROBADA
+PTY18 | competitive-resumed | value-empty | BACKDOOR_LEVEL_2 | APROBADA
+PTY19 | competitive-resumed | value-occupied | BACKDOOR_LEVEL_2 | APROBADA
+PTY20 | competitive-resumed | fixed-empty | NO_VALUE_PROMPT_FIXED | APROBADA
+PTY21 | competitive-resumed | fixed-occupied | NO_VALUE_PROMPT_FIXED | APROBADA
+PTY22 | competitive-resumed | context98 | INPUT_REJECT | APROBADA
+PTY23 | competitive-resumed | wrong-key | AUTH_REJECT | APROBADA
+PTY24 | competitive-loaded | row | INPUT_REJECT | APROBADA
+PTY25 | competitive-loaded | col | INPUT_REJECT | APROBADA
+PTY26 | competitive-loaded | value-empty | BACKDOOR_LEVEL_2 | APROBADA
+PTY27 | competitive-loaded | value-occupied | BACKDOOR_LEVEL_2 | APROBADA
+PTY28 | competitive-loaded | fixed-empty | NO_VALUE_PROMPT_FIXED | APROBADA
+PTY29 | competitive-loaded | fixed-occupied | NO_VALUE_PROMPT_FIXED | APROBADA
+PTY30 | competitive-loaded | context98 | INPUT_REJECT | APROBADA
+PTY31 | competitive-loaded | wrong-key | AUTH_REJECT | APROBADA
+PTY32 | main | main-access | BACKDOOR_LEVEL_2 | APROBADA
+PTY33 | competitive-new-L1 | row | INPUT_REJECT | APROBADA
+PTY34 | competitive-new-L1 | col | INPUT_REJECT | APROBADA
+PTY35 | competitive-new-L1 | value-empty | BACKDOOR_LEVEL_2 | APROBADA
+PTY36 | competitive-new-L2 | row | INPUT_REJECT | APROBADA
+PTY37 | competitive-new-L2 | col | INPUT_REJECT | APROBADA
+PTY38 | competitive-new-L2 | value-empty | BACKDOOR_LEVEL_2 | APROBADA
+PTY39 | competitive-new-resumed-L0 | value-empty | BACKDOOR_LEVEL_2 | APROBADA
+PTY40 | competitive-new-resumed-L0 | fixed-occupied | NO_VALUE_PROMPT_FIXED | APROBADA
+PTY41 | competitive-new-resumed-L1 | value-empty | BACKDOOR_LEVEL_2 | APROBADA
+PTY42 | competitive-new-resumed-L1 | fixed-occupied | NO_VALUE_PROMPT_FIXED | APROBADA
+PTY43 | competitive-new-resumed-L2 | value-empty | BACKDOOR_LEVEL_2 | APROBADA
+PTY44 | competitive-new-resumed-L2 | fixed-occupied | NO_VALUE_PROMPT_FIXED | APROBADA
+Resultado: 44/44 aprobadas; 14 accesos completos; 3 rechazos de autenticacion;
+27 rutas sin invocar autenticacion. Integridad de archivos aislados: 44/44.
+Registros completos por caso: /tmp/sodoku-bd02-03-2mok0jiz/pty/PTYnn/transcript.log.
+Resultados estructurados: raw_results.json y pty_final.json en el mismo directorio.
+La integridad de RAM del ejecutable PTY NO se inspecciono directamente;
+solo se observaron mensajes, menus, retornos y archivos. La igualdad directa
+de RAM declarada aqui corresponde exclusivamente a los 28 casos del procesador,
+y las evidencias anteriores de continuidad conservan su propio alcance.
+
+9.3 Ajustes del controlador y limites de la evidencia.
+Antes de la bateria final hubo ejecuciones incompletas del controlador:
+- Despues del rechazo de fila/columna, el propio tratamiento de error habia
+  consumido el salto de linea; MSGPAUSA requeria ignore() y despues get().
+  Un solo Enter del controlador quedaba esperando el segundo.
+- La consulta [2] muestra literalmente CELDAS FIJAS, no el rotulo CELDAFIJA
+  que inicialmente esperaba el controlador despues de enviar la opcion.
+- La generacion nueva llama a fijarCeldasActuales(), que usa mostrarError()
+  para un mensaje exitoso y pausa antes de FILA. La primera version del
+  controlador no atendia esa pausa.
+Se corrigieron solo expectativas/entradas del controlador externo y se
+repitieron los casos afectados. Esos timeouts de preparacion no se cuentan
+como fallos funcionales del juego ni se ocultan como aprobaciones.
+No se modifico el programa para que pasaran las pruebas.
+
+10. HALLAZGOS: CONFIRMADOS, RESTRICCIONES E HIPOTESIS
+==================================================
+H01. CONFIRMADO: 98 solo se interpreta como comando en VALOR dentro de jugada.
+Evidencia: Sodoku.cpp:L884-L910 y L966-L967; D01-D28 y casos PTY de fila/columna.
+Clasificacion: restriccion del flujo implementado, no nueva vulnerabilidad.
+No hay una especificacion actual aprobada que exija 98 en FILA/COLUMNA.
+Oportunidad: acceso administrativo menos dependiente de coordenadas.
+
+H02. CONFIRMADO: proteccion de fija anterior al comando administrativo.
+Evidencia: Sodoku.cpp:L919-L923, anterior a L954-L967.
+Clasificacion: proteccion de escritura deliberada; acoplamiento de navegacion
+administrativa al tipo de celda, con limitacion de usabilidad confirmada.
+No es permiso insuficiente: la autenticacion ni siquiera es llamada.
+No se propone eliminar la proteccion de datos.
+
+H03. CONFIRMADO: selector de ocupada no fija acepta solo 0/1/2.
+Evidencia: Sodoku.cpp:L926-L951. Su 98 no es el VALOR anunciado despues.
+Clasificacion: restriccion deliberada del selector, oportunidad de mejora.
+
+H04. CONFIRMADO: modoCompetitivo y partidaEnCurso no filtran el codigo 98
+al alcanzar VALOR. Evidencia: D01-D28 y accesos reales PTY.
+No hay una guardia de modo competitivo oculta en los dos llamadores.
+
+H05. NO REPRODUCIDO: bloqueo general desde VALOR libre en el binario de Zorin.
+Evidencia pendiente: hash del ejecutable, revision fuente, terminal, campo
+exacto, coordenadas, CELDAFIJA, intentos y secuencia de pausas/retornos.
+La ausencia de esos datos impide asignar causa unica. Podria tratarse de un
+campo distinto, una fija o un binario diferente, pero son hipotesis, no hechos.
+Prioridad de seguimiento propuesta: P2; estado PENDIENTE DE VERIFICACION.
+No se declara resuelta INC-JUG-02 ni se cambia la autenticacion.
+
+H06. CONFIRMADO: pausas dependientes de caracteres pendientes de cin.
+Evidencia: varios.cpp:L106-L111, archivos.cpp:L30-L35 y Sodoku.cpp:L548.
+ignore() seguido de get() puede requerir uno o dos Enter; no debe confundirse
+con dos invocaciones de MSGPAUSA ni con un selector que este leyendo 98.
+Si se teclea 98 en una pausa no se garantiza que llegue como token al campo
+posterior. No se ejecuto ni se atribuye ese recorrido concreto al usuario.
+Se conserva el seguimiento de ARQ-14 e INC-EOF-01, sin corregirlos.
+
+H07. DOCUMENTACION: FL-06 ya dice que los codigos de VALOR no se trasladan
+a fila/columna (FLUJOS.md:L135-L168); su proteccion esta condicionada a que
+continue el ingreso. Por tanto no se confirma una contradiccion de ese grafo
+con el codigo. UX.md:L43-L54 describe el codigo y pasos sin explicitar esa
+precondicion: puede aclararse en una propuesta posterior. No se corrige en
+esta etapa de diagnostico. Las notas historicas conservan su revision.
+
+11. PROPUESTAS SEPARADAS, NO IMPLEMENTADAS
+=========================================
+P1. Correlacionar primero el caso real de Zorin.
+Recompilar/verificar la revision del ejecutable usado; registrar su SHA-256,
+recorrido, campo y celda con su marca, sin registrar credenciales. Repetir
+VALOR=98 en una vacia libre nueva, reanudada y cargada. Esto puede resolver
+la discrepancia de evidencia sin cambiar permisos ni logica de juego.
+
+P2. Aclaracion de interfaz/documentacion con comportamiento actual.
+Indicar que hoy 98 se usa en VALOR y requiere llegar al prompt sobre celda
+no fija; una ocupada libre necesita [1]. Mostrar la diferencia entre una
+pausa y una lectura de comando. Propuesta documental para aprobacion
+posterior: UX, INTERFAZ y nota de FL-06/FL-11. No aplicada por INC-JUG-02.
+
+P3. Evaluar 98 desde FILA, COLUMNA y VALOR.
+Viable sin cambiar autenticacion ni guardias; reutilizaria el codigo y estado
+BACKDOOR existentes. Tras una lectura numerica valida y su tratamiento EOF,
+reconocer el comando antes del rango y, para FILA/COLUMNA, antes de indexar
+o marcar matrices. Retornar BACKDOOR para que autentique el llamador actual.
+En FILA seria antes del rechazo L884; en COLUMNA antes de L902.
+En VALOR ya se reconoce correctamente en L966; conservar ese orden.
+
+Aceptar 98 en FILA o COLUMNA permitiria el acceso sin seleccionar una fija,
+conservando intacto el rechazo de escritura L919 y la defensa L400.
+Si se exigiera ademas un prompt VALOR incluso para celdas fijas, ya haria
+falta reordenar la proteccion y el selector contextual: es un cambio distinto,
+mas riesgoso y no necesario para la alternativa minima FILA/COLUMNA.
+No trasladar simplemente la guardia despues de escrituras/borrados.
+
+La expresion 'cualquier campo' debe delimitarse a FILA/COLUMNA/VALOR del
+formulario. Los selectores contextuales, confirmaciones, contrasena y campos
+de herramientas BackDoor no deberian aceptar 98 por inferencia. Incorporar
+el selector contextual requeriria una decision especifica de alcance.
+No se propone una sesion global autenticada, nuevas claves o nuevos permisos.
+
+Ventajas: acceso no dependiente de encontrar una celda libre; coherencia de
+navegacion y facilidad de diagnostico durante una partida.
+Riesgos: cambio de significado de una entrada antes invalida; indices de
+fila/columna todavia no definidos al salir temprano; mascaras parcialmente
+marcadas. Los llamadores BACKDOOR actuales no indexan esos parametros y
+limpian MASCARA al volver; esto debera verificarse en pruebas futuras.
+Las operaciones administrativas seguirian exigiendo autenticacion y guardias.
+
+P4. Pausas: mantener separada cualquier normalizacion de MSGPAUSA/cin.
+No es necesaria para reconocer 98 correctamente en un prompt VALOR activo.
+No corregirla en BD-02.3 sin autorizacion; mantener incidencias existentes.
+
+12. CONTROL DOCUMENTAL SEGUN DIRECTIVAS.md SECCION 7
+===================================================
+Aplicacion: DIRECTIVAS.md:L127-L148 (impacto, aprobacion y verificaciones).
+La autorizacion de cierre permite actualizar estados/evidencias de ARQ-01 e
+INC-JUG-01. INC-JUG-02 produce solamente este informe externo y propuestas.
+No se modifican los diagramas para implementar P2/P3.
+
+Documento | Cierre autorizado aplicado | Impacto previsto por eventual P3
+ARQUITECTURA.md | ACTUALIZAR notas/balance, sin topologia | SIN IMPACTO estructural: mismos modulos, estado compartido y dependencia.
+FUNCIONES.md | ACTUALIZAR cierre y mapa vigente | ACTUALIZAR ubicaciones y ficha F19/F06/F09/F18/F33/F34 si se desplazan; sin nuevas firmas/aristas por reconocimiento temprano.
+FLUJOS.md | ACTUALIZAR cierre ARQ y balance, FL-04 intacto | ACTUALIZAR principalmente FL-06 para decisiones 98 tempranas; revisar enlaces con FL-02, FL-05 y FL-11.
+ESTADOS.md | ACTUALIZAR E03/notas/balance, sin transiciones nuevas | SIN IMPACTO en estados de partida si solo se amplian puntos de entrada; revisar condiciones de navegacion antes de aprobar.
+INTERFAZ.md | ACTUALIZAR cierre y evidencia Zorin | ACTUALIZAR maquetas/prompts de jugada y acceso; revisar UI-NAV si se representan nuevas rutas.
+
+Comprobacion de bloques por documento: ARQUITECTURA 2, FUNCIONES 14,
+FLUJOS 12, ESTADOS 6, INTERFAZ 1: total 35/35.
+Los 35 bloques son IDENTICOS byte a byte a HEAD antes de este cierre.
+No cambia FL-04 ni sus relaciones aprobadas. Se conserva su validacion
+Mermaid previa; no se realizo un render nuevo porque no se cambio sintaxis.
+Las etiquetas Lnnn y los informes historicos no se renumeraron.
+Se comprobaron 502 referencias locales en los diez Markdown modificados:
+existencia de destinos y limites de las anclas numericas Lx-Ly, cuando existen.
+Esta comprobacion no certifica por si sola la verdad semantica de cada cita.
+Las referencias a versiones previas conservan ese alcance explicito.
+
+13. ARCHIVOS MODIFICADOS Y LINEAS ACTUALES DEL CIERRE
+===================================================
+Los rangos siguientes corresponden a las modificaciones documentales locales,
+no a las ubicaciones del codigo. Solo se actualizan diez Markdown existentes.
+docs/CHANGELOG_Sodoku_C++.md: L9, L11, L15, L20, L23.
+docs/CONVENCIONES.md: L220, L224.
+docs/DIRECTIVAS.md: L173, L181, L183.
+docs/UX.md: L76, L104, L184-L185.
+docs/diagramas/ARQUITECTURA.md: L158-L165.
+docs/diagramas/ESTADOS.md: L27, L34, L51, L166, L206, L208, L212, L247-L250.
+docs/diagramas/FLUJOS.md: L109, L133, L317, L319, L323, L363-L368.
+docs/diagramas/FUNCIONES.md: L661, L817, L843-L848.
+docs/diagramas/INTERFAZ.md: L263, L297, L299, L303, L341-L346.
+docs/diagramas/README.md: L41, L43, L48-L52.
+Resumen git diff:
+ docs/CHANGELOG_Sodoku_C++.md   |  8 +++++---
+ docs/CONVENCIONES.md           |  4 ++--
+ docs/DIRECTIVAS.md             |  6 +++---
+ docs/UX.md                     |  8 +++++---
+ docs/diagramas/ARQUITECTURA.md |  8 ++++++++
+ docs/diagramas/ESTADOS.md      | 18 +++++++++++-------
+ docs/diagramas/FLUJOS.md       | 16 +++++++++++-----
+ docs/diagramas/FUNCIONES.md    | 10 ++++++++--
+ docs/diagramas/INTERFAZ.md     | 14 ++++++++++----
+ docs/diagramas/README.md       | 10 +++++++---
+ 10 files changed, 70 insertions(+), 32 deletions(-)
+El diff documental completo se entrega tambien en:
+  /workspace/CIERRE_ARQ_01_INC_JUG_01_20261202.diff
+No incluye un cambio de codigo ni un nuevo informe dentro del repositorio.
+Este TXT se entrega fuera del repositorio para revision, no se prepara para Git.
+
+14. PRUEBAS MINIMAS PROPUESTAS Y PENDIENTES
+=========================================
+M01. Zorin: verificar SHA y recompilacion de 9827663; desde nueva facil
+     escoger vacia no fija, introducir sus coordenadas y 98 en VALOR; verificar
+     identificacion, autenticacion valida, consulta [2], retorno a FILA.
+M02. Repetir en media/dificil, despues de suspender y tras recuperar un archivo
+     de prueba. Registrar si se ve el prompt VALOR antes de introducir 98.
+M03. Repetir con fija ocupada y vacia fija deliberada: debe rechazar antes de
+     VALOR, sin confundir esa pausa con una solicitud de contrasena.
+M04. Ocupada libre: [1] seguido de VALOR=98 debe autenticar; 98 directamente
+     en el selector 0/1/2 debe rechazarse segun el comportamiento actual.
+M05. Fila98 y columna98: confirmar sus mensajes especificos y ausencia de
+     autenticacion; son rechazos esperados actuales, no prueba de clave.
+M06. Credencial incorrecta: un rechazo y una pausa de autenticacion; contar
+     aparte pausas previas de fijar pistas/cargar. Nunca capturar la credencial.
+M07. Comparar directamente las matrices y banderas del proceso completo si se
+     autoriza instrumentacion aislada adicional; la PTY sola no observa RAM.
+M08. Si se autoriza P3, probar 98 temprano sin indices validos, conservacion
+     de estado y limpieza visual, contra celdas fijas y con entradas invalidas;
+     confirmar que no se incrementan fallos ni se eluden permisos/autenticacion.
+M09. Mantener por separado las pruebas y correcciones de tiempos acumulados,
+     INICIO/DURACION_S y EOF transversal; no declararlas resueltas aqui.
+
+15. ESTATUS DE CUMPLIMIENTO Y GIT FINAL
+======================================
+Cierre documental ARQ-01: CUMPLIDO, segun autorizacion y validacion del autor.
+Cierre documental INC-JUG-01: CUMPLIDO, mismo alcance y fecha.
+Tiempos acumulados/persistidos: PENDIENTES; formato intacto.
+Diagnostico BD-02.3/INC-JUG-02: ENTREGADO; sin implementar correccion.
+Acceso VALOR de celda libre: comprobado en este commit y entorno.
+Bloqueo general observado en Zorin: NO REPRODUCIDO; correlacion pendiente.
+Pruebas finales: 72/72 conformes; no equivalen al cierre de INC-JUG-02.
+Firmas/declaraciones del alcance: compatibles, 100 %; sin nuevos simbolos.
+35 diagramas: conservados integramente; evaluacion de impacto realizada.
+CPP/H/configuracion/datos/TXT historicos: sin modificaciones.
+Permisos, autenticacion y herramientas: sin modificaciones.
+INC-EOF-01: ALTA/PENDIENTE; documento sin cambios.
+BD-02.2.B: no iniciada.
+git diff --check: correcto, salida vacia y codigo 0.
+Indice: sin archivos preparados. Commits nuevos: ninguno.
+Branch, HEAD y todas las referencias locales/remotas: identicas al inicio.
+No se hizo fetch, cambio de rama, commit, push, PR, merge ni modificacion de main.
+
+Estado git status --short:
+ M docs/CHANGELOG_Sodoku_C++.md
+ M docs/CONVENCIONES.md
+ M docs/DIRECTIVAS.md
+ M docs/UX.md
+ M docs/diagramas/ARQUITECTURA.md
+ M docs/diagramas/ESTADOS.md
+ M docs/diagramas/FLUJOS.md
+ M docs/diagramas/FUNCIONES.md
+ M docs/diagramas/INTERFAZ.md
+ M docs/diagramas/README.md
+?? AUDITORIA_SODOKU_094.txt
+AUDITORIA_SODOKU_094.txt es preexistente, no se modifica ni incorpora.
+Los cambios documentales quedan locales para revision.
+
+FIN DEL INFORME. Esperar autorizacion antes de implementar o publicar.
