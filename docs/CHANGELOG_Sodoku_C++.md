@@ -6,6 +6,26 @@
 
 ---
 
+### ARQ-01 — 02/12/2026 — continuidad corregida localmente (v0.9.4)
+
+Base `2a69a16a51a24868323cdd3bfd9589104399dffc`, rama `integration/backdoor-17-18`; sin commit ni publicación. Implementación pendiente de revisión y aprobación de cierre.
+
+- Se elimina únicamente el descenso de `partidaEnCurso` al entrar en `jugarPartida()`. Nueva, activa, suspendida y reanudada conservan `true`; victoria, Game Over y descarte deliberado mantienen sus asignaciones existentes a `false`.
+- Cinco reanudaciones por dificultad, con y sin BackDoor: matrices, dificultad e intentos conservados, sin regeneraciones. Carga y persistencia entre procesos verificadas con datos aislados.
+- Las otras observaciones históricas no se cierran. [Diagnóstico original preservado](informes/INFORME_REVISION_ARQ_01_INC_JUG_01_20261202.txt); [implementación y resultados](informes/INFORME_IMPLEMENTACION_ARQ_01_INC_JUG_01_20261202.txt#L9-L31).
+
+---
+
+### INC-JUG-01 — 02/12/2026 — máscara propia de cada nueva partida (v0.9.4)
+
+- En `generarTableroAleatorio()`, tras comprobar el éxito, la copia de `SOLUCION` reinicia `CELDAFIJA` con los índices existentes. `fijarCeldasActuales()` conserva su cuerpo; BackDoor [8], la carga y la reanudación conservan marcas administrativas, incluidas celdas vacías fijas.
+- Las nueve combinaciones de dificultad y máscara previa produjeron cero vacías fijas; pistas iniciales 41/31/21. No se normalizan archivos ni se cambia el formato de guardado.
+- Verificación conjunta: 52 escenarios instrumentados y tres procesos de la aplicación completa; 70 ciclos de reanudación observados directamente. Tres guardados recuperados en procesos nuevos conservaron los cinco campos exigidos.
+- Tiempo persistido, fuera de corrección: se sigue escribiendo `DURACION_S: 0` y no se restauran `INICIO`/duración. Los 128 segundos simulados del escritor quedaron en 0 al cargar. La doble generación y las demás incidencias permanecen sin corrección.
+- Compilación C++17 `-Wall -Wextra -pthread` correcta; 35 Mermaid conservados, solo FL-04 actualizado. [Informe y límites](informes/INFORME_IMPLEMENTACION_ARQ_01_INC_JUG_01_20261202.txt#L138-L226). BD-02.2.B no iniciada.
+
+---
+
 ### Compatibilidad Windows — 01/12/2026 — ajuste local de `max` (v0.9.4)
 
 Base `16fd1c4cb85fb2072f860231a28edd88747f8552`, rama `integration/backdoor-17-18`; sin commit ni publicación.

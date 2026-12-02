@@ -96,18 +96,17 @@ COMPROBADO ESTÁTICAMENTE; alcance: [H §7.4, L1085–L1095](../informes/INFORME
 ```mermaid
 flowchart TD
     entrada["jugarPartida: modoCompetitivo=true; revocar permiso de resolución"] --> consumir["Consumir esPartidaNueva; copiar partidaEnCurso a esReanudar"]
-    consumir --> bajar["partidaEnCurso=false"]
-    bajar --> reanuda{"esReanudar"}
-    reanuda -->|"Sí"| reutilizar["Reutilizar datos; no restablecer curso en la generación omitida"]
+    consumir --> reanuda{"esReanudar"}
+    reanuda -->|"Sí"| reutilizar["Reutilizar datos; conservar partidaEnCurso=true"]
     reanuda -->|"No"| generar1["generarSodokuResuelto desde jugarPartida"]
     generar1 --> generar2["generarTableroAleatorio llama otra vez generarSodokuResuelto"]
-    generar2 --> vaciar["Copiar solución y vaciar 40/50/60 posiciones según nivel"]
+    generar2 --> vaciar["Tras éxito: copiar solución; CELDAFIJA=false; vaciar 40/50/60 posiciones según nivel"]
     vaciar --> fijas["fijarCeldasActuales; partidaEnCurso=true"]
     reutilizar --> bucle["Continuar bucle competitivo"]
     fijas --> bucle
 ```
 
-La generación duplicada está registrada; no se simplifica a una llamada. Vaciar posiciones no demuestra unicidad de solución. La ruta reanudada puede seguir con `partidaEnCurso=false` (ARQ-01), aunque esté dentro del bucle de juego.
+La generación duplicada se conserva; no se simplifica ni se garantiza unicidad de solución. **Revisión local del 02/12/2026, base `2a69a16a51a24868323cdd3bfd9589104399dffc`:** la propuesta A elimina el descenso de curso al entrar, y la B limpia las marcas solo después del éxito de la generación. Una reanudación mantiene `true` y omite esa preparación; una nueva parte de su propia máscara. Las referencias H/I describen el antecedente; evidencia nueva: [implementación ARQ-01/INC-JUG-01](../informes/INFORME_IMPLEMENTACION_ARQ_01_INC_JUG_01_20261202.txt#L33-L104).
 
 ### FL-05. Bucle competitivo, Game Over y victoria
 
@@ -131,7 +130,7 @@ flowchart TD
     iniciales --> ranking["cargarScores; actualizarScores; guardarScores; mostrarScores"]
 ```
 
-Las ramas de salida, cancelación y BackDoor evitan el chequeo posterior a `OK`. Game Over conserva tablero y contador. La victoria de esta ruta no asigna `SODOKU_RESUELTO=true`. Los llamadores revocan el permiso de resolución al regresar del juego. La corrección de las horas y de los fallos de persistencia sigue pendiente.
+En la revisión local ARQ-01, la salida ordinaria conserva `partidaEnCurso=true`; victoria y Game Over conservan `false`, y el descarte N se registra antes de iniciar otra partida. Las ramas de salida, cancelación y BackDoor evitan el chequeo posterior a `OK`. Game Over conserva tablero y contador. La victoria de esta ruta no asigna `SODOKU_RESUELTO=true`. Los llamadores revocan el permiso de resolución al regresar del juego. La corrección de las horas y de los fallos de persistencia sigue pendiente.
 
 ### FL-06. Etapas y resultados de validación de una jugada
 
@@ -321,7 +320,7 @@ Todos los registros siguientes permanecen **PENDIENTES**. Que un aspecto esté c
 
 | Registro | Prioridad heredada | Observación o incidencia | Evidencia |
 | --- | --- | --- | --- |
-| ARQ-01 · PENDIENTE | P2 | Reanudación con bandera no uniforme. | [H §11, L1372–L1376](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1372-L1376) |
+| ARQ-01 · PENDIENTE | P2 | Antecedente de bandera no uniforme; corrección local y pruebas del 02/12/2026 implementadas, pendientes de revisión y cierre. [Evidencia nueva](../informes/INFORME_IMPLEMENTACION_ARQ_01_INC_JUG_01_20261202.txt#L9-L31). | [H §11, L1372–L1376](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1372-L1376) |
 | ARQ-02 · PENDIENTE | P2 | Cancelar dificultad no conserva todos los flags. | [H §11, L1377–L1382](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1377-L1382) |
 | ARQ-03 · PENDIENTE | P2 | "Resuelto" no tiene un indicador único. | [H §11, L1383–L1386](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1383-L1386) |
 | ARQ-04 · PENDIENTE | P2 | Variantes de limpieza conservan datos distintos. | [H §11, L1387–L1391](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1387-L1391) |

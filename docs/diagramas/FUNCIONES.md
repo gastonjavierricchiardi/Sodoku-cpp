@@ -658,6 +658,27 @@ flowchart LR
 
 Las llamadas a `validarNivelDeAcceso()` y `subMenuBackDoor()` proceden de los modos y el menú de `Sodoku.cpp`. No se dibuja una llamada entre ambas funciones: sus fichas no la registran. Tampoco se agrega la antigua llamada de BackDoor a `mostrarScores()`, expresamente descartada por §5.4, [L945–L954](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L945-L954). No se reproducen credenciales, valores de acceso ni datos de autenticación.
 
+## Revisión local ARQ-01 e INC-JUG-01 — 02/12/2026
+
+Base `2a69a16a51a24868323cdd3bfd9589104399dffc`. Los mapas precedentes conservan sus commits. Se elimina una línea de `Sodoku.cpp` y se añaden dos a `varios.cpp`; no cambian firmas, declaraciones, llamadas, parámetros ni linkage. Las 51 implementaciones siguen siendo 50 funciones externas y la auxiliar interna de BD-02.2.A, con 52 prototipos públicos compatibles (100 %). Los 14 diagramas de llamadas permanecen idénticos. [Diagnóstico](../informes/INFORME_REVISION_ARQ_01_INC_JUG_01_20261202.txt); [cambios y pruebas](../informes/INFORME_IMPLEMENTACION_ARQ_01_INC_JUG_01_20261202.txt#L106-L136).
+
+| Función | Rango actual | Declaración(es) conservada(s) |
+| --- | --- | --- |
+| `void jugarPartida(int nivel)` | `src/Sodoku.cpp:303–502` | `src/Sodoku.h:48` |
+| `void fijarCeldasActuales()` | `src/Sodoku.cpp:542–549` | `src/Sodoku.h:52`; cuerpo intacto |
+| `void menuPrincipal()` | `src/Sodoku.cpp:601–876` | `src/Sodoku.h:57`; cuerpo intacto |
+| `IngresoStatus procesarIngresoUsuario(int& fila, int& columna, int& valor)` | `src/Sodoku.cpp:878–1024` | `src/Sodoku.h:62–65` |
+| `void configurarGameOver()` | `src/Sodoku.cpp:1028–1073` | `src/Sodoku.h:68` |
+| `int main()` | `src/Sodoku.cpp:1078–1084` | `src/Sodoku.h:59` |
+| `void generarTableroAleatorio(int nivel)` | `src/varios.cpp:140–183` | `src/varios.h:33`; `src/Sodoku.h:43` |
+| `bool generarSodokuResuelto()` | `src/varios.cpp:187–195` | `src/varios.h:34` |
+| `void vaciarCeldas(int nivel)` | `src/varios.cpp:199–237` | `src/varios.h:37`; cuerpo intacto |
+| `bool esSeguro(int matriz[TAM][TAM], int fila, int columna, int numero)` | `src/varios.cpp:239–259` | `src/varios.h:36` |
+| `bool resolverSudoku(int matriz[TAM][TAM])` | `src/varios.cpp:261–281` | `src/varios.h:35` |
+| `void configurarConsola()` | `src/varios.cpp:284–297` | `src/varios.h:40` |
+
+Las líneas antiguas de `Sodoku.cpp` posteriores a 312 se desplazan -1; las de `varios.cpp` posteriores a 153, +2. Los otros siete helpers de `Sodoku.cpp` posteriores a la edición se desplazan -1; sus cuerpos permanecen intactos. BackDoor y los headers no se modifican. Las etiquetas `Lnnn` continúan refiriéndose a los informes históricos. Solo FL-04 cambia entre los 35 Mermaid; las otras 34 representaciones mantienen sus bloques.
+
 ## 5. Módulo `pantalla.cpp` — 5 funciones
 
 | ID y rol | Firma completa | Implementación en `5c48cd4` | Declaración(es) compatible(s) | Ficha del TXT base |

@@ -309,7 +309,6 @@ void jugarPartida(int nivel) {
     esPartidaNueva = false;
 
     bool esReanudar = partidaEnCurso;
-    partidaEnCurso = false;
 
     string nombreDificultad;
     switch (nivel) {

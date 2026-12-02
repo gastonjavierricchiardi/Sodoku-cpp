@@ -149,8 +149,10 @@ void generarTableroAleatorio(int nivel) {
 
     // Paso 2: Copiar solución a MATRIZ (para trabajar sobre ella)
     for (int i = 0; i < TAM; i++)
-        for (int j = 0; j < TAM; j++)
+        for (int j = 0; j < TAM; j++) {
             MATRIZ[i][j] = SOLUCION[i][j];
+            CELDAFIJA[i][j] = false;
+        }
 
     // 🧼 Paso 3: Vaciar celdas (esto deja ceros en algunas posiciones)
     vaciarCeldas(nivel);

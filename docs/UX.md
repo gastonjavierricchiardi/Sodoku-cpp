@@ -73,6 +73,8 @@
 
 ---
 
+**Revisión local ARQ-01/INC-JUG-01, 02/12/2026, base `2a69a16a51a24868323cdd3bfd9589104399dffc`:** nueva generada, activa, suspendida y reanudada mantienen curso `true`; al elegir N se descarta con curso `false` antes de iniciar otra. Se comprobaron cinco reanudaciones seguidas por dificultad, con y sin BackDoor. La generación nueva elimina marcas anteriores; cargar y reanudar conserva marcas administrativas. [Informe](informes/INFORME_IMPLEMENTACION_ARQ_01_INC_JUG_01_20261202.txt#L138-L160).
+
 ## 6. Reanudar Partida Guardada
 
 * **Flujo**:
@@ -84,7 +86,7 @@
      * Leer primera línea `Nivel:X` y mapear a `nivelCargado`
      * Validar y cargar matrices temporales
      * Validar lógico con `sudokuValido()`
-     * Copiar a `MATRIZ` y `CELDAFIJA`, setear `partidaEnCurso = true`
+     * Aplicar el candidato validado a matrices y banderas; curso `true` para incompletas y `false` para completas reconocidas
      * Si existe bloque interno (`// ---- DATOS INTERNOS ----`):
 
        * Cargar `SOLUCION` y `intentosFallidos`
@@ -98,6 +100,8 @@
   2. Luego, al elegir opción 2, detecta `partidaEnCurso` y permite reanudar
 
 ---
+
+**Persistencia verificada en la revisión local:** guardado real y proceso lector nuevo, con igualdad de los cinco campos de datos y cinco reanudaciones posteriores sin regenerar. Un legado compatible con `Nivel` y 18 filas, sin bloque interno, inicializa SOLUCION/fallos en cero; un archivo de solo 18 filas sin cabecera no es compatible con el cargador actual. Las cargas inválidas preservan el estado anterior y las resueltas no entran al juego ordinario. `DURACION_S: 0` e `INICIO` siguen sin restaurar los tiempos; no se modifica ese formato ni se declara resuelta la persistencia temporal. [Resultados](informes/INFORME_IMPLEMENTACION_ARQ_01_INC_JUG_01_20261202.txt#L162-L226).
 
 ## 7. Game Over y Victoria
 

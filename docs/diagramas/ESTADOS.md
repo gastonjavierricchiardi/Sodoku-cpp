@@ -24,11 +24,14 @@ Las vistas siguientes son proyecciones parciales de esos ejes. Volver al nodo «
 
 ## 2. Variables y condiciones que deben distinguirse
 
+**Revisión local ARQ-01/INC-JUG-01 del 02/12/2026, base `2a69a16a51a24868323cdd3bfd9589104399dffc`.** Contrato: nueva después de generar, activa, suspendida y reanudada mantienen `partidaEnCurso=true`; victoria, Game Over y descarte deliberado usan `false`. Si después del descarte se inicia otra partida, esta vuelve a `true` tras generarse. La máscara se reinicia solo en generación exitosa: reanudar/cargar preserva las marcas guardadas y administrativas. La memoria del tiempo se acumula, pero el formato existente no restaura los tiempos al cargar. Los seis diagramas conservan su topología; se actualizan la tabla y las notas de E02/E03. [Diagnóstico preservado](../informes/INFORME_REVISION_ARQ_01_INC_JUG_01_20261202.txt); [implementación y persistencia](../informes/INFORME_IMPLEMENTACION_ARQ_01_INC_JUG_01_20261202.txt#L33-L65).
+
+
 | Variable o condición | Significado documentado | Evidencia |
 | --- | --- | --- |
 | `MATRIZ`, `SOLUCION`, `CELDAFIJA`, `MASCARA` | Tablero actual, solución objetivo, protección de celdas y presentación; no son intercambiables. | [H §6, L973–L984](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L973-L984) |
 | `modoCompetitivo` | Contexto que protege `[8]` y determina el nivel guardado; `[1]` no lo vuelve libre. | [H §6, L1003–L1005](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1003-L1005) |
-| `partidaEnCurso` | Indicador de reanudación con transiciones no uniformes; no certifica que el bucle esté ejecutándose. | [H §6, L991–L993](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L991-L993); [H §9, L1263–L1271](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1263-L1271) |
+| `partidaEnCurso` | En la revisión local ARQ-01, indica partida activa o suspendible: nueva, suspendida y reanudada `true`; victoria, Game Over o descarte `false`. H describe el antecedente no uniforme. No indica por sí solo un bucle ejecutándose. | [H §6, L991–L993](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L991-L993); [H §9, L1263–L1271](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1263-L1271) |
 | `nivelCargado` | Dificultad interna 0..2; `-1` indica ausencia de dificultad asignada en varios caminos. No es el rol de BackDoor. | [H §6, L994–L996](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L994-L996) |
 | `esPartidaNueva` y `esReanudar` | El primer indicador se consume al ingresar al juego; el segundo es una copia local del indicador de curso. | [H §6, L1012–L1014](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1012-L1014); [H §7.4, L1085–L1093](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1085-L1093) |
 | `SODOKU_RESUELTO` | Indicador usado por resolución/carga; no equivale universalmente a victoria ni a tablero completo. | [H §6, L997–L999](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L997-L999); [H §11, L1383–L1386](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1383-L1386) |
@@ -45,7 +48,7 @@ Las vistas siguientes son proyecciones parciales de esos ejes. Volver al nodo «
 | E00 | Inicializado / menú inicial | Inicialización estática, máscara limpiada, nivel `-1`, banderas inicialmente `false` y fallos cero. No describe todos los retornos posteriores al menú. | [H §9, L1254–L1257](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1254-L1257) |
 | E01 | Interacción manual `[1]` | Puede operar sobre datos libres o competitivos; revoca el permiso de resolución al entrar y salir. No prueba victoria ni registra ranking. | [H §9, L1258–L1262](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1258-L1262); [H §7.2, L1063–L1069](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1063-L1069) |
 | E02 | Nueva competitiva activa | `modoCompetitivo=true`, dificultad 0..2; consume nueva partida y pone `partidaEnCurso=true` al generar. | [H §9, L1263–L1266](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1263-L1266) |
-| E03 | Ingreso por reanudación | Copia `true` a `esReanudar`, baja `partidaEnCurso=false` y omite la rama que la restablece. ARQ-01 continúa pendiente. | [H §9, L1267–L1271](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1267-L1271) |
+| E03 | Ingreso por reanudación | Revisión local: copia `true` a `esReanudar` y conserva curso `true`; reutiliza datos y máscara. En H descendía a `false` (ARQ-01). Implementación probada, cierre pendiente de revisión. | [H §9, L1267–L1271](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1267-L1271) |
 | E04 | Carga incompleta aceptada, esperando ingreso | Normalmente el candidato de curso es `true`; `esPartidaNueva=false`; modo por `Nivel` original. Los datos internos dependen del bloque opcional. No se convierte «normalmente» en un invariante absoluto. | [H §9, L1272–L1275](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1272-L1275) |
 | E05 | Completa reconocida durante carga | No hay ceros y coincide con solución; `partidaEnCurso=false`; se muestra el tablero. No fuerza siempre `SODOKU_RESUELTO=true` ni `esPartidaNueva=false` en esa rama. | [H §9, L1276–L1280](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1276-L1280) |
 | E06 | Solución automática aceptada | Sincroniza solución; `SODOKU_RESUELTO=true`, pruebas `false`, permiso de resolución consumido. Conserva el modo previo. | [H §9, L1281–L1285](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1281-L1285) |
@@ -99,7 +102,7 @@ stateDiagram-v2
     E08 --> Menu: pausa y retorno
 ```
 
-Agrupar E02/E03 en la entrada de esta proyección solo permite mostrar los finales comunes; no iguala sus banderas de reanudación. La victoria no asigna por ese bloque `SODOKU_RESUELTO=true`; Game Over no borra el tablero ni reinicia los fallos. El límite positivo y el umbral se detallan en la tabla de variables y en FL-05.
+La revisión local ARQ-01 conserva curso `true` tanto en E02 como en E03; la diferencia descrita en H queda como antecedente. Los finales comunes de esta proyección siguen poniendo curso `false`. La victoria no asigna por ese bloque `SODOKU_RESUELTO=true`; Game Over no borra el tablero ni reinicia los fallos. El límite positivo y el umbral se detallan en la tabla de variables y en FL-05.
 
 ### ED-02. Candidato de carga y preservación ante rechazo
 
@@ -160,7 +163,7 @@ flowchart TD
     administrativos --> revocar["Permiso de resolución automática=false; otros efectos según cada operación"]
 ```
 
-BD-01 no añade un estado ni una bandera de sesión autenticada. Login, rechazo y los controles EOF acotados no escriben las banderas de partida. La salida competitiva conserva la contabilidad temporal existente y la diferencia E02/E03 de ARQ-01; no debe declararse reparada la reanudación. La guardia interna de `[18]` permanece `>=1` aunque la autenticación normal solo devuelva 2. [INC-EOF-01](../incidencias/INC-EOF-01.md) sigue pendiente y no se representa como cobertura resuelta.
+BD-01 no añade un estado ni una bandera de sesión autenticada. Login, rechazo y los controles EOF acotados no escriben las banderas de partida. BD-01 conservaba la diferencia E02/E03 de ARQ-01. La revisión local del 02/12/2026 la corrige y la prueba, pendiente de aprobación de cierre; la contabilidad temporal restante conserva sus limitaciones. La guardia interna de `[18]` permanece `>=1` aunque la autenticación normal solo devuelva 2. [INC-EOF-01](../incidencias/INC-EOF-01.md) sigue pendiente y no se representa como cobertura resuelta.
 
 Este diagrama agrupa eventos por asignación documentada; no impone un orden ni inventa combinaciones alcanzables de los dos booleanos. Un tablero completo con permiso de pruebas puede entrar por `[2]` tras aceptar `S`; `N` conserva el estado de esa rama, y la victoria requiere una jugada posterior ([H §9, L1321–L1322](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1321-L1322)).
 
@@ -206,7 +209,7 @@ Todos los registros siguientes permanecen **PENDIENTES**. Que un aspecto esté c
 
 | Registro | Prioridad heredada | Observación o incidencia | Evidencia |
 | --- | --- | --- | --- |
-| ARQ-01 · PENDIENTE | P2 | Reanudación con bandera no uniforme. | [H §11, L1372–L1376](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1372-L1376) |
+| ARQ-01 · PENDIENTE | P2 | Antecedente de bandera no uniforme; corrección local y pruebas del 02/12/2026 implementadas, pendientes de revisión y cierre. [Evidencia nueva](../informes/INFORME_IMPLEMENTACION_ARQ_01_INC_JUG_01_20261202.txt#L9-L31). | [H §11, L1372–L1376](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1372-L1376) |
 | ARQ-02 · PENDIENTE | P2 | Cancelar dificultad no conserva todos los flags. | [H §11, L1377–L1382](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1377-L1382) |
 | ARQ-03 · PENDIENTE | P2 | "Resuelto" no tiene un indicador único. | [H §11, L1383–L1386](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1383-L1386) |
 | ARQ-04 · PENDIENTE | P2 | Variantes de limpieza conservan datos distintos. | [H §11, L1387–L1391](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1387-L1391) |

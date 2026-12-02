@@ -260,6 +260,12 @@ El TXT C menciona `INFORME_INCREMENTAL_BACKDOOR_18_VISIBILIDAD_C_20261126.txt` c
 
 ## 10. UI-09 — Navegación desde el menú principal
 
+## Reanudación y persistencia — revisión local del 02/12/2026
+
+Base `2a69a16a51a24868323cdd3bfd9589104399dffc`. [2] conserva la oferta de reanudación a lo largo de cinco ciclos consecutivos en cada dificultad; 0 dentro del juego suspende y mantiene el estado. N a la oferta descarta antes de iniciar otro tablero. Una nueva generación reconstruye las pistas y deja cero vacías fijas; las fijaciones administrativas posteriores se conservan al reanudar y cargar. No se cambia BackDoor, su autenticación, permisos, textos ni el auxiliar visual.
+
+El guardado/carga se probó en procesos independientes con modificaciones y una fijación vacía: coinciden MATRIZ, SOLUCION, CELDAFIJA, dificultad e intentos. La carga no normaliza esas marcas. Legado compatible sin bloque interno, resueltas e inválidas se probaron por separado, sin generación de tableros. **Tiempo persistido no restaurado:** el guardado sigue escribiendo duración 0 y la carga ignora esos tiempos. Las pruebas controladas de Linux y tres ejecuciones de la aplicación completa no constituyen validación manual de la interfaz Windows. UI-NAV no cambia. [Informe](../informes/INFORME_IMPLEMENTACION_ARQ_01_INC_JUG_01_20261202.txt#L162-L226).
+
 ### UI-NAV. Navegación funcional desde el menú, sin reset implícito
 
 COMPROBADO ESTÁTICAMENTE; alcance: [H §7.1–7.11, L1057–L1187](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1057-L1187).
@@ -294,7 +300,7 @@ Todos los registros siguientes permanecen **PENDIENTES**. Que un aspecto esté c
 
 | Registro | Prioridad heredada | Observación o incidencia | Evidencia |
 | --- | --- | --- | --- |
-| ARQ-01 · PENDIENTE | P2 | Reanudación con bandera no uniforme. | [H §11, L1372–L1376](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1372-L1376) |
+| ARQ-01 · PENDIENTE | P2 | Antecedente de bandera no uniforme; corrección local y pruebas del 02/12/2026 implementadas, pendientes de revisión y cierre. [Evidencia nueva](../informes/INFORME_IMPLEMENTACION_ARQ_01_INC_JUG_01_20261202.txt#L9-L31). | [H §11, L1372–L1376](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1372-L1376) |
 | ARQ-02 · PENDIENTE | P2 | Cancelar dificultad no conserva todos los flags. | [H §11, L1377–L1382](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1377-L1382) |
 | ARQ-03 · PENDIENTE | P2 | "Resuelto" no tiene un indicador único. | [H §11, L1383–L1386](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1383-L1386) |
 | ARQ-04 · PENDIENTE | P2 | Variantes de limpieza conservan datos distintos. | [H §11, L1387–L1391](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1387-L1391) |

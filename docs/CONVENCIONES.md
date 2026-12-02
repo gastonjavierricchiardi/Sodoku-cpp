@@ -217,6 +217,12 @@ else
 
 ---
 
+## Contrato de continuidad y máscara nueva — revisión local del 02/12/2026
+
+Base `2a69a16a51a24868323cdd3bfd9589104399dffc`. `partidaEnCurso` se conserva en la entrada reanudada y en suspensión. Las asignaciones existentes de victoria, Game Over y descarte permanecen. No se confunden suspensión por 0 con abandono N, ni los niveles administrativos con la dificultad.
+
+Solo la generación exitosa de un nuevo tablero pone `CELDAFIJA=false` durante la copia de `SOLUCION`; luego se fijan las pistas existentes. `fijarCeldasActuales()` conserva su semántica acumulativa. Reanudación, carga y BackDoor [8] no eliminan marcas vacías deliberadas. No se cambia formato ni se corrigen la doble generación o los tiempos persistidos. [Informe de implementación](informes/INFORME_IMPLEMENTACION_ARQ_01_INC_JUG_01_20261202.txt#L33-L104). Las demás incidencias permanecen pendientes; el cierre de estas correcciones requiere revisión.
+
 ## 🧩 CONVENCIÓN AMPLIADA – MODO COMPETITIVO (v:0.8.6)
 
 * Funciones clave:

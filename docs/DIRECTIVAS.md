@@ -168,3 +168,16 @@ Base `16fd1c4cb85fb2072f860231a28edd88747f8552`. Pruebas propuestas, **no ejecut
 4. Confirmar SuperUsuario y retorno al contexto; las guardias y los niveles 0/1 reservados deben conservar BD-02.1. Comprobar entrada no numérica seguida de una opción válida sin cambiar los helpers ni abordar EOF transversal.
 
 La comprobación estática de esta entrega no ejecuta esos recorridos. Se conservan los 35 diagramas y las 20 incidencias pendientes, incluida INC-EOF-01 ALTA/PENDIENTE. [Informe de ambas intervenciones](informes/INFORME_INCREMENTAL_BD_02_02_A_20261201.txt#L275-L293).
+
+
+### 7.6. ARQ-01 / INC-JUG-01 y persistencia — 02/12/2026
+
+Base `2a69a16a51a24868323cdd3bfd9589104399dffc`. Se revisaron todas las asignaciones/consultas de curso antes de aplicar A. El descarte N y los finales mantienen `false`; la nueva generación y la partida activa/suspendible mantienen `true`. Una nueva partida posterior al descarte es un contexto diferente. No se requiere ampliar el cambio aprobado.
+
+- Repetir cinco reanudaciones por dificultad, con y sin BackDoor; comparar directamente matrices, marcas, nivel, fallos y acumulador, y contar generaciones (solo una al crear; cero al reanudar).
+- Generar con máscaras anteriores limpia, completa y mixta: cero vacías fijas, 41/31/21 pistas. Conservar el cuerpo del helper y la capacidad de fijar vacías administrativamente.
+- Guardar una incompleta con edición y fijación administrativa, iniciar un proceso nuevo, cargar y comparar los cinco campos. Reanudar cinco veces sin generar, manteniendo marcas.
+- Probar resueltas, legado compatible e inválidas; separar rechazos con estado conservado de nuevas partidas deliberadas. No normalizar marcas guardadas ni alterar el formato.
+- Informar aparte el reloj controlado, los tiempos no restaurados y la validación real/manual pendiente. No reparar duración, doble generación, EOF transversal u otras incidencias bajo estas correcciones.
+
+Resultados de esta revisión: 52 escenarios instrumentados y tres procesos de la aplicación completa conformes; 70 ciclos observados directamente. La persistencia temporal continúa limitada. El cierre se mantiene pendiente de revisión; las demás observaciones no se cierran. [Diagnóstico original](informes/INFORME_REVISION_ARQ_01_INC_JUG_01_20261202.txt); [informe actual](informes/INFORME_IMPLEMENTACION_ARQ_01_INC_JUG_01_20261202.txt#L138-L226).

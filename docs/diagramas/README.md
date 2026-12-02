@@ -36,3 +36,13 @@ La trazabilidad de cada diagrama deberá indicar el informe y la revisión de c�
 - [Directivas del proyecto](../DIRECTIVAS.md).
 - [Convenciones de desarrollo](../CONVENCIONES.md).
 - [Flujos de usuario documentados](../UX.md).
+
+
+## Registro local ARQ-01 e INC-JUG-01 — 02/12/2026
+
+Base de código `2a69a16a51a24868323cdd3bfd9589104399dffc`, rama `integration/backdoor-17-18`. Implementación y pruebas locales, pendientes de revisión y sin publicación. Se conserva el diagnóstico íntegro como antecedente; sus propuestas y estados describen la sesión previa.
+
+- [Diagnóstico aprobado y preservado](../informes/INFORME_REVISION_ARQ_01_INC_JUG_01_20261202.txt).
+- [Implementación, controles de contrato y anexo de persistencia](../informes/INFORME_IMPLEMENTACION_ARQ_01_INC_JUG_01_20261202.txt#L9-L31).
+
+Solo FL-04 se actualiza entre los 35 Mermaid. Los registros históricos mantienen sus referencias; ARQ-01 se documenta como implementación local pendiente de cierre, y el seguimiento independiente INC-JUG-01 queda trazado en los dos informes. No se cierran automáticamente las demás observaciones ni INC-EOF-01. No se inicia BD-02.2.B.
