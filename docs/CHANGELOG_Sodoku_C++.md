@@ -6,9 +6,13 @@
 
 ---
 
-### BD-02.3.A — 02/12/2026 — presentación del ingreso (v0.9.4)
+### BD-02.3.A — 02/12/2026 — cierre aprobado en Zorin OS (v0.9.4)
 
-Base `088bc10c88f2d201fe2d788c8fcf3a7377abf1af`; ajuste local autorizado, sin commit ni publicación. El cierre funcional de BD-02.3 corresponde a las 10/10 pruebas de Zorin sobre ese commit y no se extiende automáticamente al aspecto visual nuevo.
+Base de implementación `088bc10c88f2d201fe2d788c8fcf3a7377abf1af`; ajuste publicado y validado en `1b27c5801cdb23c13d3969ea01be962d4dd415d7`. El autor aprobó el cierre de BD-02.3.A el **02/12/2026**, tras **3/3 pruebas manuales satisfactorias en Zorin OS**: compilación sin advertencias, presentación visual correcta, cancelación por rango sin penalización y acceso oculto 98 operativo. Se distingue del cierre BD-02.3/INC-JUG-02, ya aprobado con 10/10 sobre 088bc10.
+
+SHA-256 del ejecutable de Zorin comunicado por el autor: `a851166cd0d926d9a0e0dd4ffb88cb053ba6fa8f196eee1deb06272db92e943c`. El ejecutable no se recibió ni se recalculó su hash en esta entrega documental; la compilación y las pruebas manuales fueron informadas por el autor.
+
+La observación de doble Enter en recorridos de ingreso y cancelación se incorpora a **ARQ-14**, que sigue **PENDIENTE**, sin crear otro registro. `MSGPAUSA()` es un posible origen, **PENDIENTE DE VERIFICACIÓN**; no se confirma causa ni duplicación de llamadas.
 
 - FILA y COLUMNA muestran la indicación aprobada de cancelación por rango y vuelven a los prompts sin anuncio de 98. VALOR anuncia solo 99 para cancelar. No se revela 98 en esos mensajes; el acceso administrativo oculto sigue intacto.
 - No cambian condiciones, validaciones, códigos 0/99/98, errores, pausas, autenticación, permisos ni datos. 10 es un ejemplo de fuera de rango, sin código especial.
@@ -429,8 +433,8 @@ Implementación publicada y validada: `e7eb362374e95b62f75fe529415673d9d73d7bfc`
 
 ---
 
-## BD-02.3.A — ajuste visual local del 02/12/2026
+## BD-02.3.A — cierre aprobado el 02/12/2026
 
 Base `088bc10c88f2d201fe2d788c8fcf3a7377abf1af`. Se conservan el reconocimiento oculto de 98, la salida 0, la cancelación 99 en VALOR y el rechazo por rango sin contar fallos en FILA/COLUMNA. Solo cambian los tres mensajes de presentación; 10 no adquiere un código especial. Autenticación, permisos, errores, pausas, datos y banderas quedan intactos. El menú principal [98] está fuera de este cambio.
 
-[Informe incremental completo: cambios, líneas y equivalencia antes/después](informes/INFORME_INCREMENTAL_BD_02_03_A_20261202.txt). Las 10/10 pruebas manuales comunicadas por el autor cierran BD-02.3/INC-JUG-02 en 088bc10; la verificación nueva de BD-02.3.A es aislada en Linux, sin afirmar una prueba manual del ajuste en Zorin. Los 35 Mermaid se revisan; solo cambian tres rótulos de presentación de FL-06, no las decisiones ni sus relaciones. Quedan 19 pendientes del conjunto previo al alta de INC-JUG-02; esta incidencia queda cerrada. No se cierran las restantes, incluidos tiempos e INC-EOF-01 ALTA/PENDIENTE.
+[Informe incremental completo: cambios, líneas y equivalencia antes/después](informes/INFORME_INCREMENTAL_BD_02_03_A_20261202.txt). Las 10/10 pruebas manuales comunicadas por el autor cierran BD-02.3/INC-JUG-02 en 088bc10; BD-02.3.A queda **CERRADA el 02/12/2026**, con **3/3 pruebas manuales satisfactorias en Zorin OS** confirmadas por el autor sobre `1b27c5801cdb23c13d3969ea01be962d4dd415d7`: compilación sin advertencias, presentación correcta, cancelación por fuera de rango sin penalización y acceso oculto 98 operativo. Esta evidencia manual complementa las pruebas aisladas anteriores; no fue ejecutada por Codex. La implementación publicada en 1b27c58 actualizó solo tres rótulos de presentación de FL-06; este cierre conserva íntegros los 35 Mermaid, sin nuevos cambios de decisiones, relaciones o etiquetas. Quedan 19 pendientes del conjunto previo al alta de INC-JUG-02; esta incidencia queda cerrada. No se cierran las restantes, incluidos tiempos e INC-EOF-01 ALTA/PENDIENTE. [Informe de cierre y observación ARQ-14](informes/INFORME_CIERRE_BD_02_03_A_20261202.txt).
