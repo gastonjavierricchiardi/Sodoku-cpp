@@ -142,7 +142,7 @@ COMPROBADO ESTÁTICAMENTE; alcance: [H §7.5, L1097–L1110](../informes/INFORME
 
 ```mermaid
 flowchart TD
-    entrada["Leer FILA: 1 a 9, 98 administrativo"] --> eofFila{"EOF al leer fila"}
+    entrada["Mostrar indicación de cancelación; leer FILA: 1 a 9"] --> eofFila{"EOF al leer fila"}
     eofFila -->|"Sí"| retornar["ERROR_SALIR"]
     eofFila -->|"No"| bdFila{"cin.good y FILA = 98"}
     bdFila -->|"Sí"| backdoor["BACKDOOR: autentica el llamador; limpia máscara y vuelve a FILA"]
@@ -150,7 +150,7 @@ flowchart TD
     rangoFila -->|"Sí"| cancelar["CANCELAR; error y pausa según la rama"]
     rangoFila -->|"No"| ceroFila{"FILA = 0"}
     ceroFila -->|"Sí"| retornar
-    ceroFila -->|"No"| columna["Marcar fila y redibujar; leer COLUMNA: 1 a 9, 98 administrativo"]
+    ceroFila -->|"No"| columna["Marcar fila y redibujar; mostrar indicación; leer COLUMNA: 1 a 9"]
     columna --> bdCol{"cin.good y COLUMNA = 98"}
     bdCol -->|"Sí"| backdoor
     bdCol -->|"No"| rangoCol{"Extracción fallida o COLUMNA fuera de 0 a 9"}
@@ -165,7 +165,7 @@ flowchart TD
     editar -->|"Inválido: incluye 98"| cancelar
     editar -->|"0"| cancelarSinError["CANCELAR sin error"]
     editar -->|"2"| borrado["Borrar MATRIZ; CANCELAR"]
-    editar -->|"1"| valor["Leer VALOR: 1 a 9, 99 cancelar, 98 administrativo, 0 salir"]
+    editar -->|"1"| valor["Leer VALOR: 1 a 9, 99 cancelar; códigos ocultos conservados"]
     ocupada -->|"No"| valor
     valor --> falloValor{"Extracción fallida"}
     falloValor -->|"Sí"| cancelar
@@ -188,7 +188,7 @@ La rama EOF nueva corresponde **solo a la lectura de fila**. Columna, decisión 
 
 Es una vista de etapas, no una afirmación de que un rechazo de celda fija continúe hacia la lectura de valor. El grafo actualizado muestra el retorno de fija anterior a VALOR; el TXT histórico conserva su alcance original. En BD-02.3, 98 se reconoce también en FILA/COLUMNA antes del rango; 99 sigue reservado a VALOR. La evidencia H conserva el comportamiento anterior, sin trasladar sus ubicaciones al código actual. `cin.good()` exige ausencia de error y EOF solo para reconocer el comando temprano; no añade una salida EOF de columna ni resuelve INC-EOF-01. El llamador escribe la jugada tras `OK`; el borrado es una mutación previa y distinta. No se equiparan los invariantes de una partida con validación de formato.
 
-Evidencia vigente de P3: `src/Sodoku.cpp:878–1028`, comandos tempranos `884–885/904–905` y VALOR `970–971`; el ajuste respeta la condición contra SOLUCION de FL-06 ya aprobada. **BD-02.3 / INC-JUG-02 — implementación local autorizada del 02/12/2026, base `98276630dc90cd17782a6f1ad52a2d7cf1d6d6b5`.** `procesarIngresoUsuario()` reconoce 98 en FILA y COLUMNA, después de la extracción numérica y antes del rango, solo con `cin.good()`. FILA conserva su retorno previo ante EOF; COLUMNA no añade recuperación de EOF. VALOR conserva su reconocimiento existente. Los llamadores autentican, limpian MASCARA y regresan a FILA. No se amplía a selectores, confirmaciones, contraseñas ni herramientas. **INC-JUG-02 permanece PENDIENTE de validación manual en Zorin OS.** [Diagnóstico íntegro](../informes/INFORME_DIAGNOSTICO_BD_02_03_INC_JUG_02_20261202.txt); [implementación y verificaciones](../informes/INFORME_IMPLEMENTACION_BD_02_03_INC_JUG_02_20261202.txt).
+Evidencia de P3 en el commit validado 088bc10, anterior al ajuste visual: `src/Sodoku.cpp:878–1028`, comandos tempranos `884–885/904–905` y VALOR `970–971`; el ajuste respeta la condición contra SOLUCION de FL-06 ya aprobada. **BD-02.3 / INC-JUG-02 — cierre funcional y documental aprobado el 02/12/2026. Commit validado: `088bc10c88f2d201fe2d788c8fcf3a7377abf1af`; base de implementación `98276630dc90cd17782a6f1ad52a2d7cf1d6d6b5`.** `procesarIngresoUsuario()` reconoce 98 en FILA y COLUMNA, después de la extracción numérica y antes del rango, solo con `cin.good()`. FILA conserva su retorno previo ante EOF; COLUMNA no añade recuperación de EOF. VALOR conserva su reconocimiento existente. Los llamadores autentican, limpian MASCARA y regresan a FILA. No se amplía a selectores, confirmaciones, contraseñas ni herramientas. **BD-02.3 e INC-JUG-02 quedan CERRADAS dentro de su alcance.** El autor confirmó 10/10 pruebas manuales satisfactorias en Zorin OS: acceso por FILA/COLUMNA/VALOR en ambos modos, rechazo de credenciales incorrectas, protección de fijas y continuidad/reanudación/recuperación. Es evidencia comunicada por el autor, no ejecutada por Codex en Zorin. Los TXT anteriores se conservan como evidencia previa al cierre. [Diagnóstico íntegro](../informes/INFORME_DIAGNOSTICO_BD_02_03_INC_JUG_02_20261202.txt); [implementación y verificaciones](../informes/INFORME_IMPLEMENTACION_BD_02_03_INC_JUG_02_20261202.txt).
 
 ### FL-07. Guardado de una partida
 
@@ -395,3 +395,9 @@ No se compila ni se ejecuta el juego o un ejecutable de prueba. No se modifican 
 **Balance actual de la línea base:** ARQ-01 queda RESUELTA; ARQ-02–ARQ-18 siguen PENDIENTES, junto con INC-5C48CD4-01 e INC-EOF-01 (esta última ALTA/PENDIENTE): 19 pendientes de esos 20 registros. INC-JUG-01 queda cerrada por separado. Las cifras anteriores corresponden a sus revisiones históricas y no se reescriben los TXT originales.
 
 Los 12 bloques Mermaid, incluido FL-04 corregido y aprobado, se conservan íntegros en este cierre documental; no se cambia ninguna decisión ni relación.
+
+## BD-02.3.A — ajuste visual local del 02/12/2026
+
+Base `088bc10c88f2d201fe2d788c8fcf3a7377abf1af`. Se conservan el reconocimiento oculto de 98, la salida 0, la cancelación 99 en VALOR y el rechazo por rango sin contar fallos en FILA/COLUMNA. Solo cambian los tres mensajes de presentación; 10 no adquiere un código especial. Autenticación, permisos, errores, pausas, datos y banderas quedan intactos. El menú principal [98] está fuera de este cambio.
+
+[Informe incremental completo: cambios, líneas y equivalencia antes/después](../informes/INFORME_INCREMENTAL_BD_02_03_A_20261202.txt). Las 10/10 pruebas manuales comunicadas por el autor cierran BD-02.3/INC-JUG-02 en 088bc10; la verificación nueva de BD-02.3.A es aislada en Linux, sin afirmar una prueba manual del ajuste en Zorin. Los 35 Mermaid se revisan; solo cambian tres rótulos de presentación de FL-06, no las decisiones ni sus relaciones. Quedan 19 pendientes del conjunto previo al alta de INC-JUG-02; esta incidencia queda cerrada. No se cierran las restantes, incluidos tiempos e INC-EOF-01 ALTA/PENDIENTE.

@@ -847,9 +847,9 @@ Los bloques Mermaid son idénticos a los previamente validados; esta sincronizac
 
 Las 50 firmas externas, los 52 prototipos públicos y la auxiliar interna conservan su correspondencia. Este cierre no desplaza líneas de código ni altera los 14 diagramas de llamadas; el mapa ARQ-01 anterior corresponde también al commit validado.
 
-**BD-02.3 / INC-JUG-02 — implementación local autorizada del 02/12/2026, base `98276630dc90cd17782a6f1ad52a2d7cf1d6d6b5`.** `procesarIngresoUsuario()` reconoce 98 en FILA y COLUMNA, después de la extracción numérica y antes del rango, solo con `cin.good()`. FILA conserva su retorno previo ante EOF; COLUMNA no añade recuperación de EOF. VALOR conserva su reconocimiento existente. Los llamadores autentican, limpian MASCARA y regresan a FILA. No se amplía a selectores, confirmaciones, contraseñas ni herramientas. **INC-JUG-02 permanece PENDIENTE de validación manual en Zorin OS.** [Diagnóstico íntegro](../informes/INFORME_DIAGNOSTICO_BD_02_03_INC_JUG_02_20261202.txt); [implementación y verificaciones](../informes/INFORME_IMPLEMENTACION_BD_02_03_INC_JUG_02_20261202.txt).
+**BD-02.3 / INC-JUG-02 — cierre funcional y documental aprobado el 02/12/2026. Commit validado: `088bc10c88f2d201fe2d788c8fcf3a7377abf1af`; base de implementación `98276630dc90cd17782a6f1ad52a2d7cf1d6d6b5`.** `procesarIngresoUsuario()` reconoce 98 en FILA y COLUMNA, después de la extracción numérica y antes del rango, solo con `cin.good()`. FILA conserva su retorno previo ante EOF; COLUMNA no añade recuperación de EOF. VALOR conserva su reconocimiento existente. Los llamadores autentican, limpian MASCARA y regresan a FILA. No se amplía a selectores, confirmaciones, contraseñas ni herramientas. **BD-02.3 e INC-JUG-02 quedan CERRADAS dentro de su alcance.** El autor confirmó 10/10 pruebas manuales satisfactorias en Zorin OS: acceso por FILA/COLUMNA/VALOR en ambos modos, rechazo de credenciales incorrectas, protección de fijas y continuidad/reanudación/recuperación. Es evidencia comunicada por el autor, no ejecutada por Codex en Zorin. Los TXT anteriores se conservan como evidencia previa al cierre. [Diagnóstico íntegro](../informes/INFORME_DIAGNOSTICO_BD_02_03_INC_JUG_02_20261202.txt); [implementación y verificaciones](../informes/INFORME_IMPLEMENTACION_BD_02_03_INC_JUG_02_20261202.txt).
 
-Mapa vigente sobre la base indicada más P3 local; no reemplaza los mapas históricos ni las etiquetas Lnnn:
+Mapa del commit validado 088bc10 con P3, previo al ajuste visual BD-02.3.A; no reemplaza los mapas históricos ni las etiquetas Lnnn:
 
 | Función | Ubicación vigente | Declaración intacta |
 | --- | --- | --- |
@@ -864,4 +864,22 @@ Mapa vigente sobre la base indicada más P3 local; no reemplaza los mapas histó
 
 No cambian firmas, declaraciones, constancia, referencias ni linkage: 50 funciones externas, 52 prototipos públicos compatibles y una auxiliar interna (51 implementaciones). `cin.good()` es un método de la biblioteca estándar, no un símbolo propio nuevo. Los 14 grafos de funciones y sus aristas se conservan.
 
-Desplazamientos frente al diagnóstico incorporado: cuatro líneas añadidas; después de las dos líneas de FILA, los sitios siguientes se desplazan +2 hasta la nueva guardia de COLUMNA; desde el antiguo control de COLUMNA L902, +4. Llamadas vigentes de F19: `mostrarError` 889/909/924/941/965/978/987/996/1002/1010/1014/1018; `limpiarMascara` 890/910/925/942/946/951/966/979/989/998/1004/1023; `marcarFila` 896; `limpiarPantalla` 897/918; `autor` 898/919; `DibujarPantalla` 899/920; `marcarColumna` 916; `marcarInterseccion` 917; `numeroAgotadoGlobal` 995; `numeroPresenteEnCuadro` 1001; `validaHorizontal` 1009; `validaVertical` 1013; `validaRecuadro` 1017. Los llamadores conservan autenticación en 174/420/863 y submenú en 176/422/865.
+Desplazamientos frente al diagnóstico incorporado: cuatro líneas añadidas; después de las dos líneas de FILA, los sitios siguientes se desplazan +2 hasta la nueva guardia de COLUMNA; desde el antiguo control de COLUMNA L902, +4. Llamadas de F19 en 088bc10: `mostrarError` 889/909/924/941/965/978/987/996/1002/1010/1014/1018; `limpiarMascara` 890/910/925/942/946/951/966/979/989/998/1004/1023; `marcarFila` 896; `limpiarPantalla` 897/918; `autor` 898/919; `DibujarPantalla` 899/920; `marcarColumna` 916; `marcarInterseccion` 917; `numeroAgotadoGlobal` 995; `numeroPresenteEnCuadro` 1001; `validaHorizontal` 1009; `validaVertical` 1013; `validaRecuadro` 1017. Los llamadores conservan autenticación en 174/420/863 y submenú en 176/422/865.
+
+## BD-02.3.A — ajuste visual local del 02/12/2026
+
+Base `088bc10c88f2d201fe2d788c8fcf3a7377abf1af`. Se conservan el reconocimiento oculto de 98, la salida 0, la cancelación 99 en VALOR y el rechazo por rango sin contar fallos en FILA/COLUMNA. Solo cambian los tres mensajes de presentación; 10 no adquiere un código especial. Autenticación, permisos, errores, pausas, datos y banderas quedan intactos. El menú principal [98] está fuera de este cambio.
+
+[Informe incremental completo: cambios, líneas y equivalencia antes/después](../informes/INFORME_INCREMENTAL_BD_02_03_A_20261202.txt). Las 10/10 pruebas manuales comunicadas por el autor cierran BD-02.3/INC-JUG-02 en 088bc10; la verificación nueva de BD-02.3.A es aislada en Linux, sin afirmar una prueba manual del ajuste en Zorin. Los 35 Mermaid se revisan; solo cambian tres rótulos de presentación de FL-06, no las decisiones ni sus relaciones. Quedan 19 pendientes del conjunto previo al alta de INC-JUG-02; esta incidencia queda cerrada. No se cierran las restantes, incluidos tiempos e INC-EOF-01 ALTA/PENDIENTE.
+
+Mapa vigente BD-02.3.A; firmas y declaraciones conservadas:
+
+| Función | Rango actual | Declaración intacta |
+| --- | --- | --- |
+| `IngresoStatus procesarIngresoUsuario(int& fila, int& columna, int& valor)` | `src/Sodoku.cpp:878–1029` | `src/Sodoku.h:62–65` |
+| `void configurarGameOver()` | `src/Sodoku.cpp:1033–1078` | `src/Sodoku.h:68` |
+| `int main()` | `src/Sodoku.cpp:1083–1089` | `src/Sodoku.h:59` |
+
+FILA: indicación/prompt `880/881`, reconocimiento 98 `885–886`. COLUMNA: indicación/prompt `903/904`, reconocimiento `906–907`. VALOR: prompt `960–961`, reconocimiento `971–972`. Los llamadores y la autenticación no se desplazan. Son 50 firmas externas, 52 prototipos públicos compatibles y una auxiliar interna; 51 implementaciones, sin símbolos propios nuevos.
+
+Llamadas vigentes de F19: `mostrarError` 890/911/926/943/966/979/988/997/1003/1011/1015/1019; `limpiarMascara` 891/912/927/944/948/953/967/980/990/999/1005/1024; `marcarFila` 897; `limpiarPantalla` 898/920; `autor` 899/921; `DibujarPantalla` 900/922; `marcarColumna` 918; `marcarInterseccion` 919; `numeroAgotadoGlobal` 996; `numeroPresenteEnCuadro` 1002; `validaHorizontal` 1010; `validaVertical` 1014; `validaRecuadro` 1018. Sin aristas nuevas en los 14 grafos de funciones.

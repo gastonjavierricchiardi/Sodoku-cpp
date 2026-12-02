@@ -877,7 +877,8 @@ void menuPrincipal() {
 //---------------------------------------------------------------------------------------
 IngresoStatus procesarIngresoUsuario(int& fila, int& columna, int& valor) {
     // Fila
-    cout << "Ingrese la fila (1 a " << TAM << ", " << CODIGO_BACKDOOR << " = menú oculto): ";
+    cout << "Para cancelar el ingreso, introduzca un número fuera del rango. No suma intentos fallidos.\n";
+    cout << "Ingrese la fila (1 a " << TAM << "): ";
     cin >> fila;
     if (cin.eof())
         return IngresoStatus::ERROR_SALIR;
@@ -899,7 +900,8 @@ IngresoStatus procesarIngresoUsuario(int& fila, int& columna, int& valor) {
     DibujarPantalla();
 
     // Columna
-    cout << "Ingrese la columna (1 a " << TAM << ", " << CODIGO_BACKDOOR << " = menú oculto): ";
+    cout << "Para cancelar el ingreso, introduzca un número fuera del rango. No suma intentos fallidos.\n";
+    cout << "Ingrese la columna (1 a " << TAM << "): ";
     cin >> columna;
     if (cin.good() && columna == CODIGO_BACKDOOR)
         return IngresoStatus::BACKDOOR;
@@ -956,8 +958,7 @@ IngresoStatus procesarIngresoUsuario(int& fila, int& columna, int& valor) {
 
     // Valor
     cout << "Ingrese valor (1-" << TAM
-         << ", " << CODIGO_SALIR << " = cancelar, "
-         << CODIGO_BACKDOOR << " = menú oculto): ";
+         << ", " << CODIGO_SALIR << " = cancelar): ";
     cin >> valor;
     if (cin.fail()) {
         cin.clear();

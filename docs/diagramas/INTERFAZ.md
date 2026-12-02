@@ -82,9 +82,11 @@ Evidencia: [H §3, L196–L215](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L196
 
 ```text
 INGRESO — MAQUETA
-  Ingrese la fila (1 a 9, 98 = menú oculto): <entrada>
-  Ingrese la columna (1 a 9, 98 = menú oculto): <entrada>
-  Valor:    <entrada o comando reconocido en este prompt>
+  Para cancelar el ingreso, introduzca un número fuera del rango. No suma intentos fallidos.
+  Ingrese la fila (1 a 9): <entrada>
+  Para cancelar el ingreso, introduzca un número fuera del rango. No suma intentos fallidos.
+  Ingrese la columna (1 a 9): <entrada>
+  Ingrese valor (1-9, 99 = cancelar): <entrada>
 
 DIFICULTAD — MAQUETA
   Elegir: <opción 1, 2 o 3>
@@ -345,6 +347,12 @@ No se compila ni se ejecuta el juego o un ejecutable de prueba. No se modifican 
 
 UI-NAV se conserva íntegro. La evidencia manual anterior se limita a los seis comportamientos comunicados por el autor.
 
-**BD-02.3 / INC-JUG-02 — implementación local autorizada del 02/12/2026, base `98276630dc90cd17782a6f1ad52a2d7cf1d6d6b5`.** `procesarIngresoUsuario()` reconoce 98 en FILA y COLUMNA, después de la extracción numérica y antes del rango, solo con `cin.good()`. FILA conserva su retorno previo ante EOF; COLUMNA no añade recuperación de EOF. VALOR conserva su reconocimiento existente. Los llamadores autentican, limpian MASCARA y regresan a FILA. No se amplía a selectores, confirmaciones, contraseñas ni herramientas. **INC-JUG-02 permanece PENDIENTE de validación manual en Zorin OS.** [Diagnóstico íntegro](../informes/INFORME_DIAGNOSTICO_BD_02_03_INC_JUG_02_20261202.txt); [implementación y verificaciones](../informes/INFORME_IMPLEMENTACION_BD_02_03_INC_JUG_02_20261202.txt).
+**BD-02.3 / INC-JUG-02 — cierre funcional y documental aprobado el 02/12/2026. Commit validado: `088bc10c88f2d201fe2d788c8fcf3a7377abf1af`; base de implementación `98276630dc90cd17782a6f1ad52a2d7cf1d6d6b5`.** `procesarIngresoUsuario()` reconoce 98 en FILA y COLUMNA, después de la extracción numérica y antes del rango, solo con `cin.good()`. FILA conserva su retorno previo ante EOF; COLUMNA no añade recuperación de EOF. VALOR conserva su reconocimiento existente. Los llamadores autentican, limpian MASCARA y regresan a FILA. No se amplía a selectores, confirmaciones, contraseñas ni herramientas. **BD-02.3 e INC-JUG-02 quedan CERRADAS dentro de su alcance.** El autor confirmó 10/10 pruebas manuales satisfactorias en Zorin OS: acceso por FILA/COLUMNA/VALOR en ambos modos, rechazo de credenciales incorrectas, protección de fijas y continuidad/reanudación/recuperación. Es evidencia comunicada por el autor, no ejecutada por Codex en Zorin. Los TXT anteriores se conservan como evidencia previa al cierre. [Diagnóstico íntegro](../informes/INFORME_DIAGNOSTICO_BD_02_03_INC_JUG_02_20261202.txt); [implementación y verificaciones](../informes/INFORME_IMPLEMENTACION_BD_02_03_INC_JUG_02_20261202.txt).
 
-Los dos mensajes anteriores son literales vigentes; VALOR conserva su texto. Tras autenticación aceptada y salida [0] del BackDoor, o tras rechazo de autenticación, manual/competitivo vuelven a FILA con máscara limpia. Las pruebas aisladas y PTY no sustituyen la validación manual pendiente de estos nuevos recorridos en Zorin. UI-NAV y su único Mermaid no cambian.
+BD-02.3.A actualiza los tres mensajes literales de UI-03: la indicación aparece antes de FILA y COLUMNA, VALOR anuncia solo 99 y ninguno de los tres revela 98. El reconocimiento administrativo se conserva oculto. Tras autenticación aceptada y salida [0] del BackDoor, o tras rechazo de autenticación, manual/competitivo vuelven a FILA con máscara limpia. La validación manual funcional de BD-02.3 ya fue confirmada por el autor: 10/10. Las pruebas aisladas nuevas de BD-02.3.A no se atribuyen al autor ni sustituyen la revisión visual posterior del ajuste. UI-NAV y su único Mermaid no cambian.
+
+## BD-02.3.A — ajuste visual local del 02/12/2026
+
+Base `088bc10c88f2d201fe2d788c8fcf3a7377abf1af`. Se conservan el reconocimiento oculto de 98, la salida 0, la cancelación 99 en VALOR y el rechazo por rango sin contar fallos en FILA/COLUMNA. Solo cambian los tres mensajes de presentación; 10 no adquiere un código especial. Autenticación, permisos, errores, pausas, datos y banderas quedan intactos. El menú principal [98] está fuera de este cambio.
+
+[Informe incremental completo: cambios, líneas y equivalencia antes/después](../informes/INFORME_INCREMENTAL_BD_02_03_A_20261202.txt). Las 10/10 pruebas manuales comunicadas por el autor cierran BD-02.3/INC-JUG-02 en 088bc10; la verificación nueva de BD-02.3.A es aislada en Linux, sin afirmar una prueba manual del ajuste en Zorin. Los 35 Mermaid se revisan; solo cambian tres rótulos de presentación de FL-06, no las decisiones ni sus relaciones. Quedan 19 pendientes del conjunto previo al alta de INC-JUG-02; esta incidencia queda cerrada. No se cierran las restantes, incluidos tiempos e INC-EOF-01 ALTA/PENDIENTE.

@@ -6,11 +6,22 @@
 
 ---
 
+### BD-02.3.A — 02/12/2026 — presentación del ingreso (v0.9.4)
+
+Base `088bc10c88f2d201fe2d788c8fcf3a7377abf1af`; ajuste local autorizado, sin commit ni publicación. El cierre funcional de BD-02.3 corresponde a las 10/10 pruebas de Zorin sobre ese commit y no se extiende automáticamente al aspecto visual nuevo.
+
+- FILA y COLUMNA muestran la indicación aprobada de cancelación por rango y vuelven a los prompts sin anuncio de 98. VALOR anuncia solo 99 para cancelar. No se revela 98 en esos mensajes; el acceso administrativo oculto sigue intacto.
+- No cambian condiciones, validaciones, códigos 0/99/98, errores, pausas, autenticación, permisos ni datos. 10 es un ejemplo de fuera de rango, sin código especial.
+- Compilación C++17 `-Wall -Wextra -pthread` correcta. Comparación antes/después mediante casos aislados; resultados y diff exacto en [informe incremental](informes/INFORME_INCREMENTAL_BD_02_03_A_20261202.txt). Los 35 Mermaid se conservan, con etiquetas de presentación actualizadas en FL-06 y sin cambiar decisiones/aristas.
+- Tiempos, EOF transversal y demás incidencias siguen pendientes. BD-02.2.B no iniciada.
+
+---
+
 ### BD-02.3 / INC-JUG-02 — 02/12/2026 — acceso desde FILA/COLUMNA (v0.9.4)
 
-Base `98276630dc90cd17782a6f1ad52a2d7cf1d6d6b5`, rama `integration/backdoor-17-18`; implementación local, sin commit ni publicación. **Pendiente de validación manual en Zorin OS; no se cierra INC-JUG-02.**
+Base de implementación `98276630dc90cd17782a6f1ad52a2d7cf1d6d6b5`, rama `integration/backdoor-17-18`; publicada y validada en `088bc10c88f2d201fe2d788c8fcf3a7377abf1af`. Cierre funcional/documental aprobado el 02/12/2026. **BD-02.3 e INC-JUG-02 quedan CERRADAS dentro de su alcance.** El autor confirmó 10/10 pruebas manuales satisfactorias en Zorin OS: acceso por FILA/COLUMNA/VALOR en ambos modos, rechazo de credenciales incorrectas, protección de fijas y continuidad/reanudación/recuperación. Es evidencia comunicada por el autor, no ejecutada por Codex en Zorin. Los TXT anteriores se conservan como evidencia previa al cierre.
 
-- `procesarIngresoUsuario()` reconoce 98 con lectura sin error ni EOF en FILA/COLUMNA antes del rango; ambos prompts lo anuncian. VALOR, códigos 0/99 y protección de fijas conservan su contrato.
+- `procesarIngresoUsuario()` reconoce 98 con lectura sin error ni EOF en FILA/COLUMNA antes del rango; los prompts de aquel commit lo anunciaban. BD-02.3.A conserva el reconocimiento y retira únicamente ese anuncio de las tres entradas. VALOR, códigos 0/99 y protección de fijas conservan su contrato.
 - Los llamadores autentican obligatoriamente, limpian MASCARA y vuelven a FILA. No se amplían selectores contextuales, confirmaciones, contraseñas ni herramientas. No cambian firmas, símbolos propios, permisos, tiempos, persistencia o rankings.
 - El diagnóstico de 669 líneas se incorpora íntegro y se distingue del informe de implementación. Se actualiza FL-06; se revisan FL-02, FL-05 y FL-11 sin cambiar sus grafos. Se conservan los 35 Mermaid y el cierre aprobado ARQ-01/INC-JUG-01.
 - [Diagnóstico](informes/INFORME_DIAGNOSTICO_BD_02_03_INC_JUG_02_20261202.txt); [implementación, pruebas y límites](informes/INFORME_IMPLEMENTACION_BD_02_03_INC_JUG_02_20261202.txt). Las incidencias de tiempo e INC-EOF-01 ALTA/PENDIENTE permanecen pendientes. BD-02.2.B no iniciada.
@@ -417,3 +428,9 @@ Implementación publicada y validada: `e7eb362374e95b62f75fe529415673d9d73d7bfc`
 *Fecha de cierre: 11 de agosto de 2025*
 
 ---
+
+## BD-02.3.A — ajuste visual local del 02/12/2026
+
+Base `088bc10c88f2d201fe2d788c8fcf3a7377abf1af`. Se conservan el reconocimiento oculto de 98, la salida 0, la cancelación 99 en VALOR y el rechazo por rango sin contar fallos en FILA/COLUMNA. Solo cambian los tres mensajes de presentación; 10 no adquiere un código especial. Autenticación, permisos, errores, pausas, datos y banderas quedan intactos. El menú principal [98] está fuera de este cambio.
+
+[Informe incremental completo: cambios, líneas y equivalencia antes/después](informes/INFORME_INCREMENTAL_BD_02_03_A_20261202.txt). Las 10/10 pruebas manuales comunicadas por el autor cierran BD-02.3/INC-JUG-02 en 088bc10; la verificación nueva de BD-02.3.A es aislada en Linux, sin afirmar una prueba manual del ajuste en Zorin. Los 35 Mermaid se revisan; solo cambian tres rótulos de presentación de FL-06, no las decisiones ni sus relaciones. Quedan 19 pendientes del conjunto previo al alta de INC-JUG-02; esta incidencia queda cerrada. No se cierran las restantes, incluidos tiempos e INC-EOF-01 ALTA/PENDIENTE.
