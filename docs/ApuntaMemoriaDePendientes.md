@@ -48,3 +48,13 @@ En modo de prueba, hay que cambiar el menu de [8] y tiene que distinguirse entre
 cuando entramos desde libre al menu backdoor, y ponemos en el nivel 1 una opción que no esta en vista, hace 2 veces la salida.
 
 ---
+
+Desde fijar celda no se puede desfijar, esta en 2 funciones separadas. creo que hay que unificar.
+
+---
+
+Desfijar todas lsa celdas [12] esta OK, pero debería fijar todas las celdas ocupadas
+
+---
+
+al mostrar 15 borrar todos los rankings, debería mostrarlos antes de continuar
