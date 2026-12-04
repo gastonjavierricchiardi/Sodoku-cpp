@@ -54,7 +54,7 @@ Las vistas siguientes son proyecciones parciales de esos ejes. Volver al nodo «
 | E06 | Solución automática aceptada | Sincroniza solución; `SODOKU_RESUELTO=true`, pruebas `false`, permiso de resolución consumido. Conserva el modo previo. | [H §9, L1281–L1285](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1281-L1285) |
 | E07 | Victoria tras jugada | Comparación posterior a `OK`; registro de score y curso `false`. Ese bloque no asigna `SODOKU_RESUELTO=true`. | [H §9, L1286–L1290](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1286-L1290) |
 | E08 | Game Over | Umbral de fallos alcanzado con límite positivo; curso `false`; conserva tablero, modo y fallos; resume y acumula duración. | [H §9, L1291–L1294](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1291-L1294) |
-| E09 | Excepción administrativa | `[18]` con nivel permitido pone `SODOKU_RESUELTO=false` y concede ambos permisos. No define un único «modo de pruebas» que sustituya esos dos permisos. | [H §9, L1295–L1299](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1295-L1299) |
+| E09 | Excepción administrativa | Antecedente H: `[18]` concedía ambos permisos y bajaba S. En BD-02.4.C, `[18]/[1]` concede P, `[18]/[2]` R y `[18]/[3]` conserva el conjunto con S=false; las individuales preservan los otros estados. | [H §9, L1295–L1299](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1295-L1299) |
 | E10 | Limpieza explícita del menú | `[3]` limpia tablero, máscara y fijas; pone modo, resolución y pruebas en `false`; el helper revoca resolución automática. No reinicia todas las globales. | [H §9, L1300–L1306](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1300-L1306) |
 
 ### ED-01. Contexto de interacción, nueva partida y reanudación
@@ -152,7 +152,11 @@ COMPROBADO ESTÁTICAMENTE; alcance: [H §9, L1295–L1299](../informes/INFORME_A
 ```mermaid
 flowchart TD
     evento["Evento documentado"] --> concesion["BackDoor [18]: SU autenticado; guardia interna ≥ 1"]
-    concesion --> E09["E09: pruebas=true; resolución automática=true; SODOKU_RESUELTO=false"]
+    concesion --> elegir{"Selector interno 0/1/2/3"}
+    elegir -->|"0, inválida o EOF previo a línea completa"| conservar["No escribir banderas; retorno según flujo"]
+    elegir -->|"1"| permisoP["P=true; R y S previos"]
+    elegir -->|"2"| permisoR["R=true; P y S previos"]
+    elegir -->|"3"| E09["E09 conjunto histórico: P=true; R=true; SODOKU_RESUELTO=false"]
     evento --> ambos["Carga aceptada o ruta nueva por menú"]
     ambos --> cero["Ambos permisos=false"]
     evento --> resolucion["Manual, juego, intento permitido de [8], helper de limpieza o salida de menú"]
@@ -169,7 +173,7 @@ Este diagrama agrupa eventos por asignación documentada; no impone un orden ni 
 
 | Evento | Efecto documentado que debe conservarse | Evidencia |
 | --- | --- | --- |
-| `[18]` permitido | Concede ambos permisos y baja `SODOKU_RESUELTO`. | [H §9, L1295–L1299](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1295-L1299) |
+| `[18]` permitido | Selector local: 1 concede P, 2 concede R, 3 ambos y S=false; 0 conserva todo. Las individuales preservan el otro permiso y S. | [informe de implementación BD-02.4.C](../informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt#L1-L80); conjunto histórico en [H L1295–L1299](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1295-L1299) |
 | Carga aceptada | Ambos permisos `false`; una carga rechazada no pasa por esa aplicación. | [H §9, L1325–L1326](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1325-L1326) |
 | Nueva partida por menú | Ambos `false` antes del selector; cancelar puede conservar esa revocación. | [H §9, L1327–L1327](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1327-L1327); [H §11, L1377–L1382](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1377-L1382) |
 | Limpieza del menú | El helper revoca resolución y el menú revoca pruebas. | [H §9, L1328–L1328](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1328-L1328) |
@@ -258,3 +262,12 @@ SIN IMPACTO en los seis diagramas de estados: no se crean estados de partida, pe
 Base `088bc10c88f2d201fe2d788c8fcf3a7377abf1af`. Se conservan el reconocimiento oculto de 98, la salida 0, la cancelación 99 en VALOR y el rechazo por rango sin contar fallos en FILA/COLUMNA. Solo cambian los tres mensajes de presentación; 10 no adquiere un código especial. Autenticación, permisos, errores, pausas, datos y banderas quedan intactos. El menú principal [98] está fuera de este cambio.
 
 [Informe incremental completo: cambios, líneas y equivalencia antes/después](../informes/INFORME_INCREMENTAL_BD_02_03_A_20261202.txt). Las 10/10 pruebas manuales comunicadas por el autor cierran BD-02.3/INC-JUG-02 en 088bc10; BD-02.3.A queda **CERRADA el 02/12/2026**, con **3/3 pruebas manuales satisfactorias en Zorin OS** confirmadas por el autor sobre `1b27c5801cdb23c13d3969ea01be962d4dd415d7`: compilación sin advertencias, presentación correcta, cancelación por fuera de rango sin penalización y acceso oculto 98 operativo. Esta evidencia manual complementa las pruebas aisladas anteriores; no fue ejecutada por Codex. La implementación publicada en 1b27c58 actualizó solo tres rótulos de presentación de FL-06; este cierre conserva íntegros los 35 Mermaid, sin nuevos cambios de decisiones, relaciones o etiquetas. Quedan 19 pendientes del conjunto previo al alta de INC-JUG-02; esta incidencia queda cerrada. No se cierran las restantes, incluidos tiempos e INC-EOF-01 ALTA/PENDIENTE. [Informe de cierre y observación ARQ-14](../informes/INFORME_CIERRE_BD_02_03_A_20261202.txt).
+
+
+## BD-02.4.C — estados del selector, sin normalizar ARQ-03
+
+Base `a422500`, implementación local 03/12/2026; [informe de implementación BD-02.4.C](../informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt#L1-L80). Para estados previos `(p,r,s)`, las salidas son: 0 `(p,r,s)`; 1 `(true,r,s)`; 2 `(p,true,s)`; 3 `(true,true,false)`. Las concesiones son acumulativas e idempotentes; no cambian M/C/N, matrices, nivel, fallos o tiempos. Los 32 casos de la tabla aprobada fueron comprobados sobre el código, no solo sobre el modelo.
+
+ED-04 es el único diagrama de estados modificado; los otros cinco se conservan. El permiso P basta para ingresar a un completo coincidente aun con S=true; no basta para reanudar un parcial bloqueado por S=true. R no necesita bajar S para autorizar [8]. La opción 3 conserva ese efecto histórico para compatibilidad. No se reinterpreta S como indicador universal de victoria.
+
+Consumos y revocaciones de ED-03/ED-04/ED-05 siguen iguales: [8] consume R; aceptarlo pone S=true y P=false; nueva partida y carga aceptada revocan permisos; retornar de manual/competitivo revoca R. Guardar después de 1/2 conserva VICTORIA previo; después de 3 escribe 0, sin formato nuevo. Carga y tiempos conservan sus limitaciones. No hay filtro de puntuación de pruebas ni nueva bandera de sesión. Se conservan 19 pendientes y los cierres previos; BD-02.2.A sigue en 15/18 manuales.

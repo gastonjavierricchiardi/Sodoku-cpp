@@ -178,7 +178,7 @@
   * Actualizar `SOLUCION` global para validaciones futuras
 * **Integración BackDoor**:
 
-  * El submenú BackDoor caso 18 habilita/deshabilita la bandera `SODOKU_RESUELTO`, que permite reingresar al modo competitivo (case 2)
+  * BD-02.4.C: BackDoor [18] abre un selector: 1 habilita ingreso al completo con P; 2 un intento de resolución con R; 3 ambos y S=false; 0 vuelve al BackDoor sin cambios ni pausa. Las individuales conservan S y el otro permiso. No es un interruptor de S ni una victoria automática.
 
 ---
 
@@ -211,3 +211,14 @@ Base `088bc10c88f2d201fe2d788c8fcf3a7377abf1af`. Se conservan el reconocimiento 
 [Informe incremental completo: cambios, líneas y equivalencia antes/después](informes/INFORME_INCREMENTAL_BD_02_03_A_20261202.txt). Las 10/10 pruebas manuales comunicadas por el autor cierran BD-02.3/INC-JUG-02 en 088bc10; BD-02.3.A queda **CERRADA el 02/12/2026**, con **3/3 pruebas manuales satisfactorias en Zorin OS** confirmadas por el autor sobre `1b27c5801cdb23c13d3969ea01be962d4dd415d7`: compilación sin advertencias, presentación correcta, cancelación por fuera de rango sin penalización y acceso oculto 98 operativo. Esta evidencia manual complementa las pruebas aisladas anteriores; no fue ejecutada por Codex. La implementación publicada en 1b27c58 actualizó solo tres rótulos de presentación de FL-06; este cierre conserva íntegros los 35 Mermaid, sin nuevos cambios de decisiones, relaciones o etiquetas. Quedan 19 pendientes del conjunto previo al alta de INC-JUG-02; esta incidencia queda cerrada. No se cierran las restantes, incluidos tiempos e INC-EOF-01 ALTA/PENDIENTE. [Informe de cierre y observación ARQ-14](informes/INFORME_CIERRE_BD_02_03_A_20261202.txt).
 
 El doble Enter observado por el autor en los recorridos de ingreso y cancelación se registra dentro de ARQ-14, PENDIENTE. Se considera MSGPAUSA() como posible origen, sin causa confirmada ni incidencia adicional. El cierre visual no resuelve ese seguimiento.
+
+
+## BD-02.4.C — permisos administrativos acumulativos
+
+Implementación local 03/12/2026 sobre `a422500`, sin publicación; [informe de implementación BD-02.4.C](informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt#L1-L80). Solo se sustituye [18]. Elegir 1/2/3 muestra los mensajes correspondientes y una llamada a pausa, luego vuelve al BackDoor general. El 0 interno no sale al juego; el 0 general retorna a FILA en manual/competitivo, con limpieza de MASCARA por el llamador.
+
+Se valida toda la línea, se rechazan sufijos/texto/desbordamientos y se reintenta tras el error y su pausa. EOF antes de línea completa retorna sin nueva concesión ni pausa. No se arreglan los helpers ni EOF transversal. Conservar 0/99/98 del formulario y la protección de fijas.
+
+P permite pedir ingreso a un tablero completo que coincide con SOLUCION, aun con S=true; no desbloquea por sí solo un parcial con S=true. R permite un intento de [8] competitivo y se consume incluso al cancelar; se conserva su revocación al regresar de manual/competitivo. El permiso debe concederse desde principal para usarlo allí. [3] mantiene el desbloqueo legado.
+
+AUD-10 continúa permitiendo victorias intencionales para probar puntuación normal; no se escribe score por conceder o por ingresar al tablero completo. Persistencia, formatos y tiempos no cambian. Validación manual de esta pantalla en Zorin pendiente; 19 registros pendientes preservados y BD-02.2.A permanece en 15/18 manuales aprobadas.

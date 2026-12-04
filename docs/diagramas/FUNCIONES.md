@@ -883,3 +883,21 @@ Mapa vigente BD-02.3.A; firmas y declaraciones conservadas:
 FILA: indicación/prompt `880/881`, reconocimiento 98 `885–886`. COLUMNA: indicación/prompt `903/904`, reconocimiento `906–907`. VALOR: prompt `960–961`, reconocimiento `971–972`. Los llamadores y la autenticación no se desplazan. Son 50 firmas externas, 52 prototipos públicos compatibles y una auxiliar interna; 51 implementaciones, sin símbolos propios nuevos.
 
 Llamadas vigentes de F19: `mostrarError` 890/911/926/943/966/979/988/997/1003/1011/1015/1019; `limpiarMascara` 891/912/927/944/948/953/967/980/990/999/1005/1024; `marcarFila` 897; `limpiarPantalla` 898/920; `autor` 899/921; `DibujarPantalla` 900/922; `marcarColumna` 918; `marcarInterseccion` 919; `numeroAgotadoGlobal` 996; `numeroPresenteEnCuadro` 1002; `validaHorizontal` 1010; `validaVertical` 1014; `validaRecuadro` 1018. Sin aristas nuevas en los 14 grafos de funciones.
+
+
+## BD-02.4.C — submenú de permisos, implementación local del 03/12/2026
+
+Base `a422500ddf1e0512944c4967221e02dec3faaca2`; sin commit ni publicación. Fuente incremental: [informe de implementación BD-02.4.C](../informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt#L1-L80). Los mapas anteriores son históricos y sus etiquetas `Lnnn` conservan las líneas del informe original.
+
+| Función | Base a422500 | Árbol local BD-02.4.C | Declaración conservada |
+| --- | --- | --- | --- |
+| F33 `void subMenuBackDoor(int nivelAcceso)` | `src/backdoor.cpp:67–582` | `src/backdoor.cpp:67–636` | `void subMenuBackDoor(int nivel);`, `src/backdoor.h:7`, `src/Sodoku.h:58` |
+| F34 `int validarNivelDeAcceso()` | `src/backdoor.cpp:584–631` | `src/backdoor.cpp:638–685` | `src/backdoor.h:8` |
+
+Solo se sustituye `[18]`, `551–564` por `551–618`: 14 → 68 líneas, +54 netas. Desde la antigua L565 el desplazamiento es +54; `[19]` queda en `619–620`, `[20]` en `621–630`. El auxiliar interno `mostrarCeldasFijas(char)` permanece en `48–65`; el cuerpo de F34, el menú general y las demás herramientas son idénticos a la base.
+
+F33 reutiliza `int opcion` de L69; no hay función de submenú ni símbolos propios nuevos. `[1]` escribe solo `modoPruebasHabilitado=true` (L603); `[2]` solo `resolucionAutomaticaHabilitada=true` (L606); `[3]` realiza ambas y `SODOKU_RESUELTO=false` (L602); `[0]` vuelve al selector BackDoor sin cambios ni pausa. Las concesiones individuales conservan el otro permiso y S.
+
+Sitios de llamadas propios de `[18]`: `limpiarPantalla` 555; `colorTexto` 556; `resetColor` 569/584/595/609; `mostrarError` 591/616; `MSGPAUSA` 610. No hay pares de llamadas nuevos: F33 ya llamaba esos helpers. Los 14 diagramas de funciones y sus aristas permanecen idénticos; tampoco cambian prototipos, referencias, constancias o linkage. Se mantienen 50 firmas públicas y 52 ocurrencias compatibles, más una auxiliar interna.
+
+Autenticación: sus sitios pasan a `limpiarPantalla` 639, `colorTexto` 640/643/670/680, `resetColor` 648/663/674/682 y `MSGPAUSA` 672/683; solo se desplazan. Sus tres llamadores continúan en `Sodoku.cpp:174/420/863`, con llamadas al BackDoor en `176/422/865`. No cambian los ciclos de consumo/revocación, persistencia o ranking. BD-02.2.A sigue en 15/18 manuales; 19 registros pendientes conservados.

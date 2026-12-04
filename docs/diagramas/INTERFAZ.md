@@ -239,6 +239,27 @@ Ubicaciones: `src/backdoor.cpp:55–64`, `src/archivos.cpp:30–35` y `src/vario
 
 La incidencia **INC-5C48CD4-01** permanece separada: los TXT no permiten asignar su doble salida a un `case` concreto ni declararla reproducida o duplicada de ARQ-14 ([I §8, L298–L322](../informes/INFORME_ACTUALIZACION_ARQUITECTURA_5c48cd4.txt#L298-L322)).
 
+
+### BD-02.4.C — pantalla interna aprobada de permisos
+
+Implementación local del 03/12/2026, base `a422500`; [informe de implementación BD-02.4.C](../informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt#L1-L80). El menú general y la guardia de `[18]` permanecen intactos; solo SuperUsuario alcanza herramientas por autenticación normal.
+
+```text
+========================================
+       PERMISOS ADMINISTRATIVOS
+========================================
+[ 1 ] Habilitar ingreso a tablero resuelto
+[ 2 ] Habilitar resolución automática
+[ 3 ] Habilitar ambos permisos
+[ 0 ] Volver al BackDoor
+========================================
+Seleccione una opción:
+```
+
+1 muestra únicamente el primer mensaje de A+B y concede P; 2 solo el segundo y concede R. Ambas preservan el otro permiso y S. 3 conserva ambos mensajes y las asignaciones conjuntas con S=false. Conceder no inicia el juego ni resuelve; después de una llamada a pausa se vuelve al menú BackDoor. 0 interno no cambia banderas ni agrega pausa, y no abandona el BackDoor. Su 0 general sí vuelve al contexto llamador.
+
+El selector rechaza texto, sufijos, desbordamientos y números fuera de 0–3, incluido 100; mostrarError incluye una pausa y permite reintentar. EOF antes de completar la línea retorna del BackDoor sin concesión ni pausa. Se mantienen los riesgos del helper después de una selección válida, sin garantía universal del número de Enter. R concedido desde manual/competitivo se revoca al retornar al principal. La validación visual manual en Zorin de este submenú está pendiente; no se trasladan las aprobaciones de A+B/C a esta pantalla nueva.
+
 ## 9. UI-08 — Mensajes y pausas
 
 Evidencia: [H §3, L348–L355](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L348-L355); [H §7.12, L1189–L1197](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1189-L1197); [I §3, L121–L129](../informes/INFORME_ACTUALIZACION_ARQUITECTURA_5c48cd4.txt#L121-L129); [H §11, L1440–L1453](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1440-L1453).
@@ -287,6 +308,9 @@ flowchart LR
     acceso -->|"Rechazo o EOF de autenticación"| menu
     admin -->|"return normal o EOF del lector general"| menu
     admin -->|"[100] autorizado"| fin["Proceso terminado"]
+    admin -->|"[18] permitido"| permisos["Permisos administrativos: 0/1/2/3"]
+    permisos -->|"0 sin pausa, o conceder con pausa"| admin
+    permisos -->|"EOF antes de línea completa; contexto de esta vista"| menu
     manual -->|"Retorno normal o EOF en fila"| menu
     juego -->|"Retorno normal o EOF en fila"| menu
     ranking --> menu

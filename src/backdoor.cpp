@@ -549,16 +549,70 @@ void subMenuBackDoor(int nivelAcceso) {
             }
             break;
         case 18: // Habilitar permisos administrativos para pruebas ([2] y [8]).
+            if (nivelAcceso >= 1)
+            {
+                while (true) {
+                    limpiarPantalla();
+                    colorTexto("verde");
+                    cout << "========================================\n";
+                    cout << "       PERMISOS ADMINISTRATIVOS\n";
+                    cout << "========================================\n";
+                    cout << "[ 1 ] Habilitar ingreso a tablero resuelto\n";
+                    cout << "[ 2 ] Habilitar resolución automática\n";
+                    cout << "[ 3 ] Habilitar ambos permisos\n";
+                    cout << "[ 0 ] Volver al BackDoor\n";
+                    cout << "========================================\n";
+                    cout << "Seleccione una opción: " << std::flush;
 
-            if (nivelAcceso >= 1) {
-                cout << "Permiso habilitado para solicitar ingreso de pruebas en [2] cuando el tablero esté completo." << endl;
-                SODOKU_RESUELTO = false;
-                modoPruebasHabilitado = true;
-                resolucionAutomaticaHabilitada = true;
-                cout << "Permiso habilitado para un intento de [8] en contexto competitivo; se consume incluso si se cancela.\n";
-                resetColor();
-                MSGPAUSA();
-            } else {
+                    if (!(cin >> opcion) || cin.eof()) {
+                        if (cin.eof() || cin.bad()) {
+                            resetColor();
+                            return;
+                        }
+                        cin.clear();
+                        opcion = -1;
+                    }
+
+                    while (cin.peek() == ' ' || cin.peek() == '\t' || cin.peek() == '\r')
+                        cin.get();
+                    if (cin.peek() != '\n')
+                        opcion = -1;
+
+                    // Conservar el salto de linea para la pausa existente.
+                    while (cin.peek() != '\n') {
+                        if (cin.eof() || cin.fail()) {
+                            resetColor();
+                            return;
+                        }
+                        cin.get();
+                    }
+
+                    if (opcion < 0 || opcion > 3) {
+                        mostrarError("Opción inválida. Use 0, 1, 2 o 3.");
+                        continue;
+                    }
+                    if (opcion == CODIGO_SALIR_MENU) {
+                        resetColor();
+                        break;
+                    }
+
+                    if (opcion == 1 || opcion == 3) {
+                        cout << "Permiso habilitado para solicitar ingreso de pruebas en [2] cuando el tablero esté completo." << endl;
+                        if (opcion == 3)
+                            SODOKU_RESUELTO = false;
+                        modoPruebasHabilitado = true;
+                    }
+                    if (opcion == 2 || opcion == 3) {
+                        resolucionAutomaticaHabilitada = true;
+                        cout << "Permiso habilitado para un intento de [8] en contexto competitivo; se consume incluso si se cancela.\n";
+                    }
+                    resetColor();
+                    MSGPAUSA();
+                    break;
+                }
+            }
+            else
+            {
                 mostrarError("Nivel insuficiente para esta opción.");
             }
             break;

@@ -6,6 +6,19 @@
 
 ---
 
+
+### BD-02.4.C — 03/12/2026 — submenú de permisos administrativos (v0.9.4)
+
+Implementación local sobre `a422500ddf1e0512944c4967221e02dec3faaca2`, rama `integration/backdoor-17-18`; sin commit ni publicación y pendiente de validación visual/manual en Zorin OS. [informe de implementación BD-02.4.C](informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt#L1-L80).
+
+- Se aplica literalmente P001–P068 del diseño aprobado: [18] muestra el selector 1/2/3/0. 1 concede P, 2 R, ambas conservan el otro permiso y S; 3 conserva ambas concesiones y S=false. 0 vuelve al BackDoor sin cambios ni pausa. Variable `opcion` y auxiliares reutilizados; cero símbolos propios nuevos.
+- Línea numérica completa, errores recuperables, EOF, colores, mensajes y pausas según diseño. Solo cambia `src/backdoor.cpp:551–564` por `551–618`, +54 líneas; autenticación, otras herramientas y guardias intactas.
+- Compilación GCC C++17 `-Wall -Wextra -pthread`: sin errores ni advertencias. T01–T51: 123/123 casos aislados, incluidas las 32 transiciones observadas sobre código real; cuatro procesos completos PTY conformes. Datos y rankings de prueba aislados; no modificar originales.
+- Se conserva AUD-10: victorias intencionales de prueba con puntuación normal, sin victoria inmediata al ingresar. No cambian consumo/revocación, ranking, formato, tiempos o protección de fijas.
+- Se actualizan FUNCIONES/FLUJOS/ESTADOS/INTERFAZ, UX y DIRECTIVAS v1.2, con protocolo de finalización. Se conservan 35 diagramas (cuatro bloques actualizados); ARQUITECTURA/CONVENCIONES sin cambios estructurales. No cerrar ARQ-03, ARQ-14 ni INC-EOF-01; se mantienen 19 registros pendientes. BD-02.2.A sigue en 15/18 manuales aprobadas.
+
+---
+
 ### BD-02.3.A — 02/12/2026 — cierre aprobado en Zorin OS (v0.9.4)
 
 Base de implementación `088bc10c88f2d201fe2d788c8fcf3a7377abf1af`; ajuste publicado y validado en `1b27c5801cdb23c13d3969ea01be962d4dd415d7`. El autor aprobó el cierre de BD-02.3.A el **02/12/2026**, tras **3/3 pruebas manuales satisfactorias en Zorin OS**: compilación sin advertencias, presentación visual correcta, cancelación por rango sin penalización y acceso oculto 98 operativo. Se distingue del cierre BD-02.3/INC-JUG-02, ya aprobado con 10/10 sobre 088bc10.

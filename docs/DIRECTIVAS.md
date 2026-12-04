@@ -61,9 +61,9 @@ Además de la prueba de modificación/borrado de celdas, conviene cubrir al meno
 1. Desde el menú principal, ingresar código 98 (backdoor).
 
    * BD-01: debe aceptar exclusivamente SuperUsuario (2); rechazar las claves retiradas y `0000`, sin mostrar credenciales. Conservar las guardias internas de permisos.
-2. En submenú, ejecutar el case 18 para habilitar `SODOKU_RESUELTO`.
+2. En BackDoor, ejecutar [18] y comprobar su selector de permisos: [1] concede solo `modoPruebasHabilitado`; [2] solo `resolucionAutomaticaHabilitada`; [3] ambos y `SODOKU_RESUELTO=false`; [0] vuelve al BackDoor sin modificar banderas ni agregar pausa.
 
-   * Debe cambiar la bandera, mostrarse mensaje de éxito y permitir luego entrar a opción 2 para resolver.
+   * Las concesiones individuales conservan el otro permiso y S. Validar la línea completa; texto/sufijos/desbordamiento/rango inválido no conceden. Tras un error recuperable, mostrarError incluye una pausa; al conceder, un mensaje o ambos y una llamada a pausa, luego BackDoor general. No extender 98/99/100 a este selector.
 3. BD-02.1: verificar mediante una invocación interna aislada de `subMenuBackDoor(0)` y `subMenuBackDoor(1)` que se muestre la identificación del nivel, “Nivel de acceso deshabilitado.” y se retorne antes del selector de herramientas. Esos perfiles ya no son autenticables mediante BD-01. La guardia interna de “salida total” se conserva, pero no se alcanza desde esos niveles.
 
    * No debe leerse una opción, ejecutarse una herramienta ni salir del programa. `mostrarError()` conserva su pausa compartida; no se garantiza un único Enter ni cobertura EOF adicional. Propuesta histórica: [informe incremental BD-02.1](informes/INFORME_INCREMENTAL_BD_02_01_20261201.txt). Cierre aprobado el **01/12/2026** sobre `43ffc871e12138d63b7c61d11643f07340ed976e`: P01/P02/P03 suman 28/28 casos aislados aprobados, y P08 conserva estados y datos en las mismas 28/28 invocaciones ([validación, L19–L26](informes/INFORME_VALIDACION_FUNCIONAL_BD_02_01_20261201.txt#L19-L26)). P04–P07 no se ejecutaron en esa batería; las 5/5 comprobaciones manuales en Zorin fueron confirmadas por el autor y no se les asignan esos identificadores. BD-02.1 queda aprobada al 100 % dentro de su alcance; compilación sin errores ni advertencias, firmas compatibles al 100 %, 35/35 Mermaid y reducción de 31 líneas. INC-EOF-01 permanece ALTA/PENDIENTE y se conservan las otras 19 observaciones.
@@ -84,7 +84,7 @@ Además de la prueba de modificación/borrado de celdas, conviene cubrir al meno
 3. Tras resolver automáticamente y aceptar, entrar de nuevo al modo competitivo (2) y verificar que:
 
    * `SOLUCION` esté cargada (se puede mostrar con backdoor 17).
-   * Comenzar con la partida ya completa dispara inmediatamente la detección de victoria.
+   * Sin P, el tablero completo sigue bloqueado. Después de [18]/[1] (o [3]), [2] ofrece S/N; S entra sin regenerar y N conserva el estado. La victoria requiere una jugada OK posterior y comparación contra SOLUCION; no es inmediata por entrar. AUD-10 conserva la puntuación normal para victorias intencionales de prueba, usando exclusivamente datos ficticios al probar.
 
 ---
 
@@ -118,7 +118,7 @@ Además de la prueba de modificación/borrado de celdas, conviene cubrir al meno
 
 ## 7. Control de impacto documental y mantenimiento de diagramas
 
-**Actualizacion de la directiva:** v1.1 — 25/11/2026 (referencia de version anterior: v1.0 — 17/07/2025).
+**Actualizacion de la directiva:** v1.2 — 03/12/2026 (versiones anteriores: v1.1 — 25/11/2026; v1.0 — 17/07/2025). Revision documental por BD-02.4.C y protocolo de finalizacion; la version del programa sigue v0.9.4.
 **Linea base de documentacion:** commit `7e46428eeaae248b0536fcb173c3604f77c3646a` de `main`, con 35 diagramas Mermaid aprobados.
 **Alcance:** toda modificacion autorizada de jugabilidad, funciones, llamadas, variables globales, permisos, estados, persistencia o interfaz del programa.
 
@@ -195,3 +195,30 @@ Base `088bc10c88f2d201fe2d788c8fcf3a7377abf1af`. Se conservan el reconocimiento 
 [Informe incremental completo: cambios, líneas y equivalencia antes/después](informes/INFORME_INCREMENTAL_BD_02_03_A_20261202.txt). Las 10/10 pruebas manuales comunicadas por el autor cierran BD-02.3/INC-JUG-02 en 088bc10; BD-02.3.A queda **CERRADA el 02/12/2026**, con **3/3 pruebas manuales satisfactorias en Zorin OS** confirmadas por el autor sobre `1b27c5801cdb23c13d3969ea01be962d4dd415d7`: compilación sin advertencias, presentación correcta, cancelación por fuera de rango sin penalización y acceso oculto 98 operativo. Esta evidencia manual complementa las pruebas aisladas anteriores; no fue ejecutada por Codex. La implementación publicada en 1b27c58 actualizó solo tres rótulos de presentación de FL-06; este cierre conserva íntegros los 35 Mermaid, sin nuevos cambios de decisiones, relaciones o etiquetas. Quedan 19 pendientes del conjunto previo al alta de INC-JUG-02; esta incidencia queda cerrada. No se cierran las restantes, incluidos tiempos e INC-EOF-01 ALTA/PENDIENTE. [Informe de cierre y observación ARQ-14](informes/INFORME_CIERRE_BD_02_03_A_20261202.txt).
 
 Seguimiento documental del doble Enter: ampliar únicamente ARQ-14, manteniendo P3/PENDIENTE y los 19 registros pendientes. MSGPAUSA() es solo una hipótesis de origen; se necesita evidencia del recorrido y de las lecturas de cin antes de atribuir causa o proponer cambios. No modificar helpers ni crear una incidencia duplicada en este cierre.
+
+
+### 7.8. BD-02.4.C — pruebas de permisos independientes (03/12/2026)
+
+Base `a422500ddf1e0512944c4967221e02dec3faaca2`; implementación local y documentación autorizadas, sin commit/push. [informe de implementación BD-02.4.C](informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt#L1-L80).
+
+- Ejecutar T01–T51 del diseño aprobado: 32 combinaciones P/R/S y opción, concesiones acumulativas, lectura completa/recuperación/EOF y dos ceros de navegación. Comparar estados directamente y separar las lecturas del selector de las del helper de pausa.
+- Desde principal, manual y competitivo, verificar utilidad efectiva y las revocaciones existentes. 1/2 conservan S; 3 la baja. Un parcial con S=true continúa bloqueado tras 1; 3 conserva el desbloqueo legado. No resolver ARQ-03.
+- Repetir nuevas/reanudadas/cargadas en las tres dificultades y ambos modos; autenticación válida e inválida y retorno a FILA; fijas e intentos conservados. [8] consume R aunque se cancele; aceptar revoca P. Guardar conserva formato y VICTORIA según S; cargar aceptado revoca P/R.
+- Probar victoria intencional y ranking normal en archivos ficticios: no introducir filtro o ranking separado. Aislar las rutas relativas del proceso; conservar originales por hash.
+- EOF antes de completar la nueva selección no concede ni pausa. Si llega durante MSGPAUSA después de conceder, no hay rollback; INC-EOF-01 ALTA/PENDIENTE y ARQ-14 P3/PENDIENTE continúan. No certificar cobertura general ni un número universal de Enter.
+
+Resultados automatizados de esta implementación: 123/123 casos instrumentados cubren T01–T51 y cuatro procesos completos con PTY fueron conformes. Compilación GCC C++17 `-Wall -Wextra -pthread` sin errores ni advertencias. La validación visual/manual en Zorin OS de este cambio sigue pendiente; no sustituye ni cierra las 15/18 comprobaciones manuales de BD-02.2.A. Se conservan los 19 registros pendientes y los 35 diagramas, con actualización de cuatro bloques afectados.
+
+## 8. Protocolo obligatorio de finalización de tareas de Codex
+
+Revisión documental v1.2 — 03/12/2026. Al concluir una tarea, Codex debe informar expresamente uno de los siguientes estados:
+
+- **TAREA FINALIZADA:** todos los objetivos fueron cumplidos.
+- **TAREA PARCIALMENTE FINALIZADA:** indicar qué falta completar.
+- **TAREA DETENIDA:** indicar el impedimento y qué necesita del autor.
+
+Incluir siempre resultado final, informe TXT completo, cambios realizados, verificaciones efectuadas, pendientes, limitaciones y estado del repositorio. No presentar mensajes de progreso como resultados finales.
+
+Cuando corresponda, finalizar con:
+
+**FIN DE LA TAREA — NO QUEDAN OPERACIONES EN EJECUCIÓN. ESPERO AUTORIZACIÓN DEL AUTOR.**
