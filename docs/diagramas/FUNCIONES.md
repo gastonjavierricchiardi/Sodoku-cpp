@@ -522,7 +522,7 @@ flowchart LR
     classDef sinEntradas fill:#fef3c7,stroke:#92400e,color:#111827
 ```
 
-## 4. Módulo `backdoor.cpp` — 2 funciones
+## 4. Módulo `backdoor.cpp` — 2 funciones públicas; auxiliares internos documentados
 
 | ID y rol | Firma completa | Implementación en `5c48cd4` | Declaración(es) compatible(s) | Ficha del TXT base |
 | --- | --- | --- | --- | --- |
@@ -606,7 +606,7 @@ La consolidación no modifica firmas, llamadas ni el cuerpo de autenticación. L
 - Niveles reservados: base `55–64` -> actual `74–83`, sin cambios. Menú de nivel 2: base `65–97` -> actual `84–116`, idéntico. Las 14 condiciones de nivel mantienen sus umbrales.
 - [17] actual `542–550`; [18] `551–564`, con `resetColor` `559`, `MSGPAUSA` `560` y `mostrarError` `562`. La autenticación se desplaza `-23` y conserva íntegro su cuerpo. Los llamadores de `Sodoku.cpp` no se modifican.
 
-15 nodos representados; 17 pares de llamadas en BD-02.2.A. Fichas históricas de las llamadoras públicas: F33 ([L426–L442](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L426-L442)), F34 ([L443–L451](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L443-L451)).
+BD-02.4.D representa 16 nodos y 19 pares de llamadas; el antecedente BD-02.2.A tenía 15 nodos y 17 pares. Fichas históricas de las llamadoras públicas: F33 ([L426–L442](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L426-L442)), F34 ([L443–L451](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L443-L451)).
 
 ```mermaid
 ---
@@ -627,12 +627,15 @@ flowchart LR
     F33["F33 subMenuBackDoor<br/>EOF de opción: return"]:::principal
     F34["F34 validarNivelDeAcceso<br/>BD-01: 2 o -1"]:::auxiliar
     BD_AUX_01["BD-AUX-01 mostrarCeldasFijas<br/>static; backdoor.cpp"]:::auxiliar
+    BD_AUX_02["BD-AUX-02 administrarPermisoAdministrativo<br/>static; bool y respuesta por referencia"]:::auxiliar
     F41["F41 limpiarPantalla<br/>varios.cpp"]:::externa
     F42["F42 MSGPAUSA<br/>varios.cpp"]:::externa
     F43["F43 colorTexto<br/>varios.cpp"]:::externa
     F44["F44 resetColor<br/>varios.cpp"]:::externa
 
     F33 -->|"BD-02.2.A: cuatro sitios"| BD_AUX_01
+    F33 -->|"BD-02.4.D: permiso seleccionado"| BD_AUX_02
+    BD_AUX_02 -.->|"Respuesta S/N inválida: pausa incluida"| F22
     F33 -.->|L431| F43
     F33 -.->|L432| F41
     F33 -.->|L433| F22
@@ -885,11 +888,11 @@ FILA: indicación/prompt `880/881`, reconocimiento 98 `885–886`. COLUMNA: indi
 Llamadas vigentes de F19: `mostrarError` 890/911/926/943/966/979/988/997/1003/1011/1015/1019; `limpiarMascara` 891/912/927/944/948/953/967/980/990/999/1005/1024; `marcarFila` 897; `limpiarPantalla` 898/920; `autor` 899/921; `DibujarPantalla` 900/922; `marcarColumna` 918; `marcarInterseccion` 919; `numeroAgotadoGlobal` 996; `numeroPresenteEnCuadro` 1002; `validaHorizontal` 1010; `validaVertical` 1014; `validaRecuadro` 1018. Sin aristas nuevas en los 14 grafos de funciones.
 
 
-## BD-02.4.C — submenú de permisos, implementación local del 03/12/2026
+## BD-02.4.C — implementación publicada y cierre aprobado el 04/12/2026
 
-Base `a422500ddf1e0512944c4967221e02dec3faaca2`; sin commit ni publicación. Fuente incremental: [informe de implementación BD-02.4.C](../informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt#L1-L80). Los mapas anteriores son históricos y sus etiquetas `Lnnn` conservan las líneas del informe original.
+Base `a422500ddf1e0512944c4967221e02dec3faaca2`; implementación publicada en `850ee79f518a7e2ebba56508556761cabbf519a3`, validación manual aceptada por el autor y cierre aprobado el 04/12/2026. Fuente incremental: [informe de implementación BD-02.4.C](../informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt#L1-L80). Los mapas anteriores son históricos y sus etiquetas `Lnnn` conservan las líneas del informe original.
 
-| Función | Base a422500 | Árbol local BD-02.4.C | Declaración conservada |
+| Función | Base a422500 | Commit validado 850ee79 | Declaración conservada |
 | --- | --- | --- | --- |
 | F33 `void subMenuBackDoor(int nivelAcceso)` | `src/backdoor.cpp:67–582` | `src/backdoor.cpp:67–636` | `void subMenuBackDoor(int nivel);`, `src/backdoor.h:7`, `src/Sodoku.h:58` |
 | F34 `int validarNivelDeAcceso()` | `src/backdoor.cpp:584–631` | `src/backdoor.cpp:638–685` | `src/backdoor.h:8` |
@@ -901,3 +904,35 @@ F33 reutiliza `int opcion` de L69; no hay función de submenú ni símbolos prop
 Sitios de llamadas propios de `[18]`: `limpiarPantalla` 555; `colorTexto` 556; `resetColor` 569/584/595/609; `mostrarError` 591/616; `MSGPAUSA` 610. No hay pares de llamadas nuevos: F33 ya llamaba esos helpers. Los 14 diagramas de funciones y sus aristas permanecen idénticos; tampoco cambian prototipos, referencias, constancias o linkage. Se mantienen 50 firmas públicas y 52 ocurrencias compatibles, más una auxiliar interna.
 
 Autenticación: sus sitios pasan a `limpiarPantalla` 639, `colorTexto` 640/643/670/680, `resetColor` 648/663/674/682 y `MSGPAUSA` 672/683; solo se desplazan. Sus tres llamadores continúan en `Sodoku.cpp:174/420/863`, con llamadas al BackDoor en `176/422/865`. No cambian los ciclos de consumo/revocación, persistencia o ranking. BD-02.2.A sigue en 15/18 manuales; 19 registros pendientes conservados.
+
+
+**Cierre BD-02.4.C aprobado el 04/12/2026. Commit validado: `850ee79f518a7e2ebba56508556761cabbf519a3`.** El autor confirmó funcionamiento satisfactorio y compilación sin errores ni advertencias en Zorin OS, Dell Latitude 3410. M01: 3/3; M03: 8/8; M04: 2/2 subcomprobaciones aprobadas. M02: comportamiento visual aprobado, con observación funcional; M05–M08: aceptación general, sin registros individuales. No se declara una batería manual M01–M08 de 8/8 ni se atribuyen esos recorridos a Codex. Confirmados resolución automática desde principal e ingreso posterior al tablero resuelto. C queda CERRADA dentro de su alcance; la observación evolutiva se analiza como BD-02.4.D, solo diseño, independiente de los 19 pendientes. Se conservan los 35 Mermaid y BD-02.2.A en 15/18.
+
+## BD-02.4.D — aprobación técnica y publicación autorizada, 04/12/2026; O12 pendiente
+
+Base de código `850ee79f518a7e2ebba56508556761cabbf519a3`, rama `integration/backdoor-17-18`; implementación aprobada técnicamente por el autor el 04/12/2026, con publicación autorizada y O12 manual pendiente. El cierre aprobado de BD-02.4.C y sus resultados manuales se conservan. Las menciones anteriores a D como diseño describen ese antecedente. Fuentes incorporadas íntegramente: [informe consolidado de implementación D](../informes/INFORME_IMPLEMENTACION_BD_02_04_D_20261204.txt#L1-L51) y [informe de cierre C](../informes/INFORME_CIERRE_BD_02_04_C_20261204.txt#L1-L38). Ambos informes registran la sesión anterior a esta publicación; sus estados Git son históricos. Las evidencias complementarias se conservan en `/workspace/` conforme a DIRECTIVAS v1.3.
+
+Compilación GCC 14.2, C++17 `-Wall -Wextra -pthread`, sin errores ni advertencias. Nueva batería: 207/207 casos instrumentados, cuatro recorridos completos con PTY y cinco recuperaciones en procesos nuevos conformes. Se observan las banderas y matrices directamente en el arnés; los recorridos PTY comprueban consola, navegación y ranking ficticio. O12 queda pendiente del autor en Zorin OS; los resultados manuales de C no se trasladan a D. Los tiempos conservan sus limitaciones. Se mantienen los 19 pendientes, INC-EOF-01 ALTA/PENDIENTE, ARQ-14 P3/PENDIENTE y BD-02.2.A en 15/18.
+
+### Firmas, censo y ubicaciones actuales
+
+Se verifican **50 funciones públicas**, **52 ocurrencias de prototipos públicos compatibles**, **2 auxiliares internos** y **52 implementaciones totales**. Las 50 firmas públicas únicas coinciden con las declaraciones: 50/50 y 52/52 por ocurrencia. La nueva declaración `static` no amplía la API pública ni se incorpora a headers. No se renumeran F01–F50.
+
+| Identificador | Firma completa | Ubicación actual | Declaración |
+| --- | --- | --- | --- |
+| BD-AUX-01 | `static void mostrarCeldasFijas(char simboloFija)` | `src/backdoor.cpp:48–65` | Definición interna conservada |
+| F33 | `void subMenuBackDoor(int nivelAcceso)` | `src/backdoor.cpp:69–694` | `void subMenuBackDoor(int nivel);` en `src/backdoor.h:7` y `src/Sodoku.h:58` |
+| F34 | `int validarNivelDeAcceso()` | `src/backdoor.cpp:696–743` | `src/backdoor.h:8`; cuerpo intacto |
+| BD-AUX-02 | `static bool administrarPermisoAdministrativo(bool& permiso, int& respuesta)` | `src/backdoor.cpp:745–777` | Declaración interna idéntica en `src/backdoor.cpp:67` |
+| F18 | `void menuPrincipal()` | `src/Sodoku.cpp:601–888` | `src/Sodoku.h:57` |
+| F19 | `IngresoStatus procesarIngresoUsuario(int& fila, int& columna, int& valor)` | `src/Sodoku.cpp:890–1041` | `src/Sodoku.h:62–65`; cuerpo intacto |
+
+F33 recibe dos líneas antes de su definición y sustituye `[18]`, antes `551–618`, por `553–676`. Las otras herramientas anteriores a `[18]` se desplazan +2; `[19]` queda en `677–678`, `[20]` en `679–688`. F34 se desplaza +58 y conserva su cuerpo. El auxiliar nuevo se coloca al final conforme a CONVENCIONES; no se mueve BD-AUX-01.
+
+F33 llama a BD-AUX-02 en L609–610: el primer argumento selecciona la referencia a P/R antes de que el segundo, `opcion` de L71, se reutilice como respuesta. La referencia permanece ligada al mismo permiso. `true` significa operación completada, incluida N; `false` significa EOF/fallo. El llamador restaura color y retorna en L611–612. El auxiliar solo llama a `mostrarError()` (L769), cuya pausa está incluida; no llama directamente a `MSGPAUSA()`.
+
+P/R se dibujan directamente en L562–569. El selector conjunto está en L616–665. La pausa de resultado se comparte en L668–669 y N2 vuelve al selector. Las dos filas del principal son L610–616 y L626–632; desde la antigua L620 el desplazamiento total es +12. `configurarGameOver()` pasa a L1045–1090 y `main()` a L1095–1101, con cuerpos intactos.
+
+Solo B1 cambia entre los 14 diagramas de funciones. Se agregan los pares F33→BD-AUX-02 y BD-AUX-02→F22; los demás pares y las etiquetas históricas `Lnnn` se conservan. La seguridad de acceso sigue en F33; el helper no autentica ni cambia niveles.
+
+Mapa de llamadores tras D: autenticación en `src/Sodoku.cpp:174/420/875` y entrada a BackDoor en `176/422/877`; los dos primeros pares no se desplazan. Sitios actuales de F34: `limpiarPantalla` 697; `colorTexto` 698/701/728/738; `resetColor` 706/721/732/740; `MSGPAUSA` 730/741. Solo cambian ubicaciones; el cuerpo de autenticación permanece idéntico.

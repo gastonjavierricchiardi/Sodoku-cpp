@@ -7,14 +7,30 @@
 ---
 
 
-### BD-02.4.C — 03/12/2026 — submenú de permisos administrativos (v0.9.4)
+### BD-02.4.D — 04/12/2026 — administración y revocación de permisos (v0.9.4)
 
-Implementación local sobre `a422500ddf1e0512944c4967221e02dec3faaca2`, rama `integration/backdoor-17-18`; sin commit ni publicación y pendiente de validación visual/manual en Zorin OS. [informe de implementación BD-02.4.C](informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt#L1-L80).
+Implementación aprobada técnicamente sobre `850ee79f518a7e2ebba56508556761cabbf519a3`, rama `integration/backdoor-17-18`; publicación autorizada el 04/12/2026, pendiente de O12 manual en Zorin OS. Se incorporan íntegros el [informe consolidado de implementación D](informes/INFORME_IMPLEMENTACION_BD_02_04_D_20261204.txt#L1-L51) y el [informe de cierre C](informes/INFORME_CIERRE_BD_02_04_C_20261204.txt#L1-L38); sus estados de trabajo describen las sesiones anteriores a esta publicación.
+
+- Permisos individuales independientes con ACTIVO/INACTIVO verde/rojo. Habilitar al estar inactivo; confirmar S/N completo al estar activo para revocar o conservar. Auxiliar interno autorizado `static bool administrarPermisoAdministrativo(bool& permiso, int& respuesta)`, declaración interna y definición al final; ningún header o global nuevos.
+- Administración conjunta explícita 1/2/0, con encabezado aprobado. Habilitar ambos conserva S=false; deshabilitar ambos preserva S. N2 permanece en permisos tras resultado/pausa. Los ceros de navegación no agregan pausas.
+- Filas principales 2/8 muestran `[ACTIVADO]` verde solo con P/R=true y retiran EN TESTEO exclusivamente de esas filas. Refresco en cada redibujado, sin limpieza adicional.
+- Balance real de fuente: backdoor.cpp +92 y Sodoku.cpp +12, **+104 netas**; incluye +6 respecto del diseño +98 para encabezado conjunto y color/reset. 50 públicas, 52 prototipos públicos compatibles, 2 internas, 52 implementaciones.
+- GCC 14.2 C++17 `-Wall -Wextra -pthread`: sin errores ni advertencias. 207/207 casos instrumentados, 4/4 recorridos completos PTY y 5/5 recuperaciones en procesos nuevos; ranking normal AUD-10 en archivos ficticios. Se preservan autenticación, guardias, datos originales, formatos y revocaciones.
+- Documentación de funciones, flujo, estados, interfaz, UX y directivas actualizada; B1, FL-11, FL-12, ED-04 y UI-NAV revisados, con 35 Mermaid conservados. C permanece cerrada; D no se cierra hasta O12. Se conservan 19 pendientes y BD-02.2.A en 15/18.
+
+- DIRECTIVAS v1.3 — 04/12/2026: un único TXT consolidado por intervención; evidencias complementarias en `/workspace/` sin entrega separada salvo solicitud; agrupar etapas/autorizaciones compatibles y conservar rigor, restricciones y protocolo de finalización. No se reescriben los informes aprobados ni se cierra O12.
+
+---
+
+### BD-02.4.C — cierre aprobado el 04/12/2026 (v0.9.4)
+
+Implementación sobre `a422500ddf1e0512944c4967221e02dec3faaca2`, publicada en `850ee79f518a7e2ebba56508556761cabbf519a3`, rama `integration/backdoor-17-18`. Cierre aprobado por el autor el 04/12/2026 tras pruebas en Zorin OS, Dell Latitude 3410; [informe de cierre C](informes/INFORME_CIERRE_BD_02_04_C_20261204.txt#L1-L38). [informe de implementación BD-02.4.C](informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt#L1-L80).
 
 - Se aplica literalmente P001–P068 del diseño aprobado: [18] muestra el selector 1/2/3/0. 1 concede P, 2 R, ambas conservan el otro permiso y S; 3 conserva ambas concesiones y S=false. 0 vuelve al BackDoor sin cambios ni pausa. Variable `opcion` y auxiliares reutilizados; cero símbolos propios nuevos.
 - Línea numérica completa, errores recuperables, EOF, colores, mensajes y pausas según diseño. Solo cambia `src/backdoor.cpp:551–564` por `551–618`, +54 líneas; autenticación, otras herramientas y guardias intactas.
 - Compilación GCC C++17 `-Wall -Wextra -pthread`: sin errores ni advertencias. T01–T51: 123/123 casos aislados, incluidas las 32 transiciones observadas sobre código real; cuatro procesos completos PTY conformes. Datos y rankings de prueba aislados; no modificar originales.
 - Se conserva AUD-10: victorias intencionales de prueba con puntuación normal, sin victoria inmediata al ingresar. No cambian consumo/revocación, ranking, formato, tiempos o protección de fijas.
+- Evidencia manual comunicada por el autor: compilación sin errores ni advertencias; M01 3/3, M03 8/8 y M04 2/2. M02 visual aprobado con observación funcional. M05–M08 aceptados de forma general, sin registros individuales; no se declara 8/8 manuales ni resultados por cada recorrido no registrado. Resolución desde principal e ingreso posterior al completo confirmados. **BD-02.4.C CERRADA dentro de su alcance.** La mejora evolutiva BD-02.4.D queda solo en diseño, sin incorporarse al conteo de pendientes históricos.
 - Se actualizan FUNCIONES/FLUJOS/ESTADOS/INTERFAZ, UX y DIRECTIVAS v1.2, con protocolo de finalización. Se conservan 35 diagramas (cuatro bloques actualizados); ARQUITECTURA/CONVENCIONES sin cambios estructurales. No cerrar ARQ-03, ARQ-14 ni INC-EOF-01; se mantienen 19 registros pendientes. BD-02.2.A sigue en 15/18 manuales aprobadas.
 
 ---

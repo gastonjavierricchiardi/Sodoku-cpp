@@ -61,9 +61,9 @@ Además de la prueba de modificación/borrado de celdas, conviene cubrir al meno
 1. Desde el menú principal, ingresar código 98 (backdoor).
 
    * BD-01: debe aceptar exclusivamente SuperUsuario (2); rechazar las claves retiradas y `0000`, sin mostrar credenciales. Conservar las guardias internas de permisos.
-2. En BackDoor, ejecutar [18] y comprobar su selector de permisos: [1] concede solo `modoPruebasHabilitado`; [2] solo `resolucionAutomaticaHabilitada`; [3] ambos y `SODOKU_RESUELTO=false`; [0] vuelve al BackDoor sin modificar banderas ni agregar pausa.
+2. En BackDoor, ejecutar [18] y comprobar ACTIVO/INACTIVO en verde/rojo. [1]/[2] habilitan solo su permiso si estaba inactivo; si estaba activo, confirmar S/N completo para revocar o conservar. El otro permiso y S no cambian. [3] abre administración conjunta: 1 habilita ambos y S=false, 2 revoca ambos conservando S, 0 vuelve a permisos. El 0 de permisos vuelve al BackDoor sin cambiar banderas ni agregar pausa.
 
-   * Las concesiones individuales conservan el otro permiso y S. Validar la línea completa; texto/sufijos/desbordamiento/rango inválido no conceden. Tras un error recuperable, mostrarError incluye una pausa; al conceder, un mensaje o ambos y una llamada a pausa, luego BackDoor general. No extender 98/99/100 a este selector.
+   * Validar la línea completa, sufijos, rango y EOF. mostrarError incluye su pausa; tras cada resultado válido/N hay una pausa compartida y se permanece en permisos (N2). No extender 98/99/100 a estos selectores. Las filas principales 2/8 muestran [ACTIVADO] verde solo con P/R=true; el refresco ocurre al redibujar, sin limpieza adicional.
 3. BD-02.1: verificar mediante una invocación interna aislada de `subMenuBackDoor(0)` y `subMenuBackDoor(1)` que se muestre la identificación del nivel, “Nivel de acceso deshabilitado.” y se retorne antes del selector de herramientas. Esos perfiles ya no son autenticables mediante BD-01. La guardia interna de “salida total” se conserva, pero no se alcanza desde esos niveles.
 
    * No debe leerse una opción, ejecutarse una herramienta ni salir del programa. `mostrarError()` conserva su pausa compartida; no se garantiza un único Enter ni cobertura EOF adicional. Propuesta histórica: [informe incremental BD-02.1](informes/INFORME_INCREMENTAL_BD_02_01_20261201.txt). Cierre aprobado el **01/12/2026** sobre `43ffc871e12138d63b7c61d11643f07340ed976e`: P01/P02/P03 suman 28/28 casos aislados aprobados, y P08 conserva estados y datos en las mismas 28/28 invocaciones ([validación, L19–L26](informes/INFORME_VALIDACION_FUNCIONAL_BD_02_01_20261201.txt#L19-L26)). P04–P07 no se ejecutaron en esa batería; las 5/5 comprobaciones manuales en Zorin fueron confirmadas por el autor y no se les asignan esos identificadores. BD-02.1 queda aprobada al 100 % dentro de su alcance; compilación sin errores ni advertencias, firmas compatibles al 100 %, 35/35 Mermaid y reducción de 31 líneas. INC-EOF-01 permanece ALTA/PENDIENTE y se conservan las otras 19 observaciones.
@@ -118,7 +118,7 @@ Además de la prueba de modificación/borrado de celdas, conviene cubrir al meno
 
 ## 7. Control de impacto documental y mantenimiento de diagramas
 
-**Actualizacion de la directiva:** v1.2 — 03/12/2026 (versiones anteriores: v1.1 — 25/11/2026; v1.0 — 17/07/2025). Revision documental por BD-02.4.C y protocolo de finalizacion; la version del programa sigue v0.9.4.
+**Actualizacion de la directiva:** v1.3 — 04/12/2026 (versiones anteriores: v1.2 — 03/12/2026, revisada el 04/12/2026; v1.1 — 25/11/2026; v1.0 — 17/07/2025). Metodología de entrega consolidada y publicación autorizada de BD-02.4.C/D; la version del programa sigue v0.9.4.
 **Linea base de documentacion:** commit `7e46428eeaae248b0536fcb173c3604f77c3646a` de `main`, con 35 diagramas Mermaid aprobados.
 **Alcance:** toda modificacion autorizada de jugabilidad, funciones, llamadas, variables globales, permisos, estados, persistencia o interfaz del programa.
 
@@ -126,11 +126,11 @@ Además de la prueba de modificación/borrado de celdas, conviene cubrir al meno
 
 1. Identificar el commit de partida y consultar los informes TXT disponibles en `docs/informes/`. Para analizar codigo, utilizar los informes TXT como evidencia; no inferir contenido ausente ni asumir acceso a fuentes originales.
 2. Identificar las funciones, declaraciones, variables y recorridos que podrian cambiar, asi como los diagramas potencialmente afectados.
-3. Proponer el cambio con referencias exactas `Lx-Ly` del informe y solicitar: **"¿Confirmás este cambio?"** antes de aplicarlo. Respetar las convenciones y las condiciones de acceso ya autorizadas.
+3. Proponer el cambio con referencias exactas `Lx-Ly` del informe y obtener autorización antes de aplicarlo cuando no esté ya comprendido expresamente en el alcance vigente. Agrupar etapas y autorizaciones compatibles, sin repetir confirmaciones ya concedidas ni ampliar el alcance. Respetar las convenciones y las condiciones de acceso autorizadas.
 
 ### 7.2. Despues de cada cambio de codigo autorizado
 
-1. Preparar un **informe TXT incremental** que registre: commit base y revision nueva; archivos y rangos modificados; funciones y firmas completas (implementacion frente a declaracion); llamadas propias; variables globales, banderas y condiciones afectadas; cambios de ubicaciones; observaciones y limitaciones. Si la evidencia cubre solo parte del codigo, indicar **PENDIENTE DE VERIFICACION**.
+1. Preparar un **único informe TXT consolidado por intervención** que incluya: cambios y diff completo; commit base y revisión nueva; archivos y rangos; firmas completas y declaraciones; llamadas, variables, banderas y condiciones; pruebas ejecutadas/propuestas y resultados; impacto documental; pendientes, límites y estado Git. Si la evidencia cubre solo parte del código, indicar **PENDIENTE DE VERIFICACION**. Conservar las evidencias complementarias en `/workspace/`, sin exigir entrega separada salvo solicitud expresa.
 2. Contrastar el impacto contra estos documentos:
    - `docs/diagramas/ARQUITECTURA.md`: modulos, dependencias y estado compartido.
    - `docs/diagramas/FUNCIONES.md`: funciones, firmas, ubicaciones y llamadas.
@@ -138,7 +138,7 @@ Además de la prueba de modificación/borrado de celdas, conviene cubrir al meno
    - `docs/diagramas/ESTADOS.md`: transiciones, banderas, permisos y condiciones.
    - `docs/diagramas/INTERFAZ.md`: pantallas, mensajes, tablero y navegacion.
 3. Presentar el resultado por documento: **ACTUALIZAR** o **SIN IMPACTO**, con motivo y referencia al TXT. Los desplazamientos de lineas de codigo tambien deben evaluarse; no modificar las etiquetas `Lnnn` cuando refieran al informe historico.
-4. Si se propone actualizar documentacion, mostrar el cambio y pedir aprobacion antes de aplicarlo. No reescribir informes historicos: agregar evidencia incremental con trazabilidad a cada revision.
+4. Si la actualización documental queda fuera de la autorización vigente, presentar la propuesta y obtener aprobación antes de aplicarla. Si ya está autorizada, completarla y registrar el resultado en el único TXT consolidado, agrupando etapas compatibles. No reescribir informes históricos; conservar su integridad y la trazabilidad de cada revisión.
 5. Para cada refactor o funcion nueva, indicar una **Prueba Minima** concreta. No compilar ni ejecutar sin autorizacion expresa.
 
 ### 7.3. Verificacion, incidencias y publicacion
@@ -148,7 +148,7 @@ Además de la prueba de modificación/borrado de celdas, conviene cubrir al meno
 3. Informar al cierre el porcentaje de funciones implementadas frente a declaradas, las observaciones resueltas y pendientes, los diagramas modificados o no afectados, la revision de codigo y la prueba minima propuesta.
 4. No crear commits, hacer push, abrir PR ni integrar ramas sin autorizacion. Conservar la rama principal estable y mantener documentacion y codigo trazables a commits concretos.
 
-**Regla general:** cambio de codigo -> informe TXT incremental -> control de impacto -> propuesta y aprobacion -> actualizacion documental -> verificacion -> publicacion autorizada. Si el impacto es nulo, dejar constancia expresa del motivo.
+**Regla general:** autorización vigente y alcance -> cambios y control de impacto -> documentación y verificaciones autorizadas -> único TXT consolidado -> publicación autorizada. Agrupar etapas compatibles sin omitir controles ni permisos necesarios. Si el impacto es nulo, dejar constancia expresa del motivo.
 
 
 ### 7.4. BD-01 — aceptación acotada y EOF pendiente (30/11/2026)
@@ -199,7 +199,7 @@ Seguimiento documental del doble Enter: ampliar únicamente ARQ-14, manteniendo 
 
 ### 7.8. BD-02.4.C — pruebas de permisos independientes (03/12/2026)
 
-Base `a422500ddf1e0512944c4967221e02dec3faaca2`; implementación local y documentación autorizadas, sin commit/push. [informe de implementación BD-02.4.C](informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt#L1-L80).
+Base de implementación `a422500ddf1e0512944c4967221e02dec3faaca2`; publicada en `850ee79f518a7e2ebba56508556761cabbf519a3`. Cierre de BD-02.4.C autorizado el 04/12/2026 por el autor tras validación en Zorin OS, Dell Latitude 3410; [informe de cierre C](informes/INFORME_CIERRE_BD_02_04_C_20261204.txt#L1-L38). [informe de implementación BD-02.4.C](informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt#L1-L80).
 
 - Ejecutar T01–T51 del diseño aprobado: 32 combinaciones P/R/S y opción, concesiones acumulativas, lectura completa/recuperación/EOF y dos ceros de navegación. Comparar estados directamente y separar las lecturas del selector de las del helper de pausa.
 - Desde principal, manual y competitivo, verificar utilidad efectiva y las revocaciones existentes. 1/2 conservan S; 3 la baja. Un parcial con S=true continúa bloqueado tras 1; 3 conserva el desbloqueo legado. No resolver ARQ-03.
@@ -207,17 +207,38 @@ Base `a422500ddf1e0512944c4967221e02dec3faaca2`; implementación local y documen
 - Probar victoria intencional y ranking normal en archivos ficticios: no introducir filtro o ranking separado. Aislar las rutas relativas del proceso; conservar originales por hash.
 - EOF antes de completar la nueva selección no concede ni pausa. Si llega durante MSGPAUSA después de conceder, no hay rollback; INC-EOF-01 ALTA/PENDIENTE y ARQ-14 P3/PENDIENTE continúan. No certificar cobertura general ni un número universal de Enter.
 
-Resultados automatizados de esta implementación: 123/123 casos instrumentados cubren T01–T51 y cuatro procesos completos con PTY fueron conformes. Compilación GCC C++17 `-Wall -Wextra -pthread` sin errores ni advertencias. La validación visual/manual en Zorin OS de este cambio sigue pendiente; no sustituye ni cierra las 15/18 comprobaciones manuales de BD-02.2.A. Se conservan los 19 registros pendientes y los 35 diagramas, con actualización de cuatro bloques afectados.
+Resultados automatizados de esta implementación: 123/123 casos instrumentados cubren T01–T51 y cuatro procesos completos con PTY fueron conformes. Compilación GCC C++17 `-Wall -Wextra -pthread` sin errores ni advertencias. El autor confirmó compilación sin errores ni advertencias y funcionamiento satisfactorio: M01 3/3, M03 8/8, M04 2/2; M02 visual aprobado con observación funcional y M05–M08 aceptados de forma general, sin registro individual. No se certifica una batería manual M01–M08 de 8/8. Resolución desde principal e ingreso posterior al completo confirmados. BD-02.4.C queda CERRADA dentro de su alcance el 04/12/2026; la evolución BD-02.4.D permanece solo en diseño, independiente de los 19 pendientes. No se sustituyen ni cierran las 15/18 comprobaciones manuales de BD-02.2.A. Se conservan los 19 registros pendientes y los 35 diagramas, con actualización de cuatro bloques afectados.
+
+### 7.9. BD-02.4.D — administración y revocación manual (04/12/2026)
+
+Base `850ee79f518a7e2ebba56508556761cabbf519a3`; implementación aprobada técnicamente, con commit y push autorizados en `integration/backdoor-17-18`, y O12 manual pendiente. Se conserva el cierre C de §7.8. Las decisiones vigentes son B conjunta explícita, S2, N2 y refresco por redibujado. Fuente consolidada incorporada íntegra: [informe consolidado de implementación D](informes/INFORME_IMPLEMENTACION_BD_02_04_D_20261204.txt#L1-L51); sus estados Git corresponden a la sesión de implementación anterior a la publicación.
+
+1. O01–O03: observar P/R/S en las ocho combinaciones iniciales; independencia, habilitación directa, S/N individual, conjunto explícito y conservación de matrices, modo, nivel, intentos, curso/nueva y tiempos.
+2. O04–O07: validar S/N completo, números completos en rangos 0–3/0–2, errores, recuperación, EOF y N2. Distinguir lectura de selector/confirmación/pausa. El 0 conjunto vuelve a permisos, el 0 de permisos al BackDoor y el 0 general al llamador, sin pausas adicionales. No garantizar un número universal de Enter ni resolver INC-EOF-01.
+3. O08–O10: comprobar ACTIVO/INACTIVO y [ACTIVADO] contra P/R reales; consumo/revocación, contextos y autenticación, ranking normal AUD-10 y persistencia con datos ficticios. No persistir permisos, cambiar formatos o corregir tiempos/ARQ-03.
+4. O11: GCC C++17 `-Wall -Wextra -pthread`; verificar 50 funciones públicas, 52 ocurrencias compatibles de prototipos públicos, 2 internas y 52 implementaciones. Revisar cada uno de los 35 Mermaid; modificar solo B1/FL-11/FL-12/ED-04/UI-NAV y conservar los restantes.
+5. O12 queda pendiente del autor en Zorin OS: colores/alineación, mensajes, S/N, retornos y comportamiento visible de indicadores. La validación manual de C no se cuenta como resultado de D.
+
+Resultados nuevos: 207/207 casos instrumentados, cuatro recorridos completos PTY y cinco recuperaciones en procesos nuevos conformes; compilación sin errores/advertencias. Los dos ajustes del arnés (posición de resetColor y pausa de niveles reservados sin lectura previa) se documentan en las evidencias sin modificar código aprobado. Los 19 registros pendientes y BD-02.2.A 15/18 se mantienen. D no se cierra hasta O12; se conservan los estados y la declaración obligatoria de finalización de §8.
+
+### 7.10. Metodología v1.3 — 04/12/2026
+
+1. Entregar un único TXT consolidado por intervención, con cambios, diff, firmas, pruebas, resultados, impacto documental, pendientes y estado Git; diferenciar resultados ejecutados, comunicados por el autor y pendientes.
+2. Conservar evidencias complementarias en `/workspace/`, fuera del repositorio cuando corresponda. No exigir su entrega separada salvo solicitud expresa del autor; el TXT debe identificar su ubicación y alcance.
+3. Agrupar etapas y autorizaciones compatibles para reducir intercambios innecesarios, sin repetir aprobaciones vigentes, omitir verificaciones ni ejecutar acciones fuera del alcance autorizado.
+4. Mantener el rigor técnico, las restricciones del autor y el protocolo obligatorio de finalización. La publicación requiere autorización; una aprobación técnica no cierra pruebas manuales pendientes.
+
+Aplicación prospectiva: los informes aprobados de cierre C y de implementación D se incorporan íntegros como evidencia de intervenciones distintas, sin fusionarlos ni reescribir su estado histórico. El autor puede pedir solo un resumen de publicación, sin volver a entregar el informe ya aprobado ni sus evidencias separadas. Permanecen los 19 pendientes históricos, los 35 diagramas y BD-02.2.A en 15/18; D espera O12 manual.
 
 ## 8. Protocolo obligatorio de finalización de tareas de Codex
 
-Revisión documental v1.2 — 03/12/2026. Al concluir una tarea, Codex debe informar expresamente uno de los siguientes estados:
+Revisión documental v1.3 — 04/12/2026. Al concluir una tarea, Codex debe informar expresamente uno de los siguientes estados:
 
 - **TAREA FINALIZADA:** todos los objetivos fueron cumplidos.
 - **TAREA PARCIALMENTE FINALIZADA:** indicar qué falta completar.
 - **TAREA DETENIDA:** indicar el impedimento y qué necesita del autor.
 
-Incluir siempre resultado final, informe TXT completo, cambios realizados, verificaciones efectuadas, pendientes, limitaciones y estado del repositorio. No presentar mensajes de progreso como resultados finales.
+Informar siempre resultado final, cambios realizados, verificaciones, pendientes, limitaciones y estado del repositorio. Entregar el único TXT consolidado de la intervención según §7.10, sin exigir evidencias separadas salvo solicitud expresa; respetar instrucciones específicas del autor, como un resumen de publicación de un informe ya aprobado. No presentar mensajes de progreso como resultados finales.
 
 Cuando corresponda, finalizar con:
 

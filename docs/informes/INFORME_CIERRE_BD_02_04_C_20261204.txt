@@ -1,0 +1,278 @@
+INFORME_CIERRE_BD_02_04_C_20261204.txt
+SODOKU C++ v0.9.4 — Cierre documental de BD-02.4.C
+Fecha: 04/12/2026 — America/Buenos_Aires.
+Rama: integration/backdoor-17-18.
+Commit de implementacion validado: 850ee79f518a7e2ebba56508556761cabbf519a3.
+Revision nueva: solo siete Markdown de cierre, sin commit ni publicacion.
+
+1. DECISION DEL AUTOR Y RESULTADOS MANUALES
+===========================================
+El autor autoriza el cierre de C y confirma funcionamiento satisfactorio
+en Zorin OS, Dell Latitude 3410. La evidencia es el texto adjunto de esta tarea;
+no es una ejecucion manual de Codex ni una nueva bateria automatizada.
+
+Grupo | Resultado informado | Alcance que se registra
+Compilacion | Correcta, sin errores ni advertencias | Comunicada por el autor
+M01 |3/3 comprobaciones aprobadas | Grupo con denominador informado
+M02 |Comportamiento visual aprobado, con observacion funcional | Sin denominador inventado
+M03 |8/8 comprobaciones aprobadas | Grupo con denominador informado
+M04 |2/2 comprobaciones aprobadas | Grupo con denominador informado
+M05-M08 |Aceptacion general del autor | Sin registro individual por cada recorrido
+
+Confirmado tambien: resolver automaticamente desde el menu principal e ingresar
+posteriormente al tablero resuelto. No se inventan iniciales, tiempos, archivos,
+SHA de binario o resultados aislados para M05/M06/M07/M08 no aportados.
+No se declara una bateria formal manual M01-M08 de 8/8. No se suman los grupos
+para presentar un total de casos manuales completos que no fue registrado.
+
+La observacion de M02 se deriva a una mejora evolutiva independiente BD-02.4.D,
+solo en diseno. El autor no aporta una transcripcion de M02 que autorice a
+reconstruir una falla diferente. No invalida retroactivamente el alcance aprobado
+de C ni se registra una incidencia historica nueva por este cierre.
+BD-02.4.C queda CERRADA dentro de su alcance, con fecha 04/12/2026.
+
+2. TRAZABILIDAD Y PRUEBAS ANTERIORES CONSERVADAS
+================================================
+La implementacion y el TXT original permanecen en el commit 850ee79:
+docs/informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt, 1151 lineas,
+SHA-256 b657e232791353c1639886772c0b9ca7267efbce080fba8fbf39285ec74e5ad1.
+123/123 casos T01-T51, 4/4 procesos completos y 35/35 Mermaid son resultados
+automatizados de la revalidacion previa, no ensayos ejecutados en esta tarea.
+El cierre se fundamenta en aquella implementacion y en la aceptacion actual
+del autor. No se recompila, ejecuta, repite pruebas o vuelve a aplicar codigo.
+La aceptacion manual no se traslada a BD-02.4.D, todavia no implementada.
+
+3. ARCHIVOS DOCUMENTALES Y LINEAS AFECTADAS
+===========================================
+docs/CHANGELOG_Sodoku_C++.md: 453->454 lineas.
+  Anterior: 10; posterior: 10.
+  Anterior: 12; posterior: 12.
+  Anterior: 17, 0; posterior: 18.
+docs/DIRECTIVAS.md: 224->224 lineas.
+  Anterior: 202; posterior: 202.
+  Anterior: 210; posterior: 210.
+docs/UX.md: 224->227 lineas.
+  Anterior: 218; posterior: 218.
+  Anterior: 224; posterior: 224, 4.
+docs/diagramas/ESTADOS.md: 273->276 lineas.
+  Anterior: 269; posterior: 269.
+  Anterior: 273, 0; posterior: 274, 3.
+docs/diagramas/FLUJOS.md: 430->433 lineas.
+  Anterior: 424; posterior: 424.
+  Anterior: 430, 0; posterior: 431, 3.
+docs/diagramas/FUNCIONES.md: 903->906 lineas.
+  Anterior: 888; posterior: 888.
+  Anterior: 890; posterior: 890.
+  Anterior: 892; posterior: 892.
+  Anterior: 903, 0; posterior: 904, 3.
+docs/diagramas/INTERFAZ.md: 384->387 lineas.
+  Anterior: 245; posterior: 245.
+  Anterior: 261; posterior: 261.
+  Anterior: 384, 0; posterior: 385, 3.
+CHANGELOG: publicacion 850ee79, cierre, evidencia manual real y observacion evolutiva.
+DIRECTIVAS: estado publicado/cerrado en §7.8, sin cambiar reglas o protocolo §8.
+UX e INTERFAZ: retirar pendiente manual de C y registrar alcance de aceptacion.
+FUNCIONES/FLUJOS/ESTADOS: actualizar trazabilidad y cierre, sin tocar firmas,
+mapas de codigo, transiciones o grafos. Sus datos funcionales siguen siendo C.
+No se presentan las capacidades propuestas de D como implementadas.
+La version documental sigue v1.2; la version del programa sigue v0.9.4.
+
+4. DIFF DOCUMENTAL COMPLETO
+===========================
+diff --git a/docs/CHANGELOG_Sodoku_C++.md b/docs/CHANGELOG_Sodoku_C++.md
+index 1e19f67..7d12764 100644
+--- a/docs/CHANGELOG_Sodoku_C++.md
++++ b/docs/CHANGELOG_Sodoku_C++.md
+@@ -7,14 +7,15 @@
+ ---
+ 
+ 
+-### BD-02.4.C — 03/12/2026 — submenú de permisos administrativos (v0.9.4)
++### BD-02.4.C — cierre aprobado el 04/12/2026 (v0.9.4)
+ 
+-Implementación local sobre `a422500ddf1e0512944c4967221e02dec3faaca2`, rama `integration/backdoor-17-18`; sin commit ni publicación y pendiente de validación visual/manual en Zorin OS. [informe de implementación BD-02.4.C](informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt#L1-L80).
++Implementación sobre `a422500ddf1e0512944c4967221e02dec3faaca2`, publicada en `850ee79f518a7e2ebba56508556761cabbf519a3`, rama `integration/backdoor-17-18`. Cierre aprobado por el autor el 04/12/2026 tras pruebas en Zorin OS, Dell Latitude 3410. [informe de implementación BD-02.4.C](informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt#L1-L80).
+ 
+ - Se aplica literalmente P001–P068 del diseño aprobado: [18] muestra el selector 1/2/3/0. 1 concede P, 2 R, ambas conservan el otro permiso y S; 3 conserva ambas concesiones y S=false. 0 vuelve al BackDoor sin cambios ni pausa. Variable `opcion` y auxiliares reutilizados; cero símbolos propios nuevos.
+ - Línea numérica completa, errores recuperables, EOF, colores, mensajes y pausas según diseño. Solo cambia `src/backdoor.cpp:551–564` por `551–618`, +54 líneas; autenticación, otras herramientas y guardias intactas.
+ - Compilación GCC C++17 `-Wall -Wextra -pthread`: sin errores ni advertencias. T01–T51: 123/123 casos aislados, incluidas las 32 transiciones observadas sobre código real; cuatro procesos completos PTY conformes. Datos y rankings de prueba aislados; no modificar originales.
+ - Se conserva AUD-10: victorias intencionales de prueba con puntuación normal, sin victoria inmediata al ingresar. No cambian consumo/revocación, ranking, formato, tiempos o protección de fijas.
++- Evidencia manual comunicada por el autor: compilación sin errores ni advertencias; M01 3/3, M03 8/8 y M04 2/2. M02 visual aprobado con observación funcional. M05–M08 aceptados de forma general, sin registros individuales; no se declara 8/8 manuales ni resultados por cada recorrido no registrado. Resolución desde principal e ingreso posterior al completo confirmados. **BD-02.4.C CERRADA dentro de su alcance.** La mejora evolutiva BD-02.4.D queda solo en diseño, sin incorporarse al conteo de pendientes históricos.
+ - Se actualizan FUNCIONES/FLUJOS/ESTADOS/INTERFAZ, UX y DIRECTIVAS v1.2, con protocolo de finalización. Se conservan 35 diagramas (cuatro bloques actualizados); ARQUITECTURA/CONVENCIONES sin cambios estructurales. No cerrar ARQ-03, ARQ-14 ni INC-EOF-01; se mantienen 19 registros pendientes. BD-02.2.A sigue en 15/18 manuales aprobadas.
+ 
+ ---
+diff --git a/docs/DIRECTIVAS.md b/docs/DIRECTIVAS.md
+index 50d73ab..3754689 100644
+--- a/docs/DIRECTIVAS.md
++++ b/docs/DIRECTIVAS.md
+@@ -199,7 +199,7 @@ Seguimiento documental del doble Enter: ampliar únicamente ARQ-14, manteniendo
+ 
+ ### 7.8. BD-02.4.C — pruebas de permisos independientes (03/12/2026)
+ 
+-Base `a422500ddf1e0512944c4967221e02dec3faaca2`; implementación local y documentación autorizadas, sin commit/push. [informe de implementación BD-02.4.C](informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt#L1-L80).
++Base de implementación `a422500ddf1e0512944c4967221e02dec3faaca2`; publicada en `850ee79f518a7e2ebba56508556761cabbf519a3`. Cierre de BD-02.4.C autorizado el 04/12/2026 por el autor tras validación en Zorin OS, Dell Latitude 3410. [informe de implementación BD-02.4.C](informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt#L1-L80).
+ 
+ - Ejecutar T01–T51 del diseño aprobado: 32 combinaciones P/R/S y opción, concesiones acumulativas, lectura completa/recuperación/EOF y dos ceros de navegación. Comparar estados directamente y separar las lecturas del selector de las del helper de pausa.
+ - Desde principal, manual y competitivo, verificar utilidad efectiva y las revocaciones existentes. 1/2 conservan S; 3 la baja. Un parcial con S=true continúa bloqueado tras 1; 3 conserva el desbloqueo legado. No resolver ARQ-03.
+@@ -207,7 +207,7 @@ Base `a422500ddf1e0512944c4967221e02dec3faaca2`; implementación local y documen
+ - Probar victoria intencional y ranking normal en archivos ficticios: no introducir filtro o ranking separado. Aislar las rutas relativas del proceso; conservar originales por hash.
+ - EOF antes de completar la nueva selección no concede ni pausa. Si llega durante MSGPAUSA después de conceder, no hay rollback; INC-EOF-01 ALTA/PENDIENTE y ARQ-14 P3/PENDIENTE continúan. No certificar cobertura general ni un número universal de Enter.
+ 
+-Resultados automatizados de esta implementación: 123/123 casos instrumentados cubren T01–T51 y cuatro procesos completos con PTY fueron conformes. Compilación GCC C++17 `-Wall -Wextra -pthread` sin errores ni advertencias. La validación visual/manual en Zorin OS de este cambio sigue pendiente; no sustituye ni cierra las 15/18 comprobaciones manuales de BD-02.2.A. Se conservan los 19 registros pendientes y los 35 diagramas, con actualización de cuatro bloques afectados.
++Resultados automatizados de esta implementación: 123/123 casos instrumentados cubren T01–T51 y cuatro procesos completos con PTY fueron conformes. Compilación GCC C++17 `-Wall -Wextra -pthread` sin errores ni advertencias. El autor confirmó compilación sin errores ni advertencias y funcionamiento satisfactorio: M01 3/3, M03 8/8, M04 2/2; M02 visual aprobado con observación funcional y M05–M08 aceptados de forma general, sin registro individual. No se certifica una batería manual M01–M08 de 8/8. Resolución desde principal e ingreso posterior al completo confirmados. BD-02.4.C queda CERRADA dentro de su alcance el 04/12/2026; la evolución BD-02.4.D permanece solo en diseño, independiente de los 19 pendientes. No se sustituyen ni cierran las 15/18 comprobaciones manuales de BD-02.2.A. Se conservan los 19 registros pendientes y los 35 diagramas, con actualización de cuatro bloques afectados.
+ 
+ ## 8. Protocolo obligatorio de finalización de tareas de Codex
+ 
+diff --git a/docs/UX.md b/docs/UX.md
+index 2557ff8..d7a83c9 100644
+--- a/docs/UX.md
++++ b/docs/UX.md
+@@ -215,10 +215,13 @@ El doble Enter observado por el autor en los recorridos de ingreso y cancelació
+ 
+ ## BD-02.4.C — permisos administrativos acumulativos
+ 
+-Implementación local 03/12/2026 sobre `a422500`, sin publicación; [informe de implementación BD-02.4.C](informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt#L1-L80). Solo se sustituye [18]. Elegir 1/2/3 muestra los mensajes correspondientes y una llamada a pausa, luego vuelve al BackDoor general. El 0 interno no sale al juego; el 0 general retorna a FILA en manual/competitivo, con limpieza de MASCARA por el llamador.
++Implementación publicada en `850ee79f518a7e2ebba56508556761cabbf519a3` (base `a422500`, 03/12/2026), cierre aprobado el 04/12/2026; [informe de implementación BD-02.4.C](informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt#L1-L80). Solo se sustituye [18]. Elegir 1/2/3 muestra los mensajes correspondientes y una llamada a pausa, luego vuelve al BackDoor general. El 0 interno no sale al juego; el 0 general retorna a FILA en manual/competitivo, con limpieza de MASCARA por el llamador.
+ 
+ Se valida toda la línea, se rechazan sufijos/texto/desbordamientos y se reintenta tras el error y su pausa. EOF antes de línea completa retorna sin nueva concesión ni pausa. No se arreglan los helpers ni EOF transversal. Conservar 0/99/98 del formulario y la protección de fijas.
+ 
+ P permite pedir ingreso a un tablero completo que coincide con SOLUCION, aun con S=true; no desbloquea por sí solo un parcial con S=true. R permite un intento de [8] competitivo y se consume incluso al cancelar; se conserva su revocación al regresar de manual/competitivo. El permiso debe concederse desde principal para usarlo allí. [3] mantiene el desbloqueo legado.
+ 
+-AUD-10 continúa permitiendo victorias intencionales para probar puntuación normal; no se escribe score por conceder o por ingresar al tablero completo. Persistencia, formatos y tiempos no cambian. Validación manual de esta pantalla en Zorin pendiente; 19 registros pendientes preservados y BD-02.2.A permanece en 15/18 manuales aprobadas.
++AUD-10 continúa permitiendo victorias intencionales para probar puntuación normal; no se escribe score por conceder o por ingresar al tablero completo. Persistencia, formatos y tiempos no cambian. Validación aceptada por el autor en Zorin OS, Dell Latitude 3410, el 04/12/2026; C cerrada dentro de su alcance, con observación evolutiva M02 para diseño BD-02.4.D; 19 registros pendientes preservados y BD-02.2.A permanece en 15/18 manuales aprobadas.
++
++
++**Cierre BD-02.4.C aprobado el 04/12/2026. Commit validado: `850ee79f518a7e2ebba56508556761cabbf519a3`.** El autor confirmó funcionamiento satisfactorio y compilación sin errores ni advertencias en Zorin OS, Dell Latitude 3410. M01: 3/3; M03: 8/8; M04: 2/2 subcomprobaciones aprobadas. M02: comportamiento visual aprobado, con observación funcional; M05–M08: aceptación general, sin registros individuales. No se declara una batería manual M01–M08 de 8/8 ni se atribuyen esos recorridos a Codex. Confirmados resolución automática desde principal e ingreso posterior al tablero resuelto. C queda CERRADA dentro de su alcance; la observación evolutiva se analiza como BD-02.4.D, solo diseño, independiente de los 19 pendientes. Se conservan los 35 Mermaid y BD-02.2.A en 15/18.
+diff --git a/docs/diagramas/ESTADOS.md b/docs/diagramas/ESTADOS.md
+index 6ff6752..5c2c977 100644
+--- a/docs/diagramas/ESTADOS.md
++++ b/docs/diagramas/ESTADOS.md
+@@ -266,8 +266,11 @@ Base `088bc10c88f2d201fe2d788c8fcf3a7377abf1af`. Se conservan el reconocimiento
+ 
+ ## BD-02.4.C — estados del selector, sin normalizar ARQ-03
+ 
+-Base `a422500`, implementación local 03/12/2026; [informe de implementación BD-02.4.C](../informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt#L1-L80). Para estados previos `(p,r,s)`, las salidas son: 0 `(p,r,s)`; 1 `(true,r,s)`; 2 `(p,true,s)`; 3 `(true,true,false)`. Las concesiones son acumulativas e idempotentes; no cambian M/C/N, matrices, nivel, fallos o tiempos. Los 32 casos de la tabla aprobada fueron comprobados sobre el código, no solo sobre el modelo.
++Base `a422500`, implementación del 03/12/2026 publicada en `850ee79f518a7e2ebba56508556761cabbf519a3`, cierre aprobado el 04/12/2026; [informe de implementación BD-02.4.C](../informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt#L1-L80). Para estados previos `(p,r,s)`, las salidas son: 0 `(p,r,s)`; 1 `(true,r,s)`; 2 `(p,true,s)`; 3 `(true,true,false)`. Las concesiones son acumulativas e idempotentes; no cambian M/C/N, matrices, nivel, fallos o tiempos. Los 32 casos de la tabla aprobada fueron comprobados sobre el código, no solo sobre el modelo.
+ 
+ ED-04 es el único diagrama de estados modificado; los otros cinco se conservan. El permiso P basta para ingresar a un completo coincidente aun con S=true; no basta para reanudar un parcial bloqueado por S=true. R no necesita bajar S para autorizar [8]. La opción 3 conserva ese efecto histórico para compatibilidad. No se reinterpreta S como indicador universal de victoria.
+ 
+ Consumos y revocaciones de ED-03/ED-04/ED-05 siguen iguales: [8] consume R; aceptarlo pone S=true y P=false; nueva partida y carga aceptada revocan permisos; retornar de manual/competitivo revoca R. Guardar después de 1/2 conserva VICTORIA previo; después de 3 escribe 0, sin formato nuevo. Carga y tiempos conservan sus limitaciones. No hay filtro de puntuación de pruebas ni nueva bandera de sesión. Se conservan 19 pendientes y los cierres previos; BD-02.2.A sigue en 15/18 manuales.
++
++
++**Cierre BD-02.4.C aprobado el 04/12/2026. Commit validado: `850ee79f518a7e2ebba56508556761cabbf519a3`.** El autor confirmó funcionamiento satisfactorio y compilación sin errores ni advertencias en Zorin OS, Dell Latitude 3410. M01: 3/3; M03: 8/8; M04: 2/2 subcomprobaciones aprobadas. M02: comportamiento visual aprobado, con observación funcional; M05–M08: aceptación general, sin registros individuales. No se declara una batería manual M01–M08 de 8/8 ni se atribuyen esos recorridos a Codex. Confirmados resolución automática desde principal e ingreso posterior al tablero resuelto. C queda CERRADA dentro de su alcance; la observación evolutiva se analiza como BD-02.4.D, solo diseño, independiente de los 19 pendientes. Se conservan los 35 Mermaid y BD-02.2.A en 15/18.
+diff --git a/docs/diagramas/FLUJOS.md b/docs/diagramas/FLUJOS.md
+index e07e98a..863e979 100644
+--- a/docs/diagramas/FLUJOS.md
++++ b/docs/diagramas/FLUJOS.md
+@@ -421,10 +421,13 @@ Base `088bc10c88f2d201fe2d788c8fcf3a7377abf1af`. Se conservan el reconocimiento
+ 
+ ## BD-02.4.C — concesiones individuales y navegación de `[18]`
+ 
+-Implementación local sobre `a422500`, 03/12/2026; fuente: [informe de implementación BD-02.4.C](../informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt#L1-L80). FL-11/FL-12 incorporan el selector aprobado; no cambian los otros diez diagramas de flujo. `[1]` concede P sin cambiar R/S, `[2]` concede R sin cambiar P/S, `[3]` conserva el conjunto previo y baja S, `[0]` vuelve al BackDoor general sin pausa. Tras conceder se muestra una pausa y se redibuja el BackDoor; no se vuelve directamente a FILA. Salir con el 0 general sí retorna al llamador, que limpia MASCARA y continúa por FILA en manual/competitivo.
++Implementación publicada en `850ee79f518a7e2ebba56508556761cabbf519a3` (base `a422500`, 03/12/2026), con cierre aprobado el 04/12/2026; fuente: [informe de implementación BD-02.4.C](../informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt#L1-L80). FL-11/FL-12 incorporan el selector aprobado; no cambian los otros diez diagramas de flujo. `[1]` concede P sin cambiar R/S, `[2]` concede R sin cambiar P/S, `[3]` conserva el conjunto previo y baja S, `[0]` vuelve al BackDoor general sin pausa. Tras conceder se muestra una pausa y se redibuja el BackDoor; no se vuelve directamente a FILA. Salir con el 0 general sí retorna al llamador, que limpia MASCARA y continúa por FILA en manual/competitivo.
+ 
+ La lectura valida toda la línea y conserva el salto para la pausa existente. Texto, sufijos, desbordamientos y números fuera de 0–3 no conceden permisos; `98/99/100` no son códigos especiales aquí. EOF antes de completar la línea retorna sin error ni pausa. EOF durante una pausa posterior a una concesión no revierte esa concesión: el helper y los riesgos generales de INC-EOF-01 quedan conservados.
+ 
+ FL-03 y FL-09 mantienen sus condiciones: completo significa no tener ceros y coincidir con SOLUCION, y P permite la confirmación; [8] usa M/R y consume R incluso al cancelar. En un parcial con curso y S=true, `[18]/[1]` no desbloquea reanudación; `[18]/[3]` conserva el desbloqueo legado. Al retornar de manual o competitivo R se revoca como antes, por lo que debe concederse desde el menú principal para usarlo allí.
+ 
+ FL-02/05/06, FL-07/08 y FL-10 conservan acceso 98, validaciones, protección de fijas, continuidad, persistencia y ranking normal. La finalidad AUD-10 sigue vigente: una victoria intencional posterior puede registrar puntuación normal; entrar al completo no concede victoria inmediata. ARQ-03, ARQ-14 e INC-EOF-01 no se cierran; 19 pendientes conservados, BD-02.2.A en 15/18 manuales.
++
++
++**Cierre BD-02.4.C aprobado el 04/12/2026. Commit validado: `850ee79f518a7e2ebba56508556761cabbf519a3`.** El autor confirmó funcionamiento satisfactorio y compilación sin errores ni advertencias en Zorin OS, Dell Latitude 3410. M01: 3/3; M03: 8/8; M04: 2/2 subcomprobaciones aprobadas. M02: comportamiento visual aprobado, con observación funcional; M05–M08: aceptación general, sin registros individuales. No se declara una batería manual M01–M08 de 8/8 ni se atribuyen esos recorridos a Codex. Confirmados resolución automática desde principal e ingreso posterior al tablero resuelto. C queda CERRADA dentro de su alcance; la observación evolutiva se analiza como BD-02.4.D, solo diseño, independiente de los 19 pendientes. Se conservan los 35 Mermaid y BD-02.2.A en 15/18.
+diff --git a/docs/diagramas/FUNCIONES.md b/docs/diagramas/FUNCIONES.md
+index c25a973..0e6b739 100644
+--- a/docs/diagramas/FUNCIONES.md
++++ b/docs/diagramas/FUNCIONES.md
+@@ -885,11 +885,11 @@ FILA: indicación/prompt `880/881`, reconocimiento 98 `885–886`. COLUMNA: indi
+ Llamadas vigentes de F19: `mostrarError` 890/911/926/943/966/979/988/997/1003/1011/1015/1019; `limpiarMascara` 891/912/927/944/948/953/967/980/990/999/1005/1024; `marcarFila` 897; `limpiarPantalla` 898/920; `autor` 899/921; `DibujarPantalla` 900/922; `marcarColumna` 918; `marcarInterseccion` 919; `numeroAgotadoGlobal` 996; `numeroPresenteEnCuadro` 1002; `validaHorizontal` 1010; `validaVertical` 1014; `validaRecuadro` 1018. Sin aristas nuevas en los 14 grafos de funciones.
+ 
+ 
+-## BD-02.4.C — submenú de permisos, implementación local del 03/12/2026
++## BD-02.4.C — implementación publicada y cierre aprobado el 04/12/2026
+ 
+-Base `a422500ddf1e0512944c4967221e02dec3faaca2`; sin commit ni publicación. Fuente incremental: [informe de implementación BD-02.4.C](../informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt#L1-L80). Los mapas anteriores son históricos y sus etiquetas `Lnnn` conservan las líneas del informe original.
++Base `a422500ddf1e0512944c4967221e02dec3faaca2`; implementación publicada en `850ee79f518a7e2ebba56508556761cabbf519a3`, validación manual aceptada por el autor y cierre aprobado el 04/12/2026. Fuente incremental: [informe de implementación BD-02.4.C](../informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt#L1-L80). Los mapas anteriores son históricos y sus etiquetas `Lnnn` conservan las líneas del informe original.
+ 
+-| Función | Base a422500 | Árbol local BD-02.4.C | Declaración conservada |
++| Función | Base a422500 | Commit validado 850ee79 | Declaración conservada |
+ | --- | --- | --- | --- |
+ | F33 `void subMenuBackDoor(int nivelAcceso)` | `src/backdoor.cpp:67–582` | `src/backdoor.cpp:67–636` | `void subMenuBackDoor(int nivel);`, `src/backdoor.h:7`, `src/Sodoku.h:58` |
+ | F34 `int validarNivelDeAcceso()` | `src/backdoor.cpp:584–631` | `src/backdoor.cpp:638–685` | `src/backdoor.h:8` |
+@@ -901,3 +901,6 @@ F33 reutiliza `int opcion` de L69; no hay función de submenú ni símbolos prop
+ Sitios de llamadas propios de `[18]`: `limpiarPantalla` 555; `colorTexto` 556; `resetColor` 569/584/595/609; `mostrarError` 591/616; `MSGPAUSA` 610. No hay pares de llamadas nuevos: F33 ya llamaba esos helpers. Los 14 diagramas de funciones y sus aristas permanecen idénticos; tampoco cambian prototipos, referencias, constancias o linkage. Se mantienen 50 firmas públicas y 52 ocurrencias compatibles, más una auxiliar interna.
+ 
+ Autenticación: sus sitios pasan a `limpiarPantalla` 639, `colorTexto` 640/643/670/680, `resetColor` 648/663/674/682 y `MSGPAUSA` 672/683; solo se desplazan. Sus tres llamadores continúan en `Sodoku.cpp:174/420/863`, con llamadas al BackDoor en `176/422/865`. No cambian los ciclos de consumo/revocación, persistencia o ranking. BD-02.2.A sigue en 15/18 manuales; 19 registros pendientes conservados.
++
++
++**Cierre BD-02.4.C aprobado el 04/12/2026. Commit validado: `850ee79f518a7e2ebba56508556761cabbf519a3`.** El autor confirmó funcionamiento satisfactorio y compilación sin errores ni advertencias en Zorin OS, Dell Latitude 3410. M01: 3/3; M03: 8/8; M04: 2/2 subcomprobaciones aprobadas. M02: comportamiento visual aprobado, con observación funcional; M05–M08: aceptación general, sin registros individuales. No se declara una batería manual M01–M08 de 8/8 ni se atribuyen esos recorridos a Codex. Confirmados resolución automática desde principal e ingreso posterior al tablero resuelto. C queda CERRADA dentro de su alcance; la observación evolutiva se analiza como BD-02.4.D, solo diseño, independiente de los 19 pendientes. Se conservan los 35 Mermaid y BD-02.2.A en 15/18.
+diff --git a/docs/diagramas/INTERFAZ.md b/docs/diagramas/INTERFAZ.md
+index 049dce7..94130d2 100644
+--- a/docs/diagramas/INTERFAZ.md
++++ b/docs/diagramas/INTERFAZ.md
+@@ -242,7 +242,7 @@ La incidencia **INC-5C48CD4-01** permanece separada: los TXT no permiten asignar
+ 
+ ### BD-02.4.C — pantalla interna aprobada de permisos
+ 
+-Implementación local del 03/12/2026, base `a422500`; [informe de implementación BD-02.4.C](../informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt#L1-L80). El menú general y la guardia de `[18]` permanecen intactos; solo SuperUsuario alcanza herramientas por autenticación normal.
++Implementación del 03/12/2026, base `a422500`, publicada en `850ee79f518a7e2ebba56508556761cabbf519a3`; cierre aprobado el 04/12/2026; [informe de implementación BD-02.4.C](../informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt#L1-L80). El menú general y la guardia de `[18]` permanecen intactos; solo SuperUsuario alcanza herramientas por autenticación normal.
+ 
+ ```text
+ ========================================
+@@ -258,7 +258,7 @@ Seleccione una opción:
+ 
+ 1 muestra únicamente el primer mensaje de A+B y concede P; 2 solo el segundo y concede R. Ambas preservan el otro permiso y S. 3 conserva ambos mensajes y las asignaciones conjuntas con S=false. Conceder no inicia el juego ni resuelve; después de una llamada a pausa se vuelve al menú BackDoor. 0 interno no cambia banderas ni agrega pausa, y no abandona el BackDoor. Su 0 general sí vuelve al contexto llamador.
+ 
+-El selector rechaza texto, sufijos, desbordamientos y números fuera de 0–3, incluido 100; mostrarError incluye una pausa y permite reintentar. EOF antes de completar la línea retorna del BackDoor sin concesión ni pausa. Se mantienen los riesgos del helper después de una selección válida, sin garantía universal del número de Enter. R concedido desde manual/competitivo se revoca al retornar al principal. La validación visual manual en Zorin de este submenú está pendiente; no se trasladan las aprobaciones de A+B/C a esta pantalla nueva.
++El selector rechaza texto, sufijos, desbordamientos y números fuera de 0–3, incluido 100; mostrarError incluye una pausa y permite reintentar. EOF antes de completar la línea retorna del BackDoor sin concesión ni pausa. Se mantienen los riesgos del helper después de una selección válida, sin garantía universal del número de Enter. R concedido desde manual/competitivo se revoca al retornar al principal. El autor aprobó esta pantalla y el funcionamiento de C en Zorin OS, Dell Latitude 3410, el 04/12/2026. Es evidencia comunicada para este commit, no una extrapolación de A+B/C. La observación funcional M02 sobre administrar estados/revocación se trata como evolución BD-02.4.D, solo en diseño, sin alterar la pantalla implementada durante este cierre.
+ 
+ ## 9. UI-08 — Mensajes y pausas
+ 
+@@ -382,3 +382,6 @@ BD-02.3.A actualiza los tres mensajes literales de UI-03: la indicación aparece
+ Base `088bc10c88f2d201fe2d788c8fcf3a7377abf1af`. Se conservan el reconocimiento oculto de 98, la salida 0, la cancelación 99 en VALOR y el rechazo por rango sin contar fallos en FILA/COLUMNA. Solo cambian los tres mensajes de presentación; 10 no adquiere un código especial. Autenticación, permisos, errores, pausas, datos y banderas quedan intactos. El menú principal [98] está fuera de este cambio.
+ 
+ [Informe incremental completo: cambios, líneas y equivalencia antes/después](../informes/INFORME_INCREMENTAL_BD_02_03_A_20261202.txt). Las 10/10 pruebas manuales comunicadas por el autor cierran BD-02.3/INC-JUG-02 en 088bc10; BD-02.3.A queda **CERRADA el 02/12/2026**, con **3/3 pruebas manuales satisfactorias en Zorin OS** confirmadas por el autor sobre `1b27c5801cdb23c13d3969ea01be962d4dd415d7`: compilación sin advertencias, presentación correcta, cancelación por fuera de rango sin penalización y acceso oculto 98 operativo. Esta evidencia manual complementa las pruebas aisladas anteriores; no fue ejecutada por Codex. La implementación publicada en 1b27c58 actualizó solo tres rótulos de presentación de FL-06; este cierre conserva íntegros los 35 Mermaid, sin nuevos cambios de decisiones, relaciones o etiquetas. Quedan 19 pendientes del conjunto previo al alta de INC-JUG-02; esta incidencia queda cerrada. No se cierran las restantes, incluidos tiempos e INC-EOF-01 ALTA/PENDIENTE. [Informe de cierre y observación ARQ-14](../informes/INFORME_CIERRE_BD_02_03_A_20261202.txt).
++
++
++**Cierre BD-02.4.C aprobado el 04/12/2026. Commit validado: `850ee79f518a7e2ebba56508556761cabbf519a3`.** El autor confirmó funcionamiento satisfactorio y compilación sin errores ni advertencias en Zorin OS, Dell Latitude 3410. M01: 3/3; M03: 8/8; M04: 2/2 subcomprobaciones aprobadas. M02: comportamiento visual aprobado, con observación funcional; M05–M08: aceptación general, sin registros individuales. No se declara una batería manual M01–M08 de 8/8 ni se atribuyen esos recorridos a Codex. Confirmados resolución automática desde principal e ingreso posterior al tablero resuelto. C queda CERRADA dentro de su alcance; la observación evolutiva se analiza como BD-02.4.D, solo diseño, independiente de los 19 pendientes. Se conservan los 35 Mermaid y BD-02.2.A en 15/18.
+
+
+5. IMPACTO Y VERIFICACIONES REALIZADAS
+======================================
+Siete Markdown modificados: 29 inserciones y13 eliminaciones, neto16 lineas.
+No se modifica codigo, headers, informes historicos, datos, rankings o configuracion.
+ARQUITECTURA yCONVENCIONES evaluadas: sin impacto en este cierre, sin cambios.
+Los35 bloques Mermaid son textualmente identicos a 850ee79; no hay diagramas
+nuevos o alterados. No se repite renderizado: el cierre solo cambia prosa.
+No cambian declaraciones, firmas, tipos, referencias o constancias. El censo
+historico de 50 firmas publicas/52 prototipos compatibles mas una auxiliar interna
+se conserva; no se repite una auditoria integral de funciones.
+Git diff --check: codigo 0, sin salida. Indice vacio. HEAD/rama/refs sin cambios.
+El protocolo de DIRECTIVAS v1.2 §8 permanece byte por byte identico.
+
+Se conservan 19 pendientes: ARQ-02..ARQ-18(17), INC-5C48CD4-01 e INC-EOF-01.
+ARQ-03 y ARQ-14 no se resuelven; INC-EOF-01 permanece ALTA/PENDIENTE.
+BD-02.2.A sigue 15/18 manuales aprobadas. Cierres anteriores conservados.
+BD-02.4.D es evolucion independiente y no se suma al conteo de 19.
+
+6. ESTADO FINAL Y PROTOCOLO
+===========================
+Estado Git actual:
+ M docs/CHANGELOG_Sodoku_C++.md
+ M docs/DIRECTIVAS.md
+ M docs/UX.md
+ M docs/diagramas/ESTADOS.md
+ M docs/diagramas/FLUJOS.md
+ M docs/diagramas/FUNCIONES.md
+ M docs/diagramas/INTERFAZ.md
+?? AUDITORIA_SODOKU_094.txt
+
+TAREA FINALIZADA para el cierre documental de BD-02.4.C.
+Resultados: fecha y commit registrados, aceptacion manual sin extrapolaciones,
+siete documentos alineados, 35 Mermaid conservados, fuentes y datos intactos.
+Entregables externos: este TXT y DIFF_CIERRE_BD_02_04_C_20261204.diff.
+Pendientes: revision del cierre documental y decision funcional de [3] para D;
+no se implementa D ni se cierran sus pruebas. No quedan manuales de C declaradas
+pendientes de cierre; el autor acepta el alcance con los limites de registro indicados.
+No hay commit, push, PR, merge, cambio de rama, compilacion o ejecucion de programa.
+
+FIN DE LA TAREA — NO QUEDAN OPERACIONES EN EJECUCIÓN. ESPERO AUTORIZACIÓN DEL AUTOR.

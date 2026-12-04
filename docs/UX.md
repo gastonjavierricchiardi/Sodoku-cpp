@@ -215,10 +215,31 @@ El doble Enter observado por el autor en los recorridos de ingreso y cancelació
 
 ## BD-02.4.C — permisos administrativos acumulativos
 
-Implementación local 03/12/2026 sobre `a422500`, sin publicación; [informe de implementación BD-02.4.C](informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt#L1-L80). Solo se sustituye [18]. Elegir 1/2/3 muestra los mensajes correspondientes y una llamada a pausa, luego vuelve al BackDoor general. El 0 interno no sale al juego; el 0 general retorna a FILA en manual/competitivo, con limpieza de MASCARA por el llamador.
+Implementación publicada en `850ee79f518a7e2ebba56508556761cabbf519a3` (base `a422500`, 03/12/2026), cierre aprobado el 04/12/2026; [informe de implementación BD-02.4.C](informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt#L1-L80). Solo se sustituye [18]. Elegir 1/2/3 muestra los mensajes correspondientes y una llamada a pausa, luego vuelve al BackDoor general. El 0 interno no sale al juego; el 0 general retorna a FILA en manual/competitivo, con limpieza de MASCARA por el llamador.
 
 Se valida toda la línea, se rechazan sufijos/texto/desbordamientos y se reintenta tras el error y su pausa. EOF antes de línea completa retorna sin nueva concesión ni pausa. No se arreglan los helpers ni EOF transversal. Conservar 0/99/98 del formulario y la protección de fijas.
 
 P permite pedir ingreso a un tablero completo que coincide con SOLUCION, aun con S=true; no desbloquea por sí solo un parcial con S=true. R permite un intento de [8] competitivo y se consume incluso al cancelar; se conserva su revocación al regresar de manual/competitivo. El permiso debe concederse desde principal para usarlo allí. [3] mantiene el desbloqueo legado.
 
-AUD-10 continúa permitiendo victorias intencionales para probar puntuación normal; no se escribe score por conceder o por ingresar al tablero completo. Persistencia, formatos y tiempos no cambian. Validación manual de esta pantalla en Zorin pendiente; 19 registros pendientes preservados y BD-02.2.A permanece en 15/18 manuales aprobadas.
+AUD-10 continúa permitiendo victorias intencionales para probar puntuación normal; no se escribe score por conceder o por ingresar al tablero completo. Persistencia, formatos y tiempos no cambian. Validación aceptada por el autor en Zorin OS, Dell Latitude 3410, el 04/12/2026; C cerrada dentro de su alcance, con observación evolutiva M02 para diseño BD-02.4.D; 19 registros pendientes preservados y BD-02.2.A permanece en 15/18 manuales aprobadas.
+
+
+**Cierre BD-02.4.C aprobado el 04/12/2026. Commit validado: `850ee79f518a7e2ebba56508556761cabbf519a3`.** El autor confirmó funcionamiento satisfactorio y compilación sin errores ni advertencias en Zorin OS, Dell Latitude 3410. M01: 3/3; M03: 8/8; M04: 2/2 subcomprobaciones aprobadas. M02: comportamiento visual aprobado, con observación funcional; M05–M08: aceptación general, sin registros individuales. No se declara una batería manual M01–M08 de 8/8 ni se atribuyen esos recorridos a Codex. Confirmados resolución automática desde principal e ingreso posterior al tablero resuelto. C queda CERRADA dentro de su alcance; la observación evolutiva se analiza como BD-02.4.D, solo diseño, independiente de los 19 pendientes. Se conservan los 35 Mermaid y BD-02.2.A en 15/18.
+
+## BD-02.4.D — aprobación técnica y publicación autorizada, 04/12/2026; O12 pendiente
+
+Base de código `850ee79f518a7e2ebba56508556761cabbf519a3`, rama `integration/backdoor-17-18`; implementación aprobada técnicamente por el autor el 04/12/2026, con publicación autorizada y O12 manual pendiente. El cierre aprobado de BD-02.4.C y sus resultados manuales se conservan. Las menciones anteriores a D como diseño describen ese antecedente. Fuentes incorporadas íntegramente: [informe consolidado de implementación D](informes/INFORME_IMPLEMENTACION_BD_02_04_D_20261204.txt#L1-L51) y [informe de cierre C](informes/INFORME_CIERRE_BD_02_04_C_20261204.txt#L1-L38). Ambos informes registran la sesión anterior a esta publicación; sus estados Git son históricos. Las evidencias complementarias se conservan en `/workspace/` conforme a DIRECTIVAS v1.3.
+
+Compilación GCC 14.2, C++17 `-Wall -Wextra -pthread`, sin errores ni advertencias. Nueva batería: 207/207 casos instrumentados, cuatro recorridos completos con PTY y cinco recuperaciones en procesos nuevos conformes. Se observan las banderas y matrices directamente en el arnés; los recorridos PTY comprueban consola, navegación y ranking ficticio. O12 queda pendiente del autor en Zorin OS; los resultados manuales de C no se trasladan a D. Los tiempos conservan sus limitaciones. Se mantienen los 19 pendientes, INC-EOF-01 ALTA/PENDIENTE, ARQ-14 P3/PENDIENTE y BD-02.2.A en 15/18.
+
+### Recorrido de permisos administrativos D
+
+1. Autenticarse como SuperUsuario y abrir `[18]`. ACTIVO/INACTIVO refleja P/R real, en verde/rojo. No es el nivel de acceso ni el estado de una partida.
+2. Elegir 1 o 2. Si estaba inactivo se habilita. Si ya estaba activo, confirmar S/N para revocar o conservar solo ese permiso; se preservan el otro y S.
+3. En 3, elegir explícitamente habilitar ambos, deshabilitar ambos o volver. Únicamente habilitar ambos mantiene el desbloqueo histórico S=false; revocar no restituye S ni cambia el tablero.
+4. Después del resultado y su pausa, seguir en permisos (N2). 0 vuelve al BackDoor general sin pausa; su 0 vuelve al contexto. Si se estaba en el conjunto, su 0 vuelve antes a permisos.
+5. En el principal, `[ACTIVADO]` verde junto a 2/8 significa P/R administrativo true; no habilitación normal de la opción. El indicador se actualiza al redibujar. No se limpia adicionalmente la pantalla al consumir R.
+
+Los permisos conservan todos los consumos y revocaciones existentes. Desde manual/competitivo, R puede revocarse al volver al principal. Las victorias intencionales de prueba mantienen el ranking normal de AUD-10, con datos ficticios durante pruebas. Guardar no serializa P/R y la carga aceptada los revoca. No cambia la protección de fijas ni la continuidad.
+
+Los ejemplos y textos C anteriores se conservan como antecedente cerrado; el comportamiento vigente D se describe aquí y en FL-11/12, ED-04 y UI-NAV. El código 98 no se extiende a estos selectores. O12 sigue pendiente de validación visual/manual por el autor.

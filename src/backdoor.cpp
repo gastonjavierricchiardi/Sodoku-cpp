@@ -64,6 +64,8 @@ static void mostrarCeldasFijas(char simboloFija)
     }
 }
 
+static bool administrarPermisoAdministrativo(bool& permiso, int& respuesta);
+
 void subMenuBackDoor(int nivelAcceso) {
     colorTexto("verde");
     int opcion;
@@ -557,9 +559,15 @@ void subMenuBackDoor(int nivelAcceso) {
                     cout << "========================================\n";
                     cout << "       PERMISOS ADMINISTRATIVOS\n";
                     cout << "========================================\n";
-                    cout << "[ 1 ] Habilitar ingreso a tablero resuelto\n";
-                    cout << "[ 2 ] Habilitar resolución automática\n";
-                    cout << "[ 3 ] Habilitar ambos permisos\n";
+                    cout << "[ 1 ] Ingreso a tablero resuelto    ";
+                    colorTexto(modoPruebasHabilitado ? "verde" : "rojo");
+                    cout << (modoPruebasHabilitado ? "ACTIVO" : "INACTIVO") << "\n";
+                    resetColor();
+                    cout << "[ 2 ] Resolución automática         ";
+                    colorTexto(resolucionAutomaticaHabilitada ? "verde" : "rojo");
+                    cout << (resolucionAutomaticaHabilitada ? "ACTIVO" : "INACTIVO") << "\n";
+                    resetColor();
+                    cout << "[ 3 ] Administrar ambos permisos\n";
                     cout << "[ 0 ] Volver al BackDoor\n";
                     cout << "========================================\n";
                     cout << "Seleccione una opción: " << std::flush;
@@ -596,19 +604,69 @@ void subMenuBackDoor(int nivelAcceso) {
                         break;
                     }
 
-                    if (opcion == 1 || opcion == 3) {
-                        cout << "Permiso habilitado para solicitar ingreso de pruebas en [2] cuando el tablero esté completo." << endl;
-                        if (opcion == 3)
-                            SODOKU_RESUELTO = false;
-                        modoPruebasHabilitado = true;
+                    if (opcion == 1 || opcion == 2) {
+                        cout << (opcion == 1 ? "Ingreso a tablero resuelto\n" : "Resolución automática\n");
+                        if (!administrarPermisoAdministrativo(
+                                opcion == 1 ? modoPruebasHabilitado : resolucionAutomaticaHabilitada, opcion)) {
+                            resetColor();
+                            return;
+                        }
                     }
-                    if (opcion == 2 || opcion == 3) {
-                        resolucionAutomaticaHabilitada = true;
-                        cout << "Permiso habilitado para un intento de [8] en contexto competitivo; se consume incluso si se cancela.\n";
+                    else { // Administracion conjunta explicita aprobada.
+                        while (true) {
+                            colorTexto("verde");
+                            cout << "========================================\n";
+                            cout << "       ADMINISTRACIÓN CONJUNTA\n";
+                            cout << "========================================\n";
+                            cout << "[ 1 ] Habilitar ambos permisos\n";
+                            cout << "[ 2 ] Deshabilitar ambos permisos\n";
+                            cout << "[ 0 ] Volver a permisos\n";
+                            cout << "========================================\n";
+                            resetColor();
+                            cout << "Habilitar ambos conserva el desbloqueo historico de reanudacion.\n";
+                            cout << "Seleccione una opción: " << std::flush;
+                            if (!(cin >> opcion) || cin.eof()) {
+                                if (cin.eof() || cin.bad()) {
+                                    resetColor();
+                                    return;
+                                }
+                                cin.clear();
+                                opcion = -1;
+                            }
+                            while (cin.peek() == ' ' || cin.peek() == '\t' || cin.peek() == '\r')
+                                cin.get();
+                            if (cin.peek() != '\n')
+                                opcion = -1;
+                            while (cin.peek() != '\n') {
+                                if (cin.eof() || cin.fail()) {
+                                    resetColor();
+                                    return;
+                                }
+                                cin.get();
+                            }
+                            if (opcion < 0 || opcion > 2) {
+                                mostrarError("Opción inválida. Use 0, 1 o 2.");
+                                continue;
+                            }
+                            if (opcion == CODIGO_SALIR_MENU)
+                                break;
+                            if (opcion == 1) {
+                                modoPruebasHabilitado = true;
+                                resolucionAutomaticaHabilitada = true;
+                                SODOKU_RESUELTO = false;
+                                cout << "Ambos permisos habilitados; desbloqueo historico conservado.\n";
+                            } else {
+                                modoPruebasHabilitado = false;
+                                resolucionAutomaticaHabilitada = false;
+                                cout << "Ambos permisos deshabilitados.\n";
+                            }
+                            break;
+                        }
+                        if (opcion == CODIGO_SALIR_MENU)
+                            continue;
                     }
                     resetColor();
                     MSGPAUSA();
-                    break;
                 }
             }
             else
@@ -682,4 +740,38 @@ int validarNivelDeAcceso() {
     resetColor();
     MSGPAUSA();
     return -1;
+}
+
+static bool administrarPermisoAdministrativo(bool& permiso, int& respuesta)
+{
+    if (!permiso) {
+        permiso = true;
+        cout << "Permiso habilitado.\n";
+        return true;
+    }
+    while (true) {
+        cout << "El permiso ya se encuentra habilitado.\n";
+        cout << "¿Desea deshabilitarlo? (S/N): " << std::flush;
+        cin >> std::ws;
+        respuesta = cin.get();
+        if (cin.eof() || cin.fail())
+            return false;
+        while (cin.peek() == ' ' || cin.peek() == '\t' || cin.peek() == '\r')
+            cin.get();
+        if (cin.peek() != '\n')
+            respuesta = 0;
+        while (cin.peek() != '\n') {
+            if (cin.eof() || cin.fail())
+                return false;
+            cin.get();
+        }
+        if (respuesta != 'S' && respuesta != 's' && respuesta != 'N' && respuesta != 'n') {
+            mostrarError("Respuesta inválida. Ingrese S o N.");
+            continue;
+        }
+        if (respuesta == 'S' || respuesta == 's')
+            permiso = false;
+        cout << (permiso ? "El permiso permanece habilitado.\n" : "Permiso deshabilitado.\n");
+        return true;
+    }
 }

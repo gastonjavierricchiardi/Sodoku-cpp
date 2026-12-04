@@ -240,9 +240,9 @@ Ubicaciones: `src/backdoor.cpp:55–64`, `src/archivos.cpp:30–35` y `src/vario
 La incidencia **INC-5C48CD4-01** permanece separada: los TXT no permiten asignar su doble salida a un `case` concreto ni declararla reproducida o duplicada de ARQ-14 ([I §8, L298–L322](../informes/INFORME_ACTUALIZACION_ARQUITECTURA_5c48cd4.txt#L298-L322)).
 
 
-### BD-02.4.C — pantalla interna aprobada de permisos
+### BD-02.4.C — pantalla histórica aprobada de permisos, conservada como antecedente
 
-Implementación local del 03/12/2026, base `a422500`; [informe de implementación BD-02.4.C](../informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt#L1-L80). El menú general y la guardia de `[18]` permanecen intactos; solo SuperUsuario alcanza herramientas por autenticación normal.
+Implementación del 03/12/2026, base `a422500`, publicada en `850ee79f518a7e2ebba56508556761cabbf519a3`; cierre aprobado el 04/12/2026; [informe de implementación BD-02.4.C](../informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt#L1-L80). El menú general y la guardia de `[18]` permanecen intactos; solo SuperUsuario alcanza herramientas por autenticación normal.
 
 ```text
 ========================================
@@ -258,7 +258,7 @@ Seleccione una opción:
 
 1 muestra únicamente el primer mensaje de A+B y concede P; 2 solo el segundo y concede R. Ambas preservan el otro permiso y S. 3 conserva ambos mensajes y las asignaciones conjuntas con S=false. Conceder no inicia el juego ni resuelve; después de una llamada a pausa se vuelve al menú BackDoor. 0 interno no cambia banderas ni agrega pausa, y no abandona el BackDoor. Su 0 general sí vuelve al contexto llamador.
 
-El selector rechaza texto, sufijos, desbordamientos y números fuera de 0–3, incluido 100; mostrarError incluye una pausa y permite reintentar. EOF antes de completar la línea retorna del BackDoor sin concesión ni pausa. Se mantienen los riesgos del helper después de una selección válida, sin garantía universal del número de Enter. R concedido desde manual/competitivo se revoca al retornar al principal. La validación visual manual en Zorin de este submenú está pendiente; no se trasladan las aprobaciones de A+B/C a esta pantalla nueva.
+El selector rechaza texto, sufijos, desbordamientos y números fuera de 0–3, incluido 100; mostrarError incluye una pausa y permite reintentar. EOF antes de completar la línea retorna del BackDoor sin concesión ni pausa. Se mantienen los riesgos del helper después de una selección válida, sin garantía universal del número de Enter. R concedido desde manual/competitivo se revoca al retornar al principal. El autor aprobó esta pantalla y el funcionamiento de C en Zorin OS, Dell Latitude 3410, el 04/12/2026. Es evidencia comunicada para este commit, no una extrapolación de A+B/C. La observación funcional M02 sobre administrar estados/revocación se trata como evolución BD-02.4.D, solo en diseño, sin alterar la pantalla implementada durante este cierre.
 
 ## 9. UI-08 — Mensajes y pausas
 
@@ -309,7 +309,12 @@ flowchart LR
     admin -->|"return normal o EOF del lector general"| menu
     admin -->|"[100] autorizado"| fin["Proceso terminado"]
     admin -->|"[18] permitido"| permisos["Permisos administrativos: 0/1/2/3"]
-    permisos -->|"0 sin pausa, o conceder con pausa"| admin
+    permisos -->|"0 sin pausa"| admin
+    permisos -->|"Individual: operar o N; pausa; N2"| permisos
+    permisos -->|"3"| conjunto["Administración conjunta: 1/2/0"]
+    conjunto -->|"1 o 2: resultado y pausa; N2"| permisos
+    conjunto -->|"0 sin pausa"| permisos
+    conjunto -->|"EOF incompleto; contexto de esta vista"| menu
     permisos -->|"EOF antes de línea completa; contexto de esta vista"| menu
     manual -->|"Retorno normal o EOF en fila"| menu
     juego -->|"Retorno normal o EOF en fila"| menu
@@ -382,3 +387,70 @@ BD-02.3.A actualiza los tres mensajes literales de UI-03: la indicación aparece
 Base `088bc10c88f2d201fe2d788c8fcf3a7377abf1af`. Se conservan el reconocimiento oculto de 98, la salida 0, la cancelación 99 en VALOR y el rechazo por rango sin contar fallos en FILA/COLUMNA. Solo cambian los tres mensajes de presentación; 10 no adquiere un código especial. Autenticación, permisos, errores, pausas, datos y banderas quedan intactos. El menú principal [98] está fuera de este cambio.
 
 [Informe incremental completo: cambios, líneas y equivalencia antes/después](../informes/INFORME_INCREMENTAL_BD_02_03_A_20261202.txt). Las 10/10 pruebas manuales comunicadas por el autor cierran BD-02.3/INC-JUG-02 en 088bc10; BD-02.3.A queda **CERRADA el 02/12/2026**, con **3/3 pruebas manuales satisfactorias en Zorin OS** confirmadas por el autor sobre `1b27c5801cdb23c13d3969ea01be962d4dd415d7`: compilación sin advertencias, presentación correcta, cancelación por fuera de rango sin penalización y acceso oculto 98 operativo. Esta evidencia manual complementa las pruebas aisladas anteriores; no fue ejecutada por Codex. La implementación publicada en 1b27c58 actualizó solo tres rótulos de presentación de FL-06; este cierre conserva íntegros los 35 Mermaid, sin nuevos cambios de decisiones, relaciones o etiquetas. Quedan 19 pendientes del conjunto previo al alta de INC-JUG-02; esta incidencia queda cerrada. No se cierran las restantes, incluidos tiempos e INC-EOF-01 ALTA/PENDIENTE. [Informe de cierre y observación ARQ-14](../informes/INFORME_CIERRE_BD_02_03_A_20261202.txt).
+
+
+**Cierre BD-02.4.C aprobado el 04/12/2026. Commit validado: `850ee79f518a7e2ebba56508556761cabbf519a3`.** El autor confirmó funcionamiento satisfactorio y compilación sin errores ni advertencias en Zorin OS, Dell Latitude 3410. M01: 3/3; M03: 8/8; M04: 2/2 subcomprobaciones aprobadas. M02: comportamiento visual aprobado, con observación funcional; M05–M08: aceptación general, sin registros individuales. No se declara una batería manual M01–M08 de 8/8 ni se atribuyen esos recorridos a Codex. Confirmados resolución automática desde principal e ingreso posterior al tablero resuelto. C queda CERRADA dentro de su alcance; la observación evolutiva se analiza como BD-02.4.D, solo diseño, independiente de los 19 pendientes. Se conservan los 35 Mermaid y BD-02.2.A en 15/18.
+
+## BD-02.4.D — aprobación técnica y publicación autorizada, 04/12/2026; O12 pendiente
+
+Base de código `850ee79f518a7e2ebba56508556761cabbf519a3`, rama `integration/backdoor-17-18`; implementación aprobada técnicamente por el autor el 04/12/2026, con publicación autorizada y O12 manual pendiente. El cierre aprobado de BD-02.4.C y sus resultados manuales se conservan. Las menciones anteriores a D como diseño describen ese antecedente. Fuentes incorporadas íntegramente: [informe consolidado de implementación D](../informes/INFORME_IMPLEMENTACION_BD_02_04_D_20261204.txt#L1-L51) y [informe de cierre C](../informes/INFORME_CIERRE_BD_02_04_C_20261204.txt#L1-L38). Ambos informes registran la sesión anterior a esta publicación; sus estados Git son históricos. Las evidencias complementarias se conservan en `/workspace/` conforme a DIRECTIVAS v1.3.
+
+Compilación GCC 14.2, C++17 `-Wall -Wextra -pthread`, sin errores ni advertencias. Nueva batería: 207/207 casos instrumentados, cuatro recorridos completos con PTY y cinco recuperaciones en procesos nuevos conformes. Se observan las banderas y matrices directamente en el arnés; los recorridos PTY comprueban consola, navegación y ranking ficticio. O12 queda pendiente del autor en Zorin OS; los resultados manuales de C no se trasladan a D. Los tiempos conservan sus limitaciones. Se mantienen los 19 pendientes, INC-EOF-01 ALTA/PENDIENTE, ARQ-14 P3/PENDIENTE y BD-02.2.A en 15/18.
+
+### UI-01 — indicadores administrativos del principal
+
+Ejemplo con P=true y R=false, no una disponibilidad ordinaria:
+
+```text
+[  2 ] Modo competitivo (con niveles) [ACTIVADO]
+[  8 ] Resolver automáticamente
+```
+
+La etiqueta se muestra en verde exclusivamente con P/R=true. Cuando el flag es false no se agrega INACTIVO, bloqueo, EN TESTEO u otra etiqueta. Solo estas dos filas pierden EN TESTEO; las demás opciones no cambian. Un `[8]` libre puede ser permitido sin etiqueta, y la etiqueta de `[2]` no evita otras guardias de la partida. D4 recalcula en cada redibujado; no borra el menú ya emitido al consumir R antes de confirmar.
+
+### UI-07 — estados y administración explícita
+
+Ejemplo con P activo y R inactivo; estado verde/rojo, respectivamente:
+
+```text
+========================================
+       PERMISOS ADMINISTRATIVOS
+========================================
+[ 1 ] Ingreso a tablero resuelto    ACTIVO
+[ 2 ] Resolución automática         INACTIVO
+[ 3 ] Administrar ambos permisos
+[ 0 ] Volver al BackDoor
+========================================
+Seleccione una opción:
+```
+
+Un permiso inactivo se habilita directamente. Si ya está activo, se identifica primero el permiso y se muestra:
+
+```text
+El permiso ya se encuentra habilitado.
+¿Desea deshabilitarlo? (S/N):
+```
+
+S/s revoca solo el seleccionado, N/n conserva; el otro permiso y SODOKU_RESUELTO se mantienen. Se valida la línea completa y se repregunta tras un error con su pausa incluida. No se admiten números ni 98 en esta confirmación.
+
+```text
+========================================
+       ADMINISTRACIÓN CONJUNTA
+========================================
+[ 1 ] Habilitar ambos permisos
+[ 2 ] Deshabilitar ambos permisos
+[ 0 ] Volver a permisos
+========================================
+Habilitar ambos conserva el desbloqueo historico de reanudacion.
+Seleccione una opción:
+```
+
+El encabezado conjunto y sus opciones se presentan en verde; se restaura el color antes del aviso y el prompt. 1 habilita ambos con S=false; 2 revoca ambos conservando S; 0 vuelve al selector de permisos sin pausa. Tras cada resultado y su pausa se permanece en permisos (N2).
+
+### UI-08 — pausas, retornos y evidencia
+
+Las operaciones válidas y N llaman una vez a MSGPAUSA; mostrarError ya contiene su propia pausa de error. Se distingue llamada de pausa de número de Enter: el helper conserva ignore/get y no se garantiza un único Enter en todos los contextos. El test de niveles reservados necesita dos lecturas por no existir extracción previa; no se cambió ese comportamiento.
+
+Los tres ceros desde el conjunto son selecciones: conjunto→permisos→BackDoor→contexto. No agregan pausas. EOF detectado antes de completar la nueva entrada retorna sin nueva escritura o pausa, con los límites ya descritos para operaciones previamente aceptadas. La maqueta es trazable a `src/backdoor.cpp:553–676`; las filas principales a `src/Sodoku.cpp:610–616` y `626–632`.
+
+Se conserva un único UI-NAV y 35 bloques totales en el proyecto. Los cuatro recorridos PTY verificaron mensajes, navegación, consumo y ranking ficticio con eco de credenciales desactivado; no sustituyen O12 de colores/alineación/Enter en Zorin OS.

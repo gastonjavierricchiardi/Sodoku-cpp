@@ -299,7 +299,8 @@ flowchart TD
     protegida -->|"break"| presentar
     protegida -->|"return"| volver
     protegida -->|"[18] autorizado"| permisos["Selector interno 0/1/2/3; detalle FL-12"]
-    permisos -->|"0 sin pausa, o concesión con pausa"| presentar
+    permisos -->|"0 sin pausa"| presentar
+    permisos -->|"Operación o N: pausa compartida y N2"| permisos
     permisos -->|"EOF antes de completar la línea: resetColor y return"| volver
     opcion -->|"[100] y nivel ≥ 2"| fin["exit(0): terminar proceso"]
 ```
@@ -336,28 +337,41 @@ flowchart TD
     error15 --> redibujar
     error20 --> redibujar
     pruebas["[18]"] --> nivel18{"Nivel ≥ 1"}
-    nivel18 -->|"Sí"| selector{"Permisos administrativos: opción y línea completa"}
+    nivel18 -->|"Sí"| selector["Mostrar P/R ACTIVO o INACTIVO; leer línea 0/1/2/3"]
     nivel18 -->|"No"| rechazo["mostrarError incluye pausa; no conceder"]
     rechazo --> redibujar
-    selector -->|"0"| volver18["Sin escrituras ni pausa"]
-    volver18 --> redibujar
-    selector -->|"1"| soloP["modoPruebasHabilitado=true; conservar R y S"]
-    selector -->|"2"| soloR["resolucionAutomaticaHabilitada=true; conservar P y S"]
-    selector -->|"3"| ambos18["P=true; R=true; SODOKU_RESUELTO=false"]
-    soloP --> pausa18["Mensaje o mensajes de concesión; resetColor; MSGPAUSA"]
-    soloR --> pausa18
+    selector -->|"0 sin pausa"| redibujar
+    selector -->|"1 o 2"| activo{"Permiso elegido ya activo"}
+    activo -->|"No"| habilitar["Solo permiso elegido=true; conservar el otro y S"]
+    activo -->|"Sí"| sn{"Confirmación S/N completa"}
+    sn -->|"S"| revocar["Solo permiso elegido=false; conservar el otro y S"]
+    sn -->|"N"| conservar["Conservar ambos permisos y S"]
+    sn -->|"Inválida"| errorSN["mostrarError incluye pausa; volver a preguntar S/N"]
+    errorSN --> sn
+    habilitar --> pausa18["Mensaje; resetColor; MSGPAUSA"]
+    revocar --> pausa18
+    conservar --> pausa18
+    pausa18 -->|"N2: redibujar permisos"| selector
+    selector -->|"3"| conjunto{"ADMINISTRACIÓN CONJUNTA: línea 0/1/2"}
+    conjunto -->|"1"| ambos18["P=true; R=true; S=false: desbloqueo histórico"]
+    conjunto -->|"2"| ninguno18["P=false; R=false; conservar S"]
+    conjunto -->|"0 sin pausa"| selector
     ambos18 --> pausa18
-    pausa18 --> redibujar
-    selector -->|"Inválida recuperable"| error18["mostrarError: una pausa incluida"]
+    ninguno18 --> pausa18
+    selector -->|"Inválida recuperable"| error18["mostrarError: pausa incluida"]
     error18 --> selector
-    selector -->|"EOF o error irrecuperable antes de línea completa"| eof18["resetColor; return al llamador; sin nueva concesión o pausa"]
+    conjunto -->|"Inválida recuperable"| errorConjunto["mostrarError: pausa incluida"]
+    errorConjunto --> conjunto
+    selector -->|"EOF antes de línea completa"| eof18["resetColor; return; sin nueva escritura ni pausa"]
+    conjunto -->|"EOF antes de línea completa"| eof18
+    sn -->|"EOF o fallo antes de respuesta completa"| eof18
 ```
 
 `[15]` solo llama a `resetScores()` con confirmación `S`; el TXT no certifica aquí todas las respuestas malformadas. `[20]` regresa al submenú mediante `break`. Se conserva la retirada de las tres pausas redundantes en `[15]/[20]`, sin retiradas adicionales ni un número de Enter garantizado. `[16]` exporta sin guardia local y `[14]/[19]` no tienen implementación; son límites documentados, no correcciones propuestas ([H §10, L1340–L1368](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1340-L1368); [H §11, L1423–L1446](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1423-L1446)). El permiso nivel ≥1 de `[17]`, aunque solo se anunciaba en nivel 2, es un **antecedente histórico de H** ([H L1347](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1347)); la guardia integrada de AUD-12 exige **nivel ≥2**, con denegación a 0/1 ([N §2, L32–L57](../informes/INFORME_INCREMENTAL_AUD12_BACKDOOR_17.txt#L32-L57)).
 
 Antecedente histórico A+B de `[18]` sobre `main` `5f82994`: el menú y los mensajes describen la habilitación de permisos administrativos de pruebas, sin afirmar que se haya iniciado `[2]` o ejecutado `[8]`. Se mantienen `nivelAcceso >= 1` y las asignaciones `SODOKU_RESUELTO=false`, `modoPruebasHabilitado=true` y `resolucionAutomaticaHabilitada=true` ([informe incremental A+B, §3, L38–L56](../informes/INFORME_INCREMENTAL_BACKDOOR_18_AB_20261126.txt#L38-L56)).
 
-En la rama autorizada, `resetColor()` va seguido de `MSGPAUSA()`; en la denegada, `mostrarError()` incluye su pausa y no hay otra llamada común posterior. El `break` conserva el redibujado del submenú. Es una llamada a pausa por rama, sin garantizar un único Enter ni explicar por sí sola dos avisos observados en una ejecución permitida ([§5, L82–L96](../informes/INFORME_INCREMENTAL_BACKDOOR_18_AB_20261126.txt#L82-L96)). ARQ-14 y la incidencia independiente conservan su estado pendiente. El párrafo anterior distingue el antecedente histórico de `[17]` de su guardia integrada; H y sus etiquetas conservan el contenido original.
+En el antecedente A+B, en la rama autorizada `resetColor()` va seguido de `MSGPAUSA()`; en la denegada, `mostrarError()` incluye su pausa y no hay otra llamada común posterior. El `break` conserva el redibujado del submenú. Es una llamada a pausa por rama, sin garantizar un único Enter ni explicar por sí sola dos avisos observados en una ejecución permitida ([§5, L82–L96](../informes/INFORME_INCREMENTAL_BACKDOOR_18_AB_20261126.txt#L82-L96)). ARQ-14 y la incidencia independiente conservan su estado pendiente. El párrafo anterior distingue el antecedente histórico de `[17]` de su guardia integrada; H y sus etiquetas conservan el contenido original.
 
 ## Registro histórico y balance después del cierre ARQ-01
 
@@ -421,10 +435,29 @@ Base `088bc10c88f2d201fe2d788c8fcf3a7377abf1af`. Se conservan el reconocimiento 
 
 ## BD-02.4.C — concesiones individuales y navegación de `[18]`
 
-Implementación local sobre `a422500`, 03/12/2026; fuente: [informe de implementación BD-02.4.C](../informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt#L1-L80). FL-11/FL-12 incorporan el selector aprobado; no cambian los otros diez diagramas de flujo. `[1]` concede P sin cambiar R/S, `[2]` concede R sin cambiar P/S, `[3]` conserva el conjunto previo y baja S, `[0]` vuelve al BackDoor general sin pausa. Tras conceder se muestra una pausa y se redibuja el BackDoor; no se vuelve directamente a FILA. Salir con el 0 general sí retorna al llamador, que limpia MASCARA y continúa por FILA en manual/competitivo.
+Implementación publicada en `850ee79f518a7e2ebba56508556761cabbf519a3` (base `a422500`, 03/12/2026), con cierre aprobado el 04/12/2026; fuente: [informe de implementación BD-02.4.C](../informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt#L1-L80). FL-11/FL-12 incorporan el selector aprobado; no cambian los otros diez diagramas de flujo. `[1]` concede P sin cambiar R/S, `[2]` concede R sin cambiar P/S, `[3]` conserva el conjunto previo y baja S, `[0]` vuelve al BackDoor general sin pausa. Tras conceder se muestra una pausa y se redibuja el BackDoor; no se vuelve directamente a FILA. Salir con el 0 general sí retorna al llamador, que limpia MASCARA y continúa por FILA en manual/competitivo.
 
 La lectura valida toda la línea y conserva el salto para la pausa existente. Texto, sufijos, desbordamientos y números fuera de 0–3 no conceden permisos; `98/99/100` no son códigos especiales aquí. EOF antes de completar la línea retorna sin error ni pausa. EOF durante una pausa posterior a una concesión no revierte esa concesión: el helper y los riesgos generales de INC-EOF-01 quedan conservados.
 
 FL-03 y FL-09 mantienen sus condiciones: completo significa no tener ceros y coincidir con SOLUCION, y P permite la confirmación; [8] usa M/R y consume R incluso al cancelar. En un parcial con curso y S=true, `[18]/[1]` no desbloquea reanudación; `[18]/[3]` conserva el desbloqueo legado. Al retornar de manual o competitivo R se revoca como antes, por lo que debe concederse desde el menú principal para usarlo allí.
 
 FL-02/05/06, FL-07/08 y FL-10 conservan acceso 98, validaciones, protección de fijas, continuidad, persistencia y ranking normal. La finalidad AUD-10 sigue vigente: una victoria intencional posterior puede registrar puntuación normal; entrar al completo no concede victoria inmediata. ARQ-03, ARQ-14 e INC-EOF-01 no se cierran; 19 pendientes conservados, BD-02.2.A en 15/18 manuales.
+
+
+**Cierre BD-02.4.C aprobado el 04/12/2026. Commit validado: `850ee79f518a7e2ebba56508556761cabbf519a3`.** El autor confirmó funcionamiento satisfactorio y compilación sin errores ni advertencias en Zorin OS, Dell Latitude 3410. M01: 3/3; M03: 8/8; M04: 2/2 subcomprobaciones aprobadas. M02: comportamiento visual aprobado, con observación funcional; M05–M08: aceptación general, sin registros individuales. No se declara una batería manual M01–M08 de 8/8 ni se atribuyen esos recorridos a Codex. Confirmados resolución automática desde principal e ingreso posterior al tablero resuelto. C queda CERRADA dentro de su alcance; la observación evolutiva se analiza como BD-02.4.D, solo diseño, independiente de los 19 pendientes. Se conservan los 35 Mermaid y BD-02.2.A en 15/18.
+
+## BD-02.4.D — aprobación técnica y publicación autorizada, 04/12/2026; O12 pendiente
+
+Base de código `850ee79f518a7e2ebba56508556761cabbf519a3`, rama `integration/backdoor-17-18`; implementación aprobada técnicamente por el autor el 04/12/2026, con publicación autorizada y O12 manual pendiente. El cierre aprobado de BD-02.4.C y sus resultados manuales se conservan. Las menciones anteriores a D como diseño describen ese antecedente. Fuentes incorporadas íntegramente: [informe consolidado de implementación D](../informes/INFORME_IMPLEMENTACION_BD_02_04_D_20261204.txt#L1-L51) y [informe de cierre C](../informes/INFORME_CIERRE_BD_02_04_C_20261204.txt#L1-L38). Ambos informes registran la sesión anterior a esta publicación; sus estados Git son históricos. Las evidencias complementarias se conservan en `/workspace/` conforme a DIRECTIVAS v1.3.
+
+Compilación GCC 14.2, C++17 `-Wall -Wextra -pthread`, sin errores ni advertencias. Nueva batería: 207/207 casos instrumentados, cuatro recorridos completos con PTY y cinco recuperaciones en procesos nuevos conformes. Se observan las banderas y matrices directamente en el arnés; los recorridos PTY comprueban consola, navegación y ranking ficticio. O12 queda pendiente del autor en Zorin OS; los resultados manuales de C no se trasladan a D. Los tiempos conservan sus limitaciones. Se mantienen los 19 pendientes, INC-EOF-01 ALTA/PENDIENTE, ARQ-14 P3/PENDIENTE y BD-02.2.A en 15/18.
+
+### Flujo vigente D frente al antecedente C
+
+D sustituye la concesión idempotente individual por administración del permiso seleccionado: si está inactivo se habilita; si está activo se pregunta S/N. La respuesta se valida completa antes de revocar. Los resultados válidos y N comparten una pausa y regresan a `[18]` (N2); no al BackDoor general. Los párrafos C anteriores conservan el comportamiento histórico de `850ee79`.
+
+`[3]` abre un selector explícito: 1 habilita ambos y baja S, 2 revoca ambos conservando S, 0 vuelve a permisos sin pausa. El 0 de permisos vuelve al BackDoor, y el 0 general vuelve al llamador. EOF previo a completar una selección/respuesta restaura color y retorna sin nueva escritura; EOF durante una pausa posterior no revierte una operación ya aceptada.
+
+Sitios actuales: `[18]` en `src/backdoor.cpp:553–676`; auxiliar `745–777`; pausa compartida `668–669`; rango conjunto `616–665`. En el principal, P/R solo decoran las filas `src/Sodoku.cpp:610–616` y `626–632`. Consumir R antes de confirmar `[8]` sigue en L785 y no limpia la pantalla adicionalmente: el indicador desaparece en el siguiente redibujado.
+
+Se revisan FL-02, FL-05 y FL-09: sin cambios de llamadas, validaciones o decisiones; los retornos de manual/juego siguen limpiando MASCARA y volviendo a FILA. Solo FL-11 y FL-12 cambian de sus 12 bloques. AUD-10 conserva ranking normal y no hay victoria instantánea por ingresar.

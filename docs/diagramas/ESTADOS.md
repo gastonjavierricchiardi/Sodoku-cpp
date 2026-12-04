@@ -151,12 +151,18 @@ COMPROBADO ESTÁTICAMENTE; alcance: [H §9, L1295–L1299](../informes/INFORME_A
 
 ```mermaid
 flowchart TD
-    evento["Evento documentado"] --> concesion["BackDoor [18]: SU autenticado; guardia interna ≥ 1"]
-    concesion --> elegir{"Selector interno 0/1/2/3"}
-    elegir -->|"0, inválida o EOF previo a línea completa"| conservar["No escribir banderas; retorno según flujo"]
-    elegir -->|"1"| permisoP["P=true; R y S previos"]
-    elegir -->|"2"| permisoR["R=true; P y S previos"]
-    elegir -->|"3"| E09["E09 conjunto histórico: P=true; R=true; SODOKU_RESUELTO=false"]
+    evento["Evento documentado"] --> concesion["BackDoor 18: SU autenticado; guardia interna ≥ 1"]
+    concesion --> elegir{"Selector 0/1/2/3"}
+    elegir -->|"0, inválida o EOF incompleto"| conservar["No nueva escritura de banderas"]
+    elegir -->|"1 o 2"| activo{"Permiso seleccionado activo"}
+    activo -->|"No"| habilitar["Solo seleccionado=true; otro permiso y S previos"]
+    activo -->|"Sí"| sn{"S/N válido"}
+    sn -->|"S"| revocarManual["Solo seleccionado=false; otro permiso y S previos"]
+    sn -->|"N"| conservar
+    elegir -->|"3"| conjunto{"Administración conjunta"}
+    conjunto -->|"1"| E09["P=true; R=true; S=false: desbloqueo histórico S2"]
+    conjunto -->|"2"| revocarAmbos["P=false; R=false; S previo"]
+    conjunto -->|"0, inválida o EOF incompleto"| conservar
     evento --> ambos["Carga aceptada o ruta nueva por menú"]
     ambos --> cero["Ambos permisos=false"]
     evento --> resolucion["Manual, juego, intento permitido de [8], helper de limpieza o salida de menú"]
@@ -173,7 +179,7 @@ Este diagrama agrupa eventos por asignación documentada; no impone un orden ni 
 
 | Evento | Efecto documentado que debe conservarse | Evidencia |
 | --- | --- | --- |
-| `[18]` permitido | Selector local: 1 concede P, 2 concede R, 3 ambos y S=false; 0 conserva todo. Las individuales preservan el otro permiso y S. | [informe de implementación BD-02.4.C](../informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt#L1-L80); conjunto histórico en [H L1295–L1299](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1295-L1299) |
+| `[18]` permitido, evolución D | Individuales: habilitar si false; si true, S revoca y N conserva solo el elegido. Conjunto explícito: 1 ambos=true y S=false, 2 ambos=false y S previo, 0 sin cambios. N2 permanece en permisos tras resultado/pausa. | D: `src/backdoor.cpp:553–676` y auxiliar `745–777`; antecedente [informe de implementación BD-02.4.C](../informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt#L1-L80); conjunto histórico en [H L1295–L1299](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1295-L1299) |
 | Carga aceptada | Ambos permisos `false`; una carga rechazada no pasa por esa aplicación. | [H §9, L1325–L1326](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1325-L1326) |
 | Nueva partida por menú | Ambos `false` antes del selector; cancelar puede conservar esa revocación. | [H §9, L1327–L1327](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1327-L1327); [H §11, L1377–L1382](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1377-L1382) |
 | Limpieza del menú | El helper revoca resolución y el menú revoca pruebas. | [H §9, L1328–L1328](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1328-L1328) |
@@ -266,8 +272,27 @@ Base `088bc10c88f2d201fe2d788c8fcf3a7377abf1af`. Se conservan el reconocimiento 
 
 ## BD-02.4.C — estados del selector, sin normalizar ARQ-03
 
-Base `a422500`, implementación local 03/12/2026; [informe de implementación BD-02.4.C](../informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt#L1-L80). Para estados previos `(p,r,s)`, las salidas son: 0 `(p,r,s)`; 1 `(true,r,s)`; 2 `(p,true,s)`; 3 `(true,true,false)`. Las concesiones son acumulativas e idempotentes; no cambian M/C/N, matrices, nivel, fallos o tiempos. Los 32 casos de la tabla aprobada fueron comprobados sobre el código, no solo sobre el modelo.
+Base `a422500`, implementación del 03/12/2026 publicada en `850ee79f518a7e2ebba56508556761cabbf519a3`, cierre aprobado el 04/12/2026; [informe de implementación BD-02.4.C](../informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt#L1-L80). Para estados previos `(p,r,s)`, las salidas son: 0 `(p,r,s)`; 1 `(true,r,s)`; 2 `(p,true,s)`; 3 `(true,true,false)`. Las concesiones son acumulativas e idempotentes; no cambian M/C/N, matrices, nivel, fallos o tiempos. Los 32 casos de la tabla aprobada fueron comprobados sobre el código, no solo sobre el modelo.
 
 ED-04 es el único diagrama de estados modificado; los otros cinco se conservan. El permiso P basta para ingresar a un completo coincidente aun con S=true; no basta para reanudar un parcial bloqueado por S=true. R no necesita bajar S para autorizar [8]. La opción 3 conserva ese efecto histórico para compatibilidad. No se reinterpreta S como indicador universal de victoria.
 
 Consumos y revocaciones de ED-03/ED-04/ED-05 siguen iguales: [8] consume R; aceptarlo pone S=true y P=false; nueva partida y carga aceptada revocan permisos; retornar de manual/competitivo revoca R. Guardar después de 1/2 conserva VICTORIA previo; después de 3 escribe 0, sin formato nuevo. Carga y tiempos conservan sus limitaciones. No hay filtro de puntuación de pruebas ni nueva bandera de sesión. Se conservan 19 pendientes y los cierres previos; BD-02.2.A sigue en 15/18 manuales.
+
+
+**Cierre BD-02.4.C aprobado el 04/12/2026. Commit validado: `850ee79f518a7e2ebba56508556761cabbf519a3`.** El autor confirmó funcionamiento satisfactorio y compilación sin errores ni advertencias en Zorin OS, Dell Latitude 3410. M01: 3/3; M03: 8/8; M04: 2/2 subcomprobaciones aprobadas. M02: comportamiento visual aprobado, con observación funcional; M05–M08: aceptación general, sin registros individuales. No se declara una batería manual M01–M08 de 8/8 ni se atribuyen esos recorridos a Codex. Confirmados resolución automática desde principal e ingreso posterior al tablero resuelto. C queda CERRADA dentro de su alcance; la observación evolutiva se analiza como BD-02.4.D, solo diseño, independiente de los 19 pendientes. Se conservan los 35 Mermaid y BD-02.2.A en 15/18.
+
+## BD-02.4.D — aprobación técnica y publicación autorizada, 04/12/2026; O12 pendiente
+
+Base de código `850ee79f518a7e2ebba56508556761cabbf519a3`, rama `integration/backdoor-17-18`; implementación aprobada técnicamente por el autor el 04/12/2026, con publicación autorizada y O12 manual pendiente. El cierre aprobado de BD-02.4.C y sus resultados manuales se conservan. Las menciones anteriores a D como diseño describen ese antecedente. Fuentes incorporadas íntegramente: [informe consolidado de implementación D](../informes/INFORME_IMPLEMENTACION_BD_02_04_D_20261204.txt#L1-L51) y [informe de cierre C](../informes/INFORME_CIERRE_BD_02_04_C_20261204.txt#L1-L38). Ambos informes registran la sesión anterior a esta publicación; sus estados Git son históricos. Las evidencias complementarias se conservan en `/workspace/` conforme a DIRECTIVAS v1.3.
+
+Compilación GCC 14.2, C++17 `-Wall -Wextra -pthread`, sin errores ni advertencias. Nueva batería: 207/207 casos instrumentados, cuatro recorridos completos con PTY y cinco recuperaciones en procesos nuevos conformes. Se observan las banderas y matrices directamente en el arnés; los recorridos PTY comprueban consola, navegación y ranking ficticio. O12 queda pendiente del autor en Zorin OS; los resultados manuales de C no se trasladan a D. Los tiempos conservan sus limitaciones. Se mantienen los 19 pendientes, INC-EOF-01 ALTA/PENDIENTE, ARQ-14 P3/PENDIENTE y BD-02.2.A en 15/18.
+
+### Transiciones vigentes D
+
+Para estado previo `(p,r,s)`, `[1]` inactivo deja `(true,r,s)`; si ya está activo, S deja `(false,r,s)` y N conserva. `[2]` aplica la misma regla a R sin tocar P/S. `[3]/[1]` deja `(true,true,false)` incluso si ambos ya estaban activos; `[3]/[2]` deja `(false,false,s)` y `[3]/[0]` conserva `(p,r,s)`. No se recomputa S desde completitud ni se escribe S=true al revocar.
+
+Las entradas inválidas/EOF incompletos no aportan escrituras; una operación ya completada conserva su efecto aunque después haya EOF durante MSGPAUSA. No se cierra INC-EOF-01. Los eventos automáticos de ED-04 se mantienen: nueva/carga revocan P/R; retornos de modos, limpieza y el intento permitido de `[8]` conservan sus revocaciones; aceptar sobreescritura revoca P. La referencia de permiso no es una nueva bandera ni una sesión administrativa persistente.
+
+Fuentes actuales: `src/backdoor.cpp:553–676` y auxiliar `745–777`; definiciones P/R/S en `src/Sodoku.cpp:54/56/53`. Persistencia de S mediante VICTORIA sigue en `src/archivos.cpp:133`; P/R se revocan en carga aceptada L423/L426. Las tablas C anteriores son evidencia de ese commit; esta sección describe D posterior.
+
+Solo ED-04 cambia entre los seis diagramas. ED-01/01B/02/03/05 conservan continuidad, finales, carga, resolución y limpiezas. Se preservan ARQ-03, ARQ-14, tiempos e INC-EOF-01 como pendientes; revocar permisos no invalida un ranking ni deshace una solución aceptada.

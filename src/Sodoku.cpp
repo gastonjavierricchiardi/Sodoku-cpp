@@ -607,7 +607,13 @@ void menuPrincipal() {
         autor();
         cout << "=========== 🕹️ MODO JUEGO ===========" << endl;
         cout << "[  1 ] Ingreso manual de datos." << endl;
-        cout << "[  2 ] Modo competitivo (con niveles).              [EN TESTEO]" << endl;
+        cout << "[  2 ] Modo competitivo (con niveles)";
+        if (modoPruebasHabilitado) {
+            colorTexto("verde");
+            cout << " [ACTIVADO]";
+            resetColor();
+        }
+        cout << endl;
         cout << "[  3 ] Limpiar tablero completo." << endl;
         cout << "[  4 ] Mejores tiempos registrados.                 [ 85% DE COMPLETADO]" << endl; // Scores
         cout << endl;
@@ -617,7 +623,13 @@ void menuPrincipal() {
         cout << endl;
         cout << "=========== ✔️ VALIDACIONES ===========" << endl;
         cout << "[  7 ] Validar Sudoku completo.                     [ESTA DESARROLLADO, FALTA IMPLEMENTAR]" << endl;
-        cout << "[  8 ] Resolver automáticamente.                    [EN TESTEO]" << endl;
+        cout << "[  8 ] Resolver automáticamente";
+        if (resolucionAutomaticaHabilitada) {
+            colorTexto("verde");
+            cout << " [ACTIVADO]";
+            resetColor();
+        }
+        cout << endl;
         cout << endl;
         cout << "=========== 🛠️ OTROS ===========" << endl;
         cout << "[  9 ] Ver créditos del juego.                      [EN DESARROLLO]" << endl;
