@@ -118,7 +118,7 @@ Además de la prueba de modificación/borrado de celdas, conviene cubrir al meno
 
 ## 7. Control de impacto documental y mantenimiento de diagramas
 
-**Actualizacion de la directiva:** v1.3 — 04/12/2026 (versiones anteriores: v1.2 — 03/12/2026, revisada el 04/12/2026; v1.1 — 25/11/2026; v1.0 — 17/07/2025). Metodología de entrega consolidada y publicación autorizada de BD-02.4.C/D; la version del programa sigue v0.9.4.
+**Actualizacion de la directiva:** v1.4 — 05/12/2026 (versiones anteriores: v1.3 — 04/12/2026; v1.2 — 03/12/2026; v1.1 — 25/11/2026; v1.0 — 17/07/2025). Etapa de integración y finalización; se conserva la metodología simplificada v1.3. La versión del programa sigue v0.9.4.
 **Linea base de documentacion:** commit `7e46428eeaae248b0536fcb173c3604f77c3646a` de `main`, con 35 diagramas Mermaid aprobados.
 **Alcance:** toda modificacion autorizada de jugabilidad, funciones, llamadas, variables globales, permisos, estados, persistencia o interfaz del programa.
 
@@ -230,9 +230,21 @@ Resultados nuevos: 207/207 casos instrumentados, cuatro recorridos completos PTY
 
 Aplicación prospectiva: los informes aprobados de cierre C y de implementación D se incorporan íntegros como evidencia de intervenciones distintas, sin fusionarlos ni reescribir su estado histórico. El autor puede pedir solo un resumen de publicación, sin volver a entregar el informe ya aprobado ni sus evidencias separadas. Permanecen los 19 pendientes históricos, los 35 diagramas y BD-02.2.A en 15/18; D espera O12 manual.
 
+### 7.11. Integración y finalización v1.4 — 05/12/2026
+
+Objetivo: finalizar el programa con coherencia funcional, jugabilidad y estabilidad, aprovechando la arquitectura existente. Revisar decisiones anteriores según su utilidad actual; no preservarlas únicamente por compatibilidad. Evaluar las relaciones entre funcionalidades y el ciclo integral de variables, banderas, permisos y estados. Simplificar redundancias cuando aporte valor, evitando reescrituras generales y mejoras que no contribuyan a la finalización. Priorizar experiencia de usuario y documentación coherente.
+
+Ejes: jugabilidad; continuidad; BackDoor/administración; persistencia/rankings; interfaz, compatibilidad y publicación final. Reclasificar pendientes como imprescindible, conveniente, postergable u obsoleto; cerrar estos últimos con justificación y antecedentes conservados. No convertir la revisión de criterios en permiso para introducir símbolos o cambios fuera de una autorización expresa.
+
+Se aprueba el plan de finalización con sus ajustes: paquete 1 integra estados/cancelaciones, revisión integral de ambos permisos y corrección estética de [18]; paquete 2 integra salida rápida oculta 100 desde todos los selectores y confirmaciones internos del BackDoor, con condición de salida total nivel >=2. Esa etapa de análisis/diseño no modificó código; el paquete 1 se implementa posteriormente por autorización expresa, registrado al final. El paquete 2 sigue sin implementarse.
+
+Cierres autorizados: ARQ-09/10/11 e INC-5C48CD4-01; quedan 15 pendientes de los 20 registros de la línea base. O12: 14/17 comprobaciones agrupadas aprobadas y tres parcialmente verificadas, no fallidas. Mantener sus observaciones y no afirmar cierre manual de D. BD-02.2.A sigue 15/18. Fuente: [registro de cierres y validaciones v1.4](incidencias/REGISTRO_FINALIZACION_V14.md).
+
+Conservar la metodología §7.10: un único TXT consolidado por intervención; evidencias complementarias en `/workspace/`; agrupar análisis, implementación y validaciones compatibles cuando estén autorizados. Mantener restricciones y protocolo §8. Las cifras y reglas de sesiones anteriores son antecedentes; el estado vigente se identifica en este registro sin reescribir TXT históricos. Los diagramas siguen representando el código ejecutable actual hasta implementar y validar los cambios propuestos.
+
 ## 8. Protocolo obligatorio de finalización de tareas de Codex
 
-Revisión documental v1.3 — 04/12/2026. Al concluir una tarea, Codex debe informar expresamente uno de los siguientes estados:
+Revisión documental v1.4 — 05/12/2026. Al concluir una tarea, Codex debe informar expresamente uno de los siguientes estados:
 
 - **TAREA FINALIZADA:** todos los objetivos fueron cumplidos.
 - **TAREA PARCIALMENTE FINALIZADA:** indicar qué falta completar.
@@ -243,3 +255,27 @@ Informar siempre resultado final, cambios realizados, verificaciones, pendientes
 Cuando corresponda, finalizar con:
 
 **FIN DE LA TAREA — NO QUEDAN OPERACIONES EN EJECUCIÓN. ESPERO AUTORIZACIÓN DEL AUTOR.**
+
+## Registro de formalización y análisis — 05/12/2026 (previo a implementar P1)
+
+DIRECTIVAS **v1.4** conserva la metodología v1.3 y el programa v0.9.4. Cierres autorizados: **ARQ-09, ARQ-10, ARQ-11 e INC-5C48CD4-01**, con antecedentes preservados. El balance vigente es **15 pendientes**, sin reabrir los cierres anteriores. [registro de cierres y validaciones v1.4](incidencias/REGISTRO_FINALIZACION_V14.md). Las menciones previas a 19 pendientes corresponden a sus revisiones históricas.
+
+**O12: 14/17 comprobaciones agrupadas aprobadas y tres parcialmente verificadas**, no fallidas; BD-02.2.A sigue **15/18**. El registro conserva las tres descripciones y todas las observaciones del autor. La aprobación visual de [ACTIVADO] pertenece a D; la política B de paquete 1 se autorizó después y requiere su propia validación manual.
+
+Paquete 1: análisis/diseño integral de estados y de ambos permisos, más ajuste de colores autorizado de [18]. Paquete 2: salida rápida oculta 100 en todos los selectores y confirmaciones internos del BackDoor, con autorización nivel >=2. En aquella etapa de análisis, el código y los 35 diagramas permanecieron intactos; el diseño aprobado se entregó en el único TXT [INFORME_ANALISIS_DISENO_PAQUETE_1_20261205.txt](informes/INFORME_ANALISIS_DISENO_PAQUETE_1_20261205.txt), actualmente incorporado al repositorio.
+
+## Paquete 1 implementado — 05/12/2026, revisión local sobre 3099d8d
+
+Decisiones D01–D12 aprobadas, alternativa B. `iniciarJuego()` crea; `jugarPartida()` solo juega/reanuda un contexto válido. `bool generarTableroAleatorio(int nivel)` comunica éxito y restaura SOLUCION ante fracaso. Se elimina la bandera redundante `esPartidaNueva`. Seleccionar nueva/dificultad y cancelar no altera la partida anterior ni revoca sus permisos. Nueva exitosa reinicia contexto, conserva configuración endGame y limpia marcas previas antes de fijar pistas.
+
+Contrato de permisos: P persiste en el tablero hasta revocar o reemplazar; R persiste durante navegación y se gasta al empezar el resolvedor competitivo confirmado y prevalidado. N/EOF antes del intento no lo gasta. Fallo del solver o N tras preview sí dejan el intento usado. En libre no se requiere ni consume R. Conceder ambos en [18] no cambia S/C/M/datos; usar P en [2] y confirmar sí reabre S=false/C=true. P no reinicia fallos, no evita Game Over ni habilita escrituras públicas sobre fijas. AUD-10 conserva victorias intencionales con ranking/puntuación normal y SOLUCION específica; múltiples soluciones matemáticas siguen aceptadas.
+
+Reset total unificado en limpiarTablero para [3], BD[13] y preparación del fixture BD[5]; BD[7] borra solo MATRIZ y conserva contexto/fijas. Al volver de BackDoor después de un reset/fixture, el bucle anterior termina sin jugar/puntuar el tablero reemplazado. [1] público solo ingresa libre; para un tablero competitivo se orienta a [2] o [3]. BD[10] conserva su editor independiente y sus guardias. La protección de celdas fijas y la fijación administrativa deliberada de vacías se mantienen.
+
+Reserva D11: normalizar M/C/S/nivel de carga y banners, preservar cierre VICTORIA de un tablero editado, revocar P/R solo tras aceptar. **No reconstruir SOLUCION ausente en archivos antiguos**; continúa cero y su terminación competitiva normal no se garantiza hasta paquete3. No cambiar formato, normalizar fijas guardadas ni corregir tiempos persistidos. DURACION_S continúa0, tiempo de sesión/ranking y localtime siguen pendientes.
+
+Corrección estética de [18]: recuperar verde después de presentar cada estado; ACTIVO verde, INACTIVO rojo, pausasdefault. Mantener texto/alineación/separadores; el cambio del aviso conjunto es funcional D07, separado de la estética. No se implementa salida interna100: queda para paquete2 con nivel>=2.
+
+Validación de esta revisión: compilación GCC C++17 -Wall -Wextra -pthread y pruebas aisladas con snapshots directos, fallos controlados, ASan/UBSan, persistencia en procesos distintos y recorridos PTY de la aplicación completa. El informe consolidado [INFORME_IMPLEMENTACION_PAQUETE_1_20261205.txt](informes/INFORME_IMPLEMENTACION_PAQUETE_1_20261205.txt) se conserva en el repositorio. Los resultados exactos y las 35 validaciones Mermaid se registran en ese TXT; no se reinterpretan evidencias históricas ni se afirma prueba manual en Zorin.
+
+ARQ-02/03/04: implementación y verificación automática efectuadas, **PENDIENTES de revisión/validación manual y cierre**. Conservar 15 pendientes, los cuatro cierres autorizados, INC-EOF-01 ALTA/PENDIENTE, ARQ-14 P3/PENDIENTE, O12 histórico14/17 más tres parcialmente verificadas y BD-02.2.A15/18. El alcance acotado no cierra ARQ-07/08/14 ni la cobertura general EOF. Sin commit, push, PR, merge o cambio de rama; programa v0.9.4 y DIRECTIVASv1.4.

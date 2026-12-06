@@ -1,5 +1,7 @@
 # Funciones y llamadas de Sodoku C++
 
+> **Actualización vigente — paquete 1, 05/12/2026.** Base `3099d8d9cd445f8ec50c6245eeaacdfa27ec98e9`, cambios locales sin publicar; programa v0.9.4, DIRECTIVAS v1.4. Implementación y validación automatizada dentro del alcance aprobado; revisión/validación manual pendiente. Los apartados fechados H/I/AUD/C/D conservan sus antecedentes, no prevalecen sobre el contrato de paquete 1 descrito al final. Los Mermaid ajustados representan el código local actual; las etiquetas `Lnnn` siguen identificando líneas del TXT histórico, nunca líneas nuevas de fuente. Informe consolidado: [INFORME_IMPLEMENTACION_PAQUETE_1_20261205.txt](../informes/INFORME_IMPLEMENTACION_PAQUETE_1_20261205.txt).
+
 Estado: Fase B aprobada
 
 - Versión declarada: **0.9.4**.
@@ -61,7 +63,7 @@ El módulo principal se divide por responsabilidad y separa mensajes/consola de 
 
 ### S1. Entrada y menú: operaciones
 
-19 nodos representados; 19 pares de llamadas. Fichas de las llamadoras o funciones aisladas: F18 ([L281–L307](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L281-L307)), F21 ([L339–L347](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L339-L347)).
+19 nodos representados; 21 pares de llamadas. Fichas de las llamadoras o funciones aisladas: F18 ([L281–L307](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L281-L307)), F21 ([L339–L347](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L339-L347)).
 
 ```mermaid
 ---
@@ -94,6 +96,9 @@ flowchart LR
     F21 -.->|L344| F50
     F21 -.->|L346| F35
     F21 -->|L347| F18
+    F27["F27 sudokuValido<br/>archivos.cpp"]:::externa
+    F01 -.->|"P1: reset de mascara"| F35
+    F18 -.->|"P1: completitud y prevalidacion"| F27
     F18 -->|L289| F06
     F18 -->|L290| F07
     F18 -->|L291| F09
@@ -119,7 +124,7 @@ flowchart LR
 
 ### S2. Modos de ingreso e inicio de partida: operaciones
 
-17 nodos representados; 21 pares de llamadas. Fichas de las llamadoras o funciones aisladas: F06 ([L180–L195](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L180-L195)), F08 ([L204–L215](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L204-L215)), F09 ([L216–L239](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L216-L239)).
+16 nodos representados; 21 pares de llamadas. Fichas de las llamadoras o funciones aisladas: F06 ([L180–L195](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L180-L195)), F08 ([L204–L215](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L204-L215)), F09 ([L216–L239](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L216-L239)).
 
 ```mermaid
 ---
@@ -145,7 +150,6 @@ flowchart LR
     F35["F35 limpiarMascara<br/>pantalla.cpp"]:::externa
     F39["F39 mostrarScores<br/>pantalla.cpp"]:::externa
     F45["F45 generarTableroAleatorio<br/>varios.cpp"]:::externa
-    F46["F46 generarSodokuResuelto<br/>varios.cpp"]:::externa
 
     F06 -->|L187| F05
     F06 -->|L188| F19
@@ -155,9 +159,12 @@ flowchart LR
     F06 -.->|L195| F33
     F08 -->|L212| F07
     F08 -->|L215| F09
-    F09 -.->|L224| F46
-    F09 -.->|L225| F45
-    F09 -->|L226| F13
+    F08 -.->|"P1: unica creacion"| F45
+    F08 -->|"P1: nueva generada"| F13
+    F08 -.->|"P1: nuevo contexto"| F35
+    %% Antecedente H, retirado en P1: F09 -.->|L224| F46
+    %% Antecedente H, retirado en P1: F09 -.->|L225| F45
+    %% Antecedente H, retirado en P1: F09 -->|L226| F13
     F09 -->|L228| F05
     F09 -->|L230| F19
     F09 -.->|L232| F35
@@ -222,7 +229,7 @@ flowchart LR
 
 ### S4. Entrada y menú: mensajes y consola
 
-8 nodos representados; 7 pares de llamadas. Fichas de las llamadoras o funciones aisladas: F18 ([L281–L307](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L281-L307)), F21 ([L339–L347](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L339-L347)).
+7 nodos representados; 7 pares de llamadas. Fichas de las llamadoras o funciones aisladas: F18 ([L281–L307](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L281-L307)), F21 ([L339–L347](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L339-L347)).
 
 ```mermaid
 ---
@@ -257,7 +264,7 @@ flowchart LR
 
 ### S5. Ingreso manual e inicio: mensajes y consola
 
-8 nodos representados; 10 pares de llamadas. Fichas de las llamadoras o funciones aisladas: F06 ([L180–L195](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L180-L195)), F08 ([L204–L215](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L204-L215)).
+7 nodos representados; 8 pares de llamadas. Fichas de las llamadoras o funciones aisladas: F06 ([L180–L195](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L180-L195)), F08 ([L204–L215](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L204-L215)).
 
 ```mermaid
 ---
@@ -269,7 +276,6 @@ config:
 flowchart LR
     F06["F06 modoIngresoManual"]:::principal
     F08["F08 iniciarJuego"]:::principal
-    F22["F22 mostrarError<br/>archivos.cpp"]:::externa
     F40["F40 autor<br/>varios.cpp"]:::externa
     F41["F41 limpiarPantalla<br/>varios.cpp"]:::externa
     F42["F42 MSGPAUSA<br/>varios.cpp"]:::externa
@@ -284,8 +290,8 @@ flowchart LR
     F08 -.->|L209| F41
     F08 -.->|L210| F43
     F08 -.->|L211| F44
-    F08 -.->|L213| F42
-    F08 -.->|L214| F22
+    %% Antecedente H, retirado en P1: F08 -.->|L213| F42
+    %% Antecedente H, retirado en P1: F08 -.->|L214| F22
 
     classDef principal fill:#dbeafe,stroke:#1d4ed8,color:#111827
     classDef auxiliar fill:#ffffff,stroke:#475569,color:#111827
@@ -758,7 +764,7 @@ flowchart LR
     F42["F42 MSGPAUSA"]:::auxiliar
     F43["F43 colorTexto"]:::auxiliar
     F44["F44 resetColor"]:::auxiliar
-    F45["F45 generarTableroAleatorio"]:::auxiliar
+    F45["F45 generarTableroAleatorio retorna bool"]:::auxiliar
     F46["F46 generarSodokuResuelto"]:::auxiliar
     F47["F47 vaciarCeldas"]:::auxiliar
     F48["F48 esSeguro"]:::auxiliar
@@ -840,13 +846,13 @@ Se conservan íntegros los **14 bloques Mermaid** de este documento y los dos de
 
 En V1, trece de los catorce sitios de llamada de `varios.cpp` cambian de número de línea. Las flechas siguen citando el TXT base mediante sus etiquetas originales; los sitios actuales se consultan en [§4, L149–L174](../informes/INFORME_ACTUALIZACION_ARQUITECTURA_5c48cd4.txt#L149-L174). El mapa exhaustivo de las 68 líneas del TXT base con ubicaciones desplazadas está en [§5, L176–L253](../informes/INFORME_ACTUALIZACION_ARQUITECTURA_5c48cd4.txt#L176-L253).
 
-Las **18 observaciones técnicas heredadas permanecen pendientes**. La nueva incidencia **INC-5C48CD4-01** se mantiene **PENDIENTE DE VERIFICACIÓN**, con causa y relación con ARQ-14 por determinar. No se declara resuelta ni duplicada: [§8, L298–L322](../informes/INFORME_ACTUALIZACION_ARQUITECTURA_5c48cd4.txt#L298-L322).
+Antecedente de la actualización 5c48cd4: las **18 observaciones técnicas heredadas figuraban pendientes** e **INC-5C48CD4-01** quedó pendiente, sin causa ni duplicación demostradas. Los cierres posteriores y el balance vigente de **15 pendientes** se registran abajo y en el registro v1.4; el TXT conserva su estado original: [§8, L298–L322](../informes/INFORME_ACTUALIZACION_ARQUITECTURA_5c48cd4.txt#L298-L322).
 
 Los bloques Mermaid son idénticos a los previamente validados; esta sincronización verifica su conservación y no repite el renderizador. No se compila ni se ejecuta el juego. La publicación de esta actualización está autorizada; el comienzo de la Fase C requiere autorización.
 
 **Cierre ARQ-01 e INC-JUG-01 aprobado el 02/12/2026. Commit validado: `98276630dc90cd17782a6f1ad52a2d7cf1d6d6b5`.** El autor confirmó en Zorin OS más de cinco reanudaciones sin regenerar, conservación de tablero/dificultad/celdas fijas, fijación administrativa de vacías, protección de fijas, nuevas partidas sin marcas heredadas y guardado/recuperación de MATRIZ, SOLUCION y CELDAFIJA. Esta validación manual fue comunicada por el autor; complementa los resultados aislados del [informe de implementación](../informes/INFORME_IMPLEMENTACION_ARQ_01_INC_JUG_01_20261202.txt#L138-L226), que se conserva íntegro como evidencia previa al cierre. Los problemas de tiempos acumulados y persistidos, la doble generación y las restantes incidencias continúan pendientes. No se modifica el formato de partidas.
 
-**Balance actual de la línea base:** ARQ-01 queda RESUELTA; ARQ-02–ARQ-18 siguen PENDIENTES, junto con INC-5C48CD4-01 e INC-EOF-01 (esta última ALTA/PENDIENTE): 19 pendientes de esos 20 registros. INC-JUG-01 queda cerrada por separado. Las cifras anteriores corresponden a sus revisiones históricas y no se reescriben los TXT originales.
+**Balance actual de la línea base — 05/12/2026:** ARQ-01 conserva su cierre; ARQ-09/10/11 e INC-5C48CD4-01 quedan CERRADAS por autorización del autor. Siguen PENDIENTES ARQ-02–ARQ-08, ARQ-12–ARQ-18 e INC-EOF-01 (ALTA): **15 pendientes de 20 registros**. INC-JUG-01 queda cerrada por separado. Los antecedentes y cifras históricas se preservan; véase el [registro de cierres y validaciones v1.4](../incidencias/REGISTRO_FINALIZACION_V14.md).
 
 Las 50 firmas externas, los 52 prototipos públicos y la auxiliar interna conservan su correspondencia. Este cierre no desplaza líneas de código ni altera los 14 diagramas de llamadas; el mapa ARQ-01 anterior corresponde también al commit validado.
 
@@ -936,3 +942,182 @@ P/R se dibujan directamente en L562–569. El selector conjunto está en L616–
 Solo B1 cambia entre los 14 diagramas de funciones. Se agregan los pares F33→BD-AUX-02 y BD-AUX-02→F22; los demás pares y las etiquetas históricas `Lnnn` se conservan. La seguridad de acceso sigue en F33; el helper no autentica ni cambia niveles.
 
 Mapa de llamadores tras D: autenticación en `src/Sodoku.cpp:174/420/875` y entrada a BackDoor en `176/422/877`; los dos primeros pares no se desplazan. Sitios actuales de F34: `limpiarPantalla` 697; `colorTexto` 698/701/728/738; `resetColor` 706/721/732/740; `MSGPAUSA` 730/741. Solo cambian ubicaciones; el cuerpo de autenticación permanece idéntico.
+
+## Registro de formalización y análisis — 05/12/2026 (previo a implementar P1)
+
+DIRECTIVAS **v1.4** conserva la metodología v1.3 y el programa v0.9.4. Cierres autorizados: **ARQ-09, ARQ-10, ARQ-11 e INC-5C48CD4-01**, con antecedentes preservados. El balance vigente es **15 pendientes**, sin reabrir los cierres anteriores. [registro de cierres y validaciones v1.4](../incidencias/REGISTRO_FINALIZACION_V14.md). Las menciones previas a 19 pendientes corresponden a sus revisiones históricas.
+
+**O12: 14/17 comprobaciones agrupadas aprobadas y tres parcialmente verificadas**, no fallidas; BD-02.2.A sigue **15/18**. El registro conserva las tres descripciones y todas las observaciones del autor. La aprobación visual de [ACTIVADO] pertenece a D; la política B de paquete 1 se autorizó después y requiere su propia validación manual.
+
+Paquete 1: análisis/diseño integral de estados y de ambos permisos, más ajuste de colores autorizado de [18]. Paquete 2: salida rápida oculta 100 en todos los selectores y confirmaciones internos del BackDoor, con autorización nivel >=2. En aquella etapa de análisis, el código y los 35 diagramas permanecieron intactos; el diseño aprobado se entregó en el único TXT [INFORME_ANALISIS_DISENO_PAQUETE_1_20261205.txt](../informes/INFORME_ANALISIS_DISENO_PAQUETE_1_20261205.txt), actualmente incorporado al repositorio.
+
+## Paquete 1 — inventario y mapa actual de firmas
+
+50 funciones públicas + 2 internas; 52 ocurrencias de prototipos públicos compatibles para 50 firmas únicas. Correspondencia 100 %, sin implicar cobertura funcional total. F45 cambia void a bool; la firma histórica de las tablas 5c48cd4 queda como antecedente. No hay funciones nuevas. N se elimina.
+
+| Función / alcance | Firma completa actual | Implementación local | Declaraciones actuales |
+| --- | --- | --- | --- |
+| limpiarTablero · publica | `void limpiarTablero()` | `src/Sodoku.cpp:65–82` | `src/Sodoku.h:40` |
+| generarMascara · publica | `void generarMascara(int fila, int columna, char mascara[TAM][TAM])` | `src/Sodoku.cpp:84–91` | `src/Sodoku.h:41` |
+| mostrarMatriz · publica | `void mostrarMatriz(int matriz[TAM][TAM], std::string titulo)` | `src/Sodoku.cpp:93–116` | `src/Sodoku.h:60` |
+| generarMascaraCompletaPausa · publica | `void generarMascaraCompletaPausa(char CARACTERPAUSA)` | `src/Sodoku.cpp:118–122` | `src/Sodoku.h:42` |
+| DibujarPantalla · publica | `void DibujarPantalla()` | `src/Sodoku.cpp:124–155` | `src/Sodoku.h:44` |
+| modoIngresoManual · publica | `void modoIngresoManual()` | `src/Sodoku.cpp:159–202` | `src/Sodoku.h:45` |
+| seleccionarDificultad · publica | `int seleccionarDificultad()` | `src/Sodoku.cpp:204–247` | `src/Sodoku.h:46` |
+| iniciarJuego · publica | `void iniciarJuego()` | `src/Sodoku.cpp:250–276` | `src/Sodoku.h:47` |
+| jugarPartida · publica | `void jugarPartida(int nivel)` | `src/Sodoku.cpp:280–470` | `src/Sodoku.h:48` |
+| validaHorizontal · publica | `bool validaHorizontal(int matriz[TAM][TAM], int fila, int valor)` | `src/Sodoku.cpp:482–488` | `src/Sodoku.h:49` |
+| validaVertical · publica | `bool validaVertical(int matriz[TAM][TAM], int columna, int valor)` | `src/Sodoku.cpp:490–496` | `src/Sodoku.h:50` |
+| validaRecuadro · publica | `bool validaRecuadro(int matriz[TAM][TAM], int fila, int columna, int valor)` | `src/Sodoku.cpp:498–508` | `src/Sodoku.h:51` |
+| fijarCeldasActuales · publica | `void fijarCeldasActuales()` | `src/Sodoku.cpp:510–517` | `src/Sodoku.h:52` |
+| hayCeldasFijas · publica | `bool hayCeldasFijas()` | `src/Sodoku.cpp:519–525` | `src/Sodoku.h:53` |
+| numeroAgotadoGlobal · publica | `bool numeroAgotadoGlobal(int numero)` | `src/Sodoku.cpp:527–539` | `src/Sodoku.h:54` |
+| numeroPresenteEnCuadro · publica | `bool numeroPresenteEnCuadro(int fila, int columna, int numero)` | `src/Sodoku.cpp:541–553` | `src/Sodoku.h:55` |
+| cantidadRestante · publica | `int cantidadRestante(int numero)` | `src/Sodoku.cpp:555–566` | `src/Sodoku.h:56` |
+| menuPrincipal · publica | `void menuPrincipal()` | `src/Sodoku.cpp:569–889` | `src/Sodoku.h:57` |
+| procesarIngresoUsuario · publica | `IngresoStatus procesarIngresoUsuario(int& fila, int& columna, int& valor)` | `src/Sodoku.cpp:891–1044` | `src/Sodoku.h:62` |
+| configurarGameOver · publica | `void configurarGameOver()` | `src/Sodoku.cpp:1048–1093` | `src/Sodoku.h:68` |
+| main · publica | `int main()` | `src/Sodoku.cpp:1098–1104` | `src/Sodoku.h:59` |
+| mostrarError · publica | `void mostrarError(string mensaje)` | `src/archivos.cpp:30–35` | `src/archivos.h:12` |
+| generarNombreArchivo · publica | `string generarNombreArchivo()` | `src/archivos.cpp:37–52` | `src/archivos.h:10` |
+| listarArchivosGuardados · publica | `vector<string> listarArchivosGuardados()` | `src/archivos.cpp:55–73` | `src/archivos.h:11` |
+| guardarPartidaEnArchivo · publica | `void guardarPartidaEnArchivo()` | `src/archivos.cpp:76–181` | `src/archivos.h:13` |
+| cargarPartidaDesdeArchivo · publica | `void cargarPartidaDesdeArchivo()` | `src/archivos.cpp:184–442` | `src/archivos.h:14` |
+| sudokuValido · publica | `bool sudokuValido(int matriz[TAM][TAM])` | `src/archivos.cpp:445–491` | `src/archivos.h:15` |
+| exportarMatrizACSV · publica | `void exportarMatrizACSV()` | `src/archivos.cpp:493–524` | `src/archivos.h:16` |
+| cargarScores · publica | `void cargarScores()` | `src/archivos.cpp:529–585` | `src/archivos.h:31` |
+| actualizarScores · publica | `void actualizarScores(const ScoreEntry& entrada)` | `src/archivos.cpp:590–608` | `src/archivos.h:32` |
+| guardarScores · publica | `void guardarScores()` | `src/archivos.cpp:613–642` | `src/archivos.h:33` |
+| resetScores · publica | `void resetScores()` | `src/archivos.cpp:647–662` | `src/archivos.h:34` |
+| mostrarCeldasFijas · interna/static | `static void mostrarCeldasFijas(char simboloFija)` | `src/backdoor.cpp:49–66` | Definicion interna; sin API publica |
+| subMenuBackDoor · publica | `void subMenuBackDoor(int nivelAcceso)` | `src/backdoor.cpp:70–709` | `src/Sodoku.h:58`, `src/backdoor.h:7` |
+| validarNivelDeAcceso · publica | `int validarNivelDeAcceso()` | `src/backdoor.cpp:711–758` | `src/backdoor.h:8` |
+| administrarPermisoAdministrativo · interna/static | `static bool administrarPermisoAdministrativo(bool& permiso, int& respuesta)` | `src/backdoor.cpp:760–792` | Definicion interna; sin API publica |
+| limpiarMascara · publica | `void limpiarMascara(char mascara[TAM][TAM])` | `src/pantalla.cpp:24–28` | `src/pantalla.h:7` |
+| marcarFila · publica | `void marcarFila(int fila)` | `src/pantalla.cpp:30–34` | `src/pantalla.h:8` |
+| marcarColumna · publica | `void marcarColumna(int columna)` | `src/pantalla.cpp:36–40` | `src/pantalla.h:9` |
+| marcarInterseccion · publica | `void marcarInterseccion(int fila, int columna)` | `src/pantalla.cpp:42–44` | `src/pantalla.h:10` |
+| mostrarScores · publica | `void mostrarScores(int nivel)` | `src/pantalla.cpp:49–85` | `src/pantalla.h:11` |
+| autor · publica | `void autor()` | `src/varios.cpp:36–79` | `src/varios.h:26` |
+| limpiarPantalla · publica | `void limpiarPantalla()` | `src/varios.cpp:87–103` | `src/varios.h:28` |
+| MSGPAUSA · publica | `void MSGPAUSA()` | `src/varios.cpp:107–112` | `src/varios.h:27` |
+| colorTexto · publica | `void colorTexto(const std::string& color)` | `src/varios.cpp:115–132` | `src/varios.h:29` |
+| resetColor · publica | `void resetColor()` | `src/varios.cpp:135–137` | `src/varios.h:30` |
+| generarTableroAleatorio · publica | `bool generarTableroAleatorio(int nivel)` | `src/varios.cpp:141–192` | `src/Sodoku.h:43`, `src/varios.h:33` |
+| generarSodokuResuelto · publica | `bool generarSodokuResuelto()` | `src/varios.cpp:196–204` | `src/varios.h:34` |
+| vaciarCeldas · publica | `void vaciarCeldas(int nivel)` | `src/varios.cpp:208–246` | `src/varios.h:37` |
+| esSeguro · publica | `bool esSeguro(int matriz[TAM][TAM], int fila, int columna, int numero)` | `src/varios.cpp:248–268` | `src/varios.h:36` |
+| resolverSudoku · publica | `bool resolverSudoku(int matriz[TAM][TAM])` | `src/varios.cpp:270–290` | `src/varios.h:35` |
+| configurarConsola · publica | `void configurarConsola()` | `src/varios.cpp:293–306` | `src/varios.h:40` |
+
+### Pares y sitios actuales de las funciones intervenidas
+
+Las etiquetas H permanecen como evidencia histórica. Las tres llamadas de generación/fijación antes atribuidas a jugarPartida se conservan comentadas como antecedentes en S2 y se reemplazan por aristas P1 del coordinador real. `iniciarJuego` tampoco llama ya a MSGPAUSA/mostrarError directamente; los errores de generación siguen siendo responsabilidad del generador. La recursión de resolverSudoku se conserva.
+
+| Llamadora | Llamada | Sitios en fuente actual |
+| --- | --- | --- |
+| cargarPartidaDesdeArchivo | MSGPAUSA | `src/archivos.cpp`: 422, 436 |
+| cargarPartidaDesdeArchivo | colorTexto | `src/archivos.cpp`: 418, 429 |
+| cargarPartidaDesdeArchivo | limpiarMascara | `src/archivos.cpp`: 423, 439 |
+| cargarPartidaDesdeArchivo | listarArchivosGuardados | `src/archivos.cpp`: 186 |
+| cargarPartidaDesdeArchivo | mostrarError | `src/archivos.cpp`: 189, 205, 211, 217, 225, 229, 245, 251, 259, 272, 278, 286, 292, 317, 324, 332, 336, 342, 347, 352 |
+| cargarPartidaDesdeArchivo | mostrarMatriz | `src/archivos.cpp`: 421 |
+| cargarPartidaDesdeArchivo | resetColor | `src/archivos.cpp`: 420, 435 |
+| cargarPartidaDesdeArchivo | sudokuValido | `src/archivos.cpp`: 291, 335 |
+| generarTableroAleatorio | colorTexto | `src/varios.cpp`: 188 |
+| generarTableroAleatorio | generarSodokuResuelto | `src/varios.cpp`: 151 |
+| generarTableroAleatorio | limpiarPantalla | `src/varios.cpp`: 148 |
+| generarTableroAleatorio | mostrarError | `src/varios.cpp`: 143, 154 |
+| generarTableroAleatorio | resetColor | `src/varios.cpp`: 190 |
+| generarTableroAleatorio | vaciarCeldas | `src/varios.cpp`: 166 |
+| iniciarJuego | colorTexto | `src/Sodoku.cpp`: 252 |
+| iniciarJuego | fijarCeldasActuales | `src/Sodoku.cpp`: 274 |
+| iniciarJuego | generarTableroAleatorio | `src/Sodoku.cpp`: 260 |
+| iniciarJuego | jugarPartida | `src/Sodoku.cpp`: 275 |
+| iniciarJuego | limpiarMascara | `src/Sodoku.cpp`: 273 |
+| iniciarJuego | limpiarPantalla | `src/Sodoku.cpp`: 251 |
+| iniciarJuego | resetColor | `src/Sodoku.cpp`: 254 |
+| iniciarJuego | seleccionarDificultad | `src/Sodoku.cpp`: 256 |
+| jugarPartida | DibujarPantalla | `src/Sodoku.cpp`: 319 |
+| jugarPartida | MSGPAUSA | `src/Sodoku.cpp`: 351, 379, 466 |
+| jugarPartida | actualizarScores | `src/Sodoku.cpp`: 462 |
+| jugarPartida | autor | `src/Sodoku.cpp`: 318 |
+| jugarPartida | cantidadRestante | `src/Sodoku.cpp`: 374 |
+| jugarPartida | cargarScores | `src/Sodoku.cpp`: 461 |
+| jugarPartida | colorTexto | `src/Sodoku.cpp`: 305, 328, 341, 376, 412, 424 |
+| jugarPartida | guardarScores | `src/Sodoku.cpp`: 463 |
+| jugarPartida | limpiarMascara | `src/Sodoku.cpp`: 367, 381, 388, 394 |
+| jugarPartida | limpiarPantalla | `src/Sodoku.cpp`: 287, 317 |
+| jugarPartida | mostrarError | `src/Sodoku.cpp`: 284, 366 |
+| jugarPartida | mostrarScores | `src/Sodoku.cpp`: 464 |
+| jugarPartida | procesarIngresoUsuario | `src/Sodoku.cpp`: 361 |
+| jugarPartida | resetColor | `src/Sodoku.cpp`: 307, 330, 347, 378, 414, 430 |
+| jugarPartida | subMenuBackDoor | `src/Sodoku.cpp`: 387 |
+| jugarPartida | validarNivelDeAcceso | `src/Sodoku.cpp`: 385 |
+| limpiarTablero | limpiarMascara | `src/Sodoku.cpp`: 72 |
+| menuPrincipal | MSGPAUSA | `src/Sodoku.cpp`: 732, 744, 754, 857, 861 |
+| menuPrincipal | autor | `src/Sodoku.cpp`: 575, 739 |
+| menuPrincipal | cargarPartidaDesdeArchivo | `src/Sodoku.cpp`: 747 |
+| menuPrincipal | colorTexto | `src/Sodoku.cpp`: 580, 596, 715, 864 |
+| menuPrincipal | configurarGameOver | `src/Sodoku.cpp`: 872 |
+| menuPrincipal | fijarCeldasActuales | `src/Sodoku.cpp`: 867 |
+| menuPrincipal | guardarPartidaEnArchivo | `src/Sodoku.cpp`: 750 |
+| menuPrincipal | iniciarJuego | `src/Sodoku.cpp`: 665 |
+| menuPrincipal | jugarPartida | `src/Sodoku.cpp`: 669, 703 |
+| menuPrincipal | limpiarPantalla | `src/Sodoku.cpp`: 574, 633, 738 |
+| menuPrincipal | limpiarTablero | `src/Sodoku.cpp`: 730 |
+| menuPrincipal | modoIngresoManual | `src/Sodoku.cpp`: 630 |
+| menuPrincipal | mostrarError | `src/Sodoku.cpp`: 616, 627, 659, 675, 686, 726, 758, 772, 787, 799, 844, 886 |
+| menuPrincipal | mostrarMatriz | `src/Sodoku.cpp`: 835 |
+| menuPrincipal | mostrarScores | `src/Sodoku.cpp`: 741, 742, 743 |
+| menuPrincipal | resetColor | `src/Sodoku.cpp`: 582, 598, 717, 869, 881 |
+| menuPrincipal | resolverSudoku | `src/Sodoku.cpp`: 798 |
+| menuPrincipal | seleccionarDificultad | `src/Sodoku.cpp`: 692 |
+| menuPrincipal | subMenuBackDoor | `src/Sodoku.cpp`: 878 |
+| menuPrincipal | sudokuValido | `src/Sodoku.cpp`: 642, 786 |
+| menuPrincipal | validarNivelDeAcceso | `src/Sodoku.cpp`: 876 |
+| modoIngresoManual | DibujarPantalla | `src/Sodoku.cpp`: 165 |
+| modoIngresoManual | MSGPAUSA | `src/Sodoku.cpp`: 181 |
+| modoIngresoManual | autor | `src/Sodoku.cpp`: 164 |
+| modoIngresoManual | cantidadRestante | `src/Sodoku.cpp`: 177 |
+| modoIngresoManual | colorTexto | `src/Sodoku.cpp`: 178 |
+| modoIngresoManual | limpiarMascara | `src/Sodoku.cpp`: 183, 189, 193, 196, 200 |
+| modoIngresoManual | limpiarPantalla | `src/Sodoku.cpp`: 163 |
+| modoIngresoManual | procesarIngresoUsuario | `src/Sodoku.cpp`: 170 |
+| modoIngresoManual | resetColor | `src/Sodoku.cpp`: 180 |
+| modoIngresoManual | subMenuBackDoor | `src/Sodoku.cpp`: 188 |
+| modoIngresoManual | validarNivelDeAcceso | `src/Sodoku.cpp`: 186 |
+| procesarIngresoUsuario | DibujarPantalla | `src/Sodoku.cpp`: 913, 935 |
+| procesarIngresoUsuario | autor | `src/Sodoku.cpp`: 912, 934 |
+| procesarIngresoUsuario | colorTexto | `src/Sodoku.cpp`: 946 |
+| procesarIngresoUsuario | limpiarMascara | `src/Sodoku.cpp`: 904, 925, 940, 957, 961, 968, 982, 995, 1005, 1014, 1020, 1039 |
+| procesarIngresoUsuario | limpiarPantalla | `src/Sodoku.cpp`: 911, 933 |
+| procesarIngresoUsuario | marcarColumna | `src/Sodoku.cpp`: 931 |
+| procesarIngresoUsuario | marcarFila | `src/Sodoku.cpp`: 910 |
+| procesarIngresoUsuario | marcarInterseccion | `src/Sodoku.cpp`: 932 |
+| procesarIngresoUsuario | mostrarError | `src/Sodoku.cpp`: 903, 924, 939, 956, 981, 994, 1003, 1012, 1018, 1026, 1030, 1034 |
+| procesarIngresoUsuario | numeroAgotadoGlobal | `src/Sodoku.cpp`: 1011 |
+| procesarIngresoUsuario | numeroPresenteEnCuadro | `src/Sodoku.cpp`: 1017 |
+| procesarIngresoUsuario | resetColor | `src/Sodoku.cpp`: 949 |
+| procesarIngresoUsuario | validaHorizontal | `src/Sodoku.cpp`: 1025 |
+| procesarIngresoUsuario | validaRecuadro | `src/Sodoku.cpp`: 1033 |
+| procesarIngresoUsuario | validaVertical | `src/Sodoku.cpp`: 1029 |
+| seleccionarDificultad | colorTexto | `src/Sodoku.cpp`: 208, 212 |
+| seleccionarDificultad | mostrarError | `src/Sodoku.cpp`: 228, 239 |
+| seleccionarDificultad | resetColor | `src/Sodoku.cpp`: 210, 217 |
+| subMenuBackDoor | MSGPAUSA | `src/backdoor.cpp`: 159, 166, 194, 210, 255, 269, 277, 325, 335, 380, 419, 465, 517, 562, 684 |
+| subMenuBackDoor | administrarPermisoAdministrativo | `src/backdoor.cpp`: 625 |
+| subMenuBackDoor | colorTexto | `src/backdoor.cpp`: 71, 75, 162, 169, 199, 203, 206, 249, 263, 284, 309, 313, 322, 331, 354, 377, 392, 412, 415, 430, 454, 457, 476, 509, 512, 572, 577, 580, 582, 585, 633 |
+| subMenuBackDoor | exportarMatrizACSV | `src/backdoor.cpp`: 556 |
+| subMenuBackDoor | fijarCeldasActuales | `src/backdoor.cpp`: 697 |
+| subMenuBackDoor | guardarPartidaEnArchivo | `src/backdoor.cpp`: 343 |
+| subMenuBackDoor | limpiarPantalla | `src/backdoor.cpp`: 74, 283, 353, 391, 429, 475, 571 |
+| subMenuBackDoor | limpiarTablero | `src/backdoor.cpp`: 241, 507 |
+| subMenuBackDoor | mostrarCeldasFijas | `src/backdoor.cpp`: 164, 293, 399, 439 |
+| subMenuBackDoor | mostrarError | `src/backdoor.cpp`: 80, 85, 121, 135, 150, 253, 267, 275, 304, 338, 345, 371, 384, 407, 422, 460, 469, 492, 502, 519, 536, 542, 544, 552, 564, 615, 664, 689, 701, 705 |
+| subMenuBackDoor | mostrarMatriz | `src/backdoor.cpp`: 158, 289, 358, 396, 435, 480, 561 |
+| subMenuBackDoor | resetColor | `src/backdoor.cpp`: 130, 141, 165, 193, 209, 251, 265, 287, 324, 334, 357, 379, 395, 418, 433, 464, 478, 488, 498, 516, 547, 579, 584, 593, 608, 619, 627, 641, 646, 658, 683 |
+| subMenuBackDoor | resetScores | `src/backdoor.cpp`: 541 |
+| subMenuBackDoor | sudokuValido | `src/backdoor.cpp`: 202 |
+
+S1/S2/S5/V1 cambian sus relaciones/contratos; S3/S4/S6/S7/S8/A1/A2/A3/B1/P1 conservan pares y reciben el mapa de sitios anterior. Los dos auxiliares siguen con linkage interno. BackDoor [5]/[13] usan reset total; [7] usa memset exclusivamente para MATRIZ. La reconstrucción de SOLUCION ausente queda diferida, por lo que no se añade cargar→resolver.

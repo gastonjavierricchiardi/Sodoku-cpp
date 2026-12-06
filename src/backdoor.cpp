@@ -3,6 +3,7 @@
 #include <chrono> // Para calcular el tiempo
 // #include <cstdlib>   // exit() está aquí, sin importar el sistema
 #include <ctime>
+#include <cstring>
 #include <filesystem>
 #include <fstream>
 #include <iomanip>
@@ -237,6 +238,7 @@ void subMenuBackDoor(int nivelAcceso) {
                     {0, 0, 0, 4, 1, 9, 0, 0, 5},
                     {0, 0, 0, 0, 8, 0, 0, 7, 9}};
 
+                limpiarTablero();
                 for (int i = 0; i < TAM; i++) {
                     for (int j = 0; j < TAM; j++) {
                         MATRIZ[i][j] = tableroPrueba[i][j];
@@ -246,7 +248,6 @@ void subMenuBackDoor(int nivelAcceso) {
 
                 colorTexto("verde");
                 cout << "✅ Tablero de prueba cargado exitosamente.\n";
-                resolucionAutomaticaHabilitada = false;
                 resetColor();
             } else {
                 mostrarError("Nivel insuficiente para esta opción.");
@@ -267,9 +268,9 @@ void subMenuBackDoor(int nivelAcceso) {
             }
             MSGPAUSA();
             break;
-        case 7: // [  7  ] Borrado de tablero (no borra CELDAFIJA)
+        case 7: // Borrado parcial de MATRIZ; conservar el contexto de pruebas.
             if (nivelAcceso >= 1) {
-                limpiarTablero();
+                std::memset(MATRIZ, 0, sizeof(MATRIZ));
             } else {
                 mostrarError("Nivel insuficiente para esta opción.");
             }
@@ -470,7 +471,7 @@ void subMenuBackDoor(int nivelAcceso) {
             break;
         case 13: // [ 13 ] Borrar tablero completo (hard reset)
             if (nivelAcceso >= 2) {
-                int opcion;
+                int opcion = -1;
                 limpiarPantalla();
                 colorTexto("rojo");
                 cout << "💣 HARD RESET: BORRAR TABLERO COMPLETO\n\n";
@@ -482,18 +483,31 @@ void subMenuBackDoor(int nivelAcceso) {
                 cout << "¿Desea continuar?\n";
                 cout << "[0 = Sí / 1 = No]: ";
                 ////////// VER SI ESTAS VARIABLES SE PISAN CON LAS DEL MENÚ
-                cin >> opcion; // VERLA
+                if (!(cin >> opcion)) {
+                    if (cin.eof() || cin.bad()) {
+                        resetColor();
+                        return;
+                    }
+                    cin.clear();
+                    mostrarError("Confirmacion invalida. Use 0 o 1.");
+                    break;
+                }
+                while (cin.peek() == ' ' || cin.peek() == '\t' || cin.peek() == '\r')
+                    cin.get();
+                if (cin.eof() || cin.bad()) {
+                    resetColor();
+                    return;
+                }
+                if (cin.peek() != '\n' || (opcion != 0 && opcion != 1)) {
+                    mostrarError("Confirmacion invalida. Use 0 o 1.");
+                    break;
+                }
 
                 if (opcion == CODIGO_SALIR_MENU) {
-                    for (int fila = CODIGO_SALIR_MENU; fila < TAM; fila++)
-                        for (int col = CODIGO_SALIR_MENU; col < TAM; col++) {
-                            MATRIZ[fila][col] = CODIGO_SALIR_MENU;
-                            CELDAFIJA[fila][col] = false;
-                        }
+                    limpiarTablero();
 
                     colorTexto("verde");
                     cout << "\n✅ Reinicio total realizado exitosamente.\n";
-                    resolucionAutomaticaHabilitada = false;
                 } else {
                     colorTexto("amarillo");
                     cout << "\n🚫 Operación cancelada por el usuario.\n";
@@ -563,10 +577,12 @@ void subMenuBackDoor(int nivelAcceso) {
                     colorTexto(modoPruebasHabilitado ? "verde" : "rojo");
                     cout << (modoPruebasHabilitado ? "ACTIVO" : "INACTIVO") << "\n";
                     resetColor();
+                    colorTexto("verde");
                     cout << "[ 2 ] Resolución automática         ";
                     colorTexto(resolucionAutomaticaHabilitada ? "verde" : "rojo");
                     cout << (resolucionAutomaticaHabilitada ? "ACTIVO" : "INACTIVO") << "\n";
                     resetColor();
+                    colorTexto("verde");
                     cout << "[ 3 ] Administrar ambos permisos\n";
                     cout << "[ 0 ] Volver al BackDoor\n";
                     cout << "========================================\n";
@@ -623,7 +639,7 @@ void subMenuBackDoor(int nivelAcceso) {
                             cout << "[ 0 ] Volver a permisos\n";
                             cout << "========================================\n";
                             resetColor();
-                            cout << "Habilitar ambos conserva el desbloqueo historico de reanudacion.\n";
+                            cout << "Conceder permisos no modifica el estado de la partida.\n";
                             cout << "Seleccione una opción: " << std::flush;
                             if (!(cin >> opcion) || cin.eof()) {
                                 if (cin.eof() || cin.bad()) {
@@ -653,8 +669,7 @@ void subMenuBackDoor(int nivelAcceso) {
                             if (opcion == 1) {
                                 modoPruebasHabilitado = true;
                                 resolucionAutomaticaHabilitada = true;
-                                SODOKU_RESUELTO = false;
-                                cout << "Ambos permisos habilitados; desbloqueo historico conservado.\n";
+                                cout << "Ambos permisos habilitados; partida conservada.\n";
                             } else {
                                 modoPruebasHabilitado = false;
                                 resolucionAutomaticaHabilitada = false;

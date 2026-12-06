@@ -40,7 +40,7 @@ enum class IngresoStatus {
 void limpiarTablero();
 void generarMascara(int fila, int columna, char mascara[TAM][TAM]);
 void generarMascaraCompletaPausa(char CARACTERPAUSA);
-void generarTableroAleatorio(int nivel); // Genera tablero desde solución
+bool generarTableroAleatorio(int nivel); // Genera tablero desde solución
 void DibujarPantalla();                  // Actualizado a v.0.8.5
 void modoIngresoManual();
 int seleccionarDificultad();  // Elegir nivel de dificultad

@@ -19,7 +19,7 @@ constexpr int CODIGO_BACKDOOR = 98;
 constexpr int CODIGO_SALIR = 99;
 constexpr int CODIGO_SALIR_MENU = 0;     // Variable de salir de los menus = 0
 constexpr int CODIGO_SALIDA_TOTAL = 100; // Salida total de los prg.
-extern bool SODOKU_RESUELTO;             // BANDERA PARA PARTIDA RESUELTA CASE 8
+extern bool SODOKU_RESUELTO;             // Cierre logico por resolucion de la partida
 
 // ──────────── Intentos fallidos y límites ───────────────
 constexpr int MAX_INTENTOS_FALLIDOS = 3;
@@ -29,6 +29,5 @@ constexpr const char* EXTENSION_PARTIDA = ".sodoku";
 constexpr const char* ARCHIVO_SCORES = "scores.txt";
 
 // ──────────── Otras globales necesarias ─────────────────
-extern bool esPartidaNueva;
 extern time_t tsSesionInicio;  // marca inicio de la sesion actual de juego
 extern long duracionAcumulada; // segundos acumulados entre sesiones

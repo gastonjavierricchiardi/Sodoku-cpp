@@ -30,7 +30,7 @@ void colorTexto(const std::string& color);
 void resetColor();
 
 // Jugabilidad
-void generarTableroAleatorio(int nivel);
+bool generarTableroAleatorio(int nivel);
 bool generarSodokuResuelto();
 bool resolverSudoku(int matriz[TAM][TAM]);
 bool esSeguro(int matriz[TAM][TAM], int fila, int columna, int numero);

@@ -2,6 +2,7 @@
 #include <algorithm>
 // #include <cstdlib>   // conserva si aún usas rand(), si no bórralo
 #include <ctime>
+#include <cstring>
 #include <filesystem>
 #include <fstream>
 #include <iomanip>
@@ -137,14 +138,21 @@ void resetColor() {
 
 ///////////////////////////////////////////////////////////////////////////////////////
 // Jugabilidad:
-void generarTableroAleatorio(int nivel) {
+bool generarTableroAleatorio(int nivel) {
+    if (nivel < 0 || nivel > 2) {
+        mostrarError("Nivel invalido para generar el tablero.");
+        return false;
+    }
+    int solucionAnterior[TAM][TAM];
+    std::memcpy(solucionAnterior, SOLUCION, sizeof(solucionAnterior));
     limpiarPantalla();
 
     // Paso 1: Generar solución aleatoria
     bool exito = generarSodokuResuelto();
     if (!exito) {
+        std::memcpy(SOLUCION, solucionAnterior, sizeof(SOLUCION));
         mostrarError("No se pudo generar un tablero resuelto válido.");
-        return;
+        return false;
     }
 
     // Paso 2: Copiar solución a MATRIZ (para trabajar sobre ella)
@@ -180,6 +188,7 @@ void generarTableroAleatorio(int nivel) {
     colorTexto("verde");
     cout << "\n✅ Tablero generado con dificultad: " << dificultad << endl;
     resetColor();
+    return true;
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////

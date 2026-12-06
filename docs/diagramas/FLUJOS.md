@@ -1,5 +1,7 @@
 # Flujos del programa — Sodoku C++ v0.9.4
 
+> **Actualización vigente — paquete 1, 05/12/2026.** Base `3099d8d9cd445f8ec50c6245eeaacdfa27ec98e9`, cambios locales sin publicar; programa v0.9.4, DIRECTIVAS v1.4. Implementación y validación automatizada dentro del alcance aprobado; revisión/validación manual pendiente. Los apartados fechados H/I/AUD/C/D conservan sus antecedentes, no prevalecen sobre el contrato de paquete 1 descrito al final. Los Mermaid ajustados representan el código local actual; las etiquetas `Lnnn` siguen identificando líneas del TXT histórico, nunca líneas nuevas de fuente. Informe consolidado: [INFORME_IMPLEMENTACION_PAQUETE_1_20261205.txt](../informes/INFORME_IMPLEMENTACION_PAQUETE_1_20261205.txt).
+
 Estado: Fase C aprobada.
 
 - Base documental de trabajo: `docs/diagramas-sodoku`, commit **`79dd75bf9df0b7b4fce640ec0ec64482b82aec60`**.
@@ -24,9 +26,9 @@ COMPROBADO ESTÁTICAMENTE; alcance: [H §7.1, L1057–L1061](../informes/INFORME
 ```mermaid
 flowchart LR
     inicio["main: consola, color y máscara"] --> menu["menuPrincipal: repetir hasta salir"]
-    menu -->|"[1]"| manual["Ingreso y edición manual"]
+    menu -->|"[1]"| manual["Ingreso libre; competitivo requiere [2] o limpiar [3]"]
     menu -->|"[2]"| juego["Ingreso competitivo / nueva partida o reanudación"]
-    menu -->|"[3]"| limpiar["Limpieza de menú; no es reset universal"]
+    menu -->|"[3]"| limpiar["Reset logico total confirmado"]
     menu -->|"[4]"| ranking["Consultar tres dificultades del ranking"]
     menu -->|"[5]"| cargar["Cargar candidato desde archivo"]
     menu -->|"[6]"| guardar["Guardar según modo y nivel"]
@@ -48,16 +50,17 @@ COMPROBADO ESTÁTICAMENTE; alcance: [H §7.2, L1063–L1069](../informes/INFORME
 
 ```mermaid
 flowchart TD
-    entrada["[1]: revocar resolucionAutomaticaHabilitada"] --> dibujar["Limpiar pantalla, autor y DibujarPantalla"]
-    dibujar --> leer["procesarIngresoUsuario"]
-    leer --> resultado{"IngresoStatus"}
-    resultado -->|"OK"| escribir["El llamador escribe MATRIZ"]
+    entrada["[1]"] --> modo{"Tablero competitivo"}
+    modo -->|"Si"| denegar["Denegar; orientar a [2] o [3]; conservar estado"]
+    modo -->|"No"| dibujar["Dibujar tablero libre; leer jugada"]
+    dibujar --> resultado{"IngresoStatus"}
+    resultado -->|"OK"| escribir["Escribir MATRIZ; S=false; conservar P/R"]
     escribir --> dibujar
-    resultado -->|"CANCELAR"| mascara["Limpiar máscara y repetir"]
+    resultado -->|"CANCELAR"| mascara["Limpiar mascara; repetir; borrado libre invalida S"]
     mascara --> dibujar
-    resultado -->|"BACKDOOR"| autenticar["Autenticar; submenú si el acceso es válido"]
+    resultado -->|"BACKDOOR"| autenticar["Autenticar; subMenuBackDoor si admite"]
     autenticar --> mascara
-    resultado -->|"ERROR_SALIR: 0 o EOF en fila"| volver["Retornar; revocar permiso de resolución al salir de [1]"]
+    resultado -->|"ERROR_SALIR"| volver["Retornar sin revocar permisos"]
 ```
 
 Este contexto no cambia por sí mismo `modoCompetitivo` a `false`, no comprueba victoria y no registra ranking. `CANCELAR` puede llegar después de borrar una celda o de incrementar fallos por un error lógico; no significa siempre ausencia de cambios ([H §7.5, L1097–L1110](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1097-L1110)).
@@ -70,45 +73,44 @@ COMPROBADO ESTÁTICAMENTE; alcance: [H §7.3, L1071–L1083](../informes/INFORME
 
 ```mermaid
 flowchart TD
-    entrada["[2]"] --> completa{"Sin ceros y MATRIZ coincide con SOLUCION"}
-    completa -->|"Sí"| permiso{"modoPruebasHabilitado"}
-    permiso -->|"No"| denegar["Denegar el ingreso a tablero completo"]
-    permiso -->|"Sí"| confirmar{"Confirmación S/N"}
-    confirmar -->|"No S/s"| conservar["Conservar estado de partida en esta rama"]
-    confirmar -->|"S/s"| nivel["Conservar nivelCargado o solicitar dificultad si es negativo"]
-    nivel -->|"Si continúa el ingreso"| pruebas["esPartidaNueva=false; partidaEnCurso=true; jugarPartida"]
-    completa -->|"No"| curso{"partidaEnCurso"}
-    curso -->|"Sí"| resuelta{"SODOKU_RESUELTO"}
-    resuelta -->|"Sí"| bloquear["Bloquear reanudación en esa rama"]
-    resuelta -->|"No"| reanudar{"Aceptar reanudación con S"}
-    reanudar -->|"Sí"| reutilizar["Reanudar con jugarPartida"]
-    reanudar -->|"No"| nueva["Revocar ambos permisos; partidaEnCurso=false; nivelCargado=-1"]
-    curso -->|"No"| nueva
-    nueva --> iniciar["iniciarJuego: selección de dificultad"]
-    iniciar -->|"Selección válida"| jugar["jugarPartida"]
-    iniciar -->|"Cancelar"| cancelada["Retorna sin restaurar los flags ya modificados"]
+    entrada["[2]: calcular completitud valida y referencia si competitivo"] --> selector["1 reanudar o pruebas si elegible; 2 nueva; 0 volver"]
+    selector -->|"0 o EOF"| intacto["Conservar contexto"]
+    selector -->|"Invalida"| error["Error y volver a principal; conservar contexto"]
+    selector -->|"2"| nueva["iniciarJuego: seleccionar dificultad sin mutar contexto previo"]
+    nueva -->|"Cancelar o fallar"| intacto
+    nueva -->|"Generacion exitosa"| jugar["jugarPartida sobre contexto ya preparado"]
+    selector -->|"1"| curso{"M y C y no S y no completo"}
+    curso -->|"Si"| jugar
+    curso -->|"No"| permiso{"P y cerrado por S o completo; libre exige completo; sin Game Over"}
+    permiso -->|"No"| denegar["No reabrir; nueva sigue disponible"]
+    permiso -->|"Si"| confirmar{"S/N completo para pruebas"}
+    confirmar -->|"N o EOF"| intacto
+    confirmar -->|"Invalida"| error
+    confirmar -->|"S"| nivel["Seleccionar nivel si necesario; cancelar conserva todo"]
+    nivel -->|"Aceptado"| abrir["Libre completo copia referencia; M=true; C=true; S=false; P/R se conservan"]
+    abrir --> jugar
 ```
 
-La vista de tablero completo representa la continuación descrita por el TXT; no reconstruye todos los efectos de una cancelación dentro del selector de esa rama. No se añade victoria al entrar: la comparación de victoria ocurre después de una jugada `OK`. La cancelación desde `iniciarJuego()` puede dejar el tablero anterior con nivel `-1` y permisos revocados: ARQ-02 sigue pendiente.
+La vista P1 actualiza el antecedente del TXT: selección, confirmación y cancelación conservan el estado hasta aceptar una sustitución o reapertura. No se añade victoria al entrar: la comparación de victoria ocurre después de una jugada `OK`. Paquete 1 preserva el contexto al cancelar `iniciarJuego()`; ARQ-02 está corregida y verificada automáticamente, pendiente de cierre manual.
 
-### FL-04. Preparación competitiva y doble generación registrada
+### FL-04. Creación competitiva única; doble generación como antecedente
 
 COMPROBADO ESTÁTICAMENTE; alcance: [H §7.4, L1085–L1095](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1085-L1095); [I §3–4, L130–L174](../informes/INFORME_ACTUALIZACION_ARQUITECTURA_5c48cd4.txt#L130-L174).
 
 ```mermaid
 flowchart TD
-    entrada["jugarPartida: modoCompetitivo=true; revocar permiso de resolución"] --> consumir["Consumir esPartidaNueva; copiar partidaEnCurso a esReanudar"]
-    consumir --> reanuda{"esReanudar"}
-    reanuda -->|"Sí"| reutilizar["Reutilizar datos; conservar partidaEnCurso=true"]
-    reanuda -->|"No"| generar1["generarSodokuResuelto desde jugarPartida"]
-    generar1 --> generar2["generarTableroAleatorio llama otra vez generarSodokuResuelto"]
-    generar2 --> vaciar["Tras éxito: copiar solución; CELDAFIJA=false; vaciar 40/50/60 posiciones según nivel"]
-    vaciar --> fijas["fijarCeldasActuales; partidaEnCurso=true"]
-    reutilizar --> bucle["Continuar bucle competitivo"]
-    fijas --> bucle
+    entrada["iniciarJuego: seleccionar dificultad"] --> seleccion{"Eleccion valida"}
+    seleccion -->|"0 o EOF"| conservar["Volver sin cambiar datos, nivel, banderas ni permisos"]
+    seleccion -->|"1 a 3"| generar["generarTableroAleatorio: guardar SOL anterior; generar solucion una vez"]
+    generar --> exito{"Generacion exitosa"}
+    exito -->|"No"| restaurar["Restaurar SOL; devolver false; conservar contexto anterior"]
+    exito -->|"Si"| preparar["Copiar SOL a MATRIZ; F=false; vaciar segun nivel; devolver true"]
+    preparar --> publicar["Nivel nuevo; M/C=true; S/P/R=false; fallos/tiempos cero; limpiar mascara"]
+    publicar --> fijas["fijarCeldasActuales sobre nueva partida"]
+    fijas --> jugar["jugarPartida valida contexto; no genera ni consume permisos"]
 ```
 
-La generación duplicada se conserva; no se simplifica ni se garantiza unicidad de solución. **Corrección aprobada el 02/12/2026, base de implementación `2a69a16a51a24868323cdd3bfd9589104399dffc`:** la propuesta A elimina el descenso de curso al entrar, y la B limpia las marcas solo después del éxito de la generación. Una reanudación mantiene `true` y omite esa preparación; una nueva parte de su propia máscara. Las referencias H/I describen el antecedente; evidencia nueva: [implementación ARQ-01/INC-JUG-01](../informes/INFORME_IMPLEMENTACION_ARQ_01_INC_JUG_01_20261202.txt#L33-L104).
+Antecedente H/I: existía doble generación. Paquete 1 retira la llamada redundante; la política aceptada de múltiples soluciones se conserva. **Corrección aprobada el 02/12/2026, base de implementación `2a69a16a51a24868323cdd3bfd9589104399dffc`:** la propuesta A elimina el descenso de curso al entrar, y la B limpia las marcas solo después del éxito de la generación. Una reanudación mantiene `true` y omite esa preparación; una nueva parte de su propia máscara. Las referencias H/I describen el antecedente; evidencia nueva: [implementación ARQ-01/INC-JUG-01](../informes/INFORME_IMPLEMENTACION_ARQ_01_INC_JUG_01_20261202.txt#L33-L104).
 
 ### FL-05. Bucle competitivo, Game Over y victoria
 
@@ -121,18 +123,20 @@ flowchart TD
     limite -->|"No"| ingreso["procesarIngresoUsuario"]
     ingreso --> estado{"IngresoStatus"}
     estado -->|"CANCELAR"| bucle
-    estado -->|"BACKDOOR"| admin["Acceso administrativo; volver al bucle"]
-    admin --> bucle
+    estado -->|"BACKDOOR"| admin["Autenticar y BackDoor; limpiar mascara"]
+    admin --> contexto{"M y C siguen activos"}
+    contexto -->|"Si"| bucle
+    contexto -->|"No: reset o fixture"| cambio["Retornar sin jugar ni puntuar el contexto anterior"]
     estado -->|"ERROR_SALIR: 0 o EOF en fila"| salir["Retornar conservando datos; acumular duración"]
     estado -->|"OK"| escribir["Escribir jugada en MATRIZ"]
     escribir --> completa{"Comparación posterior MATRIZ / SOLUCION completa"}
     completa -->|"No"| bucle
-    completa -->|"Sí"| ganar["Estadísticas; acumular duración; partidaEnCurso=false"]
+    completa -->|"Sí"| ganar["Estadisticas; acumular duracion; C=false; S=true"]
     ganar --> iniciales["Exigir tres caracteres; convertir a mayúsculas; formar ScoreEntry"]
     iniciales --> ranking["cargarScores; actualizarScores; guardarScores; mostrarScores"]
 ```
 
-Tras el cierre ARQ-01, la salida ordinaria conserva `partidaEnCurso=true`; victoria y Game Over conservan `false`, y el descarte N se registra antes de iniciar otra partida. Las ramas de salida, cancelación y BackDoor evitan el chequeo posterior a `OK`. Game Over conserva tablero y contador. La victoria de esta ruta no asigna `SODOKU_RESUELTO=true`. Los llamadores revocan el permiso de resolución al regresar del juego. La corrección de las horas y de los fallos de persistencia sigue pendiente.
+Tras el cierre ARQ-01, la salida ordinaria conserva `partidaEnCurso=true`; victoria y Game Over conservan `false`, y el descarte para una nueva se consuma solo al generar correctamente su sustituta. Las ramas de salida, cancelación y BackDoor evitan el chequeo posterior a `OK`. Game Over conserva tablero y contador. Antecedente H: la victoria no fijaba S y los retornos revocaban R. Paquete 1 fija S=true/C=false al ganar y conserva P/R al navegar. La corrección de las horas y de los fallos de persistencia sigue pendiente.
 
 BD-02.3: FL-05 mantiene su grafo y el control de Game Over previo al formulario. El resultado `BACKDOOR` desde los tres campos no pasa por `OK`, no escribe ni cuenta intento; vuelve al ingreso de FILA (`src/Sodoku.cpp:419–424`).
 
@@ -164,7 +168,7 @@ flowchart TD
     ocupada -->|"Sí"| editar{"Selector existente: 0 cancelar, 1 modificar, 2 borrar"}
     editar -->|"Inválido: incluye 98"| cancelar
     editar -->|"0"| cancelarSinError["CANCELAR sin error"]
-    editar -->|"2"| borrado["Borrar MATRIZ; CANCELAR"]
+    editar -->|"2"| borrado["Borrar MATRIZ; si libre S=false; CANCELAR"]
     editar -->|"1"| valor["Leer VALOR: 1 a 9, 99 cancelar; códigos ocultos conservados"]
     ocupada -->|"No"| valor
     valor --> falloValor{"Extracción fallida"}
@@ -177,7 +181,7 @@ flowchart TD
     comando0 -->|"Sí"| retornar
     comando0 -->|"No"| rangoValor{"VALOR fuera de 1 a 9"}
     rangoValor -->|"Sí"| cancelar
-    rangoValor -->|"No"| objetivo{"SOLUCION no es cero y VALOR no coincide"}
+    rangoValor -->|"No"| objetivo{"modoCompetitivo y SOLUCION no es cero y VALOR no coincide"}
     objetivo -->|"Sí"| fallar["Incrementar intentosFallidos; CANCELAR"]
     objetivo -->|"No"| controles["Agotamiento y subcuadro; luego fila, columna y recuadro"]
     controles -->|"Error lógico"| fallar
@@ -212,27 +216,24 @@ COMPROBADO ESTÁTICAMENTE; alcance: [H §7.8, L1133–L1150](../informes/INFORME
 
 ```mermaid
 flowchart TD
-    entrada["[5]: listar y seleccionar archivo"] --> seleccion{"Cancelar o no poder abrir"}
-    seleccion -->|"Sí"| conservar["Conservar globales de partida anteriores"]
-    seleccion -->|"No"| cabecera["Exigir Nivel y rango 0..3"]
-    cabecera --> matrices["Candidato temporal: tamaños, rangos y lógica de MATRIZ"]
-    matrices --> bloque{"Hay bloque interno"}
-    bloque -->|"Sí"| solucion["SOLUCION: 9 x 9 enteros 0..9; sin sobrantes ni duplicados"]
-    solucion --> intentos["INTENTOS obligatorio: entero no negativo y sin texto sobrante"]
-    bloque -->|"No"| antigua["SOLUCION temporal en cero e intentos a cero"]
-    cabecera -->|"Rechazo de validación"| conservar
-    matrices -->|"Rechazo de validación"| conservar
-    solucion -->|"Rechazo"| conservar
-    intentos -->|"Rechazo"| conservar
-    intentos --> candidato["Completar candidato temporal"]
+    entrada["[5]: listar partidas; seleccionar archivo"] --> elegir{"Seleccion valida"}
+    elegir -->|"0 o 99"| previo["Conservar estado anterior"]
+    elegir -->|"Archivo elegido"| basico["Validar cabecera, MATRIZ y CELDAFIJA en temporales"]
+    basico --> interno{"Bloque interno presente"}
+    interno -->|"Si"| datos["Validar SOLUCION e INTENTOS; leer VICTORIA opcional"]
+    interno -->|"No"| antigua["SOLUCION cero; intentos cero; sin reconstruccion en paquete 1"]
+    datos --> candidato["S candidato sin herencia; libre nivel=-1 y C=false; competitivo por Nivel"]
     antigua --> candidato
-    candidato --> completa{"Completa sin ceros y coincide con SOLUCION"}
-    completa -->|"Sí"| marcar["Candidato de curso=false"]
-    marcar --> aplicar1["Aceptar y aplicar globales; modo por Nivel ORIGINAL; ambos permisos=false"]
-    aplicar1 --> terminada["Mostrar tablero terminado y retornar"]
-    completa -->|"No"| opcional["Considerar VICTORIA opcional en la rama no completa"]
-    opcional --> aplicar2["Aceptar y aplicar globales; modo por Nivel ORIGINAL; ambos permisos=false"]
-    aplicar2 --> cargada["Carga aceptada esperando ingreso por menú"]
+    candidato --> completo{"Sin ceros y libre o coincide con referencia"}
+    completo -->|"Si"| cierre["S=true; C=false"]
+    completo -->|"No"| victoria{"VICTORIA indica cierre"}
+    victoria -->|"Si"| cierre
+    victoria -->|"No"| abierto["S=false; C segun modo"]
+    cierre --> aplicar["Aplicar candidato completo; P/R=false; conservar fijas guardadas"]
+    abierto --> aplicar
+    aplicar --> banner["Banner segun S/modo; no generar ni iniciar juego"]
+    basico -->|"Rechazo"| previo
+    datos -->|"Rechazo"| previo
 ```
 
 La comparación de completitud y la lectura del campo opcional se preparan sobre el candidato antes de aplicar globales. La carga no inicia `jugarPartida()`. La compatibilidad antigua exige cabecera `Nivel` y matrices requeridas; no admite por ese motivo cualquier archivo histórico de 18 líneas. El rechazo preserva globales de partida, con efectos posibles sobre `cin` y mensajes. Persisten los límites de sobrantes de `MATRIZ`/`CELDAFIJA`, el consumo parcial de `Nivel` y la coherencia entre matrices señalados por ARQ-07.
@@ -243,21 +244,22 @@ COMPROBADO ESTÁTICAMENTE; alcance: [H §7.9, L1152–L1164](../informes/INFORME
 
 ```mermaid
 flowchart TD
-    entrada["[8]"] --> guardia{"modoCompetitivo y no resolucionAutomaticaHabilitada"}
-    guardia -->|"Sí"| denegar["Denegar antes de copiar o resolver"]
-    guardia -->|"No"| consumir["resolucionAutomaticaHabilitada=false"]
-    consumir --> confirmar{"Confirmar resolución"}
-    confirmar -->|"Cancelar"| intacto["Conservar tablero; permiso ya consumido"]
-    confirmar -->|"Aceptar"| copia["Resolver una copia"]
-    copia --> resultado{"La copia se resolvió"}
-    resultado -->|"No"| error["Informar fallo; no copiar una solución al tablero"]
-    resultado -->|"Sí"| animar["Animar llenado de ceros en MATRIZ"]
-    animar --> sobrescribir{"Aceptar sobreescritura"}
-    sobrescribir -->|"N"| restaurar["Restaurar MATRIZ del original"]
-    sobrescribir -->|"S"| aceptar["Sincronizar SOLUCION; SODOKU_RESUELTO=true; modoPruebasHabilitado=false"]
+    entrada["[8]"] --> guardia{"M competitivo y R=false"}
+    guardia -->|"Si"| denegar["Denegar sin usar el resolvedor"]
+    guardia -->|"No"| confirmar{"S/N completo"}
+    confirmar -->|"N, invalida o EOF"| intacto["Conservar datos y permisos; error solo si corresponde"]
+    confirmar -->|"S"| validar{"Rango 0 a TAM y sudokuValido"}
+    validar -->|"No"| invalido["Rechazar sin gastar R"]
+    validar -->|"Si"| consumir["Solo competitivo: R=false antes de resolver copia"]
+    consumir --> copia{"resolverSudoku en copia"}
+    copia -->|"No"| error["Informar fallo; globales intactas; intento ya usado"]
+    copia -->|"Si"| preview["Animar contador y mostrar copia sin escribir MATRIZ"]
+    preview --> sobrescribir{"S/N completo para sobreescribir"}
+    sobrescribir -->|"N, invalida o EOF"| conservar["Globales conservadas; R ya usado si competitivo"]
+    sobrescribir -->|"S"| aceptar["MATRIZ/SOLUCION=copia; S=true; C=false; P/M/F conservados; sin score"]
 ```
 
-El permiso administrativo de resolución es de un intento y se consume antes de confirmar. Resolver no cambia `modoCompetitivo`, no recalcula dificultad y no registra score. La precondición del resolvedor sigue pendiente según ARQ-08; no se incorpora una validación inicial que el código no realiza.
+Paquete 1 consume R al comenzar un intento competitivo confirmado y prevalidado, no al cancelar antes de usarlo. Resolver no cambia `modoCompetitivo`, no recalcula dificultad y no registra score. Paquete 1 valida rango y conflictos antes de [8]; ARQ-08 sigue pendiente para los demás llamadores y la revisión integral.
 
 ### FL-10. Consulta y escritura de rankings
 
@@ -353,7 +355,7 @@ flowchart TD
     conservar --> pausa18
     pausa18 -->|"N2: redibujar permisos"| selector
     selector -->|"3"| conjunto{"ADMINISTRACIÓN CONJUNTA: línea 0/1/2"}
-    conjunto -->|"1"| ambos18["P=true; R=true; S=false: desbloqueo histórico"]
+    conjunto -->|"1"| ambos18["P=true; R=true; conservar S y partida"]
     conjunto -->|"2"| ninguno18["P=false; R=false; conservar S"]
     conjunto -->|"0 sin pausa"| selector
     ambos18 --> pausa18
@@ -375,21 +377,21 @@ En el antecedente A+B, en la rama autorizada `resetColor()` va seguido de `MSGPA
 
 ## Registro histórico y balance después del cierre ARQ-01
 
-Los 19 registros históricos se conservan como trazabilidad: ARQ-01 queda **RESUELTA** por el cierre aprobado del 02/12/2026; los otros 18 siguen **PENDIENTES**. INC-EOF-01, registrada aparte, conserva **ALTA/PENDIENTE**; son 19 pendientes al incluirla. No se cierran otras incidencias ni se considera duplicada la incidencia independiente ([I §7–8, L279–L322](../informes/INFORME_ACTUALIZACION_ARQUITECTURA_5c48cd4.txt#L279-L322)).
+Antecedente al 02/12/2026: los 19 registros históricos incluían ARQ-01 **RESUELTA** y otros 18 **PENDIENTES**; al sumar INC-EOF-01 eran 19 pendientes. El 05/12/2026 se autorizan los cuatro cierres reflejados en la tabla y el registro v1.4: el balance vigente pasa a **15 pendientes**. INC-EOF-01 conserva **ALTA/PENDIENTE** y no se declara duplicada la incidencia independiente ([I §7–8, L279–L322](../informes/INFORME_ACTUALIZACION_ARQUITECTURA_5c48cd4.txt#L279-L322)).
 
 | Registro | Prioridad heredada | Observación o incidencia | Evidencia |
 | --- | --- | --- | --- |
 | ARQ-01 · RESUELTA | P2 histórica | Cierre aprobado el 02/12/2026; corrección publicada en `98276630dc90cd17782a6f1ad52a2d7cf1d6d6b5` y pruebas manuales satisfactorias comunicadas por el autor en Zorin OS. Tiempos y demás observaciones continúan pendientes. [Evidencia nueva](../informes/INFORME_IMPLEMENTACION_ARQ_01_INC_JUG_01_20261202.txt#L9-L31). | [H §11, L1372–L1376](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1372-L1376) |
-| ARQ-02 · PENDIENTE | P2 | Cancelar dificultad no conserva todos los flags. | [H §11, L1377–L1382](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1377-L1382) |
-| ARQ-03 · PENDIENTE | P2 | "Resuelto" no tiene un indicador único. | [H §11, L1383–L1386](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1383-L1386) |
-| ARQ-04 · PENDIENTE | P2 | Variantes de limpieza conservan datos distintos. | [H §11, L1387–L1391](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1387-L1391) |
+| ARQ-02 · PENDIENTE | P2 | Cancelar dificultad no conserva todos los flags. Paquete 1 implementa y verifica automaticamente su correccion; cierre PENDIENTE de revision/validacion manual. | [H §11, L1377–L1382](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1377-L1382) |
+| ARQ-03 · PENDIENTE | P2 | "Resuelto" no tiene un indicador único. Paquete 1 implementa y verifica automaticamente su correccion; cierre PENDIENTE de revision/validacion manual. | [H §11, L1383–L1386](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1383-L1386) |
+| ARQ-04 · PENDIENTE | P2 | Variantes de limpieza conservan datos distintos. Paquete 1 implementa y verifica automaticamente su correccion; cierre PENDIENTE de revision/validacion manual. | [H §11, L1387–L1391](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1387-L1391) |
 | ARQ-05 · PENDIENTE | P2 | Persistencia parcial del tiempo y estadísticas. | [H §11, L1392–L1396](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1392-L1396) |
 | ARQ-06 · PENDIENTE | P2 | Punteros de localtime. | [H §11, L1397–L1401](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1397-L1401) |
 | ARQ-07 · PENDIENTE | P2 | Formato y coherencia no uniformes. | [H §11, L1402–L1410](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1402-L1410) |
 | ARQ-08 · PENDIENTE | P2 | Validadores y resolvedor no son sanitizadores. | [H §11, L1411–L1417](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1411-L1417) |
-| ARQ-09 · PENDIENTE | P2 | Unicidad no garantizada. | [H §11, L1418–L1422](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1418-L1422) |
-| ARQ-10 · PENDIENTE | P2 | Discrepancia de permiso de exportación. | [H §11, L1423–L1425](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1423-L1425) |
-| ARQ-11 · PENDIENTE | P2 | Antecedente histórico: segundo factor anunciado sin verificación adicional. Corrección AUD-12 publicada en `f4e4ded` e incorporada a la integración local: solo nivel 2, sin anuncio de doble factor; pendientes la validación del conjunto y su publicación e integración en `main` ([N L32–L57](../informes/INFORME_INCREMENTAL_AUD12_BACKDOOR_17.txt#L32-L57)). | [H §11, L1426–L1428](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1426-L1428) |
+| ARQ-09 · CERRADA 05/12/2026 | P2 | Cierre autorizado 05/12/2026: unicidad no requerida; decisión funcional aceptada. Antecedente preservado en la fuente y en el registro v1.4. | [H §11, L1418–L1422](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1418-L1422) |
+| ARQ-10 · CERRADA 05/12/2026 | P2 | Cierre autorizado 05/12/2026: escenario multinivel obsoleto; niveles 0/1 reservados, sin acceso al selector. Antecedente preservado en la fuente y en el registro v1.4. | [H §11, L1423–L1425](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1423-L1425) |
+| ARQ-11 · CERRADA 05/12/2026 | P2 | Cierre autorizado 05/12/2026: AUD-12 ya integrado, guardia >=2 y sin falso segundo factor. Antecedente preservado en la fuente y en el registro v1.4. | [H §11, L1426–L1428](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1426-L1428) |
 | ARQ-12 · PENDIENTE | P2 | Fijación pública y administrativa. | [H §11, L1429–L1433](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1429-L1433) |
 | ARQ-13 · PENDIENTE | P3 | Opciones parciales y etiquetas. | [H §11, L1434–L1439](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1434-L1439) |
 | ARQ-14 · PENDIENTE | P3 | Contratos de pausas aún mixtos. El autor observó doble Enter en recorridos de ingreso y cancelación en Zorin OS (02/12/2026, 1b27c58). `MSGPAUSA()` es posible origen, PENDIENTE DE VERIFICACIÓN; sin causa ni duplicación de llamadas confirmadas. Se amplía el mismo registro. [Evidencia de cierre](../informes/INFORME_CIERRE_BD_02_03_A_20261202.txt). | [H §11, L1440–L1446](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1440-L1446) |
@@ -397,7 +399,7 @@ Los 19 registros históricos se conservan como trazabilidad: ARQ-01 queda **RESU
 | ARQ-16 · PENDIENTE | P2 | Errores de persistencia. | [H §11, L1454–L1459](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1454-L1459) |
 | ARQ-17 · PENDIENTE | P3 | Cabeceras y convenciones. | [H §11, L1460–L1465](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1460-L1465) |
 | ARQ-18 · PENDIENTE | P3 | Documentación y metadatos desactualizados. | [H §11, L1466–L1477](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1466-L1477) |
-| INC-5C48CD4-01 · PENDIENTE | Por determinar | Doble salida reportada al ingresar desde libre a BackDoor nivel 1 y elegir una opción oculta; causa y relación con ARQ-14 por verificar. | [I §8, L298–L322](../informes/INFORME_ACTUALIZACION_ARQUITECTURA_5c48cd4.txt#L298-L322) |
+| INC-5C48CD4-01 · CERRADA 05/12/2026 | Por determinar | Cierre autorizado 05/12/2026 por obsolescencia del recorrido con nivel1; causa original no demostrada y sin duplicación de ARQ-14. Antecedente preservado en la fuente y en el registro v1.4. | [I §8, L298–L322](../informes/INFORME_ACTUALIZACION_ARQUITECTURA_5c48cd4.txt#L298-L322) |
 
 La incidencia nueva no tiene caso, causa o plataforma confirmados por el incremental. No se dibuja una doble salida como comportamiento verificado ni se asocia a `[15]` o `[20]` por inferencia.
 
@@ -422,7 +424,7 @@ No se compila ni se ejecuta el juego o un ejecutable de prueba. No se modifican 
 
 **Cierre ARQ-01 e INC-JUG-01 aprobado el 02/12/2026. Commit validado: `98276630dc90cd17782a6f1ad52a2d7cf1d6d6b5`.** El autor confirmó en Zorin OS más de cinco reanudaciones sin regenerar, conservación de tablero/dificultad/celdas fijas, fijación administrativa de vacías, protección de fijas, nuevas partidas sin marcas heredadas y guardado/recuperación de MATRIZ, SOLUCION y CELDAFIJA. Esta validación manual fue comunicada por el autor; complementa los resultados aislados del [informe de implementación](../informes/INFORME_IMPLEMENTACION_ARQ_01_INC_JUG_01_20261202.txt#L138-L226), que se conserva íntegro como evidencia previa al cierre. Los problemas de tiempos acumulados y persistidos, la doble generación y las restantes incidencias continúan pendientes. No se modifica el formato de partidas.
 
-**Balance actual de la línea base:** ARQ-01 queda RESUELTA; ARQ-02–ARQ-18 siguen PENDIENTES, junto con INC-5C48CD4-01 e INC-EOF-01 (esta última ALTA/PENDIENTE): 19 pendientes de esos 20 registros. INC-JUG-01 queda cerrada por separado. Las cifras anteriores corresponden a sus revisiones históricas y no se reescriben los TXT originales.
+**Balance actual de la línea base — 05/12/2026:** ARQ-01 conserva su cierre; ARQ-09/10/11 e INC-5C48CD4-01 quedan CERRADAS por autorización del autor. Siguen PENDIENTES ARQ-02–ARQ-08, ARQ-12–ARQ-18 e INC-EOF-01 (ALTA): **15 pendientes de 20 registros**. INC-JUG-01 queda cerrada por separado. Los antecedentes y cifras históricas se preservan; véase el [registro de cierres y validaciones v1.4](../incidencias/REGISTRO_FINALIZACION_V14.md).
 
 Los 12 bloques Mermaid, incluido FL-04 corregido y aprobado, se conservan íntegros en este cierre documental; no se cambia ninguna decisión ni relación.
 
@@ -461,3 +463,17 @@ D sustituye la concesión idempotente individual por administración del permiso
 Sitios actuales: `[18]` en `src/backdoor.cpp:553–676`; auxiliar `745–777`; pausa compartida `668–669`; rango conjunto `616–665`. En el principal, P/R solo decoran las filas `src/Sodoku.cpp:610–616` y `626–632`. Consumir R antes de confirmar `[8]` sigue en L785 y no limpia la pantalla adicionalmente: el indicador desaparece en el siguiente redibujado.
 
 Se revisan FL-02, FL-05 y FL-09: sin cambios de llamadas, validaciones o decisiones; los retornos de manual/juego siguen limpiando MASCARA y volviendo a FILA. Solo FL-11 y FL-12 cambian de sus 12 bloques. AUD-10 conserva ranking normal y no hay victoria instantánea por ingresar.
+
+## Registro de formalización y análisis — 05/12/2026 (previo a implementar P1)
+
+DIRECTIVAS **v1.4** conserva la metodología v1.3 y el programa v0.9.4. Cierres autorizados: **ARQ-09, ARQ-10, ARQ-11 e INC-5C48CD4-01**, con antecedentes preservados. El balance vigente es **15 pendientes**, sin reabrir los cierres anteriores. [registro de cierres y validaciones v1.4](../incidencias/REGISTRO_FINALIZACION_V14.md). Las menciones previas a 19 pendientes corresponden a sus revisiones históricas.
+
+**O12: 14/17 comprobaciones agrupadas aprobadas y tres parcialmente verificadas**, no fallidas; BD-02.2.A sigue **15/18**. El registro conserva las tres descripciones y todas las observaciones del autor. La aprobación visual de [ACTIVADO] pertenece a D; la política B de paquete 1 se autorizó después y requiere su propia validación manual.
+
+Paquete 1: análisis/diseño integral de estados y de ambos permisos, más ajuste de colores autorizado de [18]. Paquete 2: salida rápida oculta 100 en todos los selectores y confirmaciones internos del BackDoor, con autorización nivel >=2. En aquella etapa de análisis, el código y los 35 diagramas permanecieron intactos; el diseño aprobado se entregó en el único TXT [INFORME_ANALISIS_DISENO_PAQUETE_1_20261205.txt](../informes/INFORME_ANALISIS_DISENO_PAQUETE_1_20261205.txt), actualmente incorporado al repositorio.
+
+## Paquete 1 — contrato vigente de flujos
+
+FL-02/03/04/05/06/08/09/12 se ajustan al código local; FL-01 aclara [1]/[3]. FL-07 conserva el formato; FL-10 conserva score normal AUD-10; FL-11 conserva autenticación y guardias, con retorno condicionado a M/C en la jugabilidad según FL-05. No se implementa 100 en selectores internos. Los contadores de tiempo y las pausas fuera de los lectores tocados siguen pendientes de paquetes 2/3.
+
+D11: la carga antigua sin SOLUCION mantiene referencia cero. Se preservan sus datos, pero no se promete terminación competitiva normal frente a una referencia ausente. Reconstrucción diferida al paquete 3, sin generación nueva. Una carga libre no se anuncia como resuelta por C=false; una cerrada editada puede tener S=true sin estar completa.

@@ -1,5 +1,7 @@
 # Arquitectura de Sodoku C++
 
+> **Actualización vigente — paquete 1, 05/12/2026.** Base `3099d8d9cd445f8ec50c6245eeaacdfa27ec98e9`, cambios locales sin publicar; programa v0.9.4, DIRECTIVAS v1.4. Implementación y validación automatizada dentro del alcance aprobado; revisión/validación manual pendiente. Los apartados fechados H/I/AUD/C/D conservan sus antecedentes, no prevalecen sobre el contrato de paquete 1 descrito al final. Los Mermaid ajustados representan el código local actual; las etiquetas `Lnnn` siguen identificando líneas del TXT histórico, nunca líneas nuevas de fuente. Informe consolidado: [INFORME_IMPLEMENTACION_PAQUETE_1_20261205.txt](../informes/INFORME_IMPLEMENTACION_PAQUETE_1_20261205.txt).
+
 Estado: Fase A aprobada.
 
 - Versión declarada del programa: **0.9.4**.
@@ -18,7 +20,7 @@ Las flechas indican llamadas directas entre módulos. Los identificadores M01–
 
 ```mermaid
 flowchart TB
-    S["Sodoku.cpp<br/>Entrada, menú y lógica de juego"]
+    S["Sodoku.cpp<br/>Entrada, creacion y continuidad de partidas"]
     A["archivos.cpp<br/>Persistencia, ranking y mensajes"]
     B["backdoor.cpp<br/>Acceso y administración"]
     P["pantalla.cpp<br/>Máscara y visualización de rankings"]
@@ -77,7 +79,7 @@ flowchart LR
     V["varios.cpp"]
     A["archivos.cpp"]
 
-    G[("Estado de partida<br/>Globales de Sodoku.cpp")]
+    G[("Estado compartido<br/>C, S, M, P, R y matrices; sin N")]
     Q[("scores[3][5]<br/>En memoria, definido en archivos.cpp")]
     N[("rng<br/>Definido en varios.cpp")]
     F[("Partidas<br/>YYYYMMDD-HHMMSS.txt")]
@@ -116,7 +118,7 @@ La consulta de ranking recarga datos en memoria sin crear el archivo ausente. `g
 | --- | --- | --- |
 | Tablero y máscara | `MATRIZ`, `SOLUCION`, `CELDAFIJA`, `MASCARA` | §6, [L973–L984](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L973-L984) |
 | Presentación | `CARACTERPAUSA` | §6, [L985–L987](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L985-L987) |
-| Partida y reanudación | `partidaEnCurso`, `nivelCargado`, `SODOKU_RESUELTO`, `esPartidaNueva` | §6, [L991–L999](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L991-L999) y [L1012–L1014](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1012-L1014) |
+| Partida y reanudación | `partidaEnCurso`, `nivelCargado`, `SODOKU_RESUELTO`; `esPartidaNueva` histórica, retirada en P1 | §6, [L991–L999](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L991-L999) y [L1012–L1014](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1012-L1014) |
 | Modo y permisos | `modoPruebasHabilitado`, `modoCompetitivo`, `resolucionAutomaticaHabilitada` | §6, [L1000–L1008](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1000-L1008) |
 | Intentos y tiempo | `endGame`, `intentosFallidos`, `tsSesionInicio`, `duracionAcumulada` | §6, [L988–L990](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L988-L990), [L1009–L1011](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1009-L1011) y [L1015–L1020](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1015-L1020) |
 | Ranking y aleatoriedad | `scores`, `rng` | §6, [L1021–L1026](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1021-L1026) |
@@ -147,7 +149,7 @@ El informe histórico permanece intacto. El código de `main` se integró median
 - **M12:** `generarTableroAleatorio()` → `mostrarError()` conserva la misma relación; el sitio pasa de `src/varios.cpp:145` a `src/varios.cpp:146`. La referencia original al TXT L931 se complementa con [§4, L149–L174](../informes/INFORME_ACTUALIZACION_ARQUITECTURA_5c48cd4.txt#L149-L174).
 - **G08:** `rng` permanece en `src/varios.cpp:17`; las definiciones de sus usuarios `vaciarCeldas()` y `resolverSudoku()` pasan a las líneas 197 y 259. Véanse [§3, L108–L147](../informes/INFORME_ACTUALIZACION_ARQUITECTURA_5c48cd4.txt#L108-L147) y el mapa del TXT base en [§5, L176–L253](../informes/INFORME_ACTUALIZACION_ARQUITECTURA_5c48cd4.txt#L176-L253).
 - Los dos bloques Mermaid de este documento permanecen íntegros. Junto con los catorce de `FUNCIONES.md`, se conservan los **16 diagramas y todas sus relaciones**. Las etiquetas `Lnnn` continúan identificando líneas del informe base; no son números del código actualizado.
-- Las **18 observaciones ARQ-01–ARQ-18 siguen pendientes**. La nueva **INC-5C48CD4-01** se registra como **PENDIENTE DE VERIFICACIÓN**, separada de ARQ-14 y sin declarar duplicación o resolución: [§8, L298–L322](../informes/INFORME_ACTUALIZACION_ARQUITECTURA_5c48cd4.txt#L298-L322).
+- Antecedente de la actualización 5c48cd4: las **18 observaciones ARQ-01–ARQ-18 figuraban pendientes** e **INC-5C48CD4-01** se registró separada de ARQ-14. Los cierres posteriores y el balance vigente de **15 pendientes** se detallan abajo y en el registro v1.4, sin reescribir esta evidencia: [§8, L298–L322](../informes/INFORME_ACTUALIZACION_ARQUITECTURA_5c48cd4.txt#L298-L322).
 
 La actualización fue aprobada para publicación; la Fase C permanece sin iniciar.
 
@@ -160,7 +162,7 @@ BD-01 sobre `ad8f06c` conserva módulos, firmas, dependencias y variables compar
 
 **Cierre ARQ-01 e INC-JUG-01 aprobado el 02/12/2026. Commit validado: `98276630dc90cd17782a6f1ad52a2d7cf1d6d6b5`.** El autor confirmó en Zorin OS más de cinco reanudaciones sin regenerar, conservación de tablero/dificultad/celdas fijas, fijación administrativa de vacías, protección de fijas, nuevas partidas sin marcas heredadas y guardado/recuperación de MATRIZ, SOLUCION y CELDAFIJA. Esta validación manual fue comunicada por el autor; complementa los resultados aislados del [informe de implementación](../informes/INFORME_IMPLEMENTACION_ARQ_01_INC_JUG_01_20261202.txt#L138-L226), que se conserva íntegro como evidencia previa al cierre. Los problemas de tiempos acumulados y persistidos, la doble generación y las restantes incidencias continúan pendientes. No se modifica el formato de partidas.
 
-**Balance actual de la línea base:** ARQ-01 queda RESUELTA; ARQ-02–ARQ-18 siguen PENDIENTES, junto con INC-5C48CD4-01 e INC-EOF-01 (esta última ALTA/PENDIENTE): 19 pendientes de esos 20 registros. INC-JUG-01 queda cerrada por separado. Las cifras anteriores corresponden a sus revisiones históricas y no se reescriben los TXT originales.
+**Balance actual de la línea base — 05/12/2026:** ARQ-01 conserva su cierre; ARQ-09/10/11 e INC-5C48CD4-01 quedan CERRADAS por autorización del autor. Siguen PENDIENTES ARQ-02–ARQ-08, ARQ-12–ARQ-18 e INC-EOF-01 (ALTA): **15 pendientes de 20 registros**. INC-JUG-01 queda cerrada por separado. Los antecedentes y cifras históricas se preservan; véase el [registro de cierres y validaciones v1.4](../incidencias/REGISTRO_FINALIZACION_V14.md).
 
 Los dos diagramas arquitectónicos no cambian: no se agregan módulos, firmas, dependencias ni variables. Las menciones de pendientes en §3–5 describen las revisiones históricas correspondientes; el balance vigente es el de este cierre.
 
@@ -173,3 +175,19 @@ SIN IMPACTO en los dos grafos arquitectónicos: mismo módulo de ingreso, mismas
 Base `088bc10c88f2d201fe2d788c8fcf3a7377abf1af`. Se conservan el reconocimiento oculto de 98, la salida 0, la cancelación 99 en VALOR y el rechazo por rango sin contar fallos en FILA/COLUMNA. Solo cambian los tres mensajes de presentación; 10 no adquiere un código especial. Autenticación, permisos, errores, pausas, datos y banderas quedan intactos. El menú principal [98] está fuera de este cambio.
 
 [Informe incremental completo: cambios, líneas y equivalencia antes/después](../informes/INFORME_INCREMENTAL_BD_02_03_A_20261202.txt). Las 10/10 pruebas manuales comunicadas por el autor cierran BD-02.3/INC-JUG-02 en 088bc10; BD-02.3.A queda **CERRADA el 02/12/2026**, con **3/3 pruebas manuales satisfactorias en Zorin OS** confirmadas por el autor sobre `1b27c5801cdb23c13d3969ea01be962d4dd415d7`: compilación sin advertencias, presentación correcta, cancelación por fuera de rango sin penalización y acceso oculto 98 operativo. Esta evidencia manual complementa las pruebas aisladas anteriores; no fue ejecutada por Codex. La implementación publicada en 1b27c58 actualizó solo tres rótulos de presentación de FL-06; este cierre conserva íntegros los 35 Mermaid, sin nuevos cambios de decisiones, relaciones o etiquetas. Quedan 19 pendientes del conjunto previo al alta de INC-JUG-02; esta incidencia queda cerrada. No se cierran las restantes, incluidos tiempos e INC-EOF-01 ALTA/PENDIENTE. [Informe de cierre y observación ARQ-14](../informes/INFORME_CIERRE_BD_02_03_A_20261202.txt).
+
+## Registro de formalización y análisis — 05/12/2026 (previo a implementar P1)
+
+DIRECTIVAS **v1.4** conserva la metodología v1.3 y el programa v0.9.4. Cierres autorizados: **ARQ-09, ARQ-10, ARQ-11 e INC-5C48CD4-01**, con antecedentes preservados. El balance vigente es **15 pendientes**, sin reabrir los cierres anteriores. [registro de cierres y validaciones v1.4](../incidencias/REGISTRO_FINALIZACION_V14.md). Las menciones previas a 19 pendientes corresponden a sus revisiones históricas.
+
+**O12: 14/17 comprobaciones agrupadas aprobadas y tres parcialmente verificadas**, no fallidas; BD-02.2.A sigue **15/18**. El registro conserva las tres descripciones y todas las observaciones del autor. La aprobación visual de [ACTIVADO] pertenece a D; la política B de paquete 1 se autorizó después y requiere su propia validación manual.
+
+Paquete 1: análisis/diseño integral de estados y de ambos permisos, más ajuste de colores autorizado de [18]. Paquete 2: salida rápida oculta 100 en todos los selectores y confirmaciones internos del BackDoor, con autorización nivel >=2. En aquella etapa de análisis, el código y los 35 diagramas permanecieron intactos; el diseño aprobado se entregó en el único TXT [INFORME_ANALISIS_DISENO_PAQUETE_1_20261205.txt](../informes/INFORME_ANALISIS_DISENO_PAQUETE_1_20261205.txt), actualmente incorporado al repositorio.
+
+## Paquete 1 — arquitectura vigente
+
+Los cinco módulos y los doce pares de dependencia entre módulos permanecen. `iniciarJuego()` es el único coordinador de nueva partida y el único llamador de `bool generarTableroAleatorio(int nivel)`; `jugarPartida()` ya no genera. `limpiarTablero()` centraliza el reset lógico total y llama a `limpiarMascara()`; BackDoor [7] deja de usarlo para conservar su alcance parcial. No hay módulos, funciones, tipos o globales nuevos; se elimina `esPartidaNueva`.
+
+P y R pertenecen al tablero actual y son independientes de S y de la autenticación. La concesión conjunta ya no reabre la partida; la reapertura ocurre al usar [2] con P y confirmar. R sobrevive navegación, se gasta al empezar un intento competitivo confirmado y prevalidado. P no se gasta al resolver ni reabrir. Nueva partida/carga/fixture/reset aceptados revocan ambos. El ranking conserva AUD-10 y puntuación normal para victorias intencionales.
+
+La carga normaliza M/C/S/nivel sin alterar formato o fijas. La referencia SOLUCION ausente en archivos antiguos **no se reconstruye**: reserva D11 para paquete 3. Tiempos y errores generales de persistencia siguen pendientes. Los dos diagramas conservan módulos/relaciones; solo se precisan responsabilidades y datos. Las 15 incidencias pendientes no se cierran por esta actualización automatizada.

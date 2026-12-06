@@ -229,9 +229,9 @@ void cargarPartidaDesdeArchivo() {
         mostrarError("Nivel fuera de rango en partida guardada.");
         return;
     }
-    bool partidaEnCursoTemporal = true;
-    // 0 (libre) queda 0; 1..3 -> 0..2
-    int nivelCargadoTemporal = (nivelLeido > 0 ? nivelLeido - 1 : 0);
+    bool partidaEnCursoTemporal = (nivelLeido > 0);
+    // Libre sin dificultad; competitivo usa indices 0..2.
+    int nivelCargadoTemporal = (nivelLeido > 0 ? nivelLeido - 1 : -1);
 
     // 2) Leer MATRIZ (9 filas)
     int matrizTemporal[TAM][TAM];
@@ -301,8 +301,7 @@ void cargarPartidaDesdeArchivo() {
         }
     }
     int intentosFallidosTemporal = intentosFallidos;
-    bool sodokuResueltoTemporal = SODOKU_RESUELTO;
-    bool esPartidaNuevaTemporal = esPartidaNueva;
+    bool sodokuResueltoTemporal = false;
 
     // 6) Bloque opcional: // ---- DATOS INTERNOS ----
     bool tieneDatosInternos = std::getline(archivo, linea) && linea.rfind("// ---- DATOS INTERNOS", 0) == 0;
@@ -354,47 +353,25 @@ void cargarPartidaDesdeArchivo() {
             return;
         }
 
-        // 6.c) Autodeteccion: completa y coincide con SOLUCION
-        bool sinCeros = true;
-        for (int i = 0; i < TAM && sinCeros; ++i)
-            for (int j = 0; j < TAM; ++j)
-                if (matrizTemporal[i][j] == 0) {
-                    sinCeros = false;
-                    break;
-                }
-
-        bool coincideSol = true;
-        for (int i = 0; i < TAM && coincideSol; ++i)
-            for (int j = 0; j < TAM; ++j)
-                if (matrizTemporal[i][j] != solucionTemporal[i][j]) {
-                    coincideSol = false;
-                    break;
-                }
-
-        if (sinCeros && coincideSol) {
-            partidaEnCursoTemporal = false;
-        } else {
-            // 6.d) VICTORIA (opcional). Si no esta, NO consumimos la linea siguiente.
-            std::streampos posAntesVictoria = archivo.tellg();
-            if (std::getline(archivo, linea) && linea.rfind("VICTORIA:", 0) == 0) {
-                int v = 0;
-                try {
-                    v = std::stoi(linea.substr(9));
-                } catch (...) {
-                    v = 0;
-                }
-                sodokuResueltoTemporal = (v != 0);
-            } else {
-                sodokuResueltoTemporal = false;
-                if (archivo.good()) {
-                    archivo.clear();
-                    archivo.seekg(posAntesVictoria);
-                }
+        // VICTORIA conserva un cierre deliberado aunque el tablero haya sido editado.
+        // 6.d) VICTORIA (opcional). Si no esta, NO consumimos la linea siguiente.
+        std::streampos posAntesVictoria = archivo.tellg();
+        if (std::getline(archivo, linea) && linea.rfind("VICTORIA:", 0) == 0) {
+            int v = 0;
+            try {
+                v = std::stoi(linea.substr(9));
+            } catch (...) {
+                v = 0;
             }
-
-            // ✅ reanudacion confirmada
-            esPartidaNuevaTemporal = false; // <-- NUEVO
+            sodokuResueltoTemporal = (v != 0);
+        } else {
+            sodokuResueltoTemporal = false;
+            if (archivo.good()) {
+                archivo.clear();
+                archivo.seekg(posAntesVictoria);
+            }
         }
+
     } else {
         // Sin bloque interno: inicializar por defecto
         for (int i = 0; i < TAM; ++i)
@@ -403,9 +380,22 @@ void cargarPartidaDesdeArchivo() {
         intentosFallidosTemporal = 0;
         sodokuResueltoTemporal = false;
 
-        // ✅ reanudacion confirmada (sin datos internos)
-        esPartidaNuevaTemporal = false; // <-- NUEVO
     }
+
+    // Completo y coherente cierra el candidato sin heredar banderas anteriores.
+    bool sinCeros = true;
+    bool coincideSol = true;
+    for (int i = 0; i < TAM; ++i)
+        for (int j = 0; j < TAM; ++j) {
+            if (matrizTemporal[i][j] == 0)
+                sinCeros = false;
+            if (matrizTemporal[i][j] != solucionTemporal[i][j])
+                coincideSol = false;
+        }
+    if (sinCeros && (nivelLeido == 0 || coincideSol))
+        sodokuResueltoTemporal = true;
+    if (sodokuResueltoTemporal)
+        partidaEnCursoTemporal = false;
 
     // 7) Aplicar el estado aceptado
     for (int f = 0; f < TAM; ++f) {
@@ -419,17 +409,16 @@ void cargarPartidaDesdeArchivo() {
     nivelCargado = nivelCargadoTemporal;
     intentosFallidos = intentosFallidosTemporal;
     SODOKU_RESUELTO = sodokuResueltoTemporal;
-    esPartidaNueva = esPartidaNuevaTemporal;
     modoPruebasHabilitado = false;
     // Usar la cabecera original: el indice normalizado confunde libre y facil.
     modoCompetitivo = (nivelLeido > 0);
     resolucionAutomaticaHabilitada = false;
 
-    if (!partidaEnCurso) {
+    if (SODOKU_RESUELTO) {
         colorTexto("verde");
-        std::cout << "🟢 Juego terminado (partida ya resuelta al cargar)." << std::endl;
+        std::cout << "🟢 Partida cerrada por resolucion; su contenido puede haber sido editado." << std::endl;
         resetColor();
-        mostrarMatriz(MATRIZ, "PARTIDA RESUELTA");
+        mostrarMatriz(MATRIZ, "PARTIDA CERRADA");
         MSGPAUSA();
         limpiarMascara(MASCARA);
         return;
