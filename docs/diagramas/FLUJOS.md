@@ -1,5 +1,7 @@
 # Flujos del programa — Sodoku C++ v0.9.4
 
+> **Corrección autorizada del 07/12/2026, base `2dc9bf89de84e008ba2738518f5b24f1cf78142a`.** Se retira solo el selector numerico de [2], se recuperan sus preguntas S/N y el ingreso directo a dificultad cuando corresponde, junto con los dos avisos originales de inicio/dificultad. Se mantienen los contratos tecnicos del paquete 1, las validaciones completas y la cancelacion segura sin pausas adicionales. Revision local sin commit/push; la descripcion siguiente prevalece sobre la navegacion numerica documentada en la intervencion anterior.
+
 > **Actualización vigente — paquete 1, 05/12/2026.** Base `3099d8d9cd445f8ec50c6245eeaacdfa27ec98e9`, cambios locales sin publicar; programa v0.9.4, DIRECTIVAS v1.4. Implementación y validación automatizada dentro del alcance aprobado; revisión/validación manual pendiente. Los apartados fechados H/I/AUD/C/D conservan sus antecedentes, no prevalecen sobre el contrato de paquete 1 descrito al final. Los Mermaid ajustados representan el código local actual; las etiquetas `Lnnn` siguen identificando líneas del TXT histórico, nunca líneas nuevas de fuente. Informe consolidado: [INFORME_IMPLEMENTACION_PAQUETE_1_20261205.txt](../informes/INFORME_IMPLEMENTACION_PAQUETE_1_20261205.txt).
 
 Estado: Fase C aprobada.
@@ -73,22 +75,21 @@ COMPROBADO ESTÁTICAMENTE; alcance: [H §7.3, L1071–L1083](../informes/INFORME
 
 ```mermaid
 flowchart TD
-    entrada["[2]: calcular completitud valida y referencia si competitivo"] --> selector["1 reanudar o pruebas si elegible; 2 nueva; 0 volver"]
-    selector -->|"0 o EOF"| intacto["Conservar contexto"]
-    selector -->|"Invalida"| error["Error y volver a principal; conservar contexto"]
-    selector -->|"2"| nueva["iniciarJuego: seleccionar dificultad sin mutar contexto previo"]
-    nueva -->|"Cancelar o fallar"| intacto
-    nueva -->|"Generacion exitosa"| jugar["jugarPartida sobre contexto ya preparado"]
-    selector -->|"1"| curso{"M y C y no S y no completo"}
-    curso -->|"Si"| jugar
-    curso -->|"No"| permiso{"P y cerrado por S o completo; libre exige completo; sin Game Over"}
-    permiso -->|"No"| denegar["No reabrir; nueva sigue disponible"]
-    permiso -->|"Si"| confirmar{"S/N completo para pruebas"}
-    confirmar -->|"N o EOF"| intacto
-    confirmar -->|"Invalida"| error
-    confirmar -->|"S"| nivel["Seleccionar nivel si necesario; cancelar conserva todo"]
-    nivel -->|"Aceptado"| abrir["Libre completo copia referencia; M=true; C=true; S=false; P/R se conservan"]
+    entrada["[2]: comprobar tablero y contexto actuales"] --> curso{"Competitiva abierta parcial"}
+    curso -->|"Si"| reanudar{"Pregunta original: Reanudarla S/N"}
+    reanudar -->|"S"| jugar["jugarPartida sin generar ni revocar permisos"]
+    reanudar -->|"N"| nueva["Aviso original de nueva partida; iniciarJuego y dificultad"]
+    reanudar -->|"Invalida o EOF"| conservar["Conservar estado y volver al principal; error solo si corresponde"]
+    curso -->|"No"| permiso{"Prueba elegible con P; sin eludir Game Over; libre exige completo"}
+    permiso -->|"No"| nueva
+    permiso -->|"Si"| pruebas{"Pregunta original: Continuar en modo de pruebas S/N"}
+    pruebas -->|"N, invalida o EOF"| conservar
+    pruebas -->|"S"| nivel["Elegir dificultad si corresponde; cancelar conserva todo"]
+    nivel -->|"Cancelacion o EOF"| conservar
+    nivel -->|"Aceptado"| abrir["Reabrir contexto sin generar; conservar datos, fijas y permisos"]
     abrir --> jugar
+    nueva -->|"0, EOF o fallo de generacion"| conservar
+    nueva -->|"Generacion exitosa"| iniciar["Nueva partida preparada; jugarPartida"]
 ```
 
 La vista P1 actualiza el antecedente del TXT: selección, confirmación y cancelación conservan el estado hasta aceptar una sustitución o reapertura. No se añade victoria al entrar: la comparación de victoria ocurre después de una jugada `OK`. Paquete 1 preserva el contexto al cancelar `iniciarJuego()`; ARQ-02 está corregida y verificada automáticamente, pendiente de cierre manual.
@@ -477,3 +478,9 @@ Paquete 1: análisis/diseño integral de estados y de ambos permisos, más ajust
 FL-02/03/04/05/06/08/09/12 se ajustan al código local; FL-01 aclara [1]/[3]. FL-07 conserva el formato; FL-10 conserva score normal AUD-10; FL-11 conserva autenticación y guardias, con retorno condicionado a M/C en la jugabilidad según FL-05. No se implementa 100 en selectores internos. Los contadores de tiempo y las pausas fuera de los lectores tocados siguen pendientes de paquetes 2/3.
 
 D11: la carga antigua sin SOLUCION mantiene referencia cero. Se preservan sus datos, pero no se promete terminación competitiva normal frente a una referencia ausente. Reconstrucción diferida al paquete 3, sin generación nueva. Una carga libre no se anuncia como resuelta por C=false; una cerrada editada puede tener S=true sin estar completa.
+
+## Corrección de navegación original — 07/12/2026
+
+Se elimina el selector 1/2/0 de [2]. Una competitiva abierta parcial pregunta literalmente `⚠️  Hay una partida cargada. ¿Reanudarla? (s/n): `: S reanuda y N pasa a nueva dificultad, sin descartar aun la anterior. Una prueba elegible con P muestra `El Sudoku ya está resuelto.` y `¿Deseás continuar en modo de pruebas? (S/N): `: S continua y N vuelve al principal. Sin una de esas situaciones se pasa directamente a nueva/dificultad; se conserva la capacidad de crear una ordinaria sobre tablero cerrado sin P. No se reintroduce el bloqueo total historico.
+
+La validacion completa S/N, las condiciones tecnicas de reapertura, la generacion unica, los permisos y la cancelacion segura se conservan. El 0 de dificultad y EOF retornan sin pausa adicional ni mutacion del contexto anterior. FL-04 no cambia de transiciones; FL-02/05/06/08/09/11/12 tampoco cambian en esta correccion. Solo FL-03 cambia de navegacion. Los mensajes de presentacion recuperados no crean nuevos caminos de juego ni una victoria al entrar.

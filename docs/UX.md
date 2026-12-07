@@ -270,10 +270,14 @@ ARQ-02/03/04: implementación y verificación automática efectuadas, **PENDIENT
 
 ### Uso actual del competitivo y cancelaciones
 
-1. [2] → [2] nueva → dificultad; [0] vuelve sin perder la anterior.
-2. [2] → [1] reanuda una competitiva abierta sin generar otra. Suspenda con0; P/R siguen activos si habían sido concedidos.
+1. [2] entra directamente a dificultad cuando no hay una reanudacion o prueba elegible. En dificultad, [0] vuelve sin perder la anterior.
+2. Si existe una competitiva abierta parcial, [2] pregunta «¿Reanudarla? (s/n)»: S reanuda sin generar otra, N pasa a dificultad para una nueva. Cancelar esa seleccion conserva la anterior. Suspenda con0; P/R siguen activos si habian sido concedidos.
 3. Un tablero cerrado solo ofrece ingreso de pruebas con P y S/N; sin P puede crear otra partida ordinaria.
 4. [8] requiere R solo en competitivo; N antes de comenzar conserva R. Tras preview el intento competitivo ya se utilizó. Aceptar cierra S=true/C=false, conserva P y no puntúa automáticamente.
 5. [3] confirma borrado de todos los datos de contexto aun sin fijas; no borra archivos o rankings. BD[7] es deliberadamente parcial.
 
 No se requiere recordar un código nuevo para cancelar ni se cambia 98/0/99 en jugadas. El100 interno será tratado en paquete2, sin hacerlo visible o activo en esta entrega.
+
+## Corrección autorizada de navegación/presentación — 07/12/2026
+
+Se retira solo el nuevo selector numerico de [2]. Se recuperan las preguntas originales de reanudacion/pruebas y los avisos originales «MODO COMPETITIVO – NUEVA PARTIDA» y «Dificultad seleccionada: …», con colores y saltos originales. N al reanudar prepara una nueva; N en pruebas vuelve al principal. Respuestas completas S/N; entrada invalida o EOF no descartan la partida. La nueva solo sustituye datos tras generacion exitosa; cancelar dificultad sigue sin pausa adicional. No cambian los permisos, otros menus, ranking, carga, fijas o tiempo del paquete 1. Reserva D11 y pendientes conservados; no se inicia paquete 2.

@@ -32,7 +32,7 @@ Además de la prueba de modificación/borrado de celdas, conviene cubrir al meno
 
 1. En el menú principal, elegir opción 2 → **Iniciar Juego**.
 
-   * Al seleccionar “N” en “¿Reanudar?” debe reiniciar flags correctamente.
+   * Al seleccionar “N” en “¿Reanudar?” pasa a dificultad sin descartar el contexto anterior. Reiniciar los flags de nueva partida solo tras generar correctamente; cancelar conserva el estado previo.
 2. Configurar `endGame = 2` (desde menú 11) y, en modo competitivo, cometer dos errores lógicos consecutivos.
 
    * Tras el segundo, debe disparar “Game Over”, limpiar `partidaEnCurso` y volver al menú principal.
@@ -279,3 +279,7 @@ Corrección estética de [18]: recuperar verde después de presentar cada estado
 Validación de esta revisión: compilación GCC C++17 -Wall -Wextra -pthread y pruebas aisladas con snapshots directos, fallos controlados, ASan/UBSan, persistencia en procesos distintos y recorridos PTY de la aplicación completa. El informe consolidado [INFORME_IMPLEMENTACION_PAQUETE_1_20261205.txt](informes/INFORME_IMPLEMENTACION_PAQUETE_1_20261205.txt) se conserva en el repositorio. Los resultados exactos y las 35 validaciones Mermaid se registran en ese TXT; no se reinterpretan evidencias históricas ni se afirma prueba manual en Zorin.
 
 ARQ-02/03/04: implementación y verificación automática efectuadas, **PENDIENTES de revisión/validación manual y cierre**. Conservar 15 pendientes, los cuatro cierres autorizados, INC-EOF-01 ALTA/PENDIENTE, ARQ-14 P3/PENDIENTE, O12 histórico14/17 más tres parcialmente verificadas y BD-02.2.A15/18. El alcance acotado no cierra ARQ-07/08/14 ni la cobertura general EOF. Sin commit, push, PR, merge o cambio de rama; programa v0.9.4 y DIRECTIVASv1.4.
+
+## Corrección acotada autorizada — 07/12/2026 (v1.4 conservada)
+
+Base 2dc9bf8. Restaurar S/N en [2] y entrada directa a dificultad cuando corresponda; retirar selector 1/2/0. Recuperar exclusivamente los dos avisos originales de inicio/dificultad y sus colores/presentacion. No reintroducir nombres locales eliminados: usar nivelIndex existente para imprimir la dificultad. Mantener respuestas completas, EOF seguro, cancelacion sin perdida de contexto ni pausa adicional, una generacion por nueva y ninguna por reanudacion. No restaurar revocaciones por navegacion ni el desbloqueo S2; otras opciones y helpers intactos. Verificar casos con datos ficticios aislados y recorridos de la aplicacion completa; no trasladar resultados historicos como pruebas nuevas. Conservar 35 Mermaid, reserva D11, 15 pendientes, O12 historico14/17 con tres parciales y BD-02.2.A15/18. Sin commit/push. La metodologia v1.4 y el protocolo §8 no cambian.

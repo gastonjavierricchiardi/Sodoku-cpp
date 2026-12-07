@@ -1,5 +1,7 @@
 # Interfaz de consola y navegación — Sodoku C++ v0.9.4
 
+> **Corrección autorizada del 07/12/2026, base `2dc9bf89de84e008ba2738518f5b24f1cf78142a`.** Se retira solo el selector numerico de [2], se recuperan sus preguntas S/N y el ingreso directo a dificultad cuando corresponde, junto con los dos avisos originales de inicio/dificultad. Se mantienen los contratos tecnicos del paquete 1, las validaciones completas y la cancelacion segura sin pausas adicionales. Revision local sin commit/push; la descripcion siguiente prevalece sobre la navegacion numerica documentada en la intervencion anterior.
+
 > **Actualización vigente — paquete 1, 05/12/2026.** Base `3099d8d9cd445f8ec50c6245eeaacdfa27ec98e9`, cambios locales sin publicar; programa v0.9.4, DIRECTIVAS v1.4. Implementación y validación automatizada dentro del alcance aprobado; revisión/validación manual pendiente. Los apartados fechados H/I/AUD/C/D conservan sus antecedentes, no prevalecen sobre el contrato de paquete 1 descrito al final. Los Mermaid ajustados representan el código local actual; las etiquetas `Lnnn` siguen identificando líneas del TXT histórico, nunca líneas nuevas de fuente. Informe consolidado: [INFORME_IMPLEMENTACION_PAQUETE_1_20261205.txt](../informes/INFORME_IMPLEMENTACION_PAQUETE_1_20261205.txt).
 
 Estado: Fase C aprobada.
@@ -300,7 +302,7 @@ COMPROBADO ESTÁTICAMENTE; alcance: [H §7.1–7.11, L1057–L1187](../informes/
 ```mermaid
 flowchart LR
     menu["Menú principal"] --> manual["[1] Libre; competitivo requiere [2] o limpiar"]
-    menu --> juego["[2] Seleccion: reanudar o pruebas, nueva, volver"]
+    menu --> juego["[2] S/N original cuando corresponde; si no, dificultad directa"]
     menu --> ranking["[4] Rankings"]
     menu --> carga["[5] Carga"]
     menu --> guarda["[6] Guardado"]
@@ -467,10 +469,27 @@ Paquete 1: análisis/diseño integral de estados y de ambos permisos, más ajust
 
 ## Paquete 1 — interfaz vigente y limitaciones de validación
 
-El selector de [2] ofrece `[1] Reanudar partida` para una competitiva abierta parcial, o `[1] Ingresar en modo de pruebas` cuando P y el estado lo permiten; siempre ofrece `[2] Nueva partida competitiva` y `[0] Volver`. Elegir nueva abre dificultad; cancelar conserva la anterior íntegra. La reapertura requiere S/N completo y elegir nivel si corresponde; Game Over no se evita por P. Una partida cerrada sin P puede iniciar una nueva ordinaria. [1] del principal no degrada competitivo a libre: orienta a [2] o [3].
+Antecedente de 2dc9bf8: [2] tenia un selector 1/2/0. La correccion autorizada del 07/12/2026 lo retira y recupera S/N y dificultad directa, con los textos y condiciones detallados abajo. Elegir nueva abre dificultad; cancelar conserva la anterior íntegra. La reapertura requiere S/N completo y elegir nivel si corresponde; Game Over no se evita por P. Una partida cerrada sin P puede iniciar una nueva ordinaria. [1] del principal no degrada competitivo a libre: orienta a [2] o [3].
 
 [8]: S/N completo, prevalidación de rango/conflictos, intento sobre copia y S/N de sobreescritura. N antes del intento conserva R; mostrar solución ya utilizó el intento competitivo, aunque luego se responda N. No se altera el tablero durante la animación. La aceptación conserva P y no registra score por sí misma. Los indicadores [ACTIVADO] aprobados conservan ubicación, color y refresco natural, con nueva política de vigencia de permisos.
 
 Selector principal BackDoor [18]: encabezados/opciones/separadores/prompt verdes; ACTIVO verde e INACTIVO rojo. Se recupera verde tras ambos estados; la pausa de resultado vuelve a color predeterminado. Textos, alineación y separadores no cambian por estética. La conjunta conserva su diseño visual; sus textos funcionales ahora aclaran que conceder ambos no modifica la partida. No se conserva el aviso de desbloqueo histórico S2, retirado funcionalmente por autorización D07.
 
 Pruebas automatizadas comprueban secuencias ANSI y texto, no sustituyen inspección visual en Zorin/Windows. O12 histórico permanece 14/17 con tres parciales; no se declaran fallidas ni se trasladan como aceptación de la política B. BD-02.2.A sigue15/18. La doble espera de ciertos recorridos heredados permanece en ARQ-14, sin refactorizar MSGPAUSA.
+
+## Presentación restaurada — 07/12/2026
+
+```text
+⚠️  Hay una partida cargada. ¿Reanudarla? (s/n):
+```
+
+S reanuda. N abre la seleccion de dificultad para una nueva partida; cancelar no pierde la anterior. En pruebas elegibles se recupera:
+
+```text
+El Sudoku ya está resuelto.
+¿Deseás continuar en modo de pruebas? (S/N):
+```
+
+S continua y N vuelve al principal. No se muestra un selector 1/2/0 intermedio. La nueva partida recupera `\n🎮 MODO COMPETITIVO – NUEVA PARTIDA\n\n` en verde, seguido del inicio existente `\n🎮 INICIO DEL JUEGO – MODO COMPETITIVO\n\n`, tambien verde. Despues de elegir dificultad se recupera `\nDificultad seleccionada: FACIL|MEDIA|DIFICIL\n` en color predeterminado (se imprime un solo nombre, sin las barras). El espaciado, saltos y textos originales se contrastan con 3099d8d. La pantalla de seleccion verde/cyan se conserva intacta.
+
+Se conservan las validaciones completas de P1 y su retorno seguro al cancelar dificultad, sin recuperar mensajes/pausas adicionales de cancelacion. [18], [ACTIVADO], [1], [3], [8], otros mensajes y autenticacion no se modifican. La comprobacion ANSI y los recorridos PTY son automaticos en Linux; validacion visual manual en Zorin/Windows queda pendiente.

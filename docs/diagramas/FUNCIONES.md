@@ -1,5 +1,7 @@
 # Funciones y llamadas de Sodoku C++
 
+> **Corrección autorizada del 07/12/2026, base `2dc9bf89de84e008ba2738518f5b24f1cf78142a`.** Se retira solo el selector numerico de [2], se recuperan sus preguntas S/N y el ingreso directo a dificultad cuando corresponde, junto con los dos avisos originales de inicio/dificultad. Se mantienen los contratos tecnicos del paquete 1, las validaciones completas y la cancelacion segura sin pausas adicionales. Revision local sin commit/push; la descripcion siguiente prevalece sobre la navegacion numerica documentada en la intervencion anterior.
+
 > **Actualización vigente — paquete 1, 05/12/2026.** Base `3099d8d9cd445f8ec50c6245eeaacdfa27ec98e9`, cambios locales sin publicar; programa v0.9.4, DIRECTIVAS v1.4. Implementación y validación automatizada dentro del alcance aprobado; revisión/validación manual pendiente. Los apartados fechados H/I/AUD/C/D conservan sus antecedentes, no prevalecen sobre el contrato de paquete 1 descrito al final. Los Mermaid ajustados representan el código local actual; las etiquetas `Lnnn` siguen identificando líneas del TXT histórico, nunca líneas nuevas de fuente. Informe consolidado: [INFORME_IMPLEMENTACION_PAQUETE_1_20261205.txt](../informes/INFORME_IMPLEMENTACION_PAQUETE_1_20261205.txt).
 
 Estado: Fase B aprobada
@@ -964,20 +966,20 @@ Paquete 1: análisis/diseño integral de estados y de ambos permisos, más ajust
 | DibujarPantalla · publica | `void DibujarPantalla()` | `src/Sodoku.cpp:124–155` | `src/Sodoku.h:44` |
 | modoIngresoManual · publica | `void modoIngresoManual()` | `src/Sodoku.cpp:159–202` | `src/Sodoku.h:45` |
 | seleccionarDificultad · publica | `int seleccionarDificultad()` | `src/Sodoku.cpp:204–247` | `src/Sodoku.h:46` |
-| iniciarJuego · publica | `void iniciarJuego()` | `src/Sodoku.cpp:250–276` | `src/Sodoku.h:47` |
-| jugarPartida · publica | `void jugarPartida(int nivel)` | `src/Sodoku.cpp:280–470` | `src/Sodoku.h:48` |
-| validaHorizontal · publica | `bool validaHorizontal(int matriz[TAM][TAM], int fila, int valor)` | `src/Sodoku.cpp:482–488` | `src/Sodoku.h:49` |
-| validaVertical · publica | `bool validaVertical(int matriz[TAM][TAM], int columna, int valor)` | `src/Sodoku.cpp:490–496` | `src/Sodoku.h:50` |
-| validaRecuadro · publica | `bool validaRecuadro(int matriz[TAM][TAM], int fila, int columna, int valor)` | `src/Sodoku.cpp:498–508` | `src/Sodoku.h:51` |
-| fijarCeldasActuales · publica | `void fijarCeldasActuales()` | `src/Sodoku.cpp:510–517` | `src/Sodoku.h:52` |
-| hayCeldasFijas · publica | `bool hayCeldasFijas()` | `src/Sodoku.cpp:519–525` | `src/Sodoku.h:53` |
-| numeroAgotadoGlobal · publica | `bool numeroAgotadoGlobal(int numero)` | `src/Sodoku.cpp:527–539` | `src/Sodoku.h:54` |
-| numeroPresenteEnCuadro · publica | `bool numeroPresenteEnCuadro(int fila, int columna, int numero)` | `src/Sodoku.cpp:541–553` | `src/Sodoku.h:55` |
-| cantidadRestante · publica | `int cantidadRestante(int numero)` | `src/Sodoku.cpp:555–566` | `src/Sodoku.h:56` |
-| menuPrincipal · publica | `void menuPrincipal()` | `src/Sodoku.cpp:569–889` | `src/Sodoku.h:57` |
-| procesarIngresoUsuario · publica | `IngresoStatus procesarIngresoUsuario(int& fila, int& columna, int& valor)` | `src/Sodoku.cpp:891–1044` | `src/Sodoku.h:62` |
-| configurarGameOver · publica | `void configurarGameOver()` | `src/Sodoku.cpp:1048–1093` | `src/Sodoku.h:68` |
-| main · publica | `int main()` | `src/Sodoku.cpp:1098–1104` | `src/Sodoku.h:59` |
+| iniciarJuego · publica | `void iniciarJuego()` | `src/Sodoku.cpp:250–279` | `src/Sodoku.h:47` |
+| jugarPartida · publica | `void jugarPartida(int nivel)` | `src/Sodoku.cpp:283–473` | `src/Sodoku.h:48` |
+| validaHorizontal · publica | `bool validaHorizontal(int matriz[TAM][TAM], int fila, int valor)` | `src/Sodoku.cpp:485–491` | `src/Sodoku.h:49` |
+| validaVertical · publica | `bool validaVertical(int matriz[TAM][TAM], int columna, int valor)` | `src/Sodoku.cpp:493–499` | `src/Sodoku.h:50` |
+| validaRecuadro · publica | `bool validaRecuadro(int matriz[TAM][TAM], int fila, int columna, int valor)` | `src/Sodoku.cpp:501–511` | `src/Sodoku.h:51` |
+| fijarCeldasActuales · publica | `void fijarCeldasActuales()` | `src/Sodoku.cpp:513–520` | `src/Sodoku.h:52` |
+| hayCeldasFijas · publica | `bool hayCeldasFijas()` | `src/Sodoku.cpp:522–528` | `src/Sodoku.h:53` |
+| numeroAgotadoGlobal · publica | `bool numeroAgotadoGlobal(int numero)` | `src/Sodoku.cpp:530–542` | `src/Sodoku.h:54` |
+| numeroPresenteEnCuadro · publica | `bool numeroPresenteEnCuadro(int fila, int columna, int numero)` | `src/Sodoku.cpp:544–556` | `src/Sodoku.h:55` |
+| cantidadRestante · publica | `int cantidadRestante(int numero)` | `src/Sodoku.cpp:558–569` | `src/Sodoku.h:56` |
+| menuPrincipal · publica | `void menuPrincipal()` | `src/Sodoku.cpp:572–883` | `src/Sodoku.h:57` |
+| procesarIngresoUsuario · publica | `IngresoStatus procesarIngresoUsuario(int& fila, int& columna, int& valor)` | `src/Sodoku.cpp:885–1038` | `src/Sodoku.h:62` |
+| configurarGameOver · publica | `void configurarGameOver()` | `src/Sodoku.cpp:1042–1087` | `src/Sodoku.h:68` |
+| main · publica | `int main()` | `src/Sodoku.cpp:1092–1098` | `src/Sodoku.h:59` |
 | mostrarError · publica | `void mostrarError(string mensaje)` | `src/archivos.cpp:30–35` | `src/archivos.h:12` |
 | generarNombreArchivo · publica | `string generarNombreArchivo()` | `src/archivos.cpp:37–52` | `src/archivos.h:10` |
 | listarArchivosGuardados · publica | `vector<string> listarArchivosGuardados()` | `src/archivos.cpp:55–73` | `src/archivos.h:11` |
@@ -1031,51 +1033,51 @@ Las etiquetas H permanecen como evidencia histórica. Las tres llamadas de gener
 | generarTableroAleatorio | resetColor | `src/varios.cpp`: 190 |
 | generarTableroAleatorio | vaciarCeldas | `src/varios.cpp`: 166 |
 | iniciarJuego | colorTexto | `src/Sodoku.cpp`: 252 |
-| iniciarJuego | fijarCeldasActuales | `src/Sodoku.cpp`: 274 |
-| iniciarJuego | generarTableroAleatorio | `src/Sodoku.cpp`: 260 |
-| iniciarJuego | jugarPartida | `src/Sodoku.cpp`: 275 |
-| iniciarJuego | limpiarMascara | `src/Sodoku.cpp`: 273 |
+| iniciarJuego | fijarCeldasActuales | `src/Sodoku.cpp`: 277 |
+| iniciarJuego | generarTableroAleatorio | `src/Sodoku.cpp`: 263 |
+| iniciarJuego | jugarPartida | `src/Sodoku.cpp`: 278 |
+| iniciarJuego | limpiarMascara | `src/Sodoku.cpp`: 276 |
 | iniciarJuego | limpiarPantalla | `src/Sodoku.cpp`: 251 |
 | iniciarJuego | resetColor | `src/Sodoku.cpp`: 254 |
 | iniciarJuego | seleccionarDificultad | `src/Sodoku.cpp`: 256 |
-| jugarPartida | DibujarPantalla | `src/Sodoku.cpp`: 319 |
-| jugarPartida | MSGPAUSA | `src/Sodoku.cpp`: 351, 379, 466 |
-| jugarPartida | actualizarScores | `src/Sodoku.cpp`: 462 |
-| jugarPartida | autor | `src/Sodoku.cpp`: 318 |
-| jugarPartida | cantidadRestante | `src/Sodoku.cpp`: 374 |
-| jugarPartida | cargarScores | `src/Sodoku.cpp`: 461 |
-| jugarPartida | colorTexto | `src/Sodoku.cpp`: 305, 328, 341, 376, 412, 424 |
-| jugarPartida | guardarScores | `src/Sodoku.cpp`: 463 |
-| jugarPartida | limpiarMascara | `src/Sodoku.cpp`: 367, 381, 388, 394 |
-| jugarPartida | limpiarPantalla | `src/Sodoku.cpp`: 287, 317 |
-| jugarPartida | mostrarError | `src/Sodoku.cpp`: 284, 366 |
-| jugarPartida | mostrarScores | `src/Sodoku.cpp`: 464 |
-| jugarPartida | procesarIngresoUsuario | `src/Sodoku.cpp`: 361 |
-| jugarPartida | resetColor | `src/Sodoku.cpp`: 307, 330, 347, 378, 414, 430 |
-| jugarPartida | subMenuBackDoor | `src/Sodoku.cpp`: 387 |
-| jugarPartida | validarNivelDeAcceso | `src/Sodoku.cpp`: 385 |
+| jugarPartida | DibujarPantalla | `src/Sodoku.cpp`: 322 |
+| jugarPartida | MSGPAUSA | `src/Sodoku.cpp`: 354, 382, 469 |
+| jugarPartida | actualizarScores | `src/Sodoku.cpp`: 465 |
+| jugarPartida | autor | `src/Sodoku.cpp`: 321 |
+| jugarPartida | cantidadRestante | `src/Sodoku.cpp`: 377 |
+| jugarPartida | cargarScores | `src/Sodoku.cpp`: 464 |
+| jugarPartida | colorTexto | `src/Sodoku.cpp`: 308, 331, 344, 379, 415, 427 |
+| jugarPartida | guardarScores | `src/Sodoku.cpp`: 466 |
+| jugarPartida | limpiarMascara | `src/Sodoku.cpp`: 370, 384, 391, 397 |
+| jugarPartida | limpiarPantalla | `src/Sodoku.cpp`: 290, 320 |
+| jugarPartida | mostrarError | `src/Sodoku.cpp`: 287, 369 |
+| jugarPartida | mostrarScores | `src/Sodoku.cpp`: 467 |
+| jugarPartida | procesarIngresoUsuario | `src/Sodoku.cpp`: 364 |
+| jugarPartida | resetColor | `src/Sodoku.cpp`: 310, 333, 350, 381, 417, 433 |
+| jugarPartida | subMenuBackDoor | `src/Sodoku.cpp`: 390 |
+| jugarPartida | validarNivelDeAcceso | `src/Sodoku.cpp`: 388 |
 | limpiarTablero | limpiarMascara | `src/Sodoku.cpp`: 72 |
-| menuPrincipal | MSGPAUSA | `src/Sodoku.cpp`: 732, 744, 754, 857, 861 |
-| menuPrincipal | autor | `src/Sodoku.cpp`: 575, 739 |
-| menuPrincipal | cargarPartidaDesdeArchivo | `src/Sodoku.cpp`: 747 |
-| menuPrincipal | colorTexto | `src/Sodoku.cpp`: 580, 596, 715, 864 |
-| menuPrincipal | configurarGameOver | `src/Sodoku.cpp`: 872 |
-| menuPrincipal | fijarCeldasActuales | `src/Sodoku.cpp`: 867 |
-| menuPrincipal | guardarPartidaEnArchivo | `src/Sodoku.cpp`: 750 |
-| menuPrincipal | iniciarJuego | `src/Sodoku.cpp`: 665 |
-| menuPrincipal | jugarPartida | `src/Sodoku.cpp`: 669, 703 |
-| menuPrincipal | limpiarPantalla | `src/Sodoku.cpp`: 574, 633, 738 |
-| menuPrincipal | limpiarTablero | `src/Sodoku.cpp`: 730 |
-| menuPrincipal | modoIngresoManual | `src/Sodoku.cpp`: 630 |
-| menuPrincipal | mostrarError | `src/Sodoku.cpp`: 616, 627, 659, 675, 686, 726, 758, 772, 787, 799, 844, 886 |
-| menuPrincipal | mostrarMatriz | `src/Sodoku.cpp`: 835 |
-| menuPrincipal | mostrarScores | `src/Sodoku.cpp`: 741, 742, 743 |
-| menuPrincipal | resetColor | `src/Sodoku.cpp`: 582, 598, 717, 869, 881 |
-| menuPrincipal | resolverSudoku | `src/Sodoku.cpp`: 798 |
-| menuPrincipal | seleccionarDificultad | `src/Sodoku.cpp`: 692 |
-| menuPrincipal | subMenuBackDoor | `src/Sodoku.cpp`: 878 |
-| menuPrincipal | sudokuValido | `src/Sodoku.cpp`: 642, 786 |
-| menuPrincipal | validarNivelDeAcceso | `src/Sodoku.cpp`: 876 |
+| menuPrincipal | MSGPAUSA | `src/Sodoku.cpp`: 726, 738, 748, 851, 855 |
+| menuPrincipal | autor | `src/Sodoku.cpp`: 578, 733 |
+| menuPrincipal | cargarPartidaDesdeArchivo | `src/Sodoku.cpp`: 741 |
+| menuPrincipal | colorTexto | `src/Sodoku.cpp`: 583, 599, 694, 709, 858 |
+| menuPrincipal | configurarGameOver | `src/Sodoku.cpp`: 866 |
+| menuPrincipal | fijarCeldasActuales | `src/Sodoku.cpp`: 861 |
+| menuPrincipal | guardarPartidaEnArchivo | `src/Sodoku.cpp`: 744 |
+| menuPrincipal | iniciarJuego | `src/Sodoku.cpp`: 697 |
+| menuPrincipal | jugarPartida | `src/Sodoku.cpp`: 672, 687 |
+| menuPrincipal | limpiarPantalla | `src/Sodoku.cpp`: 577, 636, 732 |
+| menuPrincipal | limpiarTablero | `src/Sodoku.cpp`: 724 |
+| menuPrincipal | modoIngresoManual | `src/Sodoku.cpp`: 633 |
+| menuPrincipal | mostrarError | `src/Sodoku.cpp`: 619, 630, 667, 720, 752, 766, 781, 793, 838, 880 |
+| menuPrincipal | mostrarMatriz | `src/Sodoku.cpp`: 829 |
+| menuPrincipal | mostrarScores | `src/Sodoku.cpp`: 735, 736, 737 |
+| menuPrincipal | resetColor | `src/Sodoku.cpp`: 585, 601, 696, 711, 863, 875 |
+| menuPrincipal | resolverSudoku | `src/Sodoku.cpp`: 792 |
+| menuPrincipal | seleccionarDificultad | `src/Sodoku.cpp`: 676 |
+| menuPrincipal | subMenuBackDoor | `src/Sodoku.cpp`: 872 |
+| menuPrincipal | sudokuValido | `src/Sodoku.cpp`: 645, 780 |
+| menuPrincipal | validarNivelDeAcceso | `src/Sodoku.cpp`: 870 |
 | modoIngresoManual | DibujarPantalla | `src/Sodoku.cpp`: 165 |
 | modoIngresoManual | MSGPAUSA | `src/Sodoku.cpp`: 181 |
 | modoIngresoManual | autor | `src/Sodoku.cpp`: 164 |
@@ -1087,21 +1089,21 @@ Las etiquetas H permanecen como evidencia histórica. Las tres llamadas de gener
 | modoIngresoManual | resetColor | `src/Sodoku.cpp`: 180 |
 | modoIngresoManual | subMenuBackDoor | `src/Sodoku.cpp`: 188 |
 | modoIngresoManual | validarNivelDeAcceso | `src/Sodoku.cpp`: 186 |
-| procesarIngresoUsuario | DibujarPantalla | `src/Sodoku.cpp`: 913, 935 |
-| procesarIngresoUsuario | autor | `src/Sodoku.cpp`: 912, 934 |
-| procesarIngresoUsuario | colorTexto | `src/Sodoku.cpp`: 946 |
-| procesarIngresoUsuario | limpiarMascara | `src/Sodoku.cpp`: 904, 925, 940, 957, 961, 968, 982, 995, 1005, 1014, 1020, 1039 |
-| procesarIngresoUsuario | limpiarPantalla | `src/Sodoku.cpp`: 911, 933 |
-| procesarIngresoUsuario | marcarColumna | `src/Sodoku.cpp`: 931 |
-| procesarIngresoUsuario | marcarFila | `src/Sodoku.cpp`: 910 |
-| procesarIngresoUsuario | marcarInterseccion | `src/Sodoku.cpp`: 932 |
-| procesarIngresoUsuario | mostrarError | `src/Sodoku.cpp`: 903, 924, 939, 956, 981, 994, 1003, 1012, 1018, 1026, 1030, 1034 |
-| procesarIngresoUsuario | numeroAgotadoGlobal | `src/Sodoku.cpp`: 1011 |
-| procesarIngresoUsuario | numeroPresenteEnCuadro | `src/Sodoku.cpp`: 1017 |
-| procesarIngresoUsuario | resetColor | `src/Sodoku.cpp`: 949 |
-| procesarIngresoUsuario | validaHorizontal | `src/Sodoku.cpp`: 1025 |
-| procesarIngresoUsuario | validaRecuadro | `src/Sodoku.cpp`: 1033 |
-| procesarIngresoUsuario | validaVertical | `src/Sodoku.cpp`: 1029 |
+| procesarIngresoUsuario | DibujarPantalla | `src/Sodoku.cpp`: 907, 929 |
+| procesarIngresoUsuario | autor | `src/Sodoku.cpp`: 906, 928 |
+| procesarIngresoUsuario | colorTexto | `src/Sodoku.cpp`: 940 |
+| procesarIngresoUsuario | limpiarMascara | `src/Sodoku.cpp`: 898, 919, 934, 951, 955, 962, 976, 989, 999, 1008, 1014, 1033 |
+| procesarIngresoUsuario | limpiarPantalla | `src/Sodoku.cpp`: 905, 927 |
+| procesarIngresoUsuario | marcarColumna | `src/Sodoku.cpp`: 925 |
+| procesarIngresoUsuario | marcarFila | `src/Sodoku.cpp`: 904 |
+| procesarIngresoUsuario | marcarInterseccion | `src/Sodoku.cpp`: 926 |
+| procesarIngresoUsuario | mostrarError | `src/Sodoku.cpp`: 897, 918, 933, 950, 975, 988, 997, 1006, 1012, 1020, 1024, 1028 |
+| procesarIngresoUsuario | numeroAgotadoGlobal | `src/Sodoku.cpp`: 1005 |
+| procesarIngresoUsuario | numeroPresenteEnCuadro | `src/Sodoku.cpp`: 1011 |
+| procesarIngresoUsuario | resetColor | `src/Sodoku.cpp`: 943 |
+| procesarIngresoUsuario | validaHorizontal | `src/Sodoku.cpp`: 1019 |
+| procesarIngresoUsuario | validaRecuadro | `src/Sodoku.cpp`: 1027 |
+| procesarIngresoUsuario | validaVertical | `src/Sodoku.cpp`: 1023 |
 | seleccionarDificultad | colorTexto | `src/Sodoku.cpp`: 208, 212 |
 | seleccionarDificultad | mostrarError | `src/Sodoku.cpp`: 228, 239 |
 | seleccionarDificultad | resetColor | `src/Sodoku.cpp`: 210, 217 |
@@ -1121,3 +1123,7 @@ Las etiquetas H permanecen como evidencia histórica. Las tres llamadas de gener
 | subMenuBackDoor | sudokuValido | `src/backdoor.cpp`: 202 |
 
 S1/S2/S5/V1 cambian sus relaciones/contratos; S3/S4/S6/S7/S8/A1/A2/A3/B1/P1 conservan pares y reciben el mapa de sitios anterior. Los dos auxiliares siguen con linkage interno. BackDoor [5]/[13] usan reset total; [7] usa memset exclusivamente para MATRIZ. La reconstrucción de SOLUCION ausente queda diferida, por lo que no se añade cargar→resolver.
+
+## Corrección acotada de [2] — firmas y llamadas
+
+Solo cambian cuerpos de `void iniciarJuego()` (presentacion) y `void menuPrincipal()` (case 2). No hay funciones, variables, constantes o tipos nuevos; firmas y prototipos permanecen compatibles. El nombre de dificultad se imprime con nivelIndex existente, sin reintroducir nombreDificultad local. El ingreso exitoso conserva la generacion unica, el commit tardio del contexto y jugarPartida sin regeneracion. Los 14 bloques de funciones conservan sus pares y sus etiquetas historicas; se actualiza el mapa de sitios anterior por desplazamientos de fuente. No se restituye MSGPAUSA al cancelar dificultad ni se altera ningun otro menu/helper.

@@ -1,5 +1,7 @@
 # Estados de las partidas — Sodoku C++ v0.9.4
 
+> **Corrección autorizada del 07/12/2026, base `2dc9bf89de84e008ba2738518f5b24f1cf78142a`.** Se retira solo el selector numerico de [2], se recuperan sus preguntas S/N y el ingreso directo a dificultad cuando corresponde, junto con los dos avisos originales de inicio/dificultad. Se mantienen los contratos tecnicos del paquete 1, las validaciones completas y la cancelacion segura sin pausas adicionales. Revision local sin commit/push; la descripcion siguiente prevalece sobre la navegacion numerica documentada en la intervencion anterior.
+
 > **Actualización vigente — paquete 1, 05/12/2026.** Base `3099d8d9cd445f8ec50c6245eeaacdfa27ec98e9`, cambios locales sin publicar; programa v0.9.4, DIRECTIVAS v1.4. Implementación y validación automatizada dentro del alcance aprobado; revisión/validación manual pendiente. Los apartados fechados H/I/AUD/C/D conservan sus antecedentes, no prevalecen sobre el contrato de paquete 1 descrito al final. Los Mermaid ajustados representan el código local actual; las etiquetas `Lnnn` siguen identificando líneas del TXT histórico, nunca líneas nuevas de fuente. Informe consolidado: [INFORME_IMPLEMENTACION_PAQUETE_1_20261205.txt](../informes/INFORME_IMPLEMENTACION_PAQUETE_1_20261205.txt).
 
 Estado: Fase C aprobada.
@@ -76,10 +78,10 @@ stateDiagram-v2
     E00 --> Menu: main
     Menu --> E01: [1] solo si contexto libre
     E01 --> Menu: ERROR_SALIR por 0 o EOF en fila
-    Menu --> Seleccion: ruta nueva de [2]
+    Menu --> Seleccion: Nueva directa o N al reanudar
     Seleccion --> E02: dificultad y generacion exitosas
     Seleccion --> Menu: cancelar o fallar, estado intacto
-    Menu --> E03: partida abierta elegible o prueba autorizada y confirmada
+    Menu --> E03: S al reanudar o S de prueba autorizada
     E02 --> Menu: salida por 0 o EOF en fila
     E03 --> Menu: salida por 0 o EOF en fila
     Menu --> [*]: EOF en opción principal
@@ -321,3 +323,7 @@ P persiste para el tablero; R es un intento competitivo confirmado y prevalidado
 Carga: S temporal parte de false, sin herencia de otra partida. Completo coherente cierra; VICTORIA válida también conserva cierre de un tablero editado. Libre usa nivel=-1/C=false y no se anuncia completo por esa única bandera. Reserva D11: SOL ausente se mantiene cero; la recuperación funcional competitiva queda limitada hasta paquete 3. Tiempos persistidos y el parser general conservan sus pendientes.
 
 ARQ-02/03/04 quedan corregidas y comprobadas automáticamente dentro de paquete 1, **PENDIENTES de revisión/validación manual y cierre del autor**. No se anticipa el cierre integral de ARQ-07/08/14 o INC-EOF-01. El balance continúa 15 pendientes hasta aprobación de cierres, además de O12 parcial y BD-02.2.A15/18.
+
+## Corrección de [2] — estados conservados
+
+El selector numerico se sustituye por las preguntas S/N originales. S al reanudar conserva el contexto abierto; N prepara nueva dificultad sin mutar datos hasta generar correctamente. N de pruebas conserva el estado y vuelve al principal. Cancelar dificultad o encontrar EOF conserva matrices, fijas, nivel, fallos, permisos y banderas. ED-01 solo precisa las etiquetas de navegacion; sus estados y las otras cinco vistas no cambian. Ni la restauracion de mensajes ni el recorrido S/N reintroducen esPartidaNueva, revocaciones por navegacion o regeneracion al reanudar. No se cierran incidencias ni se amplian permisos.

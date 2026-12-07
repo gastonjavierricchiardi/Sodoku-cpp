@@ -7,6 +7,14 @@
 ---
 
 
+### Corrección de navegación y presentación de [2] — 07/12/2026 (v0.9.4)
+
+- Sobre 2dc9bf8, retirar el selector numerico nuevo de [2]; recuperar S/N original para reanudar/pruebas e ingreso directo a dificultad cuando corresponda. N al reanudar inicia seleccion de nueva, N de pruebas retorna al principal; se conserva la cancelacion segura de P1 sin pausa adicional.
+- Recuperar los textos/colores/saltos originales «MODO COMPETITIVO – NUEVA PARTIDA» y «Dificultad seleccionada: …» sin funciones, variables o constantes propias nuevas. No cambiar otras opciones, permisos, estetica, jugabilidad o formatos.
+- Preservar el paquete 1 tecnico: generacion unica, continuidad, estado anterior ante cancelacion/fallo, fijaciones deliberadas, reserva D11 y politica B. Verificacion automatizada y compilacion documentadas en el [informe consolidado de la intervencion](informes/INFORME_CORRECCION_NAVEGACION_PRESENTACION_PAQUETE_1_20261207.txt). Validacion manual pendiente; sin cierres nuevos, commit o push.
+
+---
+
 ### Marco de finalización v1.4 — 05/12/2026 (programa v0.9.4)
 
 - DIRECTIVAS v1.4 formaliza el enfoque de finalización y conserva la metodología simplificada v1.3. Se aprueba el plan con revisión integral de permisos en paquete 1 y salida rápida oculta 100 interna del BackDoor en paquete 2; solo análisis/diseño, sin cambios de código.
