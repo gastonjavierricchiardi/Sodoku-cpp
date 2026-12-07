@@ -1,5 +1,7 @@
 # Flujos del programa — Sodoku C++ v0.9.4
 
+> **Ajuste autorizado sobre `25773421ab8ae44d97a3edfadd02cce054ffcdd6` — 07/12/2026.** Las leyendas verdes vigentes son `[MODO PRUEBAS HABILITADO]` en [2] y `[RESOLUCIÓN AUTORIZADA]` en [8], condicionadas a los mismos permisos P/R. N de ingreso en pruebas pasa a dificultad para una nueva partida, conservando la anterior hasta generar correctamente. Esta actualización prevalece sobre las menciones anteriores a N de pruebas como retorno al principal y a `[ACTIVADO]` como texto vigente. No cambia otros mensajes, colores ni contratos técnicos. Revisión local sin commit/push.
+
 > **Corrección autorizada del 07/12/2026, base `2dc9bf89de84e008ba2738518f5b24f1cf78142a`.** Se retira solo el selector numerico de [2], se recuperan sus preguntas S/N y el ingreso directo a dificultad cuando corresponde, junto con los dos avisos originales de inicio/dificultad. Se mantienen los contratos tecnicos del paquete 1, las validaciones completas y la cancelacion segura sin pausas adicionales. Revision local sin commit/push; la descripcion siguiente prevalece sobre la navegacion numerica documentada en la intervencion anterior.
 
 > **Actualización vigente — paquete 1, 05/12/2026.** Base `3099d8d9cd445f8ec50c6245eeaacdfa27ec98e9`, cambios locales sin publicar; programa v0.9.4, DIRECTIVAS v1.4. Implementación y validación automatizada dentro del alcance aprobado; revisión/validación manual pendiente. Los apartados fechados H/I/AUD/C/D conservan sus antecedentes, no prevalecen sobre el contrato de paquete 1 descrito al final. Los Mermaid ajustados representan el código local actual; las etiquetas `Lnnn` siguen identificando líneas del TXT histórico, nunca líneas nuevas de fuente. Informe consolidado: [INFORME_IMPLEMENTACION_PAQUETE_1_20261205.txt](../informes/INFORME_IMPLEMENTACION_PAQUETE_1_20261205.txt).
@@ -83,7 +85,8 @@ flowchart TD
     curso -->|"No"| permiso{"Prueba elegible con P; sin eludir Game Over; libre exige completo"}
     permiso -->|"No"| nueva
     permiso -->|"Si"| pruebas{"Pregunta original: Continuar en modo de pruebas S/N"}
-    pruebas -->|"N, invalida o EOF"| conservar
+    pruebas -->|"N"| nueva
+    pruebas -->|"Invalida o EOF"| conservar
     pruebas -->|"S"| nivel["Elegir dificultad si corresponde; cancelar conserva todo"]
     nivel -->|"Cancelacion o EOF"| conservar
     nivel -->|"Aceptado"| abrir["Reabrir contexto sin generar; conservar datos, fijas y permisos"]
@@ -481,6 +484,10 @@ D11: la carga antigua sin SOLUCION mantiene referencia cero. Se preservan sus da
 
 ## Corrección de navegación original — 07/12/2026
 
-Se elimina el selector 1/2/0 de [2]. Una competitiva abierta parcial pregunta literalmente `⚠️  Hay una partida cargada. ¿Reanudarla? (s/n): `: S reanuda y N pasa a nueva dificultad, sin descartar aun la anterior. Una prueba elegible con P muestra `El Sudoku ya está resuelto.` y `¿Deseás continuar en modo de pruebas? (S/N): `: S continua y N vuelve al principal. Sin una de esas situaciones se pasa directamente a nueva/dificultad; se conserva la capacidad de crear una ordinaria sobre tablero cerrado sin P. No se reintroduce el bloqueo total historico.
+Se elimina el selector 1/2/0 de [2]. Una competitiva abierta parcial pregunta literalmente `⚠️  Hay una partida cargada. ¿Reanudarla? (s/n): `: S reanuda y N pasa a nueva dificultad, sin descartar aun la anterior. Una prueba elegible con P muestra `El Sudoku ya está resuelto.` y `¿Deseás continuar en modo de pruebas? (S/N): `: S continua y N pasa directamente a dificultad de una nueva, conservando el contexto anterior hasta generación exitosa. Sin una de esas situaciones se pasa directamente a nueva/dificultad; se conserva la capacidad de crear una ordinaria sobre tablero cerrado sin P. No se reintroduce el bloqueo total historico.
 
 La validacion completa S/N, las condiciones tecnicas de reapertura, la generacion unica, los permisos y la cancelacion segura se conservan. El 0 de dificultad y EOF retornan sin pausa adicional ni mutacion del contexto anterior. FL-04 no cambia de transiciones; FL-02/05/06/08/09/11/12 tampoco cambian en esta correccion. Solo FL-03 cambia de navegacion. Los mensajes de presentacion recuperados no crean nuevos caminos de juego ni una victoria al entrar.
+
+## Ajuste N de pruebas — 07/12/2026, base 25773421
+
+FL-03 distingue N de una respuesta inválida/EOF: N sigue el flujo existente de nueva dificultad, igual que N al reanudar; inválida/EOF conservan el retorno seguro anterior. 0/EOF en dificultad o generación fallida conservan íntegramente contexto y permisos; el éxito sustituye el contexto con los reinicios ya existentes de P1. No hay selector adicional, ni cambios en la S de pruebas o reanudación, ni consumo de R por esta navegación. Las dos leyendas nuevas solo presentan P/R, sin alterar condiciones o guardias. El resto de los 11 diagramas de flujo no cambia.

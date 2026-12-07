@@ -581,7 +581,7 @@ void menuPrincipal() {
         cout << "[  2 ] Modo competitivo (con niveles)";
         if (modoPruebasHabilitado) {
             colorTexto("verde");
-            cout << " [ACTIVADO]";
+            cout << " [MODO PRUEBAS HABILITADO]";
             resetColor();
         }
         cout << endl;
@@ -597,7 +597,7 @@ void menuPrincipal() {
         cout << "[  8 ] Resolver automáticamente";
         if (resolucionAutomaticaHabilitada) {
             colorTexto("verde");
-            cout << " [ACTIVADO]";
+            cout << " [RESOLUCIÓN AUTORIZADA]";
             resetColor();
         }
         cout << endl;
@@ -687,9 +687,7 @@ void menuPrincipal() {
                     jugarPartida(nivelPruebas);
                     break;
                 }
-                // N en pruebas vuelve al menu; N al reanudar prepara una nueva sin descartar aun la anterior.
-                if (!(modoCompetitivo && partidaEnCurso && !SODOKU_RESUELTO && !tableroResuelto))
-                    break;
+                // N prepara una nueva sin descartar aun la partida anterior.
             }
             colorTexto("verde");
             cout << "\n🎮 MODO COMPETITIVO – NUEVA PARTIDA\n\n";

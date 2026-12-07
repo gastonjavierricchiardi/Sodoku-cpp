@@ -1,5 +1,7 @@
 # Interfaz de consola y navegación — Sodoku C++ v0.9.4
 
+> **Ajuste autorizado sobre `25773421ab8ae44d97a3edfadd02cce054ffcdd6` — 07/12/2026.** Las leyendas verdes vigentes son `[MODO PRUEBAS HABILITADO]` en [2] y `[RESOLUCIÓN AUTORIZADA]` en [8], condicionadas a los mismos permisos P/R. N de ingreso en pruebas pasa a dificultad para una nueva partida, conservando la anterior hasta generar correctamente. Esta actualización prevalece sobre las menciones anteriores a N de pruebas como retorno al principal y a `[ACTIVADO]` como texto vigente. No cambia otros mensajes, colores ni contratos técnicos. Revisión local sin commit/push.
+
 > **Corrección autorizada del 07/12/2026, base `2dc9bf89de84e008ba2738518f5b24f1cf78142a`.** Se retira solo el selector numerico de [2], se recuperan sus preguntas S/N y el ingreso directo a dificultad cuando corresponde, junto con los dos avisos originales de inicio/dificultad. Se mantienen los contratos tecnicos del paquete 1, las validaciones completas y la cancelacion segura sin pausas adicionales. Revision local sin commit/push; la descripcion siguiente prevalece sobre la navegacion numerica documentada en la intervencion anterior.
 
 > **Actualización vigente — paquete 1, 05/12/2026.** Base `3099d8d9cd445f8ec50c6245eeaacdfa27ec98e9`, cambios locales sin publicar; programa v0.9.4, DIRECTIVAS v1.4. Implementación y validación automatizada dentro del alcance aprobado; revisión/validación manual pendiente. Los apartados fechados H/I/AUD/C/D conservan sus antecedentes, no prevalecen sobre el contrato de paquete 1 descrito al final. Los Mermaid ajustados representan el código local actual; las etiquetas `Lnnn` siguen identificando líneas del TXT histórico, nunca líneas nuevas de fuente. Informe consolidado: [INFORME_IMPLEMENTACION_PAQUETE_1_20261205.txt](../informes/INFORME_IMPLEMENTACION_PAQUETE_1_20261205.txt).
@@ -302,7 +304,7 @@ COMPROBADO ESTÁTICAMENTE; alcance: [H §7.1–7.11, L1057–L1187](../informes/
 ```mermaid
 flowchart LR
     menu["Menú principal"] --> manual["[1] Libre; competitivo requiere [2] o limpiar"]
-    menu --> juego["[2] S/N original cuando corresponde; si no, dificultad directa"]
+    menu --> juego["[2] S reanuda o ingresa a pruebas; N o nueva va a dificultad"]
     menu --> ranking["[4] Rankings"]
     menu --> carga["[5] Carga"]
     menu --> guarda["[6] Guardado"]
@@ -406,7 +408,7 @@ Compilación GCC 14.2, C++17 `-Wall -Wextra -pthread`, sin errores ni advertenci
 Ejemplo con P=true y R=false, no una disponibilidad ordinaria:
 
 ```text
-[  2 ] Modo competitivo (con niveles) [ACTIVADO]
+[  2 ] Modo competitivo (con niveles) [MODO PRUEBAS HABILITADO]
 [  8 ] Resolver automáticamente
 ```
 
@@ -471,7 +473,7 @@ Paquete 1: análisis/diseño integral de estados y de ambos permisos, más ajust
 
 Antecedente de 2dc9bf8: [2] tenia un selector 1/2/0. La correccion autorizada del 07/12/2026 lo retira y recupera S/N y dificultad directa, con los textos y condiciones detallados abajo. Elegir nueva abre dificultad; cancelar conserva la anterior íntegra. La reapertura requiere S/N completo y elegir nivel si corresponde; Game Over no se evita por P. Una partida cerrada sin P puede iniciar una nueva ordinaria. [1] del principal no degrada competitivo a libre: orienta a [2] o [3].
 
-[8]: S/N completo, prevalidación de rango/conflictos, intento sobre copia y S/N de sobreescritura. N antes del intento conserva R; mostrar solución ya utilizó el intento competitivo, aunque luego se responda N. No se altera el tablero durante la animación. La aceptación conserva P y no registra score por sí misma. Los indicadores [ACTIVADO] aprobados conservan ubicación, color y refresco natural, con nueva política de vigencia de permisos.
+[8]: S/N completo, prevalidación de rango/conflictos, intento sobre copia y S/N de sobreescritura. N antes del intento conserva R; mostrar solución ya utilizó el intento competitivo, aunque luego se responda N. No se altera el tablero durante la animación. La aceptación conserva P y no registra score por sí misma. Los indicadores administrativos conservan ubicación, verde y refresco natural; sus textos vigentes se especifican en el ajuste sobre 25773421.
 
 Selector principal BackDoor [18]: encabezados/opciones/separadores/prompt verdes; ACTIVO verde e INACTIVO rojo. Se recupera verde tras ambos estados; la pausa de resultado vuelve a color predeterminado. Textos, alineación y separadores no cambian por estética. La conjunta conserva su diseño visual; sus textos funcionales ahora aclaran que conceder ambos no modifica la partida. No se conserva el aviso de desbloqueo histórico S2, retirado funcionalmente por autorización D07.
 
@@ -490,6 +492,19 @@ El Sudoku ya está resuelto.
 ¿Deseás continuar en modo de pruebas? (S/N):
 ```
 
-S continua y N vuelve al principal. No se muestra un selector 1/2/0 intermedio. La nueva partida recupera `\n🎮 MODO COMPETITIVO – NUEVA PARTIDA\n\n` en verde, seguido del inicio existente `\n🎮 INICIO DEL JUEGO – MODO COMPETITIVO\n\n`, tambien verde. Despues de elegir dificultad se recupera `\nDificultad seleccionada: FACIL|MEDIA|DIFICIL\n` en color predeterminado (se imprime un solo nombre, sin las barras). El espaciado, saltos y textos originales se contrastan con 3099d8d. La pantalla de seleccion verde/cyan se conserva intacta.
+S continua y N pasa directamente a dificultad para nueva, conservando la partida anterior hasta generación exitosa. No se muestra un selector 1/2/0 intermedio. La nueva partida recupera `\n🎮 MODO COMPETITIVO – NUEVA PARTIDA\n\n` en verde, seguido del inicio existente `\n🎮 INICIO DEL JUEGO – MODO COMPETITIVO\n\n`, tambien verde. Despues de elegir dificultad se recupera `\nDificultad seleccionada: FACIL|MEDIA|DIFICIL\n` en color predeterminado (se imprime un solo nombre, sin las barras). El espaciado, saltos y textos originales se contrastan con 3099d8d. La pantalla de seleccion verde/cyan se conserva intacta.
 
-Se conservan las validaciones completas de P1 y su retorno seguro al cancelar dificultad, sin recuperar mensajes/pausas adicionales de cancelacion. [18], [ACTIVADO], [1], [3], [8], otros mensajes y autenticacion no se modifican. La comprobacion ANSI y los recorridos PTY son automaticos en Linux; validacion visual manual en Zorin/Windows queda pendiente.
+Se conservan las validaciones completas de P1 y su retorno seguro al cancelar dificultad, sin recuperar mensajes/pausas adicionales de cancelacion. [18], [1], [3], la lógica de [8], otros mensajes y autenticacion no se modifican; las dos leyendas se actualizan según el ajuste autorizado posterior. La comprobacion ANSI y los recorridos PTY son automaticos en Linux; validacion visual manual en Zorin/Windows queda pendiente.
+
+## Leyendas y N de pruebas — presentación vigente sobre 25773421
+
+Ejemplo con ambos permisos activos:
+
+```text
+[  2 ] Modo competitivo (con niveles) [MODO PRUEBAS HABILITADO]
+[  8 ] Resolver automáticamente [RESOLUCIÓN AUTORIZADA]
+```
+
+Cada leyenda conserva el verde, el reset posterior, la ubicación y su condición original: P para [2], R para [8]. Si el permiso es false no se agrega ninguna leyenda. No se cambian los colores de BackDoor [18], otros mensajes, separadores ni pausas. `[ACTIVADO]` queda como texto histórico en los antecedentes D/O12, no como rótulo actual.
+
+La pregunta de pruebas conserva literalmente su texto S/N. S mantiene el ingreso autorizado existente. N abre directamente la pantalla de dificultad por el flujo de nueva ya existente, sin submenús. Cancelar con 0 o encontrar EOF conserva tablero, solución, fijas, nivel, intentos, banderas y permisos; una nueva generación correcta los sustituye conforme a P1. La inspección ANSI y las pruebas PTY son automáticas en Cloud Linux; validación visual manual pendiente.

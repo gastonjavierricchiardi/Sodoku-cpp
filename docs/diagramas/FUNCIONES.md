@@ -1,5 +1,7 @@
 # Funciones y llamadas de Sodoku C++
 
+> **Ajuste autorizado sobre `25773421ab8ae44d97a3edfadd02cce054ffcdd6` — 07/12/2026.** Las leyendas verdes vigentes son `[MODO PRUEBAS HABILITADO]` en [2] y `[RESOLUCIÓN AUTORIZADA]` en [8], condicionadas a los mismos permisos P/R. N de ingreso en pruebas pasa a dificultad para una nueva partida, conservando la anterior hasta generar correctamente. Esta actualización prevalece sobre las menciones anteriores a N de pruebas como retorno al principal y a `[ACTIVADO]` como texto vigente. No cambia otros mensajes, colores ni contratos técnicos. Revisión local sin commit/push.
+
 > **Corrección autorizada del 07/12/2026, base `2dc9bf89de84e008ba2738518f5b24f1cf78142a`.** Se retira solo el selector numerico de [2], se recuperan sus preguntas S/N y el ingreso directo a dificultad cuando corresponde, junto con los dos avisos originales de inicio/dificultad. Se mantienen los contratos tecnicos del paquete 1, las validaciones completas y la cancelacion segura sin pausas adicionales. Revision local sin commit/push; la descripcion siguiente prevalece sobre la navegacion numerica documentada en la intervencion anterior.
 
 > **Actualización vigente — paquete 1, 05/12/2026.** Base `3099d8d9cd445f8ec50c6245eeaacdfa27ec98e9`, cambios locales sin publicar; programa v0.9.4, DIRECTIVAS v1.4. Implementación y validación automatizada dentro del alcance aprobado; revisión/validación manual pendiente. Los apartados fechados H/I/AUD/C/D conservan sus antecedentes, no prevalecen sobre el contrato de paquete 1 descrito al final. Los Mermaid ajustados representan el código local actual; las etiquetas `Lnnn` siguen identificando líneas del TXT histórico, nunca líneas nuevas de fuente. Informe consolidado: [INFORME_IMPLEMENTACION_PAQUETE_1_20261205.txt](../informes/INFORME_IMPLEMENTACION_PAQUETE_1_20261205.txt).
@@ -976,10 +978,10 @@ Paquete 1: análisis/diseño integral de estados y de ambos permisos, más ajust
 | numeroAgotadoGlobal · publica | `bool numeroAgotadoGlobal(int numero)` | `src/Sodoku.cpp:530–542` | `src/Sodoku.h:54` |
 | numeroPresenteEnCuadro · publica | `bool numeroPresenteEnCuadro(int fila, int columna, int numero)` | `src/Sodoku.cpp:544–556` | `src/Sodoku.h:55` |
 | cantidadRestante · publica | `int cantidadRestante(int numero)` | `src/Sodoku.cpp:558–569` | `src/Sodoku.h:56` |
-| menuPrincipal · publica | `void menuPrincipal()` | `src/Sodoku.cpp:572–883` | `src/Sodoku.h:57` |
-| procesarIngresoUsuario · publica | `IngresoStatus procesarIngresoUsuario(int& fila, int& columna, int& valor)` | `src/Sodoku.cpp:885–1038` | `src/Sodoku.h:62` |
-| configurarGameOver · publica | `void configurarGameOver()` | `src/Sodoku.cpp:1042–1087` | `src/Sodoku.h:68` |
-| main · publica | `int main()` | `src/Sodoku.cpp:1092–1098` | `src/Sodoku.h:59` |
+| menuPrincipal · publica | `void menuPrincipal()` | `src/Sodoku.cpp:572–881` | `src/Sodoku.h:57` |
+| procesarIngresoUsuario · publica | `IngresoStatus procesarIngresoUsuario(int& fila, int& columna, int& valor)` | `src/Sodoku.cpp:883–1036` | `src/Sodoku.h:62` |
+| configurarGameOver · publica | `void configurarGameOver()` | `src/Sodoku.cpp:1040–1085` | `src/Sodoku.h:68` |
+| main · publica | `int main()` | `src/Sodoku.cpp:1090–1096` | `src/Sodoku.h:59` |
 | mostrarError · publica | `void mostrarError(string mensaje)` | `src/archivos.cpp:30–35` | `src/archivos.h:12` |
 | generarNombreArchivo · publica | `string generarNombreArchivo()` | `src/archivos.cpp:37–52` | `src/archivos.h:10` |
 | listarArchivosGuardados · publica | `vector<string> listarArchivosGuardados()` | `src/archivos.cpp:55–73` | `src/archivos.h:11` |
@@ -1057,27 +1059,27 @@ Las etiquetas H permanecen como evidencia histórica. Las tres llamadas de gener
 | jugarPartida | subMenuBackDoor | `src/Sodoku.cpp`: 390 |
 | jugarPartida | validarNivelDeAcceso | `src/Sodoku.cpp`: 388 |
 | limpiarTablero | limpiarMascara | `src/Sodoku.cpp`: 72 |
-| menuPrincipal | MSGPAUSA | `src/Sodoku.cpp`: 726, 738, 748, 851, 855 |
-| menuPrincipal | autor | `src/Sodoku.cpp`: 578, 733 |
-| menuPrincipal | cargarPartidaDesdeArchivo | `src/Sodoku.cpp`: 741 |
-| menuPrincipal | colorTexto | `src/Sodoku.cpp`: 583, 599, 694, 709, 858 |
-| menuPrincipal | configurarGameOver | `src/Sodoku.cpp`: 866 |
-| menuPrincipal | fijarCeldasActuales | `src/Sodoku.cpp`: 861 |
-| menuPrincipal | guardarPartidaEnArchivo | `src/Sodoku.cpp`: 744 |
-| menuPrincipal | iniciarJuego | `src/Sodoku.cpp`: 697 |
+| menuPrincipal | MSGPAUSA | `src/Sodoku.cpp`: 724, 736, 746, 849, 853 |
+| menuPrincipal | autor | `src/Sodoku.cpp`: 578, 731 |
+| menuPrincipal | cargarPartidaDesdeArchivo | `src/Sodoku.cpp`: 739 |
+| menuPrincipal | colorTexto | `src/Sodoku.cpp`: 583, 599, 692, 707, 856 |
+| menuPrincipal | configurarGameOver | `src/Sodoku.cpp`: 864 |
+| menuPrincipal | fijarCeldasActuales | `src/Sodoku.cpp`: 859 |
+| menuPrincipal | guardarPartidaEnArchivo | `src/Sodoku.cpp`: 742 |
+| menuPrincipal | iniciarJuego | `src/Sodoku.cpp`: 695 |
 | menuPrincipal | jugarPartida | `src/Sodoku.cpp`: 672, 687 |
-| menuPrincipal | limpiarPantalla | `src/Sodoku.cpp`: 577, 636, 732 |
-| menuPrincipal | limpiarTablero | `src/Sodoku.cpp`: 724 |
+| menuPrincipal | limpiarPantalla | `src/Sodoku.cpp`: 577, 636, 730 |
+| menuPrincipal | limpiarTablero | `src/Sodoku.cpp`: 722 |
 | menuPrincipal | modoIngresoManual | `src/Sodoku.cpp`: 633 |
-| menuPrincipal | mostrarError | `src/Sodoku.cpp`: 619, 630, 667, 720, 752, 766, 781, 793, 838, 880 |
-| menuPrincipal | mostrarMatriz | `src/Sodoku.cpp`: 829 |
-| menuPrincipal | mostrarScores | `src/Sodoku.cpp`: 735, 736, 737 |
-| menuPrincipal | resetColor | `src/Sodoku.cpp`: 585, 601, 696, 711, 863, 875 |
-| menuPrincipal | resolverSudoku | `src/Sodoku.cpp`: 792 |
+| menuPrincipal | mostrarError | `src/Sodoku.cpp`: 619, 630, 667, 718, 750, 764, 779, 791, 836, 878 |
+| menuPrincipal | mostrarMatriz | `src/Sodoku.cpp`: 827 |
+| menuPrincipal | mostrarScores | `src/Sodoku.cpp`: 733, 734, 735 |
+| menuPrincipal | resetColor | `src/Sodoku.cpp`: 585, 601, 694, 709, 861, 873 |
+| menuPrincipal | resolverSudoku | `src/Sodoku.cpp`: 790 |
 | menuPrincipal | seleccionarDificultad | `src/Sodoku.cpp`: 676 |
-| menuPrincipal | subMenuBackDoor | `src/Sodoku.cpp`: 872 |
-| menuPrincipal | sudokuValido | `src/Sodoku.cpp`: 645, 780 |
-| menuPrincipal | validarNivelDeAcceso | `src/Sodoku.cpp`: 870 |
+| menuPrincipal | subMenuBackDoor | `src/Sodoku.cpp`: 870 |
+| menuPrincipal | sudokuValido | `src/Sodoku.cpp`: 645, 778 |
+| menuPrincipal | validarNivelDeAcceso | `src/Sodoku.cpp`: 868 |
 | modoIngresoManual | DibujarPantalla | `src/Sodoku.cpp`: 165 |
 | modoIngresoManual | MSGPAUSA | `src/Sodoku.cpp`: 181 |
 | modoIngresoManual | autor | `src/Sodoku.cpp`: 164 |
@@ -1089,21 +1091,21 @@ Las etiquetas H permanecen como evidencia histórica. Las tres llamadas de gener
 | modoIngresoManual | resetColor | `src/Sodoku.cpp`: 180 |
 | modoIngresoManual | subMenuBackDoor | `src/Sodoku.cpp`: 188 |
 | modoIngresoManual | validarNivelDeAcceso | `src/Sodoku.cpp`: 186 |
-| procesarIngresoUsuario | DibujarPantalla | `src/Sodoku.cpp`: 907, 929 |
-| procesarIngresoUsuario | autor | `src/Sodoku.cpp`: 906, 928 |
-| procesarIngresoUsuario | colorTexto | `src/Sodoku.cpp`: 940 |
-| procesarIngresoUsuario | limpiarMascara | `src/Sodoku.cpp`: 898, 919, 934, 951, 955, 962, 976, 989, 999, 1008, 1014, 1033 |
-| procesarIngresoUsuario | limpiarPantalla | `src/Sodoku.cpp`: 905, 927 |
-| procesarIngresoUsuario | marcarColumna | `src/Sodoku.cpp`: 925 |
-| procesarIngresoUsuario | marcarFila | `src/Sodoku.cpp`: 904 |
-| procesarIngresoUsuario | marcarInterseccion | `src/Sodoku.cpp`: 926 |
-| procesarIngresoUsuario | mostrarError | `src/Sodoku.cpp`: 897, 918, 933, 950, 975, 988, 997, 1006, 1012, 1020, 1024, 1028 |
-| procesarIngresoUsuario | numeroAgotadoGlobal | `src/Sodoku.cpp`: 1005 |
-| procesarIngresoUsuario | numeroPresenteEnCuadro | `src/Sodoku.cpp`: 1011 |
-| procesarIngresoUsuario | resetColor | `src/Sodoku.cpp`: 943 |
-| procesarIngresoUsuario | validaHorizontal | `src/Sodoku.cpp`: 1019 |
-| procesarIngresoUsuario | validaRecuadro | `src/Sodoku.cpp`: 1027 |
-| procesarIngresoUsuario | validaVertical | `src/Sodoku.cpp`: 1023 |
+| procesarIngresoUsuario | DibujarPantalla | `src/Sodoku.cpp`: 905, 927 |
+| procesarIngresoUsuario | autor | `src/Sodoku.cpp`: 904, 926 |
+| procesarIngresoUsuario | colorTexto | `src/Sodoku.cpp`: 938 |
+| procesarIngresoUsuario | limpiarMascara | `src/Sodoku.cpp`: 896, 917, 932, 949, 953, 960, 974, 987, 997, 1006, 1012, 1031 |
+| procesarIngresoUsuario | limpiarPantalla | `src/Sodoku.cpp`: 903, 925 |
+| procesarIngresoUsuario | marcarColumna | `src/Sodoku.cpp`: 923 |
+| procesarIngresoUsuario | marcarFila | `src/Sodoku.cpp`: 902 |
+| procesarIngresoUsuario | marcarInterseccion | `src/Sodoku.cpp`: 924 |
+| procesarIngresoUsuario | mostrarError | `src/Sodoku.cpp`: 895, 916, 931, 948, 973, 986, 995, 1004, 1010, 1018, 1022, 1026 |
+| procesarIngresoUsuario | numeroAgotadoGlobal | `src/Sodoku.cpp`: 1003 |
+| procesarIngresoUsuario | numeroPresenteEnCuadro | `src/Sodoku.cpp`: 1009 |
+| procesarIngresoUsuario | resetColor | `src/Sodoku.cpp`: 941 |
+| procesarIngresoUsuario | validaHorizontal | `src/Sodoku.cpp`: 1017 |
+| procesarIngresoUsuario | validaRecuadro | `src/Sodoku.cpp`: 1025 |
+| procesarIngresoUsuario | validaVertical | `src/Sodoku.cpp`: 1021 |
 | seleccionarDificultad | colorTexto | `src/Sodoku.cpp`: 208, 212 |
 | seleccionarDificultad | mostrarError | `src/Sodoku.cpp`: 228, 239 |
 | seleccionarDificultad | resetColor | `src/Sodoku.cpp`: 210, 217 |
@@ -1127,3 +1129,7 @@ S1/S2/S5/V1 cambian sus relaciones/contratos; S3/S4/S6/S7/S8/A1/A2/A3/B1/P1 cons
 ## Corrección acotada de [2] — firmas y llamadas
 
 Solo cambian cuerpos de `void iniciarJuego()` (presentacion) y `void menuPrincipal()` (case 2). No hay funciones, variables, constantes o tipos nuevos; firmas y prototipos permanecen compatibles. El nombre de dificultad se imprime con nivelIndex existente, sin reintroducir nombreDificultad local. El ingreso exitoso conserva la generacion unica, el commit tardio del contexto y jugarPartida sin regeneracion. Los 14 bloques de funciones conservan sus pares y sus etiquetas historicas; se actualiza el mapa de sitios anterior por desplazamientos de fuente. No se restituye MSGPAUSA al cancelar dificultad ni se altera ningun otro menu/helper.
+
+## Leyendas y N de pruebas — ajuste sobre 25773421
+
+Solo cambia el cuerpo de `void menuPrincipal()`: dos literales y la salida N de pruebas hacia el flujo existente de iniciarJuego. La firma de `src/Sodoku.h:57` y las otras 51 implementaciones permanecen intactas. Se actualizan los rangos/sitios vigentes por la reducción de dos líneas; los 14 Mermaid de funciones y todas las etiquetas Lnnn históricas permanecen idénticos. La selección y la generación siguen delegadas en los mismos auxiliares, sin símbolos nuevos ni cambios de permisos.

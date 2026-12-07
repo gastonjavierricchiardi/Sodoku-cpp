@@ -280,4 +280,10 @@ No se requiere recordar un código nuevo para cancelar ni se cambia 98/0/99 en j
 
 ## Corrección autorizada de navegación/presentación — 07/12/2026
 
-Se retira solo el nuevo selector numerico de [2]. Se recuperan las preguntas originales de reanudacion/pruebas y los avisos originales «MODO COMPETITIVO – NUEVA PARTIDA» y «Dificultad seleccionada: …», con colores y saltos originales. N al reanudar prepara una nueva; N en pruebas vuelve al principal. Respuestas completas S/N; entrada invalida o EOF no descartan la partida. La nueva solo sustituye datos tras generacion exitosa; cancelar dificultad sigue sin pausa adicional. No cambian los permisos, otros menus, ranking, carga, fijas o tiempo del paquete 1. Reserva D11 y pendientes conservados; no se inicia paquete 2.
+Se retira solo el nuevo selector numerico de [2]. Se recuperan las preguntas originales de reanudacion/pruebas y los avisos originales «MODO COMPETITIVO – NUEVA PARTIDA» y «Dificultad seleccionada: …», con colores y saltos originales. N al reanudar prepara una nueva; N en pruebas pasa directamente a dificultad para una nueva conservando la anterior hasta generación correcta. Respuestas completas S/N; entrada invalida o EOF no descartan la partida. La nueva solo sustituye datos tras generacion exitosa; cancelar dificultad sigue sin pausa adicional. No cambian los permisos, otros menus, ranking, carga, fijas o tiempo del paquete 1. Reserva D11 y pendientes conservados; no se inicia paquete 2.
+
+## Ajuste autorizado sobre 25773421 — 07/12/2026
+
+En el principal, P muestra `[MODO PRUEBAS HABILITADO]` junto a [2] y R muestra `[RESOLUCIÓN AUTORIZADA]` junto a [8]. Se conserva el verde y cada condición; las menciones a `[ACTIVADO]` en D/O12 son antecedentes. No cambian disponibilidad, consumo o revocación de permisos.
+
+N de ingreso de pruebas abre dificultad para una nueva partida. 0/EOF o fallo de generación conservan el contexto anterior y los permisos; solo la generación correcta lo reemplaza con el reinicio ya aprobado. No se agrega otro selector ni cambia la S de reanudación/pruebas, la protección de fijas, el ranking o las pausas. D11, 15 pendientes, O12 histórico 14/17 y BD-02.2.A 15/18 permanecen.

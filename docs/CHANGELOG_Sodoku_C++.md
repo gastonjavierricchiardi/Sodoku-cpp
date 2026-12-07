@@ -7,6 +7,14 @@
 ---
 
 
+### Ajuste de leyendas y N de ingreso de pruebas — 07/12/2026 (v0.9.4)
+
+- Sobre 25773421: [2] usa `[MODO PRUEBAS HABILITADO]` y [8] `[RESOLUCIÓN AUTORIZADA]`; se mantienen verde, condiciones P/R, posición y redibujado.
+- N en la pregunta de ingreso de pruebas abre directamente dificultad para una nueva, conservando el contexto hasta generar correctamente. No agrega submenús ni altera la S, validaciones, permisos, otros textos o colores.
+- Se conserva la cancelación segura del paquete 1. Compilación y pruebas aisladas se registran en el [informe consolidado de esta intervención](informes/INFORME_AJUSTE_LEYENDAS_NUEVA_PARTIDA_PRUEBAS_20261207.txt); validación visual manual pendiente. No cambia versión ni se cierran incidencias; sin commit/push.
+
+---
+
 ### Corrección de navegación y presentación de [2] — 07/12/2026 (v0.9.4)
 
 - Sobre 2dc9bf8, retirar el selector numerico nuevo de [2]; recuperar S/N original para reanudar/pruebas e ingreso directo a dificultad cuando corresponda. N al reanudar inicia seleccion de nueva, N de pruebas retorna al principal; se conserva la cancelacion segura de P1 sin pausa adicional.
