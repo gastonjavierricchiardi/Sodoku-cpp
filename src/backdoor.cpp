@@ -268,15 +268,45 @@ void subMenuBackDoor(int nivelAcceso) {
             }
             MSGPAUSA();
             break;
-        case 7: // Borrar solo celdas libres; conservar las fijas y el contexto.
+        case 7: // Confirmar el borrado de libres; conservar las fijas y el contexto.
             if (nivelAcceso >= 1) {
-                for (opcion = 0; opcion < TAM * TAM; ++opcion)
-                    if (!CELDAFIJA[opcion / TAM][opcion % TAM])
-                        MATRIZ[opcion / TAM][opcion % TAM] = 0;
+                mostrarMatriz(MATRIZ, "MATRIZ EN JUEGO");
+                colorTexto("amarillo");
+                cout << "🔒 CELDAS FIJAS (F = fija, . = libre):\n\n";
+                mostrarCeldasFijas('F');
+                resetColor();
+                cout << "¿Deseás borrar el contenido de las celdas libres? (S/N): " << std::flush;
+                cin >> std::ws;
+                opcion = cin.get();
+                if (cin.eof() || cin.fail()) {
+                    resetColor();
+                    return;
+                }
+                while (cin.peek() == ' ' || cin.peek() == '\t' || cin.peek() == '\r')
+                    cin.get();
+                if (cin.peek() != '\n')
+                    opcion = 0;
+                while (cin.peek() != '\n') {
+                    if (cin.eof() || cin.fail()) {
+                        resetColor();
+                        return;
+                    }
+                    cin.get();
+                }
+                if (opcion != 'S' && opcion != 's' && opcion != 'N' && opcion != 'n') {
+                    mostrarError("Respuesta inválida. Ingrese S o N.");
+                    break;
+                }
+                if (opcion == 'S' || opcion == 's') {
+                    for (opcion = 0; opcion < TAM * TAM; ++opcion)
+                        if (!CELDAFIJA[opcion / TAM][opcion % TAM])
+                            MATRIZ[opcion / TAM][opcion % TAM] = 0;
+                    mostrarMatriz(MATRIZ, "MATRIZ EN JUEGO");
+                }
+                MSGPAUSA();
             } else {
                 mostrarError("Nivel insuficiente para esta opción.");
             }
-            MSGPAUSA();
             break;
         case 8: // [ 8 ] Fijar celda por coordenada
             if (nivelAcceso >= 1) {

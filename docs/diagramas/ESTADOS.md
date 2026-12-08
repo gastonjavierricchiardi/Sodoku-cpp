@@ -1,5 +1,7 @@
 # Estados de las partidas — Sodoku C++ v0.9.4
 
+> **Confirmación visual autorizada de BackDoor [7] — 08/12/2026, base `6d2ce11015924aa83eecab0ccd47f00339da68b2`.** Antes de decidir se muestran MATRIZ y CELDAFIJA mediante los auxiliares existentes. S/s completa borra solo libres y muestra MATRIZ resultante; N/n completa conserva todos los datos. Se conserva una pausa en resultados válidos, una sola pausa del helper en error y ninguna ante EOF previo a completar respuesta. Guardias, colores, F vacía y otras herramientas intactos; sin símbolos nuevos ni submenús. Esta revisión prevalece sobre la ejecución inmediata de [7] descrita en antecedentes. Sin commit/push.
+
 > **Corrección autorizada sobre `656d92fefd44c965b6f0a954efcb28c215931394` — 07/12/2026.** BackDoor [7] pone a cero únicamente las celdas libres de MATRIZ, conservando valores fijos, SOLUCION, CELDAFIJA, permisos, estadísticas y continuidad. DibujarPantalla muestra F para una fija vacía; las libres vacías conservan MASCARA (guion por defecto). Otros colores, formatos y herramientas quedan intactos. Esta revisión prevalece sobre los antecedentes que describen memset de toda MATRIZ. Sin commit/push.
 
 > **Ajuste autorizado sobre `25773421ab8ae44d97a3edfadd02cce054ffcdd6` — 07/12/2026.** Las leyendas verdes vigentes son `[MODO PRUEBAS HABILITADO]` en [2] y `[RESOLUCIÓN AUTORIZADA]` en [8], condicionadas a los mismos permisos P/R. N de ingreso en pruebas pasa a dificultad para una nueva partida, conservando la anterior hasta generar correctamente. Esta actualización prevalece sobre las menciones anteriores a N de pruebas como retorno al principal y a `[ACTIVADO]` como texto vigente. No cambia otros mensajes, colores ni contratos técnicos. Revisión local sin commit/push.
@@ -212,8 +214,16 @@ flowchart TD
     confirmar -->|"Si"| reset["limpiarTablero: MATRIZ/SOLUCION=0; F=false; mascara limpia; Modo/C/S/P/R=false; nivel=-1; intentos/tiempos=0"]
     opcion --> fixture["BD [5]: reset total y copiar fixture libre"]
     fixture --> nuevo["Sin referencia ni estados de la partida anterior"]
-    opcion --> parcial["BD [7]: poner a cero solo celdas libres de MATRIZ"]
-    parcial --> pruebas["Conservar valores fijos, SOL/F/permisos, estadisticas y contexto"]
+    opcion --> parcial{"BD [7]: nivel mayor o igual a 1"}
+    parcial -->|"No"| denegar["mostrarError con su pausa; sin vistas ni borrado"]
+    parcial -->|"Si"| vistas["Mostrar MATRIZ y CELDAFIJA; sin pausa intermedia"]
+    vistas --> respuesta{"S/N completa"}
+    respuesta -->|"S o s"| borrar["Borrar solo libres; mostrar MATRIZ resultante"]
+    respuesta -->|"N o n"| cancelar["Conservar todos los datos"]
+    borrar --> pausa["Una MSGPAUSA; volver al BackDoor"]
+    cancelar --> pausa
+    respuesta -->|"Invalida"| error["mostrarError con su unica pausa; volver al BackDoor"]
+    respuesta -->|"EOF antes de completar"| eof["resetColor y return; sin cambios ni pausa"]
     reset --> retorno["Si se invoco desde juego, comprobar contexto y volver sin score"]
     nuevo --> retorno
 ```
@@ -339,3 +349,7 @@ ED-01 precisa que N al reanudar y N al solicitar pruebas preparan una nueva: no 
 ## Limpieza parcial y continuidad — revisión sobre 656d92f
 
 ED-05 distingue ahora [7] del reset total con precisión: las celdas libres se vacían y los valores de las fijas permanecen. La herramienta no altera SOLUCION, CELDAFIJA, máscara, banderas, permisos, nivel, estadísticas o tiempos. Un contexto abierto sigue abierto; no se normaliza ni reabre uno cerrado. Las fijas vacías administrativas permanecen como tales y protegidas; su F es presentación, no un estado nuevo. Los cinco restantes Mermaid de estados y los contratos de victoria, Game Over, carga y reanudación no cambian. No se cierran incidencias históricas.
+
+## Confirmación de [7] — transiciones vigentes sobre 6d2ce11
+
+Mostrar las vistas o iniciar la confirmación no cambia el contexto. N, inválida o EOF previo al fin de línea preservan todos los datos; S completa compromete solo los ceros de libres, conservando fijas, referencia, máscara, permisos, estadísticas y banderas. Una partida abierta sigue abierta; una cerrada no se reabre. La única pausa tras S/N sirve al resultado; no hay pausa extra tras mostrarError. EOF durante una pausa posterior no revierte una operación ya confirmada. Los otros cinco Mermaid de estados permanecen idénticos; no se modifica el ciclo de vida de la partida ni se registra un estado global nuevo.

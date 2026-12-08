@@ -1,5 +1,7 @@
 # Interfaz de consola y navegación — Sodoku C++ v0.9.4
 
+> **Confirmación visual autorizada de BackDoor [7] — 08/12/2026, base `6d2ce11015924aa83eecab0ccd47f00339da68b2`.** Antes de decidir se muestran MATRIZ y CELDAFIJA mediante los auxiliares existentes. S/s completa borra solo libres y muestra MATRIZ resultante; N/n completa conserva todos los datos. Se conserva una pausa en resultados válidos, una sola pausa del helper en error y ninguna ante EOF previo a completar respuesta. Guardias, colores, F vacía y otras herramientas intactos; sin símbolos nuevos ni submenús. Esta revisión prevalece sobre la ejecución inmediata de [7] descrita en antecedentes. Sin commit/push.
+
 > **Corrección autorizada sobre `656d92fefd44c965b6f0a954efcb28c215931394` — 07/12/2026.** BackDoor [7] pone a cero únicamente las celdas libres de MATRIZ, conservando valores fijos, SOLUCION, CELDAFIJA, permisos, estadísticas y continuidad. DibujarPantalla muestra F para una fija vacía; las libres vacías conservan MASCARA (guion por defecto). Otros colores, formatos y herramientas quedan intactos. Esta revisión prevalece sobre los antecedentes que describen memset de toda MATRIZ. Sin commit/push.
 
 > **Ajuste autorizado sobre `25773421ab8ae44d97a3edfadd02cce054ffcdd6` — 07/12/2026.** Las leyendas verdes vigentes son `[MODO PRUEBAS HABILITADO]` en [2] y `[RESOLUCIÓN AUTORIZADA]` en [8], condicionadas a los mismos permisos P/R. N de ingreso en pruebas pasa a dificultad para una nueva partida, conservando la anterior hasta generar correctamente. Esta actualización prevalece sobre las menciones anteriores a N de pruebas como retorno al principal y a `[ACTIVADO]` como texto vigente. No cambia otros mensajes, colores ni contratos técnicos. Revisión local sin commit/push.
@@ -526,3 +528,19 @@ F  = celda fija vacía, protegida
 ```
 
 BackDoor [7] mantiene su texto, guardia, pausa y navegación. Solo borra las libres; no borra los valores fijos. Tras volver al juego, una fija vacía sigue rechazando entrada sin sumar intentos y una libre permite continuar. Comparación ANSI anterior/posterior y recorridos PTY automatizados en Cloud Linux; revisión visual manual del autor pendiente. UI-NAV permanece idéntico.
+
+## BackDoor [7] — presentación y confirmación, 08/12/2026
+
+Secuencia visible reutilizada, sin nuevo submenú:
+
+```text
+📋 MATRIZ EN JUEGO:
+[tablero mediante mostrarMatriz, como BackDoor 1]
+🔒 CELDAS FIJAS (F = fija, . = libre):
+[tabla mediante mostrarCeldasFijas, como BackDoor 2]
+¿Deseás borrar el contenido de las celdas libres? (S/N):
+```
+
+Las notas entre corchetes son explicaciones de maqueta, no textos nuevos del programa. Ambas tablas conservan el amarillo y formato de sus auxiliares y no agregan pausas. Tras S/s completa se imprime otra `📋 MATRIZ EN JUEGO:` con el resultado y una sola pausa de color predeterminado. N/n completa cancela sin cambios y conserva una sola pausa, sin mostrar otra matriz ni agregar mensaje. Si es inválida, se muestra `Respuesta inválida. Ingrese S o N.` con la pausa del helper; vuelve al selector general. EOF previo a completar la respuesta retorna sin pausa ni borrado.
+
+Solo un carácter S/s/N/n y espacios horizontales de cola hasta el salto constituyen una respuesta válida; Si, No, S N, sufijos y códigos numéricos se rechazan. El espacio inicial, incluidas líneas vacías, se omite como en el mecanismo existente. La representación principal F/guion y sus máscaras/colores no cambian; mostrarMatriz conserva puntos para ceros y CELDAFIJA su mapa F/punto. No se modifican las otras opciones o navegación UI-NAV. Pruebas ANSI y PTY automatizadas en Cloud Linux; validación visual manual pendiente.

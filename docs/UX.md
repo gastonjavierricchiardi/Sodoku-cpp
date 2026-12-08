@@ -291,3 +291,7 @@ N de ingreso de pruebas abre dificultad para una nueva partida. 0/EOF o fallo de
 ## Corrección puntual de [7] y F vacía — 07/12/2026
 
 BackDoor [7] conserva los valores fijos y vacía solo celdas libres. No reinicia solución, fijaciones, permisos, estadísticas o partida. Puede continuarse en la misma jugabilidad al regresar. La fija vacía administrativa sigue protegida; ahora se ve F en el tablero principal, mientras la libre vacía con máscara limpia se ve `-`. Las máscaras y colores restantes se conservan, sin nuevas opciones ni cambios en otras herramientas. Las vistas auxiliares mostrarMatriz/CELDAFIJA conservan sus formatos propios. No se modifica ni cierra ARQ-14 o INC-EOF-01.
+
+## [7] con confirmación — 08/12/2026
+
+Antes de borrar se ven MATRIZ y CELDAFIJA con sus formatos auxiliares existentes. La pregunta es `¿Deseás borrar el contenido de las celdas libres? (S/N): `. S/s completa borra libres y muestra el resultado; N/n conserva todo. Se mantiene una pausa final, sin pausa intermedia. Respuesta inválida produce el error existente con su única pausa y vuelve al BackDoor; EOF antes de completar línea sale sin cambios ni pausa. No se concede permiso ni se consumen P/R por consultar o confirmar. Las fijaciones vacías siguen protegidas y la jugabilidad puede continuar tras S o N en un contexto abierto. No hay nuevo submenú o símbolos propios.

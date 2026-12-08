@@ -7,6 +7,14 @@
 ---
 
 
+### BackDoor [7] — vistas y confirmación S/N — 08/12/2026 (v0.9.4)
+
+- Sobre 6d2ce11, mostrar MATRIZ y CELDAFIJA con los auxiliares de [1]/[2] antes de la pregunta autorizada; sin pausa intermedia.
+- S/s completa borra solo libres y muestra resultado; N/n conserva todo. Validación completa, sufijos y EOF seguros; una pausa final en S/N, solo la del helper en error, ninguna ante EOF anterior a completar línea.
+- Reutilizar opcion sin nuevos símbolos, funciones o submenús; mantener guardias, estética, F vacía, contexto y otras herramientas. Compilación y verificaciones en el [TXT consolidado](informes/INFORME_CONFIRMACION_VISUAL_BACKDOOR_7_20261208.txt); revisión visual manual pendiente. Sin cierres nuevos, commit o push.
+
+---
+
 ### Corrección de BackDoor [7] y fija vacía — 07/12/2026 (v0.9.4)
 
 - Sobre 656d92f: [7] borra únicamente celdas libres de MATRIZ y conserva valores fijos, solución, fijaciones, permisos, estadísticas y continuidad; guardia y pausa intactas, sin variables nuevas.
