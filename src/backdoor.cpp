@@ -272,7 +272,7 @@ void subMenuBackDoor(int nivelAcceso) {
             if (nivelAcceso >= 1) {
                 mostrarMatriz(MATRIZ, "MATRIZ EN JUEGO");
                 colorTexto("amarillo");
-                cout << "🔒 CELDAS FIJAS (F = fija, . = libre):\n\n";
+                cout << "\n🔒 CELDAS FIJAS (F = fija, . = libre):\n\n";
                 mostrarCeldasFijas('F');
                 resetColor();
                 cout << "¿Deseás borrar el contenido de las celdas libres? (S/N): " << std::flush;

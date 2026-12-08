@@ -1,0 +1,132 @@
+INFORME_AJUSTE_ESPACIADO_BACKDOOR_7_20261208.txt
+SODOKU C++ v0.9.4 — Separación visual en BackDoor [7]
+Fecha: 08/12/2026, America/Buenos_Aires.
+Estado: TAREA FINALIZADA dentro del alcance autorizado.
+Directivas: v1.4, metodología consolidada y protocolo §8.
+
+1. BASE Y ALCANCE
+
+Repositorio: /workspace/Sodoku-cpp
+Rama inicial y final: integration/backdoor-17-18
+HEAD inicial y final: abeb62557bf493948af8f4cf2d3fc0f420e44a4e
+Estado inicial: árbol de trabajo e índice limpios.
+
+Se agregó exclusivamente una línea en blanco entre el final de MATRIZ EN JUEGO
+y el encabezado CELDAS FIJAS dentro del case 7. Solo se modificó
+src/backdoor.cpp:L275: prefijo \n del literal existente.
+No se agregaron llamadas, funciones, variables, constantes o comentarios.
+
+2. CAMBIO EXACTO
+
+Antes, L275:
+    cout << "🔒 CELDAS FIJAS (F = fija, . = libre):\n\n";
+Después, L275:
+    cout << "\n🔒 CELDAS FIJAS (F = fija, . = libre):\n\n";
+
+mostrarMatriz ya termina su última fila con un salto; el prefijo nuevo aporta
+el segundo salto, dejando exactamente una línea vacía entre ambos bloques.
+Los títulos y sus saltos posteriores permanecen idénticos.
+No se desplazan las líneas de fuente: una línea reemplazada, sin crecimiento.
+Balance: +1/-1, cero líneas netas.
+
+3. FIRMAS Y COMPORTAMIENTO CONSERVADOS
+
+void subMenuBackDoor(int nivelAcceso): src/backdoor.cpp:L70–L741,
+con declaraciones intactas src/backdoor.h:L7 y src/Sodoku.h:L58.
+Case 7 sigue en L271–L310. Las llamadas de L273/L274/L276/L277 no cambian.
+mostrarMatriz, mostrarCeldasFijas, colorTexto, resetColor, mostrarError y
+MSGPAUSA permanecen intactos. No se modifica ninguna función compartida.
+
+Guardia, colores, formatos de tablas, confirmación S/N, tratamiento de EOF,
+borrado exclusivo de libres, resultado posterior, cancelación y pausas son
+idénticos al commit base. El resto del CPP coincide exactamente; la sustitución
+inversa del prefijo produce el archivo anterior completo.
+No se alteran permisos, datos, estadísticas, continuidad o herramientas.
+
+4. COMPILACIÓN
+
+g++ (Debian 14.2.0-19) 14.2.0
+Comando ejecutado desde el repositorio:
+g++ -std=c++17 -Wall -Wextra -pthread src/Sodoku.cpp src/archivos.cpp src/backdoor.cpp src/pantalla.cpp src/varios.cpp -o /workspace/ESPACIADO_BACKDOOR_7_20261208/sodoku
+
+Retorno 0, sin errores ni advertencias.
+El ejecutable se generó fuera del árbol versionado.
+No se reemplazó ningún binario preexistente del repositorio.
+
+5. VERIFICACIÓN ACOTADA
+
+Se ejecutó un recorrido de la aplicación real mediante PTY, con directorio de
+trabajo externo y sin partidas o rankings originales:
+principal → autenticación existente → BackDoor [7] → vistas → N → pausa
+existente → BackDoor → 0 → principal → 0.
+
+Resultado: APROBADO, proceso terminado con retorno 0.
+Se observó exactamente una línea vacía entre la última fila de MATRIZ y el
+encabezado CELDAS FIJAS. Se comprobó el amarillo ANSI del encabezado, los
+títulos originales y el retorno normal al cancelar. El proceso no creó o
+modificó datos en su directorio aislado. Eco de credenciales deshabilitado;
+ninguna credencial se incluye en el informe o en los logs.
+
+No se repitió la batería funcional amplia ni se agregaron pruebas permanentes:
+la alteración es un único carácter de presentación y el resto del CPP se
+verificó idéntico. No se afirma validación manual en Zorin OS o Windows.
+La revisión visual del autor queda pendiente.
+
+6. CONTROL DOCUMENTAL — DIRECTIVAS §7
+
+FUNCIONES.md y ARQUITECTURA.md: sin impacto en firmas, ubicaciones, pares de
+llamadas, dependencias o estados compartidos.
+FLUJOS.md y ESTADOS.md: sin impacto en condiciones, confirmaciones, retornos,
+operaciones o pausas.
+INTERFAZ.md: impacto exclusivamente de espaciado, documentado en este TXT;
+la maqueta esquemática y sus títulos siguen describiendo las mismas vistas.
+No se modificó Markdown: la autorización es un ajuste visual exclusivo y su
+registro consolidado TXT. Ningún informe histórico fue reescrito.
+
+Los 35 bloques Mermaid y todos los documentos existentes conservan su hash.
+No se necesita ni se presenta un nuevo renderizado de diagramas idénticos.
+Se conservan v0.9.4, DIRECTIVAS v1.4, 15 pendientes, reserva D11, O12 histórico
+14/17 más tres parciales y BD-02.2.A 15/18. No se cierran incidencias ni se
+inicia el paquete 2. ARQ-14 e INC-EOF-01 mantienen su estado pendiente.
+
+7. INTEGRIDAD Y ESTADO GIT
+
+66 archivos preexistentes ajenos a src/backdoor.cpp conservan su hash,
+incluidos todos los otros CPP/H, documentación, informes, datos y binario.
+Todas las referencias Git se conservaron. Stash anterior intacto y sin aplicar:
+cbebe1af9f28220a3e07c250d527894dcbeb3e11.
+
+git diff --check: correcto, retorno 0 y salida vacía.
+Estado final: una modificación local, índice vacío, sin archivos nuevos en el repo.
+ M src/backdoor.cpp
+
+Sin commit, push, PR, merge o cambio de rama. main intacta.
+Evidencias externas: /workspace/ESPACIADO_BACKDOOR_7_20261208
+
+8. DIFF COMPLETO
+
+BEGIN_DIFF_COMPLETO
+
+diff --git a/src/backdoor.cpp b/src/backdoor.cpp
+index 37c8ba4..b09bcb4 100644
+--- a/src/backdoor.cpp
++++ b/src/backdoor.cpp
+@@ -272,7 +272,7 @@ void subMenuBackDoor(int nivelAcceso) {
+             if (nivelAcceso >= 1) {
+                 mostrarMatriz(MATRIZ, "MATRIZ EN JUEGO");
+                 colorTexto("amarillo");
+-                cout << "🔒 CELDAS FIJAS (F = fija, . = libre):\n\n";
++                cout << "\n🔒 CELDAS FIJAS (F = fija, . = libre):\n\n";
+                 mostrarCeldasFijas('F');
+                 resetColor();
+                 cout << "¿Deseás borrar el contenido de las celdas libres? (S/N): " << std::flush;
+
+END_DIFF_COMPLETO
+
+9. FINALIZACIÓN
+
+TAREA FINALIZADA: salto visual implementado, compilación correcta y recorrido
+acotado verificado. TXT consolidado completo; revisión manual del autor pendiente.
+No se modificó lógica ni se amplió el alcance. No quedan operaciones en ejecución.
+
+FIN DE LA TAREA — NO QUEDAN OPERACIONES EN EJECUCIÓN. ESPERO AUTORIZACIÓN DEL AUTOR.
