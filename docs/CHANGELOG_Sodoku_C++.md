@@ -7,6 +7,14 @@
 ---
 
 
+### Corrección de BackDoor [7] y fija vacía — 07/12/2026 (v0.9.4)
+
+- Sobre 656d92f: [7] borra únicamente celdas libres de MATRIZ y conserva valores fijos, solución, fijaciones, permisos, estadísticas y continuidad; guardia y pausa intactas, sin variables nuevas.
+- DibujarPantalla muestra F para fija vacía y conserva la máscara de libres vacías (`-` por defecto); no altera colores, otras vistas o herramientas.
+- Compilación, pruebas aisladas, comparación ANSI y recorridos completos se registran en el [informe consolidado de la intervención](informes/INFORME_CORRECCION_BD_7_Y_FIJAS_VACIAS_20261207.txt). Validación visual manual pendiente; sin cierres nuevos ni cambios de versión, commit o push.
+
+---
+
 ### Ajuste de leyendas y N de ingreso de pruebas — 07/12/2026 (v0.9.4)
 
 - Sobre 25773421: [2] usa `[MODO PRUEBAS HABILITADO]` y [8] `[RESOLUCIÓN AUTORIZADA]`; se mantienen verde, condiciones P/R, posición y redibujado.

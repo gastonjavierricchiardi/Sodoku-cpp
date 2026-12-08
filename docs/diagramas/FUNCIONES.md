@@ -1,5 +1,7 @@
 # Funciones y llamadas de Sodoku C++
 
+> **Corrección autorizada sobre `656d92fefd44c965b6f0a954efcb28c215931394` — 07/12/2026.** BackDoor [7] pone a cero únicamente las celdas libres de MATRIZ, conservando valores fijos, SOLUCION, CELDAFIJA, permisos, estadísticas y continuidad. DibujarPantalla muestra F para una fija vacía; las libres vacías conservan MASCARA (guion por defecto). Otros colores, formatos y herramientas quedan intactos. Esta revisión prevalece sobre los antecedentes que describen memset de toda MATRIZ. Sin commit/push.
+
 > **Ajuste autorizado sobre `25773421ab8ae44d97a3edfadd02cce054ffcdd6` — 07/12/2026.** Las leyendas verdes vigentes son `[MODO PRUEBAS HABILITADO]` en [2] y `[RESOLUCIÓN AUTORIZADA]` en [8], condicionadas a los mismos permisos P/R. N de ingreso en pruebas pasa a dificultad para una nueva partida, conservando la anterior hasta generar correctamente. Esta actualización prevalece sobre las menciones anteriores a N de pruebas como retorno al principal y a `[ACTIVADO]` como texto vigente. No cambia otros mensajes, colores ni contratos técnicos. Revisión local sin commit/push.
 
 > **Corrección autorizada del 07/12/2026, base `2dc9bf89de84e008ba2738518f5b24f1cf78142a`.** Se retira solo el selector numerico de [2], se recuperan sus preguntas S/N y el ingreso directo a dificultad cuando corresponde, junto con los dos avisos originales de inicio/dificultad. Se mantienen los contratos tecnicos del paquete 1, las validaciones completas y la cancelacion segura sin pausas adicionales. Revision local sin commit/push; la descripcion siguiente prevalece sobre la navegacion numerica documentada en la intervencion anterior.
@@ -994,9 +996,9 @@ Paquete 1: análisis/diseño integral de estados y de ambos permisos, más ajust
 | guardarScores · publica | `void guardarScores()` | `src/archivos.cpp:613–642` | `src/archivos.h:33` |
 | resetScores · publica | `void resetScores()` | `src/archivos.cpp:647–662` | `src/archivos.h:34` |
 | mostrarCeldasFijas · interna/static | `static void mostrarCeldasFijas(char simboloFija)` | `src/backdoor.cpp:49–66` | Definicion interna; sin API publica |
-| subMenuBackDoor · publica | `void subMenuBackDoor(int nivelAcceso)` | `src/backdoor.cpp:70–709` | `src/Sodoku.h:58`, `src/backdoor.h:7` |
-| validarNivelDeAcceso · publica | `int validarNivelDeAcceso()` | `src/backdoor.cpp:711–758` | `src/backdoor.h:8` |
-| administrarPermisoAdministrativo · interna/static | `static bool administrarPermisoAdministrativo(bool& permiso, int& respuesta)` | `src/backdoor.cpp:760–792` | Definicion interna; sin API publica |
+| subMenuBackDoor · publica | `void subMenuBackDoor(int nivelAcceso)` | `src/backdoor.cpp:70–711` | `src/Sodoku.h:58`, `src/backdoor.h:7` |
+| validarNivelDeAcceso · publica | `int validarNivelDeAcceso()` | `src/backdoor.cpp:713–760` | `src/backdoor.h:8` |
+| administrarPermisoAdministrativo · interna/static | `static bool administrarPermisoAdministrativo(bool& permiso, int& respuesta)` | `src/backdoor.cpp:762–794` | Definicion interna; sin API publica |
 | limpiarMascara · publica | `void limpiarMascara(char mascara[TAM][TAM])` | `src/pantalla.cpp:24–28` | `src/pantalla.h:7` |
 | marcarFila · publica | `void marcarFila(int fila)` | `src/pantalla.cpp:30–34` | `src/pantalla.h:8` |
 | marcarColumna · publica | `void marcarColumna(int columna)` | `src/pantalla.cpp:36–40` | `src/pantalla.h:9` |
@@ -1109,22 +1111,22 @@ Las etiquetas H permanecen como evidencia histórica. Las tres llamadas de gener
 | seleccionarDificultad | colorTexto | `src/Sodoku.cpp`: 208, 212 |
 | seleccionarDificultad | mostrarError | `src/Sodoku.cpp`: 228, 239 |
 | seleccionarDificultad | resetColor | `src/Sodoku.cpp`: 210, 217 |
-| subMenuBackDoor | MSGPAUSA | `src/backdoor.cpp`: 159, 166, 194, 210, 255, 269, 277, 325, 335, 380, 419, 465, 517, 562, 684 |
-| subMenuBackDoor | administrarPermisoAdministrativo | `src/backdoor.cpp`: 625 |
-| subMenuBackDoor | colorTexto | `src/backdoor.cpp`: 71, 75, 162, 169, 199, 203, 206, 249, 263, 284, 309, 313, 322, 331, 354, 377, 392, 412, 415, 430, 454, 457, 476, 509, 512, 572, 577, 580, 582, 585, 633 |
-| subMenuBackDoor | exportarMatrizACSV | `src/backdoor.cpp`: 556 |
-| subMenuBackDoor | fijarCeldasActuales | `src/backdoor.cpp`: 697 |
-| subMenuBackDoor | guardarPartidaEnArchivo | `src/backdoor.cpp`: 343 |
-| subMenuBackDoor | limpiarPantalla | `src/backdoor.cpp`: 74, 283, 353, 391, 429, 475, 571 |
-| subMenuBackDoor | limpiarTablero | `src/backdoor.cpp`: 241, 507 |
-| subMenuBackDoor | mostrarCeldasFijas | `src/backdoor.cpp`: 164, 293, 399, 439 |
-| subMenuBackDoor | mostrarError | `src/backdoor.cpp`: 80, 85, 121, 135, 150, 253, 267, 275, 304, 338, 345, 371, 384, 407, 422, 460, 469, 492, 502, 519, 536, 542, 544, 552, 564, 615, 664, 689, 701, 705 |
-| subMenuBackDoor | mostrarMatriz | `src/backdoor.cpp`: 158, 289, 358, 396, 435, 480, 561 |
-| subMenuBackDoor | resetColor | `src/backdoor.cpp`: 130, 141, 165, 193, 209, 251, 265, 287, 324, 334, 357, 379, 395, 418, 433, 464, 478, 488, 498, 516, 547, 579, 584, 593, 608, 619, 627, 641, 646, 658, 683 |
-| subMenuBackDoor | resetScores | `src/backdoor.cpp`: 541 |
+| subMenuBackDoor | MSGPAUSA | `src/backdoor.cpp`: 159, 166, 194, 210, 255, 269, 279, 327, 337, 382, 421, 467, 519, 564, 686 |
+| subMenuBackDoor | administrarPermisoAdministrativo | `src/backdoor.cpp`: 627 |
+| subMenuBackDoor | colorTexto | `src/backdoor.cpp`: 71, 75, 162, 169, 199, 203, 206, 249, 263, 286, 311, 315, 324, 333, 356, 379, 394, 414, 417, 432, 456, 459, 478, 511, 514, 574, 579, 582, 584, 587, 635 |
+| subMenuBackDoor | exportarMatrizACSV | `src/backdoor.cpp`: 558 |
+| subMenuBackDoor | fijarCeldasActuales | `src/backdoor.cpp`: 699 |
+| subMenuBackDoor | guardarPartidaEnArchivo | `src/backdoor.cpp`: 345 |
+| subMenuBackDoor | limpiarPantalla | `src/backdoor.cpp`: 74, 285, 355, 393, 431, 477, 573 |
+| subMenuBackDoor | limpiarTablero | `src/backdoor.cpp`: 241, 509 |
+| subMenuBackDoor | mostrarCeldasFijas | `src/backdoor.cpp`: 164, 295, 401, 441 |
+| subMenuBackDoor | mostrarError | `src/backdoor.cpp`: 80, 85, 121, 135, 150, 253, 267, 277, 306, 340, 347, 373, 386, 409, 424, 462, 471, 494, 504, 521, 538, 544, 546, 554, 566, 617, 666, 691, 703, 707 |
+| subMenuBackDoor | mostrarMatriz | `src/backdoor.cpp`: 158, 291, 360, 398, 437, 482, 563 |
+| subMenuBackDoor | resetColor | `src/backdoor.cpp`: 130, 141, 165, 193, 209, 251, 265, 289, 326, 336, 359, 381, 397, 420, 435, 466, 480, 490, 500, 518, 549, 581, 586, 595, 610, 621, 629, 643, 648, 660, 685 |
+| subMenuBackDoor | resetScores | `src/backdoor.cpp`: 543 |
 | subMenuBackDoor | sudokuValido | `src/backdoor.cpp`: 202 |
 
-S1/S2/S5/V1 cambian sus relaciones/contratos; S3/S4/S6/S7/S8/A1/A2/A3/B1/P1 conservan pares y reciben el mapa de sitios anterior. Los dos auxiliares siguen con linkage interno. BackDoor [5]/[13] usan reset total; [7] usa memset exclusivamente para MATRIZ. La reconstrucción de SOLUCION ausente queda diferida, por lo que no se añade cargar→resolver.
+S1/S2/S5/V1 cambian sus relaciones/contratos; S3/S4/S6/S7/S8/A1/A2/A3/B1/P1 conservan pares y reciben el mapa de sitios anterior. Los dos auxiliares siguen con linkage interno. BackDoor [5]/[13] usan reset total; [7] recorre MATRIZ y borra solo las celdas con CELDAFIJA=false; conserva valores fijos y contexto. La reconstrucción de SOLUCION ausente queda diferida, por lo que no se añade cargar→resolver.
 
 ## Corrección acotada de [2] — firmas y llamadas
 
@@ -1133,3 +1135,7 @@ Solo cambian cuerpos de `void iniciarJuego()` (presentacion) y `void menuPrincip
 ## Leyendas y N de pruebas — ajuste sobre 25773421
 
 Solo cambia el cuerpo de `void menuPrincipal()`: dos literales y la salida N de pruebas hacia el flujo existente de iniciarJuego. La firma de `src/Sodoku.h:57` y las otras 51 implementaciones permanecen intactas. Se actualizan los rangos/sitios vigentes por la reducción de dos líneas; los 14 Mermaid de funciones y todas las etiquetas Lnnn históricas permanecen idénticos. La selección y la generación siguen delegadas en los mismos auxiliares, sin símbolos nuevos ni cambios de permisos.
+
+## Borrado libre y fija vacía — base 656d92f
+
+Solo cambian `void subMenuBackDoor(int nivelAcceso)` en su case 7 y `void DibujarPantalla()` en la elección del glifo vacío. Firmas y prototipos intactos; sin símbolos propios nuevos. El recorrido lineal reutiliza opcion entre 0 y TAM*TAM-1; fila/columna se obtienen por división/resto, sin nuevas variables. El while general relee opcion antes del próximo despacho. No cambia la llamada a MSGPAUSA ni los otros cases. Se actualizan sitios de fuente desplazados dos líneas en BackDoor; los 14 Mermaid de funciones son idénticos y no hay aristas nuevas.

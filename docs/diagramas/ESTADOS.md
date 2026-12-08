@@ -1,5 +1,7 @@
 # Estados de las partidas — Sodoku C++ v0.9.4
 
+> **Corrección autorizada sobre `656d92fefd44c965b6f0a954efcb28c215931394` — 07/12/2026.** BackDoor [7] pone a cero únicamente las celdas libres de MATRIZ, conservando valores fijos, SOLUCION, CELDAFIJA, permisos, estadísticas y continuidad. DibujarPantalla muestra F para una fija vacía; las libres vacías conservan MASCARA (guion por defecto). Otros colores, formatos y herramientas quedan intactos. Esta revisión prevalece sobre los antecedentes que describen memset de toda MATRIZ. Sin commit/push.
+
 > **Ajuste autorizado sobre `25773421ab8ae44d97a3edfadd02cce054ffcdd6` — 07/12/2026.** Las leyendas verdes vigentes son `[MODO PRUEBAS HABILITADO]` en [2] y `[RESOLUCIÓN AUTORIZADA]` en [8], condicionadas a los mismos permisos P/R. N de ingreso en pruebas pasa a dificultad para una nueva partida, conservando la anterior hasta generar correctamente. Esta actualización prevalece sobre las menciones anteriores a N de pruebas como retorno al principal y a `[ACTIVADO]` como texto vigente. No cambia otros mensajes, colores ni contratos técnicos. Revisión local sin commit/push.
 
 > **Corrección autorizada del 07/12/2026, base `2dc9bf89de84e008ba2738518f5b24f1cf78142a`.** Se retira solo el selector numerico de [2], se recuperan sus preguntas S/N y el ingreso directo a dificultad cuando corresponde, junto con los dos avisos originales de inicio/dificultad. Se mantienen los contratos tecnicos del paquete 1, las validaciones completas y la cancelacion segura sin pausas adicionales. Revision local sin commit/push; la descripcion siguiente prevalece sobre la navegacion numerica documentada en la intervencion anterior.
@@ -210,8 +212,8 @@ flowchart TD
     confirmar -->|"Si"| reset["limpiarTablero: MATRIZ/SOLUCION=0; F=false; mascara limpia; Modo/C/S/P/R=false; nivel=-1; intentos/tiempos=0"]
     opcion --> fixture["BD [5]: reset total y copiar fixture libre"]
     fixture --> nuevo["Sin referencia ni estados de la partida anterior"]
-    opcion --> parcial["BD [7]: memset solo MATRIZ"]
-    parcial --> pruebas["Conservar SOL/F/permisos y contexto; fijas vacias deliberadas posibles"]
+    opcion --> parcial["BD [7]: poner a cero solo celdas libres de MATRIZ"]
+    parcial --> pruebas["Conservar valores fijos, SOL/F/permisos, estadisticas y contexto"]
     reset --> retorno["Si se invoco desde juego, comprobar contexto y volver sin score"]
     nuevo --> retorno
 ```
@@ -333,3 +335,7 @@ El selector numerico se sustituye por las preguntas S/N originales. S al reanuda
 ## Ajuste acotado sobre 25773421
 
 ED-01 precisa que N al reanudar y N al solicitar pruebas preparan una nueva: no cierran, reabren ni descartan por sí mismas la partida actual. Cancelación, EOF y fallo de generación preservan el estado previo; solo el éxito compromete una nueva partida con el contrato ya vigente. P/R siguen siendo los mismos ejes y sus leyendas solo cambian de texto. No se agregan estados ni se modifican los otros cinco diagramas; D11 y los 15 pendientes se conservan.
+
+## Limpieza parcial y continuidad — revisión sobre 656d92f
+
+ED-05 distingue ahora [7] del reset total con precisión: las celdas libres se vacían y los valores de las fijas permanecen. La herramienta no altera SOLUCION, CELDAFIJA, máscara, banderas, permisos, nivel, estadísticas o tiempos. Un contexto abierto sigue abierto; no se normaliza ni reabre uno cerrado. Las fijas vacías administrativas permanecen como tales y protegidas; su F es presentación, no un estado nuevo. Los cinco restantes Mermaid de estados y los contratos de victoria, Game Over, carga y reanudación no cambian. No se cierran incidencias históricas.

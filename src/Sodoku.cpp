@@ -127,7 +127,7 @@ void DibujarPantalla() {
     for (int i = 0; i < TAM; i++) {
         cout << " " << i + 1 << " |";
         for (int j = 0; j < TAM; j++) {
-            char celda = MATRIZ[i][j] ? '0' + MATRIZ[i][j] : MASCARA[i][j];
+            char celda = MATRIZ[i][j] ? '0' + MATRIZ[i][j] : (CELDAFIJA[i][j] ? 'F' : MASCARA[i][j]);
             if (MATRIZ[i][j] != 0 && CELDAFIJA[i][j])
                 colorTexto("blanco");
             else if (MATRIZ[i][j] != 0)

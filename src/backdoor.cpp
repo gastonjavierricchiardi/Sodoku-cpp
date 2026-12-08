@@ -268,9 +268,11 @@ void subMenuBackDoor(int nivelAcceso) {
             }
             MSGPAUSA();
             break;
-        case 7: // Borrado parcial de MATRIZ; conservar el contexto de pruebas.
+        case 7: // Borrar solo celdas libres; conservar las fijas y el contexto.
             if (nivelAcceso >= 1) {
-                std::memset(MATRIZ, 0, sizeof(MATRIZ));
+                for (opcion = 0; opcion < TAM * TAM; ++opcion)
+                    if (!CELDAFIJA[opcion / TAM][opcion % TAM])
+                        MATRIZ[opcion / TAM][opcion % TAM] = 0;
             } else {
                 mostrarError("Nivel insuficiente para esta opción.");
             }

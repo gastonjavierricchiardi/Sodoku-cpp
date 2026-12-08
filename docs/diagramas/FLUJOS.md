@@ -1,5 +1,7 @@
 # Flujos del programa — Sodoku C++ v0.9.4
 
+> **Corrección autorizada sobre `656d92fefd44c965b6f0a954efcb28c215931394` — 07/12/2026.** BackDoor [7] pone a cero únicamente las celdas libres de MATRIZ, conservando valores fijos, SOLUCION, CELDAFIJA, permisos, estadísticas y continuidad. DibujarPantalla muestra F para una fija vacía; las libres vacías conservan MASCARA (guion por defecto). Otros colores, formatos y herramientas quedan intactos. Esta revisión prevalece sobre los antecedentes que describen memset de toda MATRIZ. Sin commit/push.
+
 > **Ajuste autorizado sobre `25773421ab8ae44d97a3edfadd02cce054ffcdd6` — 07/12/2026.** Las leyendas verdes vigentes son `[MODO PRUEBAS HABILITADO]` en [2] y `[RESOLUCIÓN AUTORIZADA]` en [8], condicionadas a los mismos permisos P/R. N de ingreso en pruebas pasa a dificultad para una nueva partida, conservando la anterior hasta generar correctamente. Esta actualización prevalece sobre las menciones anteriores a N de pruebas como retorno al principal y a `[ACTIVADO]` como texto vigente. No cambia otros mensajes, colores ni contratos técnicos. Revisión local sin commit/push.
 
 > **Corrección autorizada del 07/12/2026, base `2dc9bf89de84e008ba2738518f5b24f1cf78142a`.** Se retira solo el selector numerico de [2], se recuperan sus preguntas S/N y el ingreso directo a dificultad cuando corresponde, junto con los dos avisos originales de inicio/dificultad. Se mantienen los contratos tecnicos del paquete 1, las validaciones completas y la cancelacion segura sin pausas adicionales. Revision local sin commit/push; la descripcion siguiente prevalece sobre la navegacion numerica documentada en la intervencion anterior.
@@ -491,3 +493,9 @@ La validacion completa S/N, las condiciones tecnicas de reapertura, la generacio
 ## Ajuste N de pruebas — 07/12/2026, base 25773421
 
 FL-03 distingue N de una respuesta inválida/EOF: N sigue el flujo existente de nueva dificultad, igual que N al reanudar; inválida/EOF conservan el retorno seguro anterior. 0/EOF en dificultad o generación fallida conservan íntegramente contexto y permisos; el éxito sustituye el contexto con los reinicios ya existentes de P1. No hay selector adicional, ni cambios en la S de pruebas o reanudación, ni consumo de R por esta navegación. Las dos leyendas nuevas solo presentan P/R, sin alterar condiciones o guardias. El resto de los 11 diagramas de flujo no cambia.
+
+## BackDoor [7] — borrado exclusivo de libres, revisión sobre 656d92f
+
+En FL-11 permanece la guardia existente nivelAcceso>=1 y el retorno break al redibujado administrativo, con la misma pausa; los niveles reservados 0/1 continúan sin llegar al selector. En el case 7 se recorren las 81 posiciones y se escribe cero solo donde CELDAFIJA es false. Las fijas conservan incluso sus valores cero deliberados. SOLUCION, CELDAFIJA, MASCARA, P/R/S/M/C, nivel, intentos, configuración, tiempos y rankings no se modifican por la herramienta.
+
+Al retornar por 98 a la jugabilidad, los llamadores mantienen su limpieza de máscara y el contexto abierto sigue activo sin regeneración. FL-05/06 conservan la protección existente de fijas: una fija vacía mostrada como F sigue rechazando escrituras sin penalización; una libre borrada permite un valor válido normal. No cambian las decisiones ni los 12 diagramas de flujo. El detalle de la limpieza parcial se actualiza en ED-05 de ESTADOS.md.

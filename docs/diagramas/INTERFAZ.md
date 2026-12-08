@@ -1,5 +1,7 @@
 # Interfaz de consola y navegación — Sodoku C++ v0.9.4
 
+> **Corrección autorizada sobre `656d92fefd44c965b6f0a954efcb28c215931394` — 07/12/2026.** BackDoor [7] pone a cero únicamente las celdas libres de MATRIZ, conservando valores fijos, SOLUCION, CELDAFIJA, permisos, estadísticas y continuidad. DibujarPantalla muestra F para una fija vacía; las libres vacías conservan MASCARA (guion por defecto). Otros colores, formatos y herramientas quedan intactos. Esta revisión prevalece sobre los antecedentes que describen memset de toda MATRIZ. Sin commit/push.
+
 > **Ajuste autorizado sobre `25773421ab8ae44d97a3edfadd02cce054ffcdd6` — 07/12/2026.** Las leyendas verdes vigentes son `[MODO PRUEBAS HABILITADO]` en [2] y `[RESOLUCIÓN AUTORIZADA]` en [8], condicionadas a los mismos permisos P/R. N de ingreso en pruebas pasa a dificultad para una nueva partida, conservando la anterior hasta generar correctamente. Esta actualización prevalece sobre las menciones anteriores a N de pruebas como retorno al principal y a `[ACTIVADO]` como texto vigente. No cambia otros mensajes, colores ni contratos técnicos. Revisión local sin commit/push.
 
 > **Corrección autorizada del 07/12/2026, base `2dc9bf89de84e008ba2738518f5b24f1cf78142a`.** Se retira solo el selector numerico de [2], se recuperan sus preguntas S/N y el ingreso directo a dificultad cuando corresponde, junto con los dos avisos originales de inicio/dificultad. Se mantienen los contratos tecnicos del paquete 1, las validaciones completas y la cancelacion segura sin pausas adicionales. Revision local sin commit/push; la descripcion siguiente prevalece sobre la navegacion numerica documentada en la intervencion anterior.
@@ -508,3 +510,19 @@ Ejemplo con ambos permisos activos:
 Cada leyenda conserva el verde, el reset posterior, la ubicación y su condición original: P para [2], R para [8]. Si el permiso es false no se agrega ninguna leyenda. No se cambian los colores de BackDoor [18], otros mensajes, separadores ni pausas. `[ACTIVADO]` queda como texto histórico en los antecedentes D/O12, no como rótulo actual.
 
 La pregunta de pruebas conserva literalmente su texto S/N. S mantiene el ingreso autorizado existente. N abre directamente la pantalla de dificultad por el flujo de nueva ya existente, sin submenús. Cancelar con 0 o encontrar EOF conserva tablero, solución, fijas, nivel, intentos, banderas y permisos; una nueva generación correcta los sustituye conforme a P1. La inspección ANSI y las pruebas PTY son automáticas en Cloud Linux; validación visual manual pendiente.
+
+## Tablero principal — F de fija vacía, base 656d92f
+
+En `DibujarPantalla()` la prioridad del contenido pasa a ser: número existente; si es cero y CELDAFIJA=true, F; si es cero y libre, el carácter de MASCARA. Con máscara limpia la libre vacía sigue siendo `-`; una libre seleccionada conserva `%`/`?` según la máscara existente. La matriz MASCARA no se modifica para dibujar. Una fija vacía muestra F incluso cuando su fila o columna está resaltada.
+
+No cambian encabezados, coordenadas, bordes, separadores, anchos, colores, resets ni números agotados. Los números fijos siguen blancos y los libres con valor verdes. F sustituye el glifo vacío sin añadir una regla de color. `mostrarMatriz()` conserva su vista auxiliar con puntos para cero; no se altera la representación de SOLUCION, los diagnósticos ni otras herramientas.
+
+Leyenda del tablero jugable, no un menú nuevo:
+
+```text
+F  = celda fija vacía, protegida
+-  = celda libre vacía con máscara limpia
+%/? = máscara existente sobre celdas libres vacías
+```
+
+BackDoor [7] mantiene su texto, guardia, pausa y navegación. Solo borra las libres; no borra los valores fijos. Tras volver al juego, una fija vacía sigue rechazando entrada sin sumar intentos y una libre permite continuar. Comparación ANSI anterior/posterior y recorridos PTY automatizados en Cloud Linux; revisión visual manual del autor pendiente. UI-NAV permanece idéntico.
