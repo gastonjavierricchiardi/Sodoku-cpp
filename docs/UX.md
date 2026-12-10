@@ -1,5 +1,7 @@
 ---
 
+> **Cierre formal del paquete 1 — 09/12/2026.** Base `e72a71d40d30739369b3438d3dd11ee9b763b3d9`. El autor aprueba las validaciones manuales realizadas en DELL, Zorin OS, los días 08 y 09/12/2026, y cierra ARQ-02/03/04 en los recorridos expresamente informados. Balance original: **8 cerradas y 12 pendientes de 20**. BackDoor [7] conserva su aprobación funcional y estética. No se certifican rutas adicionales; O12 histórico 14/17 más tres parciales, BD-02.2.A 15/18 y reserva D11 se mantienen aparte, sin impedir el cierre autorizado dentro de su alcance. Código y 35 Mermaid intactos, sin nuevas pruebas. Las menciones anteriores a aceptación P1 pendiente o 15 pendientes son antecedentes del estado previo. Las nuevas observaciones se registran separadamente, sin convertirse en incidencias ni autorizar implementación. Cierre documental local sin commit/push. [Registro vigente](incidencias/REGISTRO_FINALIZACION_V14.md); [observaciones para futuras intervenciones](incidencias/OBSERVACIONES_POST_PAQUETE_1_20261209.md).
+
 # 💡 UX – Flujos de Usuario
 
 ## 1. Ingreso simple
@@ -295,3 +297,7 @@ BackDoor [7] conserva los valores fijos y vacía solo celdas libres. No reinicia
 ## [7] con confirmación — 08/12/2026
 
 Antes de borrar se ven MATRIZ y CELDAFIJA con sus formatos auxiliares existentes. La pregunta es `¿Deseás borrar el contenido de las celdas libres? (S/N): `. S/s completa borra libres y muestra el resultado; N/n conserva todo. Se mantiene una pausa final, sin pausa intermedia. Respuesta inválida produce el error existente con su única pausa y vuelve al BackDoor; EOF antes de completar línea sale sin cambios ni pausa. No se concede permiso ni se consumen P/R por consultar o confirmar. Las fijaciones vacías siguen protegidas y la jugabilidad puede continuar tras S o N en un contexto abierto. No hay nuevo submenú o símbolos propios.
+
+## Cierre definitivo P1 — 09/12/2026
+
+El autor aprobó cancelación de nueva desde reanudación/pruebas, reapertura/resolución/carga/Game Over/victoria/ranking y las limpiezas informadas. No se modifican sus comportamientos. El redibujado de victoria, la posible leyenda de [1], la información de [13] y las observaciones del paquete 3 quedan solo registradas para futuras intervenciones. [Registro de cierre](incidencias/REGISTRO_FINALIZACION_V14.md); [observaciones para futuros trabajos](incidencias/OBSERVACIONES_POST_PAQUETE_1_20261209.md). Código y diagramas intactos; sin commit/push/merge.

@@ -1,5 +1,7 @@
 ---
 
+> **Cierre formal del paquete 1 — 09/12/2026.** Base `e72a71d40d30739369b3438d3dd11ee9b763b3d9`. El autor aprueba las validaciones manuales realizadas en DELL, Zorin OS, los días 08 y 09/12/2026, y cierra ARQ-02/03/04 en los recorridos expresamente informados. Balance original: **8 cerradas y 12 pendientes de 20**. BackDoor [7] conserva su aprobación funcional y estética. No se certifican rutas adicionales; O12 histórico 14/17 más tres parciales, BD-02.2.A 15/18 y reserva D11 se mantienen aparte, sin impedir el cierre autorizado dentro de su alcance. Código y 35 Mermaid intactos, sin nuevas pruebas. Las menciones anteriores a aceptación P1 pendiente o 15 pendientes son antecedentes del estado previo. Las nuevas observaciones se registran separadamente, sin convertirse en incidencias ni autorizar implementación. Cierre documental local sin commit/push. [Registro vigente](incidencias/REGISTRO_FINALIZACION_V14.md); [observaciones para futuras intervenciones](incidencias/OBSERVACIONES_POST_PAQUETE_1_20261209.md).
+
 # 📄 DIRECTIVAS DE PRUEBAS – PROYECTO "Sodoku C++"
 
 Además de la prueba de modificación/borrado de celdas, conviene cubrir al menos estos escenarios en “Pruebas Mínimas” para garantizar que todo el flujo básico — y backdoor — funcione:
@@ -295,3 +297,7 @@ Base 656d92f: [7] escribe cero solo donde CELDAFIJA=false. Conservar valores de 
 ## Confirmación visual autorizada de [7] — 08/12/2026, v1.4 conservada
 
 Base 6d2ce11. Solo case 7: reutilizar mostrarMatriz y mostrarCeldasFijas antes de preguntar S/N; reutilizar opcion y validación por carácter/línea, sin símbolos propios. S/s completa ejecuta el borrado aprobado y muestra resultado; N/n no altera datos. Una pausa en resultado válido, una sola pausa de mostrarError en inválida y ninguna ante EOF previo a completar respuesta. Preservar salto para la pausa y no ampliar INC-EOF-01. EOF durante pausa posterior a S no revierte un borrado ya autorizado. Validar sufijos, espacios, EOF y retorno al llamador con datos ficticios aislados; mantener estética, guardias, otras herramientas, las 35 vistas y pendientes. No cambiar F/guion, autenticación, permisos, ranking, formatos o tiempos; no iniciar paquete 2 ni publicar sin autorización.
+
+## Cierre definitivo P1 — 09/12/2026
+
+Se conserva DIRECTIVAS v1.4, su metodología y protocolo §8. La confirmación manual expresa en DELL/Zorin OS, días 8 y 9/12/2026, permite cerrar ARQ-02/03/04 y paquete 1 en su alcance. No certifica rutas adicionales, no cambia el resultado histórico de O12 o BD-02.2.A y no autoriza las nuevas observaciones. No se repiten pruebas ni se modifica código. [Registro de cierre](incidencias/REGISTRO_FINALIZACION_V14.md); [observaciones para futuros trabajos](incidencias/OBSERVACIONES_POST_PAQUETE_1_20261209.md). Código y diagramas intactos; sin commit/push/merge.

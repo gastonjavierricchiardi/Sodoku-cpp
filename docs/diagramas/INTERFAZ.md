@@ -1,5 +1,7 @@
 # Interfaz de consola y navegación — Sodoku C++ v0.9.4
 
+> **Cierre formal del paquete 1 — 09/12/2026.** Base `e72a71d40d30739369b3438d3dd11ee9b763b3d9`. El autor aprueba las validaciones manuales realizadas en DELL, Zorin OS, los días 08 y 09/12/2026, y cierra ARQ-02/03/04 en los recorridos expresamente informados. Balance original: **8 cerradas y 12 pendientes de 20**. BackDoor [7] conserva su aprobación funcional y estética. No se certifican rutas adicionales; O12 histórico 14/17 más tres parciales, BD-02.2.A 15/18 y reserva D11 se mantienen aparte, sin impedir el cierre autorizado dentro de su alcance. Código y 35 Mermaid intactos, sin nuevas pruebas. Las menciones anteriores a aceptación P1 pendiente o 15 pendientes son antecedentes del estado previo. Las nuevas observaciones se registran separadamente, sin convertirse en incidencias ni autorizar implementación. Cierre documental local sin commit/push. [Registro vigente](../incidencias/REGISTRO_FINALIZACION_V14.md); [observaciones para futuras intervenciones](../incidencias/OBSERVACIONES_POST_PAQUETE_1_20261209.md).
+
 > **Confirmación visual autorizada de BackDoor [7] — 08/12/2026, base `6d2ce11015924aa83eecab0ccd47f00339da68b2`.** Antes de decidir se muestran MATRIZ y CELDAFIJA mediante los auxiliares existentes. S/s completa borra solo libres y muestra MATRIZ resultante; N/n completa conserva todos los datos. Se conserva una pausa en resultados válidos, una sola pausa del helper en error y ninguna ante EOF previo a completar respuesta. Guardias, colores, F vacía y otras herramientas intactos; sin símbolos nuevos ni submenús. Esta revisión prevalece sobre la ejecución inmediata de [7] descrita en antecedentes. Sin commit/push.
 
 > **Corrección autorizada sobre `656d92fefd44c965b6f0a954efcb28c215931394` — 07/12/2026.** BackDoor [7] pone a cero únicamente las celdas libres de MATRIZ, conservando valores fijos, SOLUCION, CELDAFIJA, permisos, estadísticas y continuidad. DibujarPantalla muestra F para una fija vacía; las libres vacías conservan MASCARA (guion por defecto). Otros colores, formatos y herramientas quedan intactos. Esta revisión prevalece sobre los antecedentes que describen memset de toda MATRIZ. Sin commit/push.
@@ -536,6 +538,7 @@ Secuencia visible reutilizada, sin nuevo submenú:
 ```text
 📋 MATRIZ EN JUEGO:
 [tablero mediante mostrarMatriz, como BackDoor 1]
+
 🔒 CELDAS FIJAS (F = fija, . = libre):
 [tabla mediante mostrarCeldasFijas, como BackDoor 2]
 ¿Deseás borrar el contenido de las celdas libres? (S/N):
@@ -544,3 +547,7 @@ Secuencia visible reutilizada, sin nuevo submenú:
 Las notas entre corchetes son explicaciones de maqueta, no textos nuevos del programa. Ambas tablas conservan el amarillo y formato de sus auxiliares y no agregan pausas. Tras S/s completa se imprime otra `📋 MATRIZ EN JUEGO:` con el resultado y una sola pausa de color predeterminado. N/n completa cancela sin cambios y conserva una sola pausa, sin mostrar otra matriz ni agregar mensaje. Si es inválida, se muestra `Respuesta inválida. Ingrese S o N.` con la pausa del helper; vuelve al selector general. EOF previo a completar la respuesta retorna sin pausa ni borrado.
 
 Solo un carácter S/s/N/n y espacios horizontales de cola hasta el salto constituyen una respuesta válida; Si, No, S N, sufijos y códigos numéricos se rechazan. El espacio inicial, incluidas líneas vacías, se omite como en el mecanismo existente. La representación principal F/guion y sus máscaras/colores no cambian; mostrarMatriz conserva puntos para ceros y CELDAFIJA su mapa F/punto. No se modifican las otras opciones o navegación UI-NAV. Pruebas ANSI y PTY automatizadas en Cloud Linux; validación visual manual pendiente.
+
+## Cierre formal del paquete 1 — 09/12/2026
+
+BackDoor [7] conserva aprobación funcional y estética, incluido el espaciado publicado. El redibujado de victoria sin ?, una posible leyenda verde en [1] y la información de [13] son observaciones futuras: no se cambia una pantalla, color o UI-NAV aquí. Validaciones del autor en DELL/Zorin OS los días 8 y 9/12/2026, limitadas a lo expresamente informado. [Estado y alcance del cierre](../incidencias/REGISTRO_FINALIZACION_V14.md); [observaciones separadas](../incidencias/OBSERVACIONES_POST_PAQUETE_1_20261209.md). No hay nuevas compilaciones o pruebas. Los TXT anteriores conservan sus resultados históricos.

@@ -236,3 +236,13 @@ fuera de los archivos fuente autorizados para BD-01.
 Requiere autorización separada, pruebas aisladas de cada lectura y comparación directa de matrices, banderas y archivos. Distinguir un token válido que termina en EOF de una extracción fallida. No convertir EOF en confirmación afirmativa, no reutilizar datos de lecturas fallidas y no revertir operaciones ya confirmadas antes del EOF. Una prueba de BD-01 no aprueba estos grupos.
 
 No se ejecutan ni se declaran resueltas las pruebas transversales durante BD-01. La comprobación acotada de fila/menú/lector general no cierra esta incidencia. No se corrige ARQ-01 ni se modifica la política de consumo de permisos.
+
+## Seguimiento documental al cierre de consolidación P1 — 08/12/2026
+
+**ALTA / PENDIENTE**, sin cierre transversal. Los grupos A–F anteriores son evidencia de ad8f06c y se conservan íntegros; no son ubicaciones actuales. P1 y los ajustes de [7] incorporaron controles acotados en lectores/confirmaciones intervenidos, pero no acreditan los seis grupos completos ni cambian MSGPAUSA. Una S confirmada antes de un EOF en la pausa no se revierte.
+
+La aprobación funcional/estética de [7] es una aceptación de esa herramienta, no validación general de EOF. El futuro inventario del paquete 2 deberá incluir la nueva confirmación S/N de [7] para el objetivo de salida oculta 100 con autorización nivel>=2; hoy 100 ahí se rechaza como respuesta inválida. No se inicia análisis técnico o implementación de ese paquete ni se amplían permisos. Balance y evidencia: [registro vigente de P1](REGISTRO_FINALIZACION_V14.md). No se repiten pruebas ni se modifican fuentes en esta consolidación.
+
+## Cierre autorizado de P1 — 09/12/2026
+
+P1 y ARQ-02/03/04 quedan cerradas por las validaciones manuales expresamente informadas por el autor (DELL, Zorin OS, 8 y 9/12/2026). Esa confirmación no declara nuevos ensayos EOF: **INC-EOF-01 permanece ALTA/PENDIENTE**, con A–F como antecedentes y controles parciales posteriores ya registrados. No se repiten pruebas, no se modifica MSGPAUSA ni otro código y no se inicia paquete 2. El balance original pasa a ocho cerradas/doce pendientes sin sumar las nuevas observaciones del autor. [Registro vigente](REGISTRO_FINALIZACION_V14.md).

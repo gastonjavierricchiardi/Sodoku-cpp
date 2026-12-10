@@ -1,5 +1,7 @@
 # Documentación gráfica de Sodoku C++
 
+> **Cierre formal del paquete 1 — 09/12/2026.** Base `e72a71d40d30739369b3438d3dd11ee9b763b3d9`. El autor aprueba las validaciones manuales realizadas en DELL, Zorin OS, los días 08 y 09/12/2026, y cierra ARQ-02/03/04 en los recorridos expresamente informados. Balance original: **8 cerradas y 12 pendientes de 20**. BackDoor [7] conserva su aprobación funcional y estética. No se certifican rutas adicionales; O12 histórico 14/17 más tres parciales, BD-02.2.A 15/18 y reserva D11 se mantienen aparte, sin impedir el cierre autorizado dentro de su alcance. Código y 35 Mermaid intactos, sin nuevas pruebas. Las menciones anteriores a aceptación P1 pendiente o 15 pendientes son antecedentes del estado previo. Las nuevas observaciones se registran separadamente, sin convertirse en incidencias ni autorizar implementación. Cierre documental local sin commit/push. [Registro vigente](../incidencias/REGISTRO_FINALIZACION_V14.md); [observaciones para futuras intervenciones](../incidencias/OBSERVACIONES_POST_PAQUETE_1_20261209.md).
+
 Estado: Fases A, B y C aprobadas; sincronización documental con `5c48cd4` aprobada y publicada.
 
 ## Fuente de arquitectura
@@ -87,4 +89,8 @@ Validación de esta revisión: compilación GCC C++17 -Wall -Wextra -pthread y p
 
 ARQ-02/03/04: implementación y verificación automática efectuadas, **PENDIENTES de revisión/validación manual y cierre**. Conservar 15 pendientes, los cuatro cierres autorizados, INC-EOF-01 ALTA/PENDIENTE, ARQ-14 P3/PENDIENTE, O12 histórico14/17 más tres parcialmente verificadas y BD-02.2.A15/18. El alcance acotado no cierra ARQ-07/08/14 ni la cobertura general EOF. Sin commit, push, PR, merge o cambio de rama; programa v0.9.4 y DIRECTIVASv1.4.
 
-Documentos actualizados: [Arquitectura](ARQUITECTURA.md), [Funciones](FUNCIONES.md), [Flujos](FLUJOS.md), [Estados](ESTADOS.md), [Interfaz](INTERFAZ.md). Las fases aprobadas permanecen como antecedentes; la actualización P1 local está pendiente de revisión/publicación.
+Documentos actualizados: [Arquitectura](ARQUITECTURA.md), [Funciones](FUNCIONES.md), [Flujos](FLUJOS.md), [Estados](ESTADOS.md), [Interfaz](INTERFAZ.md). Las fases aprobadas permanecen como antecedentes; la implementación P1 y sus ajustes están publicados hasta e72a71d. El paquete 1 queda cerrado formalmente el 09/12/2026 por el autor; estos cambios documentales locales no se publican en esta tarea.
+
+## Cierre definitivo P1 — 09/12/2026
+
+Paquete 1 cerrado por autorización expresa; se mantienen las fases A/B/C y sus 35 Mermaid. No se inicia paquete 2. Balance original actualizado: ocho cerradas y doce pendientes, con observaciones nuevas separadas. [Registro de cierre](../incidencias/REGISTRO_FINALIZACION_V14.md); [observaciones para futuros trabajos](../incidencias/OBSERVACIONES_POST_PAQUETE_1_20261209.md). Código y diagramas intactos; sin commit/push/merge.

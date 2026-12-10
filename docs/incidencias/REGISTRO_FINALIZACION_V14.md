@@ -1,6 +1,8 @@
-# Registro de finalización v1.4 — 05/12/2026
+# Registro de finalización v1.4 — cierre actualizado el 09/12/2026
 
-Base de código: `3099d8d9cd445f8ec50c6245eeaacdfa27ec98e9`, rama `integration/backdoor-17-18`; programa v0.9.4. Registro documental autorizado por el autor. No implica cambios de código ni una publicación nueva. Los TXT históricos permanecen íntegros.
+> **Cierre formal del paquete 1 — 09/12/2026.** Base `e72a71d40d30739369b3438d3dd11ee9b763b3d9`. El autor aprueba las validaciones manuales realizadas en DELL, Zorin OS, los días 08 y 09/12/2026, y cierra ARQ-02/03/04 en los recorridos expresamente informados. Balance original: **8 cerradas y 12 pendientes de 20**. BackDoor [7] conserva su aprobación funcional y estética. No se certifican rutas adicionales; O12 histórico 14/17 más tres parciales, BD-02.2.A 15/18 y reserva D11 se mantienen aparte, sin impedir el cierre autorizado dentro de su alcance. Código y 35 Mermaid intactos, sin nuevas pruebas. Las menciones anteriores a aceptación P1 pendiente o 15 pendientes son antecedentes del estado previo. Las nuevas observaciones se registran separadamente, sin convertirse en incidencias ni autorizar implementación. Cierre documental local sin commit/push. [Registro vigente](REGISTRO_FINALIZACION_V14.md); [observaciones para futuras intervenciones](OBSERVACIONES_POST_PAQUETE_1_20261209.md).
+
+Base de código del registro original del 05/12/2026: `3099d8d9cd445f8ec50c6245eeaacdfa27ec98e9`, rama `integration/backdoor-17-18`; programa v0.9.4. Registro documental autorizado por el autor. No implica cambios de código ni una publicación nueva. Los TXT históricos permanecen íntegros.
 
 ## Cierres autorizados y antecedentes preservados
 
@@ -11,14 +13,14 @@ Base de código: `3099d8d9cd445f8ec50c6245eeaacdfa27ec98e9`, rama `integration/b
 | ARQ-11 | CERRADA POR CORRECCIÓN YA INTEGRADA (AUD-12) | [17] ya no anuncia ni solicita un doble factor inexistente; su guardia es >=2. Se registra la corrección incorporada, no una implementación de segundo factor. | [H L1426–L1428](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1426-L1428); [AUD-12 L32–L57](../informes/INFORME_INCREMENTAL_AUD12_BACKDOOR_17.txt#L32-L57); `src/backdoor.cpp:544–552` en 3099d8d. |
 | INC-5C48CD4-01 | CERRADA POR OBSOLESCENCIA DEL RECORRIDO | El recorrido desde libre con nivel1 y opción oculta dejó de pertenecer a la configuración operativa. La causa original de las dos salidas no fue demostrada; no se declara duplicación con ARQ-14 ni una reparación de esa causa. | [I L298–L322](../informes/INFORME_ACTUALIZACION_ARQUITECTURA_5c48cd4.txt#L298-L322); `src/backdoor.cpp:76–86`; autorización del autor del 05/12/2026. |
 
-ARQ-01 e INC-JUG-01 conservan sus cierres previos. De los 20 registros de esta línea base quedan **15 pendientes**: ARQ-02–ARQ-08 (7), ARQ-12–ARQ-18 (7) e INC-EOF-01 (1, ALTA/PENDIENTE). Hay cinco cierres dentro de esos 20: ARQ-01 y los cuatro anteriores. INC-JUG-01, INC-JUG-02 y las validaciones de intervenciones se contabilizan por separado.
+**Balance vigente al 09/12/2026: 8 cerradas y 12 pendientes de los 20 registros originales.** Cerradas: ARQ-01/02/03/04/09/10/11 e INC-5C48CD4-01. Pendientes: ARQ-05/06/07/08/12/13/14/15/16/17/18 e INC-EOF-01 (ALTA/PENDIENTE). ARQ-01 e INC-JUG-01 conservan sus cierres previos; ARQ-02/03/04 se cierran por la aprobación expresa de las validaciones manuales descritas más abajo. INC-JUG-01/02, O12, BD-02.2.A y las nuevas observaciones quedan fuera de ese conteo; no se duplican registros.
 
-## Clasificación vigente del plan aprobado
+## Clasificación vigente tras el cierre — 09/12/2026
 
-- **Imprescindibles (11):** ARQ-02/03/04/05/07/08/13/14/16/18 e INC-EOF-01.
+- **Imprescindibles pendientes (8):** ARQ-05/07/08/13/14/16/18 e INC-EOF-01.
 - **Convenientes (3):** ARQ-06/12/15.
 - **Postergable (1):** ARQ-17, salvo impedimento concreto de estabilidad/compilación en la plataforma objetivo.
-- **Cierres (4) de este registro:** ARQ-09/10/11 e INC-5C48CD4-01.
+- **Cerradas de la línea base (8):** ARQ-01/02/03/04/09/10/11 e INC-5C48CD4-01. Las tres salidas de pendientes son cierres, no una reclasificación de prioridad.
 
 Esta clasificación de impacto no borra las prioridades P2/P3 históricas ni convierte automáticamente propuestas de código en autorizaciones de implementación.
 
@@ -70,3 +72,62 @@ Corrección estética de [18]: recuperar verde después de presentar cada estado
 Validación de esta revisión: compilación GCC C++17 -Wall -Wextra -pthread y pruebas aisladas con snapshots directos, fallos controlados, ASan/UBSan, persistencia en procesos distintos y recorridos PTY de la aplicación completa. El informe consolidado [INFORME_IMPLEMENTACION_PAQUETE_1_20261205.txt](../informes/INFORME_IMPLEMENTACION_PAQUETE_1_20261205.txt) se conserva en el repositorio. Los resultados exactos y las 35 validaciones Mermaid se registran en ese TXT; no se reinterpretan evidencias históricas ni se afirma prueba manual en Zorin.
 
 ARQ-02/03/04: implementación y verificación automática efectuadas, **PENDIENTES de revisión/validación manual y cierre**. Conservar 15 pendientes, los cuatro cierres autorizados, INC-EOF-01 ALTA/PENDIENTE, ARQ-14 P3/PENDIENTE, O12 histórico14/17 más tres parcialmente verificadas y BD-02.2.A15/18. El alcance acotado no cierra ARQ-07/08/14 ni la cobertura general EOF. Sin commit, push, PR, merge o cambio de rama; programa v0.9.4 y DIRECTIVASv1.4.
+
+## Consolidación y cierre definitivo del paquete 1 — 09/12/2026
+
+Base de esta revisión documental: `e72a71d40d30739369b3438d3dd11ee9b763b3d9`, programa v0.9.4, DIRECTIVAS v1.4. Se completa el borrador documental del 08/12 con la confirmación expresa recibida el 09/12. Las validaciones manuales fueron realizadas por el autor en DELL, Zorin OS, los días 8 y 9 de diciembre de 2026; no se asigna un día o cantidad individual a cada recorrido. No se recompila, no se ejecuta el programa ni se repiten pruebas. Los informes previos conservan su contenido histórico, incluido el TXT de consolidación provisional del 08/12 entregado fuera del repositorio.
+
+### Implementaciones y evidencias recuperadas
+
+| Etapa publicada | Resultado automático histórico recuperado | Alcance / evolución |
+| --- | --- | --- |
+| [P1 · 2dc9bf8](../informes/INFORME_IMPLEMENTACION_PAQUETE_1_20261205.txt) (L23; 5620 líneas) | 211/211 casos; 21/21 ASan/UBSan; 4/4 recorridos PTY; 1 fallo(s) controlado(s) | D01–D12, alternativa B, reserva D11. 11 hashes fuente coinciden con el commit publicado. |
+| [NAV · 2577342](../informes/INFORME_CORRECCION_NAVEGACION_PRESENTACION_PAQUETE_1_20261207.txt) (L21; 1617 líneas) | 61/61 casos; 3/3 recorridos PTY; 1 fallo(s) controlado(s) | [2] recupera S/N y dificultad directa; cancela sin pérdida. |
+| [LEY · 656d92f](../informes/INFORME_AJUSTE_LEYENDAS_NUEVA_PARTIDA_PRUEBAS_20261207.txt) (L24; 1682 líneas) | 83/83 casos; 4/4 recorridos PTY; 6 fallo(s) controlado(s) | Leyendas específicas verdes; N de pruebas prepara nueva dificultad. |
+| [BD7 · 6d2ce11](../informes/INFORME_CORRECCION_BD_7_Y_FIJAS_VACIAS_20261207.txt) (L22; 947 líneas) | 83/83 casos; 4/4 recorridos PTY | Borra solo libres, conserva fijas/contexto y representa fija vacía F. |
+| [CONF · abeb625](../informes/INFORME_CONFIRMACION_VISUAL_BACKDOOR_7_20261208.txt) (L24; 1015 líneas) | 91/91 casos; 4/4 recorridos PTY | Vistas de MATRIZ/CELDAFIJA, S/N completo y EOF; pausa única. |
+| [ESP · e72a71d](../informes/INFORME_AJUSTE_ESPACIADO_BACKDOOR_7_20261208.txt) (L63; 132 líneas) | 1/1 recorridos PTY | Una línea en blanco entre tablas; sin cambio de lógica. |
+
+Son resultados de intervenciones/versiones distintas, con reutilización de escenarios; **no se suman como una batería única sin duplicados**. Los 24 cotejos visuales de BD7 están incluidos en sus 83 casos. Las pruebas de inicialización real y persistencia en procesos separados complementan P1. Las compilaciones registradas fueron correctas sin advertencias; los 35 Mermaid se validaron en sus intervenciones y aquí solo se comprueba su conservación byte por byte. Ninguna lectura de JSON/hashes de hoy es una ejecución nueva del producto.
+
+### Validación manual y alcance del cierre de [7]
+
+- **[7] APROBADO FUNCIONAL Y ESTÉTICAMENTE**, comunicado por el autor al autorizar este cierre el 08/12/2026. Cubre la herramienta integrada hasta e72a71d: conservar fijas/contexto, vistas y confirmación y separación visual. No se inventa cantidad de pruebas, fecha de ejecución o sistema operativo; la instrucción no los detalla. No se añade otra incidencia ni se resta del balance de ARQ por esta aprobación.
+- BD-01 y BD-02.1 conservan sus cierres anteriores: 22/22 y 5/5 comprobaciones manuales satisfactorias comunicadas por el autor en Zorin OS, respectivamente. Acreditan sus alcances históricos de autenticación y niveles deshabilitados; no las políticas nuevas P/R de P1.
+- ARQ-01 e INC-JUG-01 conservan el cierre manual previo del 02/12/2026 sobre 9827663: más de cinco reanudaciones, datos/fijas, generación limpia y guardado/recuperación, según el autor en Zorin OS. Es antecedente, no una repetición de pruebas sobre P1.
+- BD-02.3/INC-JUG-02 y BD-02.3.A conservan sus validaciones manuales 10/10 y 3/3 sobre sus commits respectivos. No se convierten en validación de las políticas posteriores de P/R o reset.
+- La confirmación actual aporta la aceptación manual que faltaba para los recorridos de ARQ-02/03/04. No se convierte una mera autorización de publicación en prueba manual, no se eleva O12 histórico (14/17 y tres parciales) ni BD-02.2.A (15/18), y no se certifica un recorrido adicional por inferencia.
+
+O12 mantiene el registro histórico, pero cualquier confirmación restante debe usar el esperado vigente de P1: navegar conserva P/R; N antes del resolvedor conserva R; el intento competitivo confirmado y prevalidado consume R aunque después se rechace la sobreescritura. No se exige reproducir las revocaciones heredadas como criterio de aceptación ni se convierten sus observaciones en fallos nuevos.
+
+### Cierres expresos de ARQ-02, ARQ-03 y ARQ-04 — 09/12/2026
+
+**Evidencia manual comunicada y aprobada por el autor: DELL, Zorin OS, 8 y 9 de diciembre de 2026.** No son pruebas ejecutadas por Codex. No se inventa cantidad de ensayos, distribución por fecha, tres dificultades, EOF, plataformas adicionales u otros pasos no informados.
+
+| Registro | Evidencia automática preservada | Validación manual expresamente aprobada | Decisión |
+| --- | --- | --- | --- |
+| ARQ-02 | P1-T02/03/05 (I L1286–L1292), NAV R02/R05 y LEY R10/R13/R14; cancelación/EOF/fallo de generación en sus ensayos históricos. | Cancelación de nueva partida desde reanudación y modo de pruebas, conservando el contexto anterior. | **CERRADA el 09/12/2026**, base e72a71d, por autorización expresa del autor. |
+| ARQ-03 | D02/D05–D08/D11 y P1-T08–12/17–24/28 (I L1298–L1338), según sus versiones. | Reapertura autorizada, rechazo y aceptación de resolución automática, recuperación de partida guardada, Game Over, victoria y registro de ranking. | **CERRADA el 09/12/2026**, para la coherencia de estados dentro del alcance aprobado. No certifica exactitud temporal, contador de agotados o compatibilidad integral sin SOLUCION. |
+| ARQ-04 | D09, P1-T26/27 (I L1334–L1336), BD7/CONF y aprobación de [7]. | Cancelación y confirmación del borrado principal [3], reset BackDoor [13], reemplazo mediante BackDoor [5] y borrado parcial [7]. | **CERRADA el 09/12/2026**, dentro del alcance funcional de limpiezas y conservación/reemplazo de contexto aprobado. No amplía el cierre a mejoras informativas futuras de [13]. |
+
+I = [informe de implementación P1](../informes/INFORME_IMPLEMENTACION_PAQUETE_1_20261205.txt). Antecedentes originales: [H, ARQ-02/03/04 L1377–L1391](../informes/INFORME_ARQUITECTURA_SODOKU.txt). El informe provisional del 08/12 dejó el cierre pendiente por ausencia de confirmación; la autorización actual resuelve esa falta de evidencia sin repetir pruebas ni reescribir aquel TXT. El cierre no transforma las nuevas observaciones en defectos de estas tres incidencias ni las reabre automáticamente.
+
+### Balance y destino de pendientes
+
+**20 registros originales = 8 cerradas + 12 pendientes.** Se agregan a los cinco cierres previos únicamente ARQ-02/03/04 por la autorización de hoy. INC-JUG-01/02, aprobaciones de herramientas, O12 y BD-02.2.A siguen separados. Las siete nuevas observaciones no se incorporan automáticamente al registro original ni alteran el balance.
+
+| Destino de seguimiento | Registros | Estado/límite |
+| --- | --- | --- |
+| Paquete 2, entradas/pausas/administración | ARQ-14, INC-EOF-01, ARQ-15 | Pausas, lecturas/EOF y contratos de entrada. INC-EOF-01 sigue ALTA/PENDIENTE; ARQ-14 P3/PENDIENTE. Salida oculta 100 sigue planificada con nivel>=2; incluir la nueva confirmación de [7] en el inventario futuro, sin implementarla. El formato de iniciales puede requerir coordinación con ranking. |
+| Paquete 3, persistencia/ranking/tiempo | ARQ-05/06/07/16 y reserva D11 | Tiempo acumulado/persistido, localtime, coherencia/parser, referencia SOLUCION ausente y fallos de disco. No cambiar formatos ni prometer compatibilidad funcional completa de archivos antiguos sin referencia. |
+| Paquetes posteriores, sin numeración adicional aprobada aquí | ARQ-08/12/13/17/18 | Precondiciones globales de validación/solver, política de fijación pública, opciones parciales, portabilidad/cabeceras y metadatos/documentación. ARQ-17 conserva carácter postergable salvo bloqueo concreto. No se afirma resuelta toda ARQ-08 por la prevalidación de [8] del P1. |
+
+Esta asignación es trazabilidad del trabajo restante, **no diseño técnico nuevo ni autorización para iniciar los paquetes**. Deja ocho imprescindibles pendientes, tres convenientes y uno postergable, conservando sus prioridades anteriores; las tres bajas son cierres autorizados. No cierra ARQ-18 por actualizar solo esta documentación.
+
+### Estado formal de esta consolidación
+
+**PAQUETE 1 CERRADO FORMALMENTE el 09/12/2026 por el autor**, con base e72a71d y dentro del alcance autorizado; ARQ-02/03/04 cerradas y [7] aprobado. La evidencia manual se limita a los recorridos informados arriba. O12 histórico parcial, BD-02.2.A 15/18, reserva D11 y los 12 pendientes permanecen como seguimientos separados, no se convierten en pruebas realizadas ni se reabren por este cierre. Las nuevas observaciones no son condiciones pendientes para este cierre delimitado ni una autorización para corregirlas. Código, arquitectura, jugabilidad, estética y 35 Mermaid intactos. Sin compilación, ejecución, repetición de pruebas, commit, push o merge; no se inicia paquete 2.
+
+### Nuevas observaciones — registro separado, sin implementación
+
+El autor comunicó cuatro observaciones para paquete 3 (confirmar carga que reemplaza una partida, coherencia de horas/duración, 18 segundos frente a ranking 02:24 y contador de números agotados) y tres de jugabilidad/presentación (redibujado de victoria sin máscara ?, evaluar leyenda verde en [1] e información de BackDoor [13]). Se conservan separadamente en [Observaciones posteriores al paquete 1](OBSERVACIONES_POST_PAQUETE_1_20261209.md). No se asignan IDs ARQ/INC, prioridades, causas o estado de defecto confirmado; no se agregan a los 20 registros originales, no se duplican incidencias y no autorizan implementación o una nueva intervención.

@@ -7,6 +7,24 @@
 ---
 
 
+### Cierre definitivo del paquete 1 — 09/12/2026 (v0.9.4)
+
+- El autor autoriza el cierre sobre e72a71d tras validaciones manuales en DELL, Zorin OS, los días 8 y 9/12/2026. ARQ-02: cancelar nueva desde reanudación/pruebas conservando contexto. ARQ-03: reapertura, resolución rechazada/aceptada, recuperación guardada, Game Over, victoria y ranking. ARQ-04: cancelar/confirmar principal [3], reset [13], reemplazo [5] y borrado parcial [7]. Solo se certifican esos recorridos, sin inventar número de pruebas o distribución diaria.
+- Se cierran ARQ-02/03/04: **ocho cerradas y doce pendientes de la línea base original de veinte**. [7] conserva aprobación funcional/estética. D11, INC-EOF-01 ALTA/PENDIENTE, ARQ-14 P3/PENDIENTE, O12 histórico 14/17 más tres parciales y BD-02.2.A 15/18 se mantienen separados del cierre autorizado.
+- Se registran separadamente las siete nuevas observaciones del autor, sin IDs de incidencia, diagnóstico causal, implementación o suma al registro original. [Observaciones futuras](incidencias/OBSERVACIONES_POST_PAQUETE_1_20261209.md).
+- Sin cambios de código, arquitectura, jugabilidad, estética o 35 Mermaid; sin repetir pruebas, compilar, commit, push, merge o iniciar paquete 2. [Registro de cierre definitivo](incidencias/REGISTRO_FINALIZACION_V14.md). TXT de entrega: `INFORME_CIERRE_DEFINITIVO_PAQUETE_1_20261209.txt`, externo al repositorio. La consolidación del 08/12 se conserva como antecedente de la confirmación recibida hoy.
+
+---
+
+### Consolidación documental de cierre del paquete 1 — 08/12/2026 (v0.9.4)
+
+- Base e72a71d: se reúnen los seis informes publicados y resultados originales sin repetir pruebas. P1: 211/211 casos, 21/21 ASan/UBSan y 4/4 PTY, más complementos; ajustes posteriores conservan sus recuentos por intervención, sin sumarlos como casos únicos. Los 11 hashes de fuentes del informe P1 coinciden con 2dc9bf8.
+- El autor confirma la aprobación funcional y estética de BackDoor [7]; se registra sin inventar cantidad o plataforma. ARQ-02/03/04 siguen corregidas técnicamente y con validación manual específica pendiente; no se certifica el cierre integral de P1 ni se descuentan del balance de 15.
+- Se identifica el destino de pendientes: seguimiento manual P1; entradas/pausas/100 para paquete 2; tiempos, persistencia y D11 para paquete 3; demás revisiones posteriores. O12 histórico 14/17 más tres parciales y BD-02.2.A 15/18 intactos.
+- Código, arquitectura, jugabilidad, estética y 35 bloques Mermaid sin cambios. Solo estados documentales, trazabilidad y registros; sin nuevas compilaciones/ejecuciones, commit, push o merge. [Registro consolidado](incidencias/REGISTRO_FINALIZACION_V14.md). TXT de revisión: `INFORME_CIERRE_DOCUMENTAL_PAQUETE_1_20261208.txt`, externo al repositorio.
+
+---
+
 ### BackDoor [7] — vistas y confirmación S/N — 08/12/2026 (v0.9.4)
 
 - Sobre 6d2ce11, mostrar MATRIZ y CELDAFIJA con los auxiliares de [1]/[2] antes de la pregunta autorizada; sin pausa intermedia.
