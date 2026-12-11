@@ -31,3 +31,15 @@ Este documento está separado de la línea base de veinte incidencias: no asigna
 - No iniciar paquete 2 o una implementación por la mera existencia de este registro.
 
 [Balance y cierre formal de P1](REGISTRO_FINALIZACION_V14.md).
+
+
+## Seguimiento tras el cierre del paquete 2 — 11/12/2026
+
+El balance vigente pasa a 11 cerradas y 9 pendientes de 20 por los cierres de
+ARQ-14, ARQ-15 e INC-EOF-01 sobre 30deece. Las doce pendientes mencionadas arriba
+son el antecedente del 09/12, no el balance actual. Las siete observaciones de las
+tablas siguen separadas, sin nuevos IDs ni implementación. Windows real de esta
+revisión queda pendiente de validación multiplataforma, sin sumarse a los 20 registros.
+No se inicia el paquete 3, reabren cierres ni autorizan cambios de código.
+
+[Informe de cierre definitivo del paquete 2](../informes/INFORME_CIERRE_DEFINITIVO_PAQUETE_2_20261211.txt).

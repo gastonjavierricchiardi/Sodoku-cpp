@@ -1,10 +1,12 @@
 # INC-EOF-01 — Cobertura transversal de EOF
 
-> **Revisión vigente — paquete 2, 11/12/2026.** Implementación validada sobre 259bc8894fccb819738c67ebf511e2430e3f2810, alternativa B y D01–D09 autorizadas. Lecturas completas, una línea nueva de acuse, EOF/bad terminal y salida 100 en los 17 puntos administrativos con nivel >=2; MSGPAUSA queda excluida de 100. Rechazo de 100 con datos adicionales sin romper coordenadas agrupadas. ARQ-14, ARQ-15 e INC-EOF-01: corregidas técnicamente, **PENDIENTES de validación manual y cierre del autor**. El paquete 1 y sus cierres se conservan: **8 cerradas y 12 pendientes** del registro original; O12 histórico 14/17 más tres parciales, BD-02.2.A 15/18 y reserva D11 intactos. Programa v0.9.4 y DIRECTIVAS v1.4. Publicación autorizada solo en integration/backdoor-17-18; sin PR ni merge a main. Las notas anteriores fechadas conservan sus contextos históricos. [Informe consolidado del paquete 2](../informes/INFORME_IMPLEMENTACION_PAQUETE_2_20261210.txt).
+> **CIERRE DEFINITIVO DEL PAQUETE 2 — 11/12/2026.** El autor confirma validación manual satisfactoria en DELL/Zorin OS sobre 30deece7282a63bf86ca13e9435a358402bc6b62. **ARQ-14, ARQ-15 e INC-EOF-01 CERRADAS; salida administrativa [100] APROBADA**, con nivel >=2 y excluyendo MSGPAUSA. **20 registros originales = 11 cerradas + 9 pendientes**. La compilación real en Windows de esta revisión queda **PENDIENTE de validación multiplataforma**, como seguimiento separado, sin nueva incidencia ni reapertura del cierre. Se conservan el paquete 1, las 45 validaciones aprobadas, los 35 cuerpos Mermaid, O12 histórico 14/17 más tres parciales, BD-02.2.A 15/18 y reserva D11. Programa v0.9.4 y DIRECTIVAS v1.4. Esta revisión es exclusivamente documental, sin compilar, ejecutar, commit, push, PR, merge ni inicio del paquete 3. Los apartados fechados anteriores y los TXT conservan sus estados históricos; este cierre prevalece como estado vigente. [Registro y alcance del cierre](REGISTRO_FINALIZACION_V14.md); [implementación y evidencias previas](../informes/INFORME_IMPLEMENTACION_PAQUETE_2_20261210.txt). [Informe de cierre definitivo incorporado](../informes/INFORME_CIERRE_DEFINITIVO_PAQUETE_2_20261211.txt).
 
 - Prioridad: **ALTA**.
-- Estado: **PENDIENTE**.
-- Fecha: **30/11/2026**.
+- Estado: **CERRADA — 11/12/2026**, autorización expresa del autor sobre 30deece.
+- Fecha de apertura: **30/11/2026**.
+- Fecha de cierre: **11/12/2026**.
+- Commit validado: 30deece7282a63bf86ca13e9435a358402bc6b62.
 - Base de las referencias originales: `ad8f06c13ae40d2659453a6a36cda9e79acff549`, rama `integration/backdoor-17-18`.
 - Origen: revisión preventiva integral de `INFORME_INCREMENTAL_BD_01_IMPLEMENTACION_20261130.txt`, entregado en el chat sin archivo físico.
 - Decisión aprobada: BD-01 se implementa con alcance acotado; **los grupos A–F no se implementan**. Esta incidencia es independiente de los 19 pendientes históricos y no cierra ni declara duplicados ARQ-01, ARQ-14 o INC-5C48CD4-01.
@@ -262,7 +264,7 @@ y cualquier efecto pendiente; propagación a los contextos existentes.
 No se revierte una acción confirmada por un EOF posterior en su pausa.
 No se alteran persistencia, ranking, tiempos, D11 ni datos originales.
 
-Prioridad ALTA; estado **PENDIENTE de validación manual y cierre del autor**.
+Prioridad histórica ALTA; estado **CERRADA el 11/12/2026 por autorización del autor**, tras validación manual sobre 30deece.
 La implementación automática no equivale a cierre. Evidencias/resultados y
 ubicaciones actuales en informe consolidado incorporado [Informe consolidado del paquete 2](../informes/INFORME_IMPLEMENTACION_PAQUETE_2_20261210.txt).
 
@@ -273,5 +275,23 @@ sin diagnósticos y cuatro recorridos de la aplicación completa con PTY.
 Los 35 Mermaid se parsearon y renderizaron; 23 bloques actualizados y 12 idénticos.
 Firmas públicas 51/51 compatibles, 53 prototipos y 54 implementaciones totales.
 GCC 14.2, C++17 -Wall -Wextra -pthread: sin errores ni advertencias.
-La evidencia manual del autor del 10/12 es previa; **validación manual nueva
-pendiente**, sin cierre de ARQ-14/15 ni INC-EOF-01. Publicación autorizada el 11/12/2026; el cierre manual continúa pendiente.
+La evidencia del 10/12 corresponde al diagnóstico previo. El autor confirmó
+validación manual satisfactoria en DELL/Zorin OS el 11/12 sobre 30deece y autorizó
+el cierre de ARQ-14, ARQ-15 e INC-EOF-01; no se repitió la batería automatizada.
+
+
+## Cierre definitivo autorizado — 11/12/2026
+
+El autor confirma compilación y validación manual satisfactorias en DELL/Zorin OS
+sobre 30deece7282a63bf86ca13e9435a358402bc6b62 y autoriza cerrar INC-EOF-01.
+La observación manual EOF es Ctrl+D durante FILA: retorno a la terminal sin bloqueo.
+No se atribuyen nuevos ensayos manuales en los otros 29 sitios.
+
+Se conservan los 90 cortes automatizados de 30 lecturas, la propagación de EOF/bad
+sin operación pendiente y la ausencia de recuperación reiterada sobre entrada cerrada.
+Los grupos A–F de BD-01 siguen literalmente como antecedentes, no como pendientes
+actuales. No se declara resuelto otro de los nueve registros que permanecen abiertos.
+
+[100] administrativo se aprueba dentro del paquete 2: nivel >=2, sin acuses.
+Windows real es una validación pendiente separada, sin reabrir INC-EOF-01,
+crear otro registro ni cambiar el balance de 11 cerradas y 9 pendientes.

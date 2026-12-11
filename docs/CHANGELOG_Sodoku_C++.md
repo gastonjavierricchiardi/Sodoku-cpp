@@ -1,6 +1,6 @@
 ## 🗂️ CHANGELOG – PROYECTO "Sodoku C++"
 
-> **Revisión vigente — paquete 2, 11/12/2026.** Implementación validada sobre 259bc8894fccb819738c67ebf511e2430e3f2810, alternativa B y D01–D09 autorizadas. Lecturas completas, una línea nueva de acuse, EOF/bad terminal y salida 100 en los 17 puntos administrativos con nivel >=2; MSGPAUSA queda excluida de 100. Rechazo de 100 con datos adicionales sin romper coordenadas agrupadas. ARQ-14, ARQ-15 e INC-EOF-01: corregidas técnicamente, **PENDIENTES de validación manual y cierre del autor**. El paquete 1 y sus cierres se conservan: **8 cerradas y 12 pendientes** del registro original; O12 histórico 14/17 más tres parciales, BD-02.2.A 15/18 y reserva D11 intactos. Programa v0.9.4 y DIRECTIVAS v1.4. Publicación autorizada solo en integration/backdoor-17-18; sin PR ni merge a main. Las notas anteriores fechadas conservan sus contextos históricos. [Informe consolidado del paquete 2](informes/INFORME_IMPLEMENTACION_PAQUETE_2_20261210.txt).
+> **CIERRE DEFINITIVO DEL PAQUETE 2 — 11/12/2026.** El autor confirma validación manual satisfactoria en DELL/Zorin OS sobre 30deece7282a63bf86ca13e9435a358402bc6b62. **ARQ-14, ARQ-15 e INC-EOF-01 CERRADAS; salida administrativa [100] APROBADA**, con nivel >=2 y excluyendo MSGPAUSA. **20 registros originales = 11 cerradas + 9 pendientes**. La compilación real en Windows de esta revisión queda **PENDIENTE de validación multiplataforma**, como seguimiento separado, sin nueva incidencia ni reapertura del cierre. Se conservan el paquete 1, las 45 validaciones aprobadas, los 35 cuerpos Mermaid, O12 histórico 14/17 más tres parciales, BD-02.2.A 15/18 y reserva D11. Programa v0.9.4 y DIRECTIVAS v1.4. Esta revisión es exclusivamente documental, sin compilar, ejecutar, commit, push, PR, merge ni inicio del paquete 3. Los apartados fechados anteriores y los TXT conservan sus estados históricos; este cierre prevalece como estado vigente. [Registro y alcance del cierre](incidencias/REGISTRO_FINALIZACION_V14.md); [implementación y evidencias previas](informes/INFORME_IMPLEMENTACION_PAQUETE_2_20261210.txt). [Informe de cierre definitivo incorporado](informes/INFORME_CIERRE_DEFINITIVO_PAQUETE_2_20261211.txt).
 
 👤 **Autor:** Gastón Ricchiardi
 🧾 **Formato de versiones:** v:0.X
@@ -568,8 +568,8 @@ ARQ-02/03/04: implementación y verificación automática efectuadas, **PENDIENT
   real, sin nuevas globales/tipos/constantes. No se modifica el paquete 1.
 - Estado: comprobaciones automatizadas y documentación de esta revisión en el
   informe consolidado incorporado [Informe consolidado del paquete 2](informes/INFORME_IMPLEMENTACION_PAQUETE_2_20261210.txt).
-  Las tres incidencias siguen PENDIENTES de validación manual y cierre expreso.
-  Balance8 cerradas/12 pendientes,O12 histórico14/17 + 3 parciales,BD-02.2.A 15/18 y D11
+  Las tres incidencias quedan CERRADAS el 11/12/2026 por autorización expresa; véase el cierre definitivo posterior.
+  Balance vigente 11 cerradas/9 pendientes; O12 histórico14/17 + 3 parciales,BD-02.2.A 15/18 y D11
   preservados. Sin commit,push,PR ni merge. No se inicia paquete 3.
 
 ### Verificación automática de esta revisión
@@ -579,8 +579,9 @@ sin diagnósticos y cuatro recorridos de la aplicación completa con PTY.
 Los 35 Mermaid se parsearon y renderizaron; 23 bloques actualizados y 12 idénticos.
 Firmas públicas 51/51 compatibles, 53 prototipos y 54 implementaciones totales.
 GCC 14.2, C++17 -Wall -Wextra -pthread: sin errores ni advertencias.
-La evidencia manual del autor del 10/12 es previa; **validación manual nueva
-pendiente**, sin cierre de ARQ-14/15 ni INC-EOF-01. Publicación autorizada el 11/12/2026; el cierre manual continúa pendiente.
+La evidencia del 10/12 corresponde al diagnóstico previo. El autor confirmó
+validación manual satisfactoria en DELL/Zorin OS el 11/12 sobre 30deece y autorizó
+el cierre de ARQ-14, ARQ-15 e INC-EOF-01; no se repitió la batería automatizada.
 
 ## 11/12/2026 — Corrección textual y publicación del paquete 2, v0.9.4
 
@@ -592,5 +593,24 @@ errores ni advertencias; nueve verificaciones enfocadas conformes.
 Se conservan las 45 validaciones y los 35 Mermaid aprobados, sin repetir la
 batería completa. Informe incorporado a docs/informes y referencias actualizadas.
 Commit/push autorizados únicamente en integration/backdoor-17-18.
-ARQ-14, ARQ-15 e INC-EOF-01 siguen pendientes de validación manual y cierre;
+ARQ-14, ARQ-15 e INC-EOF-01 se cerraron tras la validación manual posterior del autor el 11/12/2026;
 no se inicia paquete 3 ni se crea PR o merge.
+
+
+## 11/12/2026 — Cierre documental definitivo del paquete 2
+
+Commit validado: 30deece7282a63bf86ca13e9435a358402bc6b62, posterior a la corrección
+textual y publicación anteriores. El autor confirma compilación satisfactoria
+y validación manual en DELL/Zorin OS: FILA abc/15, una pausa; COLUMNA abc, una
+pausa y retorno a FILA; VALOR abc/15, correctos; cancelación 99, jugada incorrecta
+y rechazo de 1abc, satisfactorios; [7] rechaza 100 1 con una pausa y acepta 100
+como salida total; Ctrl+D durante FILA retorna a la terminal sin bloqueo.
+No se inventan cantidades de ensayos, campos ni recorridos manuales adicionales.
+
+ARQ-14, ARQ-15 e INC-EOF-01: **CERRADAS**. Salida administrativa [100]: **APROBADA**
+con nivel >=2 y excluyendo MSGPAUSA. Balance original: **11 cerradas y 9 pendientes**.
+Compilación real en Windows de esta revisión: **PENDIENTE de validación multiplataforma**,
+sin nueva incidencia ni reapertura del cierre.
+No se modifica código ni se compila, ejecuta o repite pruebas. Los 35 cuerpos
+Mermaid y los antecedentes permanecen intactos. Programa v0.9.4 y DIRECTIVAS v1.4.
+Sin commit, push, PR, merge ni inicio del paquete 3.

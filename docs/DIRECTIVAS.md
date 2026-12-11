@@ -1,6 +1,6 @@
 ---
 
-> **Revisión vigente — paquete 2, 11/12/2026.** Implementación validada sobre 259bc8894fccb819738c67ebf511e2430e3f2810, alternativa B y D01–D09 autorizadas. Lecturas completas, una línea nueva de acuse, EOF/bad terminal y salida 100 en los 17 puntos administrativos con nivel >=2; MSGPAUSA queda excluida de 100. Rechazo de 100 con datos adicionales sin romper coordenadas agrupadas. ARQ-14, ARQ-15 e INC-EOF-01: corregidas técnicamente, **PENDIENTES de validación manual y cierre del autor**. El paquete 1 y sus cierres se conservan: **8 cerradas y 12 pendientes** del registro original; O12 histórico 14/17 más tres parciales, BD-02.2.A 15/18 y reserva D11 intactos. Programa v0.9.4 y DIRECTIVAS v1.4. Publicación autorizada solo en integration/backdoor-17-18; sin PR ni merge a main. Las notas anteriores fechadas conservan sus contextos históricos. [Informe consolidado del paquete 2](informes/INFORME_IMPLEMENTACION_PAQUETE_2_20261210.txt).
+> **CIERRE DEFINITIVO DEL PAQUETE 2 — 11/12/2026.** El autor confirma validación manual satisfactoria en DELL/Zorin OS sobre 30deece7282a63bf86ca13e9435a358402bc6b62. **ARQ-14, ARQ-15 e INC-EOF-01 CERRADAS; salida administrativa [100] APROBADA**, con nivel >=2 y excluyendo MSGPAUSA. **20 registros originales = 11 cerradas + 9 pendientes**. La compilación real en Windows de esta revisión queda **PENDIENTE de validación multiplataforma**, como seguimiento separado, sin nueva incidencia ni reapertura del cierre. Se conservan el paquete 1, las 45 validaciones aprobadas, los 35 cuerpos Mermaid, O12 histórico 14/17 más tres parciales, BD-02.2.A 15/18 y reserva D11. Programa v0.9.4 y DIRECTIVAS v1.4. Esta revisión es exclusivamente documental, sin compilar, ejecutar, commit, push, PR, merge ni inicio del paquete 3. Los apartados fechados anteriores y los TXT conservan sus estados históricos; este cierre prevalece como estado vigente. [Registro y alcance del cierre](incidencias/REGISTRO_FINALIZACION_V14.md); [implementación y evidencias previas](informes/INFORME_IMPLEMENTACION_PAQUETE_2_20261210.txt). [Informe de cierre definitivo incorporado](informes/INFORME_CIERRE_DEFINITIVO_PAQUETE_2_20261211.txt).
 
 > **Cierre formal del paquete 1 — 09/12/2026.** Base `e72a71d40d30739369b3438d3dd11ee9b763b3d9`. El autor aprueba las validaciones manuales realizadas en DELL, Zorin OS, los días 08 y 09/12/2026, y cierra ARQ-02/03/04 en los recorridos expresamente informados. Balance original: **8 cerradas y 12 pendientes de 20**. BackDoor [7] conserva su aprobación funcional y estética. No se certifican rutas adicionales; O12 histórico 14/17 más tres parciales, BD-02.2.A 15/18 y reserva D11 se mantienen aparte, sin impedir el cierre autorizado dentro de su alcance. Código y 35 Mermaid intactos, sin nuevas pruebas. Las menciones anteriores a aceptación P1 pendiente o 15 pendientes son antecedentes del estado previo. Las nuevas observaciones se registran separadamente, sin convertirse en incidencias ni autorizar implementación. Cierre documental local sin commit/push. [Registro vigente](incidencias/REGISTRO_FINALIZACION_V14.md); [observaciones para futuras intervenciones](incidencias/OBSERVACIONES_POST_PAQUETE_1_20261209.md).
 
@@ -330,8 +330,8 @@ en su pausa. No corregir tiempos ni reconstruir SOLUCION ausente en archivos ant
 
 Requeridos:45 grupos de pruebas, cuatro recorridos de aplicación completa, datos
 aislados, firmas compatibles, compilación C++17 -Wall -Wextra -pthread y validación
-de sintaxis/render35 Mermaid. Mantener las incidenciasPENDIENTES hasta validación
-manual y cierre del autor. La autorización inicial del 10/12 no incluía publicación. El 11/12 el autor
+de sintaxis/render35 Mermaid. El autor confirmó la validación manual y autorizó el cierre de las tres
+incidencias el 11/12/2026. No cerrar otros registros por esta aceptación. La autorización inicial del 10/12 no incluía publicación. El 11/12 el autor
 aprueba la corrección textual de BD[8], la incorporación del informe y commit/push
 solo en integration/backdoor-17-18; no PR ni merge a main.
 El protocolo de sección 8 conserva su vigencia.
@@ -343,5 +343,27 @@ sin diagnósticos y cuatro recorridos de la aplicación completa con PTY.
 Los 35 Mermaid se parsearon y renderizaron; 23 bloques actualizados y 12 idénticos.
 Firmas públicas 51/51 compatibles, 53 prototipos y 54 implementaciones totales.
 GCC 14.2, C++17 -Wall -Wextra -pthread: sin errores ni advertencias.
-La evidencia manual del autor del 10/12 es previa; **validación manual nueva
-pendiente**, sin cierre de ARQ-14/15 ni INC-EOF-01. Publicación autorizada el 11/12/2026; el cierre manual continúa pendiente.
+La evidencia del 10/12 corresponde al diagnóstico previo. El autor confirmó
+validación manual satisfactoria en DELL/Zorin OS el 11/12 sobre 30deece y autorizó
+el cierre de ARQ-14, ARQ-15 e INC-EOF-01; no se repitió la batería automatizada.
+
+
+## Cierre definitivo del paquete 2 — 11/12/2026
+
+DIRECTIVAS v1.4 conserva la metodología simplificada y el protocolo de sección 8.
+El autor valida 30deece en DELL/Zorin OS y autoriza cerrar ARQ-14, ARQ-15 e
+INC-EOF-01 y aprobar [100] administrativo: nivel >=2, selectores y confirmaciones
+internos, incluida [7], excluyendo MSGPAUSA. No cambia una regla de navegación.
+
+El cierre combina los 45 grupos automatizados aprobados, las nueve comprobaciones
+enfocadas de la corrección publicada y la evidencia manual exacta del registro.
+Los renglones agrupados del mensaje no son ensayos independientes. No afirmar
+validación manual de iniciales, de los 30 campos EOF o de todos los 17 puntos [100]
+cuando el autor no informó esos recorridos. La autorización expresa sí cierra
+las tres incidencias sobre la evidencia combinada, dentro del alcance aprobado.
+
+La compilación real en Windows de esta revisión queda PENDIENTE: registrar entorno,
+compilador y resultado cuando se autorice y realice. Una sonda de max, ASan,
+compilación cruzada o resultado de otro commit no sustituye esa validación.
+Balance original: 11 cerradas y 9 pendientes; D11, O12 histórico 14/17 más tres
+parciales y BD-02.2.A 15/18 se conservan. No iniciar el paquete 3 por este cierre.

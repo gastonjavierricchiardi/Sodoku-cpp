@@ -59,6 +59,15 @@ Ejecutar:
 
 ### Windows con MinGW-w64 (MSYS2 o cross-compile)
 
+> **Validación multiplataforma pendiente — 11/12/2026.** El autor cerró el paquete 2
+> sobre 30deece tras compilación y validación manual satisfactorias en DELL/Zorin OS.
+> La compilación REAL en Windows de esta revisión permanece **PENDIENTE**;
+> las instrucciones siguientes y las sondas sintéticas no acreditan ese resultado.
+> Es un seguimiento separado, sin nueva incidencia ni reapertura del cierre.
+> [Cierre y balance vigentes](docs/incidencias/REGISTRO_FINALIZACION_V14.md).
+> [Informe de cierre definitivo](docs/informes/INFORME_CIERRE_DEFINITIVO_PAQUETE_2_20261211.txt).
+
+
 #### Opción habitual 64 bits
 
 ```bash
