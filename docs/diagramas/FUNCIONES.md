@@ -1,5 +1,7 @@
 # Funciones y llamadas de Sodoku C++
 
+> **Revisión vigente — paquete 2, 11/12/2026.** Implementación validada sobre 259bc8894fccb819738c67ebf511e2430e3f2810, alternativa B y D01–D09 autorizadas. Lecturas completas, una línea nueva de acuse, EOF/bad terminal y salida 100 en los 17 puntos administrativos con nivel >=2; MSGPAUSA queda excluida de 100. Rechazo de 100 con datos adicionales sin romper coordenadas agrupadas. ARQ-14, ARQ-15 e INC-EOF-01: corregidas técnicamente, **PENDIENTES de validación manual y cierre del autor**. El paquete 1 y sus cierres se conservan: **8 cerradas y 12 pendientes** del registro original; O12 histórico 14/17 más tres parciales, BD-02.2.A 15/18 y reserva D11 intactos. Programa v0.9.4 y DIRECTIVAS v1.4. Publicación autorizada solo en integration/backdoor-17-18; sin PR ni merge a main. Las notas anteriores fechadas conservan sus contextos históricos. [Informe consolidado del paquete 2](../informes/INFORME_IMPLEMENTACION_PAQUETE_2_20261210.txt).
+
 > **Cierre formal del paquete 1 — 09/12/2026.** Base `e72a71d40d30739369b3438d3dd11ee9b763b3d9`. El autor aprueba las validaciones manuales realizadas en DELL, Zorin OS, los días 08 y 09/12/2026, y cierra ARQ-02/03/04 en los recorridos expresamente informados. Balance original: **8 cerradas y 12 pendientes de 20**. BackDoor [7] conserva su aprobación funcional y estética. No se certifican rutas adicionales; O12 histórico 14/17 más tres parciales, BD-02.2.A 15/18 y reserva D11 se mantienen aparte, sin impedir el cierre autorizado dentro de su alcance. Código y 35 Mermaid intactos, sin nuevas pruebas. Las menciones anteriores a aceptación P1 pendiente o 15 pendientes son antecedentes del estado previo. Las nuevas observaciones se registran separadamente, sin convertirse en incidencias ni autorizar implementación. Cierre documental local sin commit/push. [Registro vigente](../incidencias/REGISTRO_FINALIZACION_V14.md); [observaciones para futuras intervenciones](../incidencias/OBSERVACIONES_POST_PAQUETE_1_20261209.md).
 
 > **Confirmación visual autorizada de BackDoor [7] — 08/12/2026, base `6d2ce11015924aa83eecab0ccd47f00339da68b2`.** Antes de decidir se muestran MATRIZ y CELDAFIJA mediante los auxiliares existentes. S/s completa borra solo libres y muestra MATRIZ resultante; N/n completa conserva todos los datos. Se conserva una pausa en resultados válidos, una sola pausa del helper en error y ninguna ante EOF previo a completar respuesta. Guardias, colores, F vacía y otras herramientas intactos; sin símbolos nuevos ni submenús. Esta revisión prevalece sobre la ejecución inmediata de [7] descrita en antecedentes. Sin commit/push.
@@ -130,6 +132,9 @@ flowchart LR
     classDef auxiliar fill:#ffffff,stroke:#475569,color:#111827
     classDef externa fill:#f1f5f9,stroke:#64748b,stroke-dasharray:4 3,color:#111827
     classDef sinEntradas fill:#fef3c7,stroke:#92400e,color:#111827
+P2_LEER["leerEntero<br/>varios.cpp"]:::externa
+    F18 -.->|"P2: opcion principal completa"| P2_LEER
+    F07 -.->|"P2: dificultad"| P2_LEER
 ```
 
 ### S2. Modos de ingreso e inicio de partida: operaciones
@@ -414,6 +419,10 @@ flowchart LR
     classDef auxiliar fill:#ffffff,stroke:#475569,color:#111827
     classDef externa fill:#f1f5f9,stroke:#64748b,stroke-dasharray:4 3,color:#111827
     classDef sinEntradas fill:#fef3c7,stroke:#92400e,color:#111827
+P2_LEER["leerEntero<br/>varios.cpp"]:::externa
+    F19 -.->|"P2: fila, columna, contexto y valor"| P2_LEER
+    F20 -.->|"P2: configuracion"| P2_LEER
+    F19 -.->|"P2: unica pausa de conflictos agrupados"| F42
 ```
 
 ## 3. Módulo `archivos.cpp` — 11 funciones
@@ -474,6 +483,8 @@ flowchart LR
     classDef auxiliar fill:#ffffff,stroke:#475569,color:#111827
     classDef externa fill:#f1f5f9,stroke:#64748b,stroke-dasharray:4 3,color:#111827
     classDef sinEntradas fill:#fef3c7,stroke:#92400e,color:#111827
+P2_LEER["leerEntero<br/>varios.cpp"]:::externa
+    F26 -.->|"P2: selector; no parser del archivo"| P2_LEER
 ```
 
 ### A2. Mensajes y guardado: utilidades de consola
@@ -673,6 +684,15 @@ flowchart LR
     classDef auxiliar fill:#ffffff,stroke:#475569,color:#111827
     classDef externa fill:#f1f5f9,stroke:#64748b,stroke-dasharray:4 3,color:#111827
     classDef sinEntradas fill:#fef3c7,stroke:#92400e,color:#111827
+P2_LEER["leerEntero<br/>varios.cpp"]:::externa
+    BD_AUX_03["leerConfirmacionBackDoor<br/>static; S/N o 100 completo"]:::auxiliar
+    P2_EXIT["std::exit: 100 completo y nivel mayor o igual a 2"]:::externa
+    F33 -.->|"P2: selectores y coordenadas"| P2_LEER
+    F34 -.->|"P2: credencial; no comando 100"| P2_LEER
+    F33 -->|"P2: confirmaciones 7 y 15"| BD_AUX_03
+    BD_AUX_02 -->|"P2: S/N con nivel real del llamador"| BD_AUX_03
+    F33 -.->|"P2: guardia antes de efectos"| P2_EXIT
+    BD_AUX_02 -.->|"P2: guardia en confirmacion anidada"| P2_EXIT
 ```
 
 Las llamadas a `validarNivelDeAcceso()` y `subMenuBackDoor()` proceden de los modos y el menú de `Sodoku.cpp`. No se dibuja una llamada entre ambas funciones: sus fichas no la registran. Tampoco se agrega la antigua llamada de BackDoor a `mostrarScores()`, expresamente descartada por §5.4, [L945–L954](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L945-L954). No se reproducen credenciales, valores de acceso ni datos de autenticación.
@@ -738,7 +758,7 @@ flowchart LR
 
 `marcarColumna()` y `marcarInterseccion()` reciben llamadas de `procesarIngresoUsuario()` en S3. `limpiarMascara()` recibe además llamadas desde otros diagramas. No son funciones sin entradas por aparecer sin conexión en alguna vista parcial.
 
-## 6. Módulo `varios.cpp` — 11 funciones
+## 6. Módulo `varios.cpp` — 11 funciones históricas; 12 públicas en paquete 2
 
 Las once firmas y las declaraciones permanecen iguales. Los rangos actuales de las nueve implementaciones desplazadas y de las dos conservadas están documentados en [§3, L108–L147](../informes/INFORME_ACTUALIZACION_ARQUITECTURA_5c48cd4.txt#L108-L147). Las fichas enlazadas en la última columna siguen perteneciendo al TXT base histórico.
 
@@ -800,6 +820,7 @@ flowchart LR
     classDef auxiliar fill:#ffffff,stroke:#475569,color:#111827
     classDef externa fill:#f1f5f9,stroke:#64748b,stroke-dasharray:4 3,color:#111827
     classDef sinEntradas fill:#fef3c7,stroke:#92400e,color:#111827
+P2_LEER["leerEntero(int ref, bool)<br/>validacion sin mensajes ni permisos"]:::auxiliar
 ```
 
 ## 7. Entradas, funciones sin llamadas entrantes y recursión
@@ -1151,3 +1172,129 @@ Solo cambia `void subMenuBackDoor(int nivelAcceso)`, dentro del case 7. `mostrar
 ## Cierre formal del paquete 1 — 09/12/2026
 
 No cambian firmas, ubicaciones, llamadas o los 14 diagramas. Las fuentes siguen siendo e72a71d; las validaciones manuales del autor completan el cierre administrativo, no una modificación de funciones. Validaciones del autor en DELL/Zorin OS los días 8 y 9/12/2026, limitadas a lo expresamente informado. [Estado y alcance del cierre](../incidencias/REGISTRO_FINALIZACION_V14.md); [observaciones separadas](../incidencias/OBSERVACIONES_POST_PAQUETE_1_20261209.md). No hay nuevas compilaciones o pruebas. Los TXT anteriores conservan sus resultados históricos.
+
+## Paquete 2 — inventario vigente sobre 259bc889, 10/12/2026
+
+51 funciones públicas y 3 auxiliares internos: **54 implementaciones**.
+53 ocurrencias de prototipos públicos para 51 firmas únicas: **51/51 compatibles**.
+Los identificadores F01–F50 y sus etiquetas Lnnn mantienen su significado
+histórico. P2_LEER y BD_AUX_03 son identificadores documentales nuevos, no globales
+del proyecto. No se renumeran funciones históricas.
+
+- Nueva pública: bool leerEntero(int& destino, bool permitirMasCampos = false);
+  el valor por defecto figura solo en varios.h; la definición no lo repite.
+- Nueva interna: static bool leerConfirmacionBackDoor(int& respuesta).
+- Firma interna adaptada:
+  static bool administrarPermisoAdministrativo(bool& permiso, int& respuesta, int nivelAcceso).
+- MSGPAUSA(), mostrarError(string), subMenuBackDoor(int) y los restantes prototipos
+  públicos conservan sus firmas. [15] reutiliza opcion, ahora int local.
+- El lector numérico tiene 22 sitios de llamada; el S/N interno, tres.
+- No se añaden globales, tipos ni constantes propias. Candidato y entrada son
+  los almacenamientos locales expresamente autorizados.
+- La validación de iniciales usa iniciales/inic existentes; no cambia ScoreEntry.
+
+### Ubicaciones vigentes de las funciones de entrada
+
+| Firma completa | Implementación actual | Declaración |
+| --- | --- | --- |
+| void limpiarTablero() | src/Sodoku.cpp:65–82 | src/Sodoku.h:40 |
+| void generarMascara(int fila, int columna, char mascara[TAM][TAM]) | src/Sodoku.cpp:84–91 | src/Sodoku.h:41 |
+| void mostrarMatriz(int matriz[TAM][TAM], std::string titulo) | src/Sodoku.cpp:93–116 | src/Sodoku.h:60 |
+| void generarMascaraCompletaPausa(char CARACTERPAUSA) | src/Sodoku.cpp:118–122 | src/Sodoku.h:42 |
+| void DibujarPantalla() | src/Sodoku.cpp:124–155 | src/Sodoku.h:44 |
+| void modoIngresoManual() | src/Sodoku.cpp:159–202 | src/Sodoku.h:45 |
+| int seleccionarDificultad() | src/Sodoku.cpp:204–242 | src/Sodoku.h:46 |
+| void iniciarJuego() | src/Sodoku.cpp:245–274 | src/Sodoku.h:47 |
+| void jugarPartida(int nivel) | src/Sodoku.cpp:278–490 | src/Sodoku.h:48 |
+| bool validaHorizontal(int matriz[TAM][TAM], int fila, int valor) | src/Sodoku.cpp:502–508 | src/Sodoku.h:49 |
+| bool validaVertical(int matriz[TAM][TAM], int columna, int valor) | src/Sodoku.cpp:510–516 | src/Sodoku.h:50 |
+| bool validaRecuadro(int matriz[TAM][TAM], int fila, int columna, int valor) | src/Sodoku.cpp:518–528 | src/Sodoku.h:51 |
+| void fijarCeldasActuales() | src/Sodoku.cpp:530–537 | src/Sodoku.h:52 |
+| bool hayCeldasFijas() | src/Sodoku.cpp:539–545 | src/Sodoku.h:53 |
+| bool numeroAgotadoGlobal(int numero) | src/Sodoku.cpp:547–559 | src/Sodoku.h:54 |
+| bool numeroPresenteEnCuadro(int fila, int columna, int numero) | src/Sodoku.cpp:561–573 | src/Sodoku.h:55 |
+| int cantidadRestante(int numero) | src/Sodoku.cpp:575–586 | src/Sodoku.h:56 |
+| void menuPrincipal() | src/Sodoku.cpp:589–912 | src/Sodoku.h:57 |
+| IngresoStatus procesarIngresoUsuario(int& fila, int& columna, int& valor) | src/Sodoku.cpp:914–1086 | src/Sodoku.h:62 |
+| void configurarGameOver() | src/Sodoku.cpp:1090–1161 | src/Sodoku.h:68 |
+| int main() | src/Sodoku.cpp:1166–1172 | src/Sodoku.h:59 |
+| void mostrarError(string mensaje) | src/archivos.cpp:30–35 | src/archivos.h:12 |
+| string generarNombreArchivo() | src/archivos.cpp:37–52 | src/archivos.h:10 |
+| vector<string> listarArchivosGuardados() | src/archivos.cpp:55–73 | src/archivos.h:11 |
+| void guardarPartidaEnArchivo() | src/archivos.cpp:76–181 | src/archivos.h:13 |
+| void cargarPartidaDesdeArchivo() | src/archivos.cpp:184–446 | src/archivos.h:14 |
+| bool sudokuValido(int matriz[TAM][TAM]) | src/archivos.cpp:449–495 | src/archivos.h:15 |
+| void exportarMatrizACSV() | src/archivos.cpp:497–528 | src/archivos.h:16 |
+| void cargarScores() | src/archivos.cpp:533–589 | src/archivos.h:31 |
+| void actualizarScores(const ScoreEntry& entrada) | src/archivos.cpp:594–612 | src/archivos.h:32 |
+| void guardarScores() | src/archivos.cpp:617–646 | src/archivos.h:33 |
+| void resetScores() | src/archivos.cpp:651–666 | src/archivos.h:34 |
+| static void mostrarCeldasFijas(char simboloFija) | src/backdoor.cpp:50–67 | Interna; definida antes de su uso; sin header |
+| void subMenuBackDoor(int nivelAcceso) | src/backdoor.cpp:72–907 | src/Sodoku.h:58; src/backdoor.h:7 |
+| int validarNivelDeAcceso() | src/backdoor.cpp:909–945 | src/backdoor.h:8 |
+| static bool administrarPermisoAdministrativo(bool& permiso, int& respuesta, int nivelAcceso) | src/backdoor.cpp:947–981 | Interna src/backdoor.cpp:69; sin header |
+| static bool leerConfirmacionBackDoor(int& respuesta) | src/backdoor.cpp:985–1012 | Interna src/backdoor.cpp:70; sin header |
+| void limpiarMascara(char mascara[TAM][TAM]) | src/pantalla.cpp:24–28 | src/pantalla.h:7 |
+| void marcarFila(int fila) | src/pantalla.cpp:30–34 | src/pantalla.h:8 |
+| void marcarColumna(int columna) | src/pantalla.cpp:36–40 | src/pantalla.h:9 |
+| void marcarInterseccion(int fila, int columna) | src/pantalla.cpp:42–44 | src/pantalla.h:10 |
+| void mostrarScores(int nivel) | src/pantalla.cpp:49–85 | src/pantalla.h:11 |
+| void autor() | src/varios.cpp:36–79 | src/varios.h:26 |
+| void limpiarPantalla() | src/varios.cpp:87–103 | src/varios.h:29 |
+| void MSGPAUSA() | src/varios.cpp:107–113 | src/varios.h:27 |
+| void colorTexto(const std::string& color) | src/varios.cpp:116–133 | src/varios.h:30 |
+| void resetColor() | src/varios.cpp:136–138 | src/varios.h:31 |
+| bool generarTableroAleatorio(int nivel) | src/varios.cpp:142–193 | src/Sodoku.h:43; src/varios.h:34 |
+| bool generarSodokuResuelto() | src/varios.cpp:197–205 | src/varios.h:35 |
+| void vaciarCeldas(int nivel) | src/varios.cpp:209–247 | src/varios.h:38 |
+| bool esSeguro(int matriz[TAM][TAM], int fila, int columna, int numero) | src/varios.cpp:249–269 | src/varios.h:37 |
+| bool resolverSudoku(int matriz[TAM][TAM]) | src/varios.cpp:271–291 | src/varios.h:36 |
+| void configurarConsola() | src/varios.cpp:294–307 | src/varios.h:41 |
+| bool leerEntero(int& destino, bool permitirMasCampos) | src/varios.cpp:310–345 | src/varios.h:28 |
+
+### Sitios actuales de llamadas a los lectores
+
+| Llamador | Lector | Ubicaciones actuales |
+| --- | --- | --- |
+| seleccionarDificultad | leerEntero | src/Sodoku.cpp:220 |
+| menuPrincipal | leerEntero | src/Sodoku.cpp:630 |
+| procesarIngresoUsuario | leerEntero | src/Sodoku.cpp:922, 947, 985, 1011 |
+| configurarGameOver | leerEntero | src/Sodoku.cpp:1103 |
+| cargarPartidaDesdeArchivo | leerEntero | src/archivos.cpp:200 |
+| subMenuBackDoor | leerEntero | src/backdoor.cpp:130, 326, 345, 383, 441, 460, 479, 532, 551, 609, 668, 794, 842 |
+| validarNivelDeAcceso | leerEntero | src/backdoor.cpp:921 |
+| subMenuBackDoor | leerConfirmacionBackDoor | src/backdoor.cpp:280, 718 |
+| administrarPermisoAdministrativo | leerConfirmacionBackDoor | src/backdoor.cpp:959 |
+| subMenuBackDoor | administrarPermisoAdministrativo | src/backdoor.cpp:823 |
+| modoIngresoManual | MSGPAUSA | src/Sodoku.cpp:181 |
+| jugarPartida | MSGPAUSA | src/Sodoku.cpp:360, 388, 486 |
+| menuPrincipal | MSGPAUSA | src/Sodoku.cpp:746, 758, 768, 879, 883 |
+| procesarIngresoUsuario | MSGPAUSA | src/Sodoku.cpp:1079 |
+| configurarGameOver | MSGPAUSA | src/Sodoku.cpp:1126, 1159 |
+| mostrarError | MSGPAUSA | src/archivos.cpp:34 |
+| guardarPartidaEnArchivo | MSGPAUSA | src/archivos.cpp:180 |
+| cargarPartidaDesdeArchivo | MSGPAUSA | src/archivos.cpp:426, 440 |
+| exportarMatrizACSV | MSGPAUSA | src/archivos.cpp:527 |
+| subMenuBackDoor | MSGPAUSA | src/backdoor.cpp:160, 167, 195, 211, 253, 267, 304, 405, 415, 511, 584, 647, 702, 765, 881 |
+| validarNivelDeAcceso | MSGPAUSA | src/backdoor.cpp:932, 943 |
+| seleccionarDificultad | mostrarError | src/Sodoku.cpp:223, 234 |
+| jugarPartida | mostrarError | src/Sodoku.cpp:287, 375 |
+| fijarCeldasActuales | mostrarError | src/Sodoku.cpp:536 |
+| menuPrincipal | mostrarError | src/Sodoku.cpp:633, 644, 684, 739, 772, 789, 805, 817, 865, 908 |
+| procesarIngresoUsuario | mostrarError | src/Sodoku.cpp:932, 957, 972, 990, 1016, 1029, 1038, 1047, 1053 |
+| configurarGameOver | mostrarError | src/Sodoku.cpp:1108, 1143, 1151 |
+| guardarPartidaEnArchivo | mostrarError | src/archivos.cpp:78, 85, 116 |
+| cargarPartidaDesdeArchivo | mostrarError | src/archivos.cpp:189, 202, 209, 215, 221, 229, 233, 249, 255, 263, 276, 282, 290, 296, 321, 328, 336, 340, 346, 351, 356 |
+| exportarMatrizACSV | mostrarError | src/archivos.cpp:507 |
+| guardarScores | mostrarError | src/archivos.cpp:620 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:82, 87, 123, 135, 151, 255, 269, 285, 294, 306, 331, 340, 350, 359, 368, 388, 397, 418, 425, 446, 455, 465, 474, 484, 493, 502, 515, 537, 546, 556, 565, 572, 587, 614, 623, 642, 651, 673, 682, 687, 704, 724, 733, 739, 745, 747, 755, 767, 799, 808, 813, 847, 856, 861, 886, 898, 902 |
+| administrarPermisoAdministrativo | mostrarError | src/backdoor.cpp:962, 971 |
+| generarTableroAleatorio | mostrarError | src/varios.cpp:144, 155 |
+
+No se declara una nueva función huérfana: los dos lectores tienen llamadas reales;
+su ausencia de entrada en el diagrama de un módulo aislado no significa ausencia
+en el proyecto. La recursión del resolvedor se conserva. Generadores, reset,
+DibujarPantalla, guardado y funciones de ranking permanecen sin cambios de cuerpo.
+
+Trazabilidad y resultados en el informe consolidado incorporado
+[Informe consolidado del paquete 2](../informes/INFORME_IMPLEMENTACION_PAQUETE_2_20261210.txt). Sin incorporación retrospectiva a TXT históricos.

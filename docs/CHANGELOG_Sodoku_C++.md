@@ -1,5 +1,7 @@
 ## 🗂️ CHANGELOG – PROYECTO "Sodoku C++"
 
+> **Revisión vigente — paquete 2, 11/12/2026.** Implementación validada sobre 259bc8894fccb819738c67ebf511e2430e3f2810, alternativa B y D01–D09 autorizadas. Lecturas completas, una línea nueva de acuse, EOF/bad terminal y salida 100 en los 17 puntos administrativos con nivel >=2; MSGPAUSA queda excluida de 100. Rechazo de 100 con datos adicionales sin romper coordenadas agrupadas. ARQ-14, ARQ-15 e INC-EOF-01: corregidas técnicamente, **PENDIENTES de validación manual y cierre del autor**. El paquete 1 y sus cierres se conservan: **8 cerradas y 12 pendientes** del registro original; O12 histórico 14/17 más tres parciales, BD-02.2.A 15/18 y reserva D11 intactos. Programa v0.9.4 y DIRECTIVAS v1.4. Publicación autorizada solo en integration/backdoor-17-18; sin PR ni merge a main. Las notas anteriores fechadas conservan sus contextos históricos. [Informe consolidado del paquete 2](informes/INFORME_IMPLEMENTACION_PAQUETE_2_20261210.txt).
+
 👤 **Autor:** Gastón Ricchiardi
 🧾 **Formato de versiones:** v:0.X
 📌 **Última versión funcional estable:** v:0.8.1
@@ -550,3 +552,45 @@ Corrección estética de [18]: recuperar verde después de presentar cada estado
 Validación de esta revisión: compilación GCC C++17 -Wall -Wextra -pthread y pruebas aisladas con snapshots directos, fallos controlados, ASan/UBSan, persistencia en procesos distintos y recorridos PTY de la aplicación completa. El informe consolidado [INFORME_IMPLEMENTACION_PAQUETE_1_20261205.txt](informes/INFORME_IMPLEMENTACION_PAQUETE_1_20261205.txt) se conserva en el repositorio. Los resultados exactos y las 35 validaciones Mermaid se registran en ese TXT; no se reinterpretan evidencias históricas ni se afirma prueba manual en Zorin.
 
 ARQ-02/03/04: implementación y verificación automática efectuadas, **PENDIENTES de revisión/validación manual y cierre**. Conservar 15 pendientes, los cuatro cierres autorizados, INC-EOF-01 ALTA/PENDIENTE, ARQ-14 P3/PENDIENTE, O12 histórico14/17 más tres parcialmente verificadas y BD-02.2.A15/18. El alcance acotado no cierra ARQ-07/08/14 ni la cobertura general EOF. Sin commit, push, PR, merge o cambio de rama; programa v0.9.4 y DIRECTIVASv1.4.
+
+## 10/12/2026 — Paquete 2 implementado localmente sobre 259bc889, v0.9.4
+
+- ARQ-14: contrato único de línea y acuse; errores de ingreso sin dos Enter;
+  mensajes lógicos simultáneos con una pausa final, un fallo y navegación intacta.
+- INC-EOF-01: EOF/bad terminal en todos los campos, herramientas y retornos
+  relacionados; ninguna operación pendiente, derrota o escritura ficticia.
+- ARQ-15: lectura numérica completa, rechazo de sufijos/desbordamientos y tres
+  iniciales ASCII alfanuméricas; sin cambio de formatos/puntuación.
+- BackDoor:100 en 17 puntos administrativos con nivel >= 2, incluida confirmación[7];
+  excluye acuses y autenticación.100 con datos posteriores se rechaza incluso al
+  leer campos agrupados; pares/triples normales siguen funcionando.
+- Reutilización: dos lectores autorizados, firma interna de permisos con nivel
+  real, sin nuevas globales/tipos/constantes. No se modifica el paquete 1.
+- Estado: comprobaciones automatizadas y documentación de esta revisión en el
+  informe consolidado incorporado [Informe consolidado del paquete 2](informes/INFORME_IMPLEMENTACION_PAQUETE_2_20261210.txt).
+  Las tres incidencias siguen PENDIENTES de validación manual y cierre expreso.
+  Balance8 cerradas/12 pendientes,O12 histórico14/17 + 3 parciales,BD-02.2.A 15/18 y D11
+  preservados. Sin commit,push,PR ni merge. No se inicia paquete 3.
+
+### Verificación automática de esta revisión
+
+45/45 grupos conformes: 644 procesos instrumentados normales, 163 con ASan/UBSan
+sin diagnósticos y cuatro recorridos de la aplicación completa con PTY.
+Los 35 Mermaid se parsearon y renderizaron; 23 bloques actualizados y 12 idénticos.
+Firmas públicas 51/51 compatibles, 53 prototipos y 54 implementaciones totales.
+GCC 14.2, C++17 -Wall -Wextra -pthread: sin errores ni advertencias.
+La evidencia manual del autor del 10/12 es previa; **validación manual nueva
+pendiente**, sin cierre de ARQ-14/15 ni INC-EOF-01. Publicación autorizada el 11/12/2026; el cierre manual continúa pendiente.
+
+## 11/12/2026 — Corrección textual y publicación del paquete 2, v0.9.4
+
+En la confirmación de fijación vacía de BackDoor[8], el rechazo léxico informa
+“Confirmacion invalida. Use 0 o 1.” en vez de “Coordenadas fuera de rango.”.
+Es la única modificación adicional de código: condiciones, pausas, permisos y
+operaciones permanecen intactos. Recompilación C++17 -Wall -Wextra -pthread sin
+errores ni advertencias; nueve verificaciones enfocadas conformes.
+Se conservan las 45 validaciones y los 35 Mermaid aprobados, sin repetir la
+batería completa. Informe incorporado a docs/informes y referencias actualizadas.
+Commit/push autorizados únicamente en integration/backdoor-17-18.
+ARQ-14, ARQ-15 e INC-EOF-01 siguen pendientes de validación manual y cierre;
+no se inicia paquete 3 ni se crea PR o merge.

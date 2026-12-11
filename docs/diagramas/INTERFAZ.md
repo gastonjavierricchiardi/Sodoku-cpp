@@ -1,5 +1,7 @@
 # Interfaz de consola y navegación — Sodoku C++ v0.9.4
 
+> **Revisión vigente — paquete 2, 11/12/2026.** Implementación validada sobre 259bc8894fccb819738c67ebf511e2430e3f2810, alternativa B y D01–D09 autorizadas. Lecturas completas, una línea nueva de acuse, EOF/bad terminal y salida 100 en los 17 puntos administrativos con nivel >=2; MSGPAUSA queda excluida de 100. Rechazo de 100 con datos adicionales sin romper coordenadas agrupadas. ARQ-14, ARQ-15 e INC-EOF-01: corregidas técnicamente, **PENDIENTES de validación manual y cierre del autor**. El paquete 1 y sus cierres se conservan: **8 cerradas y 12 pendientes** del registro original; O12 histórico 14/17 más tres parciales, BD-02.2.A 15/18 y reserva D11 intactos. Programa v0.9.4 y DIRECTIVAS v1.4. Publicación autorizada solo en integration/backdoor-17-18; sin PR ni merge a main. Las notas anteriores fechadas conservan sus contextos históricos. [Informe consolidado del paquete 2](../informes/INFORME_IMPLEMENTACION_PAQUETE_2_20261210.txt).
+
 > **Cierre formal del paquete 1 — 09/12/2026.** Base `e72a71d40d30739369b3438d3dd11ee9b763b3d9`. El autor aprueba las validaciones manuales realizadas en DELL, Zorin OS, los días 08 y 09/12/2026, y cierra ARQ-02/03/04 en los recorridos expresamente informados. Balance original: **8 cerradas y 12 pendientes de 20**. BackDoor [7] conserva su aprobación funcional y estética. No se certifican rutas adicionales; O12 histórico 14/17 más tres parciales, BD-02.2.A 15/18 y reserva D11 se mantienen aparte, sin impedir el cierre autorizado dentro de su alcance. Código y 35 Mermaid intactos, sin nuevas pruebas. Las menciones anteriores a aceptación P1 pendiente o 15 pendientes son antecedentes del estado previo. Las nuevas observaciones se registran separadamente, sin convertirse en incidencias ni autorizar implementación. Cierre documental local sin commit/push. [Registro vigente](../incidencias/REGISTRO_FINALIZACION_V14.md); [observaciones para futuras intervenciones](../incidencias/OBSERVACIONES_POST_PAQUETE_1_20261209.md).
 
 > **Confirmación visual autorizada de BackDoor [7] — 08/12/2026, base `6d2ce11015924aa83eecab0ccd47f00339da68b2`.** Antes de decidir se muestran MATRIZ y CELDAFIJA mediante los auxiliares existentes. S/s completa borra solo libres y muestra MATRIZ resultante; N/n completa conserva todos los datos. Se conserva una pausa en resultados válidos, una sola pausa del helper en error y ninguna ante EOF previo a completar respuesta. Guardias, colores, F vacía y otras herramientas intactos; sin símbolos nuevos ni submenús. Esta revisión prevalece sobre la ejecución inmediata de [7] descrita en antecedentes. Sin commit/push.
@@ -318,8 +320,8 @@ flowchart LR
     menu --> acceso["Acceso administrativo desde menú"]
     acceso -->|"Solo nivel 2"| admin["BackDoor"]
     acceso -->|"Rechazo o EOF de autenticación"| menu
-    admin -->|"return normal o EOF del lector general"| menu
-    admin -->|"[100] autorizado"| fin["Proceso terminado"]
+    admin -->|"return normal o EOF/bad en campos internos"| menu
+    admin -->|"100 completo en selector o confirmacion; nivel mayor o igual a 2"| fin["Proceso terminado"]
     admin -->|"[18] permitido"| permisos["Permisos administrativos: 0/1/2/3"]
     permisos -->|"0 sin pausa"| admin
     permisos -->|"Individual: operar o N; conservar S; pausa; N2"| permisos
@@ -328,13 +330,15 @@ flowchart LR
     conjunto -->|"0 sin pausa"| permisos
     conjunto -->|"EOF incompleto; contexto de esta vista"| menu
     permisos -->|"EOF antes de línea completa; contexto de esta vista"| menu
-    manual -->|"Retorno normal o EOF en fila"| menu
-    juego -->|"Retorno normal o EOF en fila"| menu
+    manual -->|"Retorno normal o EOF/bad en cualquier campo"| menu
+    juego -->|"Retorno normal o EOF/bad en cualquier campo"| menu
     ranking --> menu
     carga --> menu
     guarda --> menu
     resolver --> menu
-    menu -->|"EOF en opción principal"| fin
+    menu -->|"EOF/bad en opcion principal"| fin
+permisos -->|"100 en selector o S/N; nivel mayor o igual a 2"| fin
+    conjunto -->|"100 completo; nivel mayor o igual a 2"| fin
 ```
 
 Es una proyección de rutas desde el menú, no un inventario de todas las salidas. BackDoor también se invoca desde los modos manual y competitivo y retorna a su llamador; esas rutas se describen en [FLUJOS.md](FLUJOS.md). Los efectos sobre banderas se separan en [ESTADOS.md](ESTADOS.md). Volver al menú no borra automáticamente tablero, modo o intentos.
@@ -358,8 +362,8 @@ Antecedente al 02/12/2026: los 19 registros históricos incluían ARQ-01 **RESUE
 | ARQ-11 · CERRADA 05/12/2026 | P2 | Cierre autorizado 05/12/2026: AUD-12 ya integrado, guardia >=2 y sin falso segundo factor. Antecedente preservado en la fuente y en el registro v1.4. | [H §11, L1426–L1428](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1426-L1428) |
 | ARQ-12 · PENDIENTE | P2 | Fijación pública y administrativa. | [H §11, L1429–L1433](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1429-L1433) |
 | ARQ-13 · PENDIENTE | P3 | Opciones parciales y etiquetas. | [H §11, L1434–L1439](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1434-L1439) |
-| ARQ-14 · PENDIENTE | P3 | Contratos de pausas aún mixtos. El autor observó doble Enter en recorridos de ingreso y cancelación en Zorin OS (02/12/2026, 1b27c58). `MSGPAUSA()` es posible origen, PENDIENTE DE VERIFICACIÓN; sin causa ni duplicación de llamadas confirmadas. Se amplía el mismo registro. [Evidencia de cierre](../informes/INFORME_CIERRE_BD_02_03_A_20261202.txt). | [H §11, L1440–L1446](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1440-L1446) |
-| ARQ-15 · PENDIENTE | P3 | Entrada y formato de iniciales. | [H §11, L1447–L1453](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1447-L1453) |
+| ARQ-14 · PENDIENTE | P3 | Paquete2: causa de propiedad de linea y pausas redundantes identificada; corregida tecnicamente, PENDIENTE de validacion manual/cierre. Evidencia10/12/2026 en TXT consolidado externo. | [H §11, L1440–L1446](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1440-L1446) |
+| ARQ-15 · PENDIENTE | P3 | Paquete2: lecturas completas e iniciales ASCII alfanumericas implementadas; PENDIENTE de validacion manual/cierre. | [H §11, L1447–L1453](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1447-L1453) |
 | ARQ-16 · PENDIENTE | P2 | Errores de persistencia. | [H §11, L1454–L1459](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1454-L1459) |
 | ARQ-17 · PENDIENTE | P3 | Cabeceras y convenciones. | [H §11, L1460–L1465](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1460-L1465) |
 | ARQ-18 · PENDIENTE | P3 | Documentación y metadatos desactualizados. | [H §11, L1466–L1477](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1466-L1477) |
@@ -551,3 +555,28 @@ Solo un carácter S/s/N/n y espacios horizontales de cola hasta el salto constit
 ## Cierre formal del paquete 1 — 09/12/2026
 
 BackDoor [7] conserva aprobación funcional y estética, incluido el espaciado publicado. El redibujado de victoria sin ?, una posible leyenda verde en [1] y la información de [13] son observaciones futuras: no se cambia una pantalla, color o UI-NAV aquí. Validaciones del autor en DELL/Zorin OS los días 8 y 9/12/2026, limitadas a lo expresamente informado. [Estado y alcance del cierre](../incidencias/REGISTRO_FINALIZACION_V14.md); [observaciones separadas](../incidencias/OBSERVACIONES_POST_PAQUETE_1_20261209.md). No hay nuevas compilaciones o pruebas. Los TXT anteriores conservan sus resultados históricos.
+
+## Paquete 2 — interfaz conservada y pausas, 10/12/2026
+
+Textos, colores, títulos, alineación, máscaras, espacio entre las vistas de [7],
+menús y navegación se conservan. Cambia el contrato de lectura, no la estética.
+
+- Fila abc/15, columna abc y valor abc: un único Enter después del error.
+- Columna rechazada sigue regresando a fila; no se reintenta solo columna.
+- Valor15 mantiene su error sin fallo;99 cancela sin pausa.
+- Jugada incorrecta mantiene un fallo y continúa; no se agrega otra pausa.
+- Conflictos finales simultáneos conservan sus mensajes y comparten un acuse.
+- Una pausa consume la línea de acuse completa, sin dejar sufijos al siguiente
+  selector. 100 en ella solo actúa como acuse, no como salida.
+- Una notificación de número agotado y el posterior cierre de victoria siguen
+  siendo eventos distintos; no se eliminan pausas justificadas por esos eventos.
+-100 interno no se anuncia en prompts. Requiere respuesta completa sin datos
+  posteriores y nivel >= 2; también en confirmación de [7].
+-0 y0 0/0 0 0 mantienen los significados locales existentes.
+-EOF/bad termina la interacción sin pedir varios Enter ni limpiar el cierre.
+
+UI-03 mantiene preguntas de ingreso; UI-07 conserva P/R y N2; UI-08 define ahora
+una línea nueva por acuse; UI-NAV muestra el alcance de100 y EOF.
+Las validaciones nuevas son automáticas en entorno aislado; la aprobación manual
+de DELL/Zorin del10/12 pertenece a la evidencia previa y no certifica la
+implementación nueva. Pendiente validación manual del autor.

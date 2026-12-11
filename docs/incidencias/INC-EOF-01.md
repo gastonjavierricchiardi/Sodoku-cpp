@@ -1,5 +1,7 @@
 # INC-EOF-01 — Cobertura transversal de EOF
 
+> **Revisión vigente — paquete 2, 11/12/2026.** Implementación validada sobre 259bc8894fccb819738c67ebf511e2430e3f2810, alternativa B y D01–D09 autorizadas. Lecturas completas, una línea nueva de acuse, EOF/bad terminal y salida 100 en los 17 puntos administrativos con nivel >=2; MSGPAUSA queda excluida de 100. Rechazo de 100 con datos adicionales sin romper coordenadas agrupadas. ARQ-14, ARQ-15 e INC-EOF-01: corregidas técnicamente, **PENDIENTES de validación manual y cierre del autor**. El paquete 1 y sus cierres se conservan: **8 cerradas y 12 pendientes** del registro original; O12 histórico 14/17 más tres parciales, BD-02.2.A 15/18 y reserva D11 intactos. Programa v0.9.4 y DIRECTIVAS v1.4. Publicación autorizada solo en integration/backdoor-17-18; sin PR ni merge a main. Las notas anteriores fechadas conservan sus contextos históricos. [Informe consolidado del paquete 2](../informes/INFORME_IMPLEMENTACION_PAQUETE_2_20261210.txt).
+
 - Prioridad: **ALTA**.
 - Estado: **PENDIENTE**.
 - Fecha: **30/11/2026**.
@@ -246,3 +248,30 @@ La aprobación funcional/estética de [7] es una aceptación de esa herramienta,
 ## Cierre autorizado de P1 — 09/12/2026
 
 P1 y ARQ-02/03/04 quedan cerradas por las validaciones manuales expresamente informadas por el autor (DELL, Zorin OS, 8 y 9/12/2026). Esa confirmación no declara nuevos ensayos EOF: **INC-EOF-01 permanece ALTA/PENDIENTE**, con A–F como antecedentes y controles parciales posteriores ya registrados. No se repiten pruebas, no se modifica MSGPAUSA ni otro código y no se inicia paquete 2. El balance original pasa a ocho cerradas/doce pendientes sin sumar las nuevas observaciones del autor. [Registro vigente](REGISTRO_FINALIZACION_V14.md).
+
+## Implementación técnica del paquete 2 — 10/12/2026
+
+Base259bc889. Se cubren los grupos A–F en los campos actuales: pausa compartida,
+jugada completa, herramientas anidadas, selectores auxiliares, confirmaciones
+principales y selección de archivos. Los mapas históricos anteriores se conservan
+sin renumerar ni reescribir sus fragmentos. Las mejoras previas de paquete 1 se
+mantienen, especialmente cancelación segura y aplicación transaccional del archivo.
+
+30 sitios lógicos,22 numéricos/7 S/N/iniciales. Se distingue EOF/bad antes de clear
+y cualquier efecto pendiente; propagación a los contextos existentes.
+No se revierte una acción confirmada por un EOF posterior en su pausa.
+No se alteran persistencia, ranking, tiempos, D11 ni datos originales.
+
+Prioridad ALTA; estado **PENDIENTE de validación manual y cierre del autor**.
+La implementación automática no equivale a cierre. Evidencias/resultados y
+ubicaciones actuales en informe consolidado incorporado [Informe consolidado del paquete 2](../informes/INFORME_IMPLEMENTACION_PAQUETE_2_20261210.txt).
+
+### Verificación automática de esta revisión
+
+45/45 grupos conformes: 644 procesos instrumentados normales, 163 con ASan/UBSan
+sin diagnósticos y cuatro recorridos de la aplicación completa con PTY.
+Los 35 Mermaid se parsearon y renderizaron; 23 bloques actualizados y 12 idénticos.
+Firmas públicas 51/51 compatibles, 53 prototipos y 54 implementaciones totales.
+GCC 14.2, C++17 -Wall -Wextra -pthread: sin errores ni advertencias.
+La evidencia manual del autor del 10/12 es previa; **validación manual nueva
+pendiente**, sin cierre de ARQ-14/15 ni INC-EOF-01. Publicación autorizada el 11/12/2026; el cierre manual continúa pendiente.

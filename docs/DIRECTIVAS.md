@@ -1,5 +1,7 @@
 ---
 
+> **Revisión vigente — paquete 2, 11/12/2026.** Implementación validada sobre 259bc8894fccb819738c67ebf511e2430e3f2810, alternativa B y D01–D09 autorizadas. Lecturas completas, una línea nueva de acuse, EOF/bad terminal y salida 100 en los 17 puntos administrativos con nivel >=2; MSGPAUSA queda excluida de 100. Rechazo de 100 con datos adicionales sin romper coordenadas agrupadas. ARQ-14, ARQ-15 e INC-EOF-01: corregidas técnicamente, **PENDIENTES de validación manual y cierre del autor**. El paquete 1 y sus cierres se conservan: **8 cerradas y 12 pendientes** del registro original; O12 histórico 14/17 más tres parciales, BD-02.2.A 15/18 y reserva D11 intactos. Programa v0.9.4 y DIRECTIVAS v1.4. Publicación autorizada solo en integration/backdoor-17-18; sin PR ni merge a main. Las notas anteriores fechadas conservan sus contextos históricos. [Informe consolidado del paquete 2](informes/INFORME_IMPLEMENTACION_PAQUETE_2_20261210.txt).
+
 > **Cierre formal del paquete 1 — 09/12/2026.** Base `e72a71d40d30739369b3438d3dd11ee9b763b3d9`. El autor aprueba las validaciones manuales realizadas en DELL, Zorin OS, los días 08 y 09/12/2026, y cierra ARQ-02/03/04 en los recorridos expresamente informados. Balance original: **8 cerradas y 12 pendientes de 20**. BackDoor [7] conserva su aprobación funcional y estética. No se certifican rutas adicionales; O12 histórico 14/17 más tres parciales, BD-02.2.A 15/18 y reserva D11 se mantienen aparte, sin impedir el cierre autorizado dentro de su alcance. Código y 35 Mermaid intactos, sin nuevas pruebas. Las menciones anteriores a aceptación P1 pendiente o 15 pendientes son antecedentes del estado previo. Las nuevas observaciones se registran separadamente, sin convertirse en incidencias ni autorizar implementación. Cierre documental local sin commit/push. [Registro vigente](incidencias/REGISTRO_FINALIZACION_V14.md); [observaciones para futuras intervenciones](incidencias/OBSERVACIONES_POST_PAQUETE_1_20261209.md).
 
 # 📄 DIRECTIVAS DE PRUEBAS – PROYECTO "Sodoku C++"
@@ -20,7 +22,7 @@ Además de la prueba de modificación/borrado de celdas, conviene cubrir al meno
    * En `jugarPartida`, ingresar `0` en fila o columna es un comando de salida al menú principal, no un error de rango.
 4. Ingresar un carácter no numérico (e.g. letra).
 
-   * Debe limpiar el stream (`cin.clear()`, `cin.ignore()`), mostrar error, pausar, y re-preguntar fila.
+   * Debe rechazar la entrada completa, consumir su linea, mostrar el error y una pausa, y volver a fila. EOF/bad retorna sin recuperacion ni pausa.
 5. Ingresar código de cancelar (99).
 
    * Debe devolver estatus `CANCELAR`, no incrementar `intentosFallidos`, limpiar máscara y volver al prompt de fila.
@@ -65,7 +67,7 @@ Además de la prueba de modificación/borrado de celdas, conviene cubrir al meno
    * BD-01: debe aceptar exclusivamente SuperUsuario (2); rechazar las claves retiradas y `0000`, sin mostrar credenciales. Conservar las guardias internas de permisos.
 2. En BackDoor, ejecutar [18] y comprobar ACTIVO/INACTIVO en verde/rojo. [1]/[2] habilitan solo su permiso si estaba inactivo; si estaba activo, confirmar S/N completo para revocar o conservar. El otro permiso y S no cambian. [3] abre administración conjunta: 1 habilita ambos y S=false, 2 revoca ambos conservando S, 0 vuelve a permisos. El 0 de permisos vuelve al BackDoor sin cambiar banderas ni agregar pausa.
 
-   * Validar la línea completa, sufijos, rango y EOF. mostrarError incluye su pausa; tras cada resultado válido/N hay una pausa compartida y se permanece en permisos (N2). No extender 98/99/100 a estos selectores. Las filas principales 2/8 muestran [MODO PRUEBAS HABILITADO] / [RESOLUCIÓN AUTORIZADA] en verde solo con P/R=true; el refresco ocurre al redibujar, sin limpieza adicional.
+   * Validar la línea completa, sufijos, rango y EOF. mostrarError incluye su pausa; tras cada resultado válido/N hay una pausa compartida y se permanece en permisos (N2). 98/99 no se extienden; paquete2 autoriza100 completo con nivel>=2 en estos selectores, excluyendo el acuse de pausa. Las filas principales 2/8 muestran [MODO PRUEBAS HABILITADO] / [RESOLUCIÓN AUTORIZADA] en verde solo con P/R=true; el refresco ocurre al redibujar, sin limpieza adicional.
 3. BD-02.1: verificar mediante una invocación interna aislada de `subMenuBackDoor(0)` y `subMenuBackDoor(1)` que se muestre la identificación del nivel, “Nivel de acceso deshabilitado.” y se retorne antes del selector de herramientas. Esos perfiles ya no son autenticables mediante BD-01. La guardia interna de “salida total” se conserva, pero no se alcanza desde esos niveles.
 
    * No debe leerse una opción, ejecutarse una herramienta ni salir del programa. `mostrarError()` conserva su pausa compartida; no se garantiza un único Enter ni cobertura EOF adicional. Propuesta histórica: [informe incremental BD-02.1](informes/INFORME_INCREMENTAL_BD_02_01_20261201.txt). Cierre aprobado el **01/12/2026** sobre `43ffc871e12138d63b7c61d11643f07340ed976e`: P01/P02/P03 suman 28/28 casos aislados aprobados, y P08 conserva estados y datos en las mismas 28/28 invocaciones ([validación, L19–L26](informes/INFORME_VALIDACION_FUNCIONAL_BD_02_01_20261201.txt#L19-L26)). P04–P07 no se ejecutaron en esa batería; las 5/5 comprobaciones manuales en Zorin fueron confirmadas por el autor y no se les asignan esos identificadores. BD-02.1 queda aprobada al 100 % dentro de su alcance; compilación sin errores ni advertencias, firmas compatibles al 100 %, 35/35 Mermaid y reducción de 31 líneas. INC-EOF-01 permanece ALTA/PENDIENTE y se conservan las otras 19 observaciones.
@@ -301,3 +303,45 @@ Base 6d2ce11. Solo case 7: reutilizar mostrarMatriz y mostrarCeldasFijas antes d
 ## Cierre definitivo P1 — 09/12/2026
 
 Se conserva DIRECTIVAS v1.4, su metodología y protocolo §8. La confirmación manual expresa en DELL/Zorin OS, días 8 y 9/12/2026, permite cerrar ARQ-02/03/04 y paquete 1 en su alcance. No certifica rutas adicionales, no cambia el resultado histórico de O12 o BD-02.2.A y no autoriza las nuevas observaciones. No se repiten pruebas ni se modifica código. [Registro de cierre](incidencias/REGISTRO_FINALIZACION_V14.md); [observaciones para futuros trabajos](incidencias/OBSERVACIONES_POST_PAQUETE_1_20261209.md). Código y diagramas intactos; sin commit/push/merge.
+
+## Paquete 2 — revisión de contratos del 10/12/2026, DIRECTIVAS v1.4
+
+Se autorizaron alternativaB y D01–D09 del análisis sobre 259bc889. No se cambia
+la versión del programa ni la metodología simplificada. Se incorporan leerEntero,
+leerConfirmacionBackDoor y nivelAcceso en administrarPermisoAdministrativo,
+con sus almacenamientos locales aprobados; sin nuevos globales, tipos o constantes.
+
+Prueba mínima transversal:22 llamadas numéricas y7S/N más iniciales;EOF/bad antes
+de clear, rango, códigos y efectos. Migrar conjuntamente los lectores y MSGPAUSA:
+cada respuesta completa consume su línea y cada acuse consume una nueva línea.
+No duplicar MSGPAUSA tras mostrarError para el mismo evento. Conservar mensajes,
+colores, retornoCOLUMNA->FILA,0/98/99 y fallos lógicos aprobados.
+
+Salida100:17 puntos funcionales BackDoor, solo nivel >= 2; detectar antes de rangos y
+efectos, incluida confirmación[7]. Línea sin datos posteriores incluso en campos
+intermedios; coordenadas normales agrupadas se conservan. No se extiende a
+MSGPAUSA, autenticación ni campos ordinarios. Los límites antiguos quedan como
+antecedentes de sus respectivas revisiones, no como prohibición de este alcance.
+
+Validar iniciales ASCII alfanuméricas de tres caracteres sin cambiar ScoreEntry
+ni ranking. Reutilizar retornos existentes ante EOF; no fabricar partidas,
+scores, derrotas o revocaciones. Conservar una acción ya confirmada si EOF ocurre
+en su pausa. No corregir tiempos ni reconstruir SOLUCION ausente en archivos antiguos (D11).
+
+Requeridos:45 grupos de pruebas, cuatro recorridos de aplicación completa, datos
+aislados, firmas compatibles, compilación C++17 -Wall -Wextra -pthread y validación
+de sintaxis/render35 Mermaid. Mantener las incidenciasPENDIENTES hasta validación
+manual y cierre del autor. La autorización inicial del 10/12 no incluía publicación. El 11/12 el autor
+aprueba la corrección textual de BD[8], la incorporación del informe y commit/push
+solo en integration/backdoor-17-18; no PR ni merge a main.
+El protocolo de sección 8 conserva su vigencia.
+
+### Verificación automática de esta revisión
+
+45/45 grupos conformes: 644 procesos instrumentados normales, 163 con ASan/UBSan
+sin diagnósticos y cuatro recorridos de la aplicación completa con PTY.
+Los 35 Mermaid se parsearon y renderizaron; 23 bloques actualizados y 12 idénticos.
+Firmas públicas 51/51 compatibles, 53 prototipos y 54 implementaciones totales.
+GCC 14.2, C++17 -Wall -Wextra -pthread: sin errores ni advertencias.
+La evidencia manual del autor del 10/12 es previa; **validación manual nueva
+pendiente**, sin cierre de ARQ-14/15 ni INC-EOF-01. Publicación autorizada el 11/12/2026; el cierre manual continúa pendiente.

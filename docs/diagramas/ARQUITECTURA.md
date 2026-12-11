@@ -1,5 +1,7 @@
 # Arquitectura de Sodoku C++
 
+> **Revisión vigente — paquete 2, 11/12/2026.** Implementación validada sobre 259bc8894fccb819738c67ebf511e2430e3f2810, alternativa B y D01–D09 autorizadas. Lecturas completas, una línea nueva de acuse, EOF/bad terminal y salida 100 en los 17 puntos administrativos con nivel >=2; MSGPAUSA queda excluida de 100. Rechazo de 100 con datos adicionales sin romper coordenadas agrupadas. ARQ-14, ARQ-15 e INC-EOF-01: corregidas técnicamente, **PENDIENTES de validación manual y cierre del autor**. El paquete 1 y sus cierres se conservan: **8 cerradas y 12 pendientes** del registro original; O12 histórico 14/17 más tres parciales, BD-02.2.A 15/18 y reserva D11 intactos. Programa v0.9.4 y DIRECTIVAS v1.4. Publicación autorizada solo en integration/backdoor-17-18; sin PR ni merge a main. Las notas anteriores fechadas conservan sus contextos históricos. [Informe consolidado del paquete 2](../informes/INFORME_IMPLEMENTACION_PAQUETE_2_20261210.txt).
+
 > **Cierre formal del paquete 1 — 09/12/2026.** Base `e72a71d40d30739369b3438d3dd11ee9b763b3d9`. El autor aprueba las validaciones manuales realizadas en DELL, Zorin OS, los días 08 y 09/12/2026, y cierra ARQ-02/03/04 en los recorridos expresamente informados. Balance original: **8 cerradas y 12 pendientes de 20**. BackDoor [7] conserva su aprobación funcional y estética. No se certifican rutas adicionales; O12 histórico 14/17 más tres parciales, BD-02.2.A 15/18 y reserva D11 se mantienen aparte, sin impedir el cierre autorizado dentro de su alcance. Código y 35 Mermaid intactos, sin nuevas pruebas. Las menciones anteriores a aceptación P1 pendiente o 15 pendientes son antecedentes del estado previo. Las nuevas observaciones se registran separadamente, sin convertirse en incidencias ni autorizar implementación. Cierre documental local sin commit/push. [Registro vigente](../incidencias/REGISTRO_FINALIZACION_V14.md); [observaciones para futuras intervenciones](../incidencias/OBSERVACIONES_POST_PAQUETE_1_20261209.md).
 
 > **Actualización vigente — paquete 1, 05/12/2026.** Base `3099d8d9cd445f8ec50c6245eeaacdfa27ec98e9`, cambios locales sin publicar; programa v0.9.4, DIRECTIVAS v1.4. Implementación y validación automatizada dentro del alcance aprobado; revisión/validación manual pendiente. Los apartados fechados H/I/AUD/C/D conservan sus antecedentes, no prevalecen sobre el contrato de paquete 1 descrito al final. Los Mermaid ajustados representan el código local actual; las etiquetas `Lnnn` siguen identificando líneas del TXT histórico, nunca líneas nuevas de fuente. Informe consolidado: [INFORME_IMPLEMENTACION_PAQUETE_1_20261205.txt](../informes/INFORME_IMPLEMENTACION_PAQUETE_1_20261205.txt).
@@ -26,7 +28,7 @@ flowchart TB
     A["archivos.cpp<br/>Persistencia, ranking y mensajes"]
     B["backdoor.cpp<br/>Acceso y administración"]
     P["pantalla.cpp<br/>Máscara y visualización de rankings"]
-    V["varios.cpp<br/>Generación, resolución y consola"]
+    V["varios.cpp<br/>Generación, resolución, consola y leerEntero"]
 
     S -->|M01| A
     S -->|M02| B
@@ -197,3 +199,18 @@ La carga normaliza M/C/S/nivel sin alterar formato o fijas. La referencia SOLUCI
 ## Cierre formal del paquete 1 — 09/12/2026
 
 Solo se actualizan aceptación y trazabilidad: no cambian módulos, dependencias, responsabilidades o los dos diagramas de arquitectura. Validaciones del autor en DELL/Zorin OS los días 8 y 9/12/2026, limitadas a lo expresamente informado. [Estado y alcance del cierre](../incidencias/REGISTRO_FINALIZACION_V14.md); [observaciones separadas](../incidencias/OBSERVACIONES_POST_PAQUETE_1_20261209.md). No hay nuevas compilaciones o pruebas. Los TXT anteriores conservan sus resultados históricos.
+
+## Paquete 2 — entrada compartida, 10/12/2026
+
+Se reutiliza el módulo varios.cpp para leerEntero(int&, bool), sin nuevo módulo,
+global o estado de partida. Los enlaces M04/M07/M10 ya representaban dependencias
+de Sodoku/archivos/BackDoor hacia varios; ahora incluyen el lector común.
+El auxiliar S/N tiene linkage interno en backdoor.cpp. Ningún permiso concede
+identidad administrativa: la salida 100 comprueba nivel >=2 en cada intérprete.
+
+La persistencia y las relaciones del segundo diagrama no cambian. EOF de stdin
+no se confunde con EOF de ifstream. No se modifica formato, ranking, tiempos,
+reconstrucción D11 ni ninguna implementación cerrada de paquete 1.
+
+Informe consolidado incorporado: [Informe consolidado del paquete 2](../informes/INFORME_IMPLEMENTACION_PAQUETE_2_20261210.txt). Publicación autorizada el
+11/12/2026 exclusivamente en integration/backdoor-17-18; cierre manual pendiente.

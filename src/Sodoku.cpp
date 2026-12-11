@@ -159,7 +159,7 @@ void DibujarPantalla() {
 void modoIngresoManual() {
     bool seguir = true;
 
-    while (seguir) {
+    while (seguir && !cin.eof() && !cin.bad()) {
         limpiarPantalla();
         autor();
         DibujarPantalla();
@@ -217,14 +217,9 @@ int seleccionarDificultad() {
         resetColor();
 
         std::cout << "\n>> ";
-        std::cin >> opcion;
-
-        if (std::cin.eof() || std::cin.bad())
-            return CODIGO_SALIR_MENU;
-
-        if (std::cin.fail()) {
-            std::cin.clear();
-            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        if (!leerEntero(opcion)) {
+            if (std::cin.eof() || std::cin.bad())
+                return CODIGO_SALIR_MENU;
             mostrarError("Entrada no valida. Ingrese 1, 2, 3 o 0 para cancelar.");
             opcion = -1;
             continue;
@@ -281,6 +276,11 @@ void iniciarJuego() {
 //---------------------------------------------------------------------------------------
 // Funcion principal del juego COMPETITIVO
 void jugarPartida(int nivel) {
+    if (cin.eof() || cin.bad()) {
+        limpiarMascara(MASCARA);
+        resetColor();
+        return;
+    }
     if (!modoCompetitivo || !partidaEnCurso || SODOKU_RESUELTO ||
         nivel < 0 || nivel > 2 || nivel != nivelCargado) {
         if (!cin.eof() && !cin.bad())
@@ -317,6 +317,12 @@ void jugarPartida(int nivel) {
     int numerosAgotados = 0;
     bool seguir = true;
     while (seguir) {
+        if (cin.eof() || cin.bad()) {
+            limpiarMascara(MASCARA);
+            duracionAcumulada += static_cast<long>(difftime(time(nullptr), tsSesionInicio));
+            resetColor();
+            return;
+        }
         limpiarPantalla();
         autor();
         DibujarPantalla();
@@ -441,11 +447,22 @@ void jugarPartida(int nivel) {
             std::string iniciales;
             do {
                 cout << "Ingresá tus 3 iniciales (A–Z, 0–9): ";
-                if (!(std::cin >> iniciales))
+                if (!(std::cin >> iniciales) || std::cin.eof() || std::cin.bad())
                     return;
-                if (iniciales.size() != 3)
-                    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-            } while (iniciales.size() != 3);
+                while (std::cin.peek() == ' ' || std::cin.peek() == '\t' || std::cin.peek() == '\r')
+                    std::cin.get();
+                if (std::cin.eof() || std::cin.bad())
+                    return;
+                if (std::cin.peek() != '\n') {
+                    std::cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
+                    iniciales.clear();
+                } else {
+                    std::cin.get();
+                }
+                if (std::cin.eof() || std::cin.bad())
+                    return;
+            } while (iniciales.size() != 3 ||
+                     iniciales.find_first_not_of("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789") != std::string::npos);
             for (int k = 0; k < 3; ++k)
                 inic[k] = std::toupper(static_cast<unsigned char>(iniciales[k]));
             inic[3] = '\0';
@@ -573,7 +590,7 @@ void menuPrincipal() {
     int opcion = 0;
     bool salir = false;
     // bool SODOKU_RESUELTO;
-    while (!salir) {
+    while (!salir && !cin.eof() && !cin.bad()) {
         limpiarPantalla();
         autor();
         cout << "=========== 🕹️ MODO JUEGO ===========" << endl;
@@ -610,12 +627,9 @@ void menuPrincipal() {
         cout << "[  0 ] Salir del programa." << endl;
         cout << "=====================================" << endl;
         cout << "Seleccione una opción: ";
-        std::cin >> opcion;
-        if (std::cin.eof())
-            break;
-        if (std::cin.fail()) {
-            std::cin.clear();
-            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        if (!leerEntero(opcion)) {
+            if (std::cin.eof() || std::cin.bad())
+                break;
             mostrarError("Entrada no válida.");
             continue;
         }
@@ -664,9 +678,13 @@ void menuPrincipal() {
                 if (cin.eof() || cin.bad())
                     break;
                 if (cin.peek() != '\n' || (respuesta != "S" && respuesta != "s" && respuesta != "N" && respuesta != "n")) {
+                    cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
+                    if (cin.eof() || cin.bad())
+                        break;
                     mostrarError("Respuesta invalida. Ingrese S o N.");
                     break;
                 }
+                cin.get();
                 if (respuesta == "S" || respuesta == "s") {
                     if (modoCompetitivo && partidaEnCurso && !SODOKU_RESUELTO && !tableroResuelto) {
                         jugarPartida(nivelCargado);
@@ -715,9 +733,13 @@ void menuPrincipal() {
                 if (cin.eof() || cin.bad())
                     break;
                 if (cin.peek() != '\n' || (confirmacion != 'S' && confirmacion != 's')) {
+                    cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
+                    if (cin.eof() || cin.bad())
+                        break;
                     mostrarError("Limpieza cancelada por el usuario.");
                     break;
                 }
+                cin.get();
             }
             limpiarTablero();
             cout << "Tablero y estado de la partida limpiados correctamente." << endl;
@@ -761,9 +783,13 @@ void menuPrincipal() {
             if (cin.eof() || cin.bad())
                 break;
             if (cin.peek() != '\n' || (confirma != 'S' && confirma != 's' && confirma != 'N' && confirma != 'n')) {
+                cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
+                if (cin.eof() || cin.bad())
+                    break;
                 mostrarError("Respuesta invalida. Ingrese S o N.");
                 break;
             }
+            cin.get();
             confirma = toupper(static_cast<unsigned char>(confirma));
             if (confirma != 'S') {
                 break; // volvemos al menú
@@ -833,9 +859,13 @@ void menuPrincipal() {
             if (cin.eof() || cin.bad())
                 break;
             if (cin.peek() != '\n' || (confirma != 'S' && confirma != 's' && confirma != 'N' && confirma != 'n')) {
+                cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
+                if (cin.eof() || cin.bad())
+                    break;
                 mostrarError("Respuesta invalida. Ingrese S o N.");
                 break;
             }
+            cin.get();
             confirma = toupper(static_cast<unsigned char>(confirma));
             if (confirma != 'S') {
                 cout << "Tablero original conservado.\n";
@@ -878,20 +908,27 @@ void menuPrincipal() {
             mostrarError("Opción inválida.");
         }
     }
+    resetColor();
 }
 //---------------------------------------------------------------------------------------
 IngresoStatus procesarIngresoUsuario(int& fila, int& columna, int& valor) {
+    if (cin.eof() || cin.bad()) {
+        limpiarMascara(MASCARA);
+        return IngresoStatus::ERROR_SALIR;
+    }
     // Fila
     cout << "Para cancelar el ingreso, introduzca un número fuera del rango. No suma intentos fallidos.\n";
     cout << "Ingrese la fila (1 a " << TAM << "): ";
-    cin >> fila;
-    if (cin.eof())
-        return IngresoStatus::ERROR_SALIR;
-    if (cin.good() && fila == CODIGO_BACKDOOR)
+    if (!leerEntero(fila)) {
+        if (cin.eof() || cin.bad()) {
+            limpiarMascara(MASCARA);
+            return IngresoStatus::ERROR_SALIR;
+        }
+        fila = -1;
+    }
+    if (fila == CODIGO_BACKDOOR)
         return IngresoStatus::BACKDOOR;
-    if (cin.fail() || fila < 0 || fila > TAM) {
-        cin.clear();
-        cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+    if (fila < 0 || fila > TAM) {
         mostrarError("Fila inválida.");
         limpiarMascara(MASCARA);
         return IngresoStatus::CANCELAR; // no cuenta intento
@@ -907,12 +944,16 @@ IngresoStatus procesarIngresoUsuario(int& fila, int& columna, int& valor) {
     // Columna
     cout << "Para cancelar el ingreso, introduzca un número fuera del rango. No suma intentos fallidos.\n";
     cout << "Ingrese la columna (1 a " << TAM << "): ";
-    cin >> columna;
-    if (cin.good() && columna == CODIGO_BACKDOOR)
+    if (!leerEntero(columna)) {
+        if (cin.eof() || cin.bad()) {
+            limpiarMascara(MASCARA);
+            return IngresoStatus::ERROR_SALIR;
+        }
+        columna = -1;
+    }
+    if (columna == CODIGO_BACKDOOR)
         return IngresoStatus::BACKDOOR;
-    if (cin.fail() || columna < 0 || columna > TAM) {
-        cin.clear();
-        cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+    if (columna < 0 || columna > TAM) {
         mostrarError("Columna inválida.");
         limpiarMascara(MASCARA);
         return IngresoStatus::CANCELAR; // no cuenta intento
@@ -941,10 +982,11 @@ IngresoStatus procesarIngresoUsuario(int& fila, int& columna, int& valor) {
         resetColor();
         cout << "[1] Modificar valor\n[2] Borrar valor (volver a '-')\n[0] Cancelar\nSeleccione una opción: ";
         int decision;
-        cin >> decision;
-        if (cin.fail() || decision < 0 || decision > 2) {
-            cin.clear();
-            cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        if (!leerEntero(decision) || decision < 0 || decision > 2) {
+            if (cin.eof() || cin.bad()) {
+                limpiarMascara(MASCARA);
+                return IngresoStatus::ERROR_SALIR;
+            }
             mostrarError("Opción inválida.");
             limpiarMascara(MASCARA);
             return IngresoStatus::CANCELAR;
@@ -966,10 +1008,11 @@ IngresoStatus procesarIngresoUsuario(int& fila, int& columna, int& valor) {
     // Valor
     cout << "Ingrese valor (1-" << TAM
          << ", " << CODIGO_SALIR << " = cancelar): ";
-    cin >> valor;
-    if (cin.fail()) {
-        cin.clear();
-        cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+    if (!leerEntero(valor)) {
+        if (cin.eof() || cin.bad()) {
+            limpiarMascara(MASCARA);
+            return IngresoStatus::ERROR_SALIR;
+        }
         mostrarError("Valor inválido.");
         limpiarMascara(MASCARA);
         return IngresoStatus::CANCELAR; // no cuenta intento
@@ -1015,18 +1058,25 @@ IngresoStatus procesarIngresoUsuario(int& fila, int& columna, int& valor) {
 
     bool hayError = false;
     if (!validaHorizontal(MATRIZ, fila - 1, valor)) {
-        mostrarError("Error: El valor ya existe en esa fila.");
+        colorTexto("rojo");
+        cout << "Error: El valor ya existe en esa fila." << endl;
+        resetColor();
         hayError = true;
     }
     if (!validaVertical(MATRIZ, columna - 1, valor)) {
-        mostrarError("Error: El valor ya existe en esa columna.");
+        colorTexto("rojo");
+        cout << "Error: El valor ya existe en esa columna." << endl;
+        resetColor();
         hayError = true;
     }
     if (!validaRecuadro(MATRIZ, fila - 1, columna - 1, valor)) {
-        mostrarError("Error: El valor ya existe en el recuadro 3x3.");
+        colorTexto("rojo");
+        cout << "Error: El valor ya existe en el recuadro 3x3." << endl;
+        resetColor();
         hayError = true;
     }
     if (hayError) {
+        MSGPAUSA();
         ++intentosFallidos;
         limpiarMascara(MASCARA);
         return IngresoStatus::CANCELAR;
@@ -1050,17 +1100,26 @@ void configurarGameOver() {
 
     int nuevo;
     while (true) {
-        if (!(cin >> nuevo)) {
-            cin.clear();
-            cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        if (!leerEntero(nuevo, true)) {
+            if (cin.eof() || cin.bad()) {
+                resetColor();
+                return;
+            }
             mostrarError("Entrada no valida. Ingrese un entero.");
             cout << "Ingrese nuevo valor (> 0) o 0 para cancelar: ";
             continue;
         }
 
         // 0 = cancelar (si el usuario tecleo "0 0 0", el primer 0 ya cancela)
+        if (nuevo == CODIGO_SALIDA_TOTAL)
+            break;
+
         if (nuevo == 0) {
-            cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n'); // limpia restos de la linea
+            cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
+            if (cin.eof() || cin.bad()) {
+                resetColor();
+                return;
+            }
             colorTexto("amarillo");
             cout << "Operacion cancelada. Volviendo al menu...\n";
             resetColor();
@@ -1069,6 +1128,23 @@ void configurarGameOver() {
             return;
         }
 
+        while (cin.peek() == ' ' || cin.peek() == '\t' || cin.peek() == '\r')
+            cin.get();
+        if (cin.eof() || cin.bad()) {
+            resetColor();
+            return;
+        }
+        if (cin.peek() != '\n') {
+            cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
+            if (cin.eof() || cin.bad()) {
+                resetColor();
+                return;
+            }
+            mostrarError("Entrada no valida. Ingrese un entero.");
+            cout << "Ingrese nuevo valor (> 0) o 0 para cancelar: ";
+            continue;
+        }
+        cin.get();
         if (nuevo > 0)
             break;
 

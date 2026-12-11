@@ -1,5 +1,7 @@
 ---
 
+> **Revisión vigente — paquete 2, 11/12/2026.** Implementación validada sobre 259bc8894fccb819738c67ebf511e2430e3f2810, alternativa B y D01–D09 autorizadas. Lecturas completas, una línea nueva de acuse, EOF/bad terminal y salida 100 en los 17 puntos administrativos con nivel >=2; MSGPAUSA queda excluida de 100. Rechazo de 100 con datos adicionales sin romper coordenadas agrupadas. ARQ-14, ARQ-15 e INC-EOF-01: corregidas técnicamente, **PENDIENTES de validación manual y cierre del autor**. El paquete 1 y sus cierres se conservan: **8 cerradas y 12 pendientes** del registro original; O12 histórico 14/17 más tres parciales, BD-02.2.A 15/18 y reserva D11 intactos. Programa v0.9.4 y DIRECTIVAS v1.4. Publicación autorizada solo en integration/backdoor-17-18; sin PR ni merge a main. Las notas anteriores fechadas conservan sus contextos históricos. [Informe consolidado del paquete 2](informes/INFORME_IMPLEMENTACION_PAQUETE_2_20261210.txt).
+
 > **Cierre formal del paquete 1 — 09/12/2026.** Base `e72a71d40d30739369b3438d3dd11ee9b763b3d9`. El autor aprueba las validaciones manuales realizadas en DELL, Zorin OS, los días 08 y 09/12/2026, y cierra ARQ-02/03/04 en los recorridos expresamente informados. Balance original: **8 cerradas y 12 pendientes de 20**. BackDoor [7] conserva su aprobación funcional y estética. No se certifican rutas adicionales; O12 histórico 14/17 más tres parciales, BD-02.2.A 15/18 y reserva D11 se mantienen aparte, sin impedir el cierre autorizado dentro de su alcance. Código y 35 Mermaid intactos, sin nuevas pruebas. Las menciones anteriores a aceptación P1 pendiente o 15 pendientes son antecedentes del estado previo. Las nuevas observaciones se registran separadamente, sin convertirse en incidencias ni autorizar implementación. Cierre documental local sin commit/push. [Registro vigente](incidencias/REGISTRO_FINALIZACION_V14.md); [observaciones para futuras intervenciones](incidencias/OBSERVACIONES_POST_PAQUETE_1_20261209.md).
 
 # 💡 UX – Flujos de Usuario
@@ -301,3 +303,24 @@ Antes de borrar se ven MATRIZ y CELDAFIJA con sus formatos auxiliares existentes
 ## Cierre definitivo P1 — 09/12/2026
 
 El autor aprobó cancelación de nueva desde reanudación/pruebas, reapertura/resolución/carga/Game Over/victoria/ranking y las limpiezas informadas. No se modifican sus comportamientos. El redibujado de victoria, la posible leyenda de [1], la información de [13] y las observaciones del paquete 3 quedan solo registradas para futuras intervenciones. [Registro de cierre](incidencias/REGISTRO_FINALIZACION_V14.md); [observaciones para futuros trabajos](incidencias/OBSERVACIONES_POST_PAQUETE_1_20261209.md). Código y diagramas intactos; sin commit/push/merge.
+
+## Paquete 2 — entrada y continuidad, 10/12/2026
+
+Una respuesta completa consume su línea. Cada evento con pausa pide una sola
+línea nueva de acuse; el error ya incluye su pausa. Fila abc/15, columna abc y
+valor abc se rechazan sin penalización. Columna retorna a fila como fue aprobado.
+99 cancela sin pausa;0 suspende;98 oculto autentica y después retorna a fila.
+Los errores lógicos conservan mensajes, un fallo y continuidad. No agregar pausas.
+
+Iniciales: exactamente 3 caracteres ASCII A-Z/a-z/0-9, convertidos a mayúsculas.
+Se rechaza línea con sufijos o tokens extra y se repite el prompt sin pausa nueva.
+EOF/bad no genera score ficticio ni operación pendiente. No revierte acciones
+válidas anteriores ni guarda automáticamente al cerrar el proceso.
+
+100 termina únicamente dentro de selectores/confirmaciones BackDoor con nivel >= 2,
+incluida la S/N de [7]. No se anuncia en prompts internos. Rechazar100 con datos
+posteriores antes de actuar, sin romper coordenadas agrupadas. No se interpreta
+en la pausa, contraseña ni ingreso ordinario. P/R no son autoridad administrativa.
+
+Paquete1 y cierres preservados; validación manual nueva pendiente. Resultados y
+diff en el TXT incorporado [Informe consolidado del paquete 2](informes/INFORME_IMPLEMENTACION_PAQUETE_2_20261210.txt).

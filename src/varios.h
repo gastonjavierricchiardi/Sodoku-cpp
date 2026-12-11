@@ -25,6 +25,7 @@ extern std::mt19937 rng;
 // Funciones generales de utilidad
 void autor();
 void MSGPAUSA();
+bool leerEntero(int& destino, bool permitirMasCampos = false);
 void limpiarPantalla();
 void colorTexto(const std::string& color);
 void resetColor();

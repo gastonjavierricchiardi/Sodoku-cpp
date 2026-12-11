@@ -1,5 +1,7 @@
 ---
 
+> **Revisión vigente — paquete 2, 11/12/2026.** Implementación validada sobre 259bc8894fccb819738c67ebf511e2430e3f2810, alternativa B y D01–D09 autorizadas. Lecturas completas, una línea nueva de acuse, EOF/bad terminal y salida 100 en los 17 puntos administrativos con nivel >=2; MSGPAUSA queda excluida de 100. Rechazo de 100 con datos adicionales sin romper coordenadas agrupadas. ARQ-14, ARQ-15 e INC-EOF-01: corregidas técnicamente, **PENDIENTES de validación manual y cierre del autor**. El paquete 1 y sus cierres se conservan: **8 cerradas y 12 pendientes** del registro original; O12 histórico 14/17 más tres parciales, BD-02.2.A 15/18 y reserva D11 intactos. Programa v0.9.4 y DIRECTIVAS v1.4. Publicación autorizada solo en integration/backdoor-17-18; sin PR ni merge a main. Las notas anteriores fechadas conservan sus contextos históricos. [Informe consolidado del paquete 2](informes/INFORME_IMPLEMENTACION_PAQUETE_2_20261210.txt).
+
 > **Cierre formal del paquete 1 — 09/12/2026.** Base `e72a71d40d30739369b3438d3dd11ee9b763b3d9`. El autor aprueba las validaciones manuales realizadas en DELL, Zorin OS, los días 08 y 09/12/2026, y cierra ARQ-02/03/04 en los recorridos expresamente informados. Balance original: **8 cerradas y 12 pendientes de 20**. BackDoor [7] conserva su aprobación funcional y estética. No se certifican rutas adicionales; O12 histórico 14/17 más tres parciales, BD-02.2.A 15/18 y reserva D11 se mantienen aparte, sin impedir el cierre autorizado dentro de su alcance. Código y 35 Mermaid intactos, sin nuevas pruebas. Las menciones anteriores a aceptación P1 pendiente o 15 pendientes son antecedentes del estado previo. Las nuevas observaciones se registran separadamente, sin convertirse en incidencias ni autorizar implementación. Cierre documental local sin commit/push. [Registro vigente](incidencias/REGISTRO_FINALIZACION_V14.md); [observaciones para futuras intervenciones](incidencias/OBSERVACIONES_POST_PAQUETE_1_20261209.md).
 
 # 📘 CONVENCIONES INTERNAS DE DESARROLLO – PROYECTO "Sodoku C++"
@@ -184,8 +186,7 @@ if (nivelAcceso >= N)
 }
 else
 {
-    mostrarError("Nivel insuficiente para esta opción.");
-    MSGPAUSA();
+    mostrarError("Nivel insuficiente para esta opción."); // Incluye su unica pausa.
 }
 ```
 
@@ -345,3 +346,21 @@ ARQ-02/03/04: implementación y verificación automática efectuadas, **PENDIENT
 ## Cierre definitivo P1 — 09/12/2026
 
 El cierre es documental: no cambia firma, símbolo, regla de programación o arquitectura. Los tres cierres manuales se fundamentan en las validaciones informadas, no en inferir que pasó toda ruta posible. Los doce pendientes originales conservan su seguimiento; no se cierra ARQ-18 por esta actualización parcial. [Registro de cierre](incidencias/REGISTRO_FINALIZACION_V14.md); [observaciones para futuros trabajos](incidencias/OBSERVACIONES_POST_PAQUETE_1_20261209.md). Código y diagramas intactos; sin commit/push/merge.
+
+## Contrato de entrada y pausa — paquete 2, 10/12/2026
+
+leerEntero(int&,bool) es público en varios porque lo reutilizan tres módulos.
+leerConfirmacionBackDoor(int&) es static en backdoor, declarado antes del submenú
+y definido al final. administrarPermisoAdministrativo recibe el nivel real por
+parámetro, sin autoridad global ni supuesto de nivel 2.
+
+Cada lectura lógica completa consume su línea; grupos de coordenadas conservan
+solo separadores entre campos. MSGPAUSA no descarta una respuesta anterior:
+espera una línea nueva. mostrarError incluye esa única pausa. No usar heurísticas
+de disponibilidad del buffer ni limpiarEOF/bad para volver a leer.
+
+100 completo se interpreta solo en el contexto administrativo y con nivel >= 2.
+Los lectores no conceden autoridad. Un error sintáctico no modifica su destino;
+el llamador no debe utilizarlo si el lector devuelve false.
+Nuevos prototipos con namespace explícito y default solo en el header; no ampliar
+using namespace en headers ni corregir por arrastre convenciones históricas.

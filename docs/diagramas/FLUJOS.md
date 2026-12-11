@@ -1,5 +1,7 @@
 # Flujos del programa — Sodoku C++ v0.9.4
 
+> **Revisión vigente — paquete 2, 11/12/2026.** Implementación validada sobre 259bc8894fccb819738c67ebf511e2430e3f2810, alternativa B y D01–D09 autorizadas. Lecturas completas, una línea nueva de acuse, EOF/bad terminal y salida 100 en los 17 puntos administrativos con nivel >=2; MSGPAUSA queda excluida de 100. Rechazo de 100 con datos adicionales sin romper coordenadas agrupadas. ARQ-14, ARQ-15 e INC-EOF-01: corregidas técnicamente, **PENDIENTES de validación manual y cierre del autor**. El paquete 1 y sus cierres se conservan: **8 cerradas y 12 pendientes** del registro original; O12 histórico 14/17 más tres parciales, BD-02.2.A 15/18 y reserva D11 intactos. Programa v0.9.4 y DIRECTIVAS v1.4. Publicación autorizada solo en integration/backdoor-17-18; sin PR ni merge a main. Las notas anteriores fechadas conservan sus contextos históricos. [Informe consolidado del paquete 2](../informes/INFORME_IMPLEMENTACION_PAQUETE_2_20261210.txt).
+
 > **Cierre formal del paquete 1 — 09/12/2026.** Base `e72a71d40d30739369b3438d3dd11ee9b763b3d9`. El autor aprueba las validaciones manuales realizadas en DELL, Zorin OS, los días 08 y 09/12/2026, y cierra ARQ-02/03/04 en los recorridos expresamente informados. Balance original: **8 cerradas y 12 pendientes de 20**. BackDoor [7] conserva su aprobación funcional y estética. No se certifican rutas adicionales; O12 histórico 14/17 más tres parciales, BD-02.2.A 15/18 y reserva D11 se mantienen aparte, sin impedir el cierre autorizado dentro de su alcance. Código y 35 Mermaid intactos, sin nuevas pruebas. Las menciones anteriores a aceptación P1 pendiente o 15 pendientes son antecedentes del estado previo. Las nuevas observaciones se registran separadamente, sin convertirse en incidencias ni autorizar implementación. Cierre documental local sin commit/push. [Registro vigente](../incidencias/REGISTRO_FINALIZACION_V14.md); [observaciones para futuras intervenciones](../incidencias/OBSERVACIONES_POST_PAQUETE_1_20261209.md).
 
 > **Confirmación visual autorizada de BackDoor [7] — 08/12/2026, base `6d2ce11015924aa83eecab0ccd47f00339da68b2`.** Antes de decidir se muestran MATRIZ y CELDAFIJA mediante los auxiliares existentes. S/s completa borra solo libres y muestra MATRIZ resultante; N/n completa conserva todos los datos. Se conserva una pausa en resultados válidos, una sola pausa del helper en error y ninguna ante EOF previo a completar respuesta. Guardias, colores, F vacía y otras herramientas intactos; sin símbolos nuevos ni submenús. Esta revisión prevalece sobre la ejecución inmediata de [7] descrita en antecedentes. Sin commit/push.
@@ -49,7 +51,7 @@ flowchart LR
     menu --> admin["Autenticar y entrar a BackDoor"]
     menu --> salida["Opción de salida: revocar permiso de resolución"]
     salida --> fin["Fin del menú"]
-    menu -->|"EOF en lectura de opción: sin pausa ni reset de partida"| fin
+    menu -->|"EOF o bad en lectura de opcion: sin pausa ni reset de partida"| fin
 ```
 
 Al retornar de una operación normal se retoma el bucle del menú. El TXT no transcribe en esta sección todos los literales ni los números de las opciones de configuración, acceso administrativo y salida; no se les asigna uno. BackDoor `[100]` autorizado finaliza el proceso, según FL-11. No hay carga automática al iniciar.
@@ -70,7 +72,7 @@ flowchart TD
     mascara --> dibujar
     resultado -->|"BACKDOOR"| autenticar["Autenticar; subMenuBackDoor si admite"]
     autenticar --> mascara
-    resultado -->|"ERROR_SALIR"| volver["Retornar sin revocar permisos"]
+    resultado -->|"ERROR_SALIR"| volver["Retornar por 0 o EOF/bad en cualquier campo; no revocar permisos"]
 ```
 
 Este contexto no cambia por sí mismo `modoCompetitivo` a `false`, no comprueba victoria y no registra ranking. `CANCELAR` puede llegar después de borrar una celda o de incrementar fallos por un error lógico; no significa siempre ausencia de cambios ([H §7.5, L1097–L1110](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1097-L1110)).
@@ -110,7 +112,7 @@ COMPROBADO ESTÁTICAMENTE; alcance: [H §7.4, L1085–L1095](../informes/INFORME
 ```mermaid
 flowchart TD
     entrada["iniciarJuego: seleccionar dificultad"] --> seleccion{"Eleccion valida"}
-    seleccion -->|"0 o EOF"| conservar["Volver sin cambiar datos, nivel, banderas ni permisos"]
+    seleccion -->|"0 o EOF/bad"| conservar["Volver sin cambiar datos, nivel, banderas ni permisos"]
     seleccion -->|"1 a 3"| generar["generarTableroAleatorio: guardar SOL anterior; generar solucion una vez"]
     generar --> exito{"Generacion exitosa"}
     exito -->|"No"| restaurar["Restaurar SOL; devolver false; conservar contexto anterior"]
@@ -128,7 +130,8 @@ COMPROBADO ESTÁTICAMENTE; alcance: [H §7.5–7.6, L1097–L1122](../informes/I
 
 ```mermaid
 flowchart TD
-    bucle["Antes de pedir otra jugada"] --> limite{"endGame > 0 y intentosFallidos >= endGame"}
+    bucle["Antes de pedir otra jugada"] --> cierreEntrada{"EOF o bad detectado"}
+    cierreEntrada -->|"No"| limite{"endGame > 0 y intentosFallidos >= endGame"}
     limite -->|"Sí"| perder["Acumular duración; partidaEnCurso=false; pausa y salida"]
     limite -->|"No"| ingreso["procesarIngresoUsuario"]
     ingreso --> estado{"IngresoStatus"}
@@ -137,13 +140,15 @@ flowchart TD
     admin --> contexto{"M y C siguen activos"}
     contexto -->|"Si"| bucle
     contexto -->|"No: reset o fixture"| cambio["Retornar sin jugar ni puntuar el contexto anterior"]
-    estado -->|"ERROR_SALIR: 0 o EOF en fila"| salir["Retornar conservando datos; acumular duración"]
+    estado -->|"ERROR_SALIR: 0 o EOF/bad en ingreso"| salir["Retornar conservando datos; acumular duración"]
     estado -->|"OK"| escribir["Escribir jugada en MATRIZ"]
     escribir --> completa{"Comparación posterior MATRIZ / SOLUCION completa"}
     completa -->|"No"| bucle
     completa -->|"Sí"| ganar["Estadisticas; acumular duracion; C=false; S=true"]
-    ganar --> iniciales["Exigir tres caracteres; convertir a mayúsculas; formar ScoreEntry"]
+    ganar --> iniciales["Tres ASCII alfanumericas y linea completa; convertir a mayusculas; formar ScoreEntry"]
     iniciales --> ranking["cargarScores; actualizarScores; guardarScores; mostrarScores"]
+cierreEntrada -->|"Si"| salir
+    iniciales -->|"EOF/bad sin iniciales aceptadas"| sinScore["Retorno sin fabricar score; victoria ya ocurrida conservada"]
 ```
 
 Tras el cierre ARQ-01, la salida ordinaria conserva `partidaEnCurso=true`; victoria y Game Over conservan `false`, y el descarte para una nueva se consuma solo al generar correctamente su sustituta. Las ramas de salida, cancelación y BackDoor evitan el chequeo posterior a `OK`. Game Over conserva tablero y contador. Antecedente H: la victoria no fijaba S y los retornos revocaban R. Paquete 1 fija S=true/C=false al ganar y conserva P/R al navegar. La corrección de las horas y de los fallos de persistencia sigue pendiente.
@@ -156,45 +161,52 @@ COMPROBADO ESTÁTICAMENTE; alcance: [H §7.5, L1097–L1110](../informes/INFORME
 
 ```mermaid
 flowchart TD
-    entrada["Mostrar indicación de cancelación; leer FILA: 1 a 9"] --> eofFila{"EOF al leer fila"}
-    eofFila -->|"Sí"| retornar["ERROR_SALIR"]
-    eofFila -->|"No"| bdFila{"cin.good y FILA = 98"}
-    bdFila -->|"Sí"| backdoor["BACKDOOR: autentica el llamador; limpia máscara y vuelve a FILA"]
-    bdFila -->|"No"| rangoFila{"Extracción fallida o FILA fuera de 0 a 9"}
-    rangoFila -->|"Sí"| cancelar["CANCELAR; error y pausa según la rama"]
-    rangoFila -->|"No"| ceroFila{"FILA = 0"}
-    ceroFila -->|"Sí"| retornar
-    ceroFila -->|"No"| columna["Marcar fila y redibujar; mostrar indicación; leer COLUMNA: 1 a 9"]
-    columna --> bdCol{"cin.good y COLUMNA = 98"}
-    bdCol -->|"Sí"| backdoor
-    bdCol -->|"No"| rangoCol{"Extracción fallida o COLUMNA fuera de 0 a 9"}
-    rangoCol -->|"Sí"| cancelar
-    rangoCol -->|"No"| ceroCol{"COLUMNA = 0"}
-    ceroCol -->|"Sí"| retornar
-    ceroCol -->|"No"| proteccion["Marcar columna/intersección; redibujar"]
+    entrada["Leer FILA completa; indicacion y prompt actuales"] --> eofFila{"EOF o bad"}
+    eofFila -->|"Si"| retornar["ERROR_SALIR; limpiar mascara; no fallo"]
+    eofFila -->|"No"| bdFila{"FILA valida y 98"}
+    bdFila -->|"Si"| backdoor["BACKDOOR: autentica llamador; luego limpiar mascara y volver a FILA"]
+    bdFila -->|"No"| rangoFila{"Lectura invalida o fuera de 0 a 9"}
+    rangoFila -->|"Si"| cancelar["CANCELAR; error actual y una pausa; no fallo de entrada"]
+    rangoFila -->|"No"| ceroFila{"FILA es 0"}
+    ceroFila -->|"Si"| retornar
+    ceroFila -->|"No"| columna["Marcar fila y redibujar; leer COLUMNA completa"]
+    columna --> eofCol{"EOF o bad"}
+    eofCol -->|"Si"| retornar
+    eofCol -->|"No"| bdCol{"COLUMNA valida y 98"}
+    bdCol -->|"Si"| backdoor
+    bdCol -->|"No"| rangoCol{"Lectura invalida o fuera de 0 a 9"}
+    rangoCol -->|"Si: retorno aprobado a FILA"| cancelar
+    rangoCol -->|"No"| ceroCol{"COLUMNA es 0"}
+    ceroCol -->|"Si"| retornar
+    ceroCol -->|"No"| proteccion["Marcar columna e interseccion; redibujar"]
     proteccion --> fija{"CELDAFIJA"}
-    fija -->|"Sí: rechazar antes de VALOR"| cancelar
+    fija -->|"Si, incluso vacia: rechazar antes de VALOR"| cancelar
     fija -->|"No"| ocupada{"Celda ocupada"}
-    ocupada -->|"Sí"| editar{"Selector existente: 0 cancelar, 1 modificar, 2 borrar"}
-    editar -->|"Inválido: incluye 98"| cancelar
-    editar -->|"0"| cancelarSinError["CANCELAR sin error"]
+    ocupada -->|"Si"| contexto["Leer selector contextual completo"]
+    contexto --> eofCtx{"EOF o bad"}
+    eofCtx -->|"Si"| retornar
+    eofCtx -->|"No"| editar{"0 cancelar, 1 modificar, 2 borrar"}
+    editar -->|"Invalido: incluye 98 y 100"| cancelar
+    editar -->|"0"| cancelarSinError["CANCELAR sin error ni pausa"]
     editar -->|"2"| borrado["Borrar MATRIZ; si libre S=false; CANCELAR"]
-    editar -->|"1"| valor["Leer VALOR: 1 a 9, 99 cancelar; códigos ocultos conservados"]
+    editar -->|"1"| valor["Leer VALOR completo; prompt vigente; codigos ocultos"]
     ocupada -->|"No"| valor
-    valor --> falloValor{"Extracción fallida"}
-    falloValor -->|"Sí"| cancelar
-    falloValor -->|"No"| comando98{"VALOR = 98"}
-    comando98 -->|"Sí"| backdoor
-    comando98 -->|"No"| comando99{"VALOR = 99"}
-    comando99 -->|"Sí"| cancelarSinError
-    comando99 -->|"No"| comando0{"VALOR = 0"}
-    comando0 -->|"Sí"| retornar
-    comando0 -->|"No"| rangoValor{"VALOR fuera de 1 a 9"}
-    rangoValor -->|"Sí"| cancelar
-    rangoValor -->|"No"| objetivo{"modoCompetitivo y SOLUCION no es cero y VALOR no coincide"}
-    objetivo -->|"Sí"| fallar["Incrementar intentosFallidos; CANCELAR"]
+    valor --> eofValor{"EOF o bad"}
+    eofValor -->|"Si"| retornar
+    eofValor -->|"No"| falloValor{"Lectura invalida"}
+    falloValor -->|"Si"| cancelar
+    falloValor -->|"No"| comando98{"VALOR es 98"}
+    comando98 -->|"Si"| backdoor
+    comando98 -->|"No"| comando99{"VALOR es 99"}
+    comando99 -->|"Si"| cancelarSinError
+    comando99 -->|"No"| comando0{"VALOR es 0"}
+    comando0 -->|"Si"| retornar
+    comando0 -->|"No"| rangoValor{"Fuera de 1 a 9"}
+    rangoValor -->|"Si: 15 conserva rechazo sin fallo"| cancelar
+    rangoValor -->|"No"| objetivo{"Competitivo, SOLUCION no cero y valor no coincide"}
+    objetivo -->|"Si"| fallar["Mensaje actual; una pausa; incrementar un fallo; CANCELAR"]
     objetivo -->|"No"| controles["Agotamiento y subcuadro; luego fila, columna y recuadro"]
-    controles -->|"Error lógico"| fallar
+    controles -->|"Conflictos: conservar mensajes y una pausa final"| fallar
     controles -->|"Aceptado"| ok["OK: fila, columna y valor por referencia"]
 ```
 
@@ -226,8 +238,8 @@ COMPROBADO ESTÁTICAMENTE; alcance: [H §7.8, L1133–L1150](../informes/INFORME
 
 ```mermaid
 flowchart TD
-    entrada["[5]: listar partidas; seleccionar archivo"] --> elegir{"Seleccion valida"}
-    elegir -->|"0 o 99"| previo["Conservar estado anterior"]
+    entrada["[5]: listar partidas; seleccionar archivo"] --> elegir{"Lectura completa y seleccion valida"}
+    elegir -->|"0, 99, EOF/bad o rechazo de entrada"| previo["Conservar estado anterior"]
     elegir -->|"Archivo elegido"| basico["Validar cabecera, MATRIZ y CELDAFIJA en temporales"]
     basico --> interno{"Bloque interno presente"}
     interno -->|"Si"| datos["Validar SOLUCION e INTENTOS; leer VICTORIA opcional"]
@@ -257,7 +269,7 @@ flowchart TD
     entrada["[8]"] --> guardia{"M competitivo y R=false"}
     guardia -->|"Si"| denegar["Denegar sin usar el resolvedor"]
     guardia -->|"No"| confirmar{"S/N completo"}
-    confirmar -->|"N, invalida o EOF"| intacto["Conservar datos y permisos; error solo si corresponde"]
+    confirmar -->|"N, invalida o EOF/bad"| intacto["Conservar datos y permisos; error solo si corresponde"]
     confirmar -->|"S"| validar{"Rango 0 a TAM y sudokuValido"}
     validar -->|"No"| invalido["Rechazar sin gastar R"]
     validar -->|"Si"| consumir["Solo competitivo: R=false antes de resolver copia"]
@@ -265,7 +277,7 @@ flowchart TD
     copia -->|"No"| error["Informar fallo; globales intactas; intento ya usado"]
     copia -->|"Si"| preview["Animar contador y mostrar copia sin escribir MATRIZ"]
     preview --> sobrescribir{"S/N completo para sobreescribir"}
-    sobrescribir -->|"N, invalida o EOF"| conservar["Globales conservadas; R ya usado si competitivo"]
+    sobrescribir -->|"N, invalida o EOF/bad"| conservar["Globales conservadas; R ya usado si competitivo"]
     sobrescribir -->|"S"| aceptar["MATRIZ/SOLUCION=copia; S=true; C=false; P/M/F conservados; sin score"]
 ```
 
@@ -282,7 +294,10 @@ flowchart TD
     cargar --> leer["Inicializar memoria; leer si abre; no crear archivo ausente"]
     leer --> presentar["Presentar top 5; consulta sin escritura del archivo"]
     presentar --> pausa["Pausa del menú y retorno"]
-    victoria["Registro tras victoria"] --> cargar2["cargarScores"]
+    victoria["Victoria ya ocurrida"] --> inicialesP2{"Tres iniciales ASCII alfanumericas y linea completa"}
+    inicialesP2 -->|"Si"| cargar2["cargarScores"]
+    inicialesP2 -->|"Invalida: repetir sin pausa nueva"| inicialesP2
+    inicialesP2 -->|"EOF/bad"| sinScore["Retornar sin fabricar score"]
     cargar2 --> actualizar["actualizarScores"]
     actualizar --> valido{"Nivel interno entre 0 y 2"}
     valido -->|"No"| conservar["Retorno seguro sin modificar ranking en la actualización"]
@@ -304,8 +319,8 @@ flowchart TD
     interno["Llamada interna directa con nivel 0 o 1; no autenticación BD-01"] -.-> reservado["Identificar nivel; mostrarError de nivel deshabilitado con pausa existente"]
     reservado -->|"return antes de leer herramientas"| volver
     presentar --> lectura{"Lectura general de opción"}
-    lectura -->|"EOF: restaurar color, sin error ni pausa"| volver
-    lectura -->|"Error no EOF: recuperación existente"| presentar
+    lectura -->|"EOF/bad: restaurar color, sin error ni pausa"| volver
+    lectura -->|"Invalida: linea consumida; una pausa"| presentar
     lectura -->|"Entrada válida"| opcion["Ejecutar su switch"]
     opcion --> protegida["Despachar case; comprobar guardia cuando exista"]
     protegida -->|"break"| presentar
@@ -314,7 +329,10 @@ flowchart TD
     permisos -->|"0 sin pausa"| presentar
     permisos -->|"Operación o N: pausa compartida y N2"| permisos
     permisos -->|"EOF antes de completar la línea: resetColor y return"| volver
-    opcion -->|"[100] y nivel ≥ 2"| fin["exit(0): terminar proceso"]
+    opcion -->|"100 completo en cualquier selector o confirmacion; nivel mayor o igual a 2"| fin["exit(0): terminar proceso"]
+protegida -->|"100 completo antes de rango o efecto; nivel mayor o igual a 2"| fin
+    permisos -->|"100 completo en selector o S/N; nivel mayor o igual a 2"| fin
+    protegida -->|"EOF/bad en cualquier campo: sin accion pendiente ni pausa"| volver
 ```
 
 BD-01: las claves retiradas y `0000` se rechazan; el menú principal ya no duplica el rechazo. EOF detectado en autenticación no concede acceso. Si se encuentra EOF durante su pausa, tampoco se devuelve nivel 2; el aviso previo no equivale a apertura del submenú. Al volver a manual/competitivo, el EOF de la siguiente lectura de fila produce `ERROR_SALIR`; la lectura principal del menú termina ordenadamente. Otros campos, herramientas y pausas se mantienen en [INC-EOF-01](../incidencias/INC-EOF-01.md).
@@ -374,9 +392,14 @@ flowchart TD
     error18 --> selector
     conjunto -->|"Inválida recuperable"| errorConjunto["mostrarError: pausa incluida"]
     errorConjunto --> conjunto
-    selector -->|"EOF antes de línea completa"| eof18["resetColor; return; sin nueva escritura ni pausa"]
-    conjunto -->|"EOF antes de línea completa"| eof18
-    sn -->|"EOF o fallo antes de respuesta completa"| eof18
+    selector -->|"EOF/bad antes de linea completa"| eof18["resetColor; return; sin nueva escritura ni pausa"]
+    conjunto -->|"EOF/bad antes de linea completa"| eof18
+    sn -->|"EOF/bad antes de respuesta completa"| eof18
+confirmar -->|"100 completo y nivel mayor o igual a 2"| fin100["Restaurar color; terminar sin operacion pendiente"]
+    selector -->|"100 completo y nivel mayor o igual a 2"| fin100
+    conjunto -->|"100 completo y nivel mayor o igual a 2"| fin100
+    sn -->|"100 completo y nivel mayor o igual a 2"| fin100
+    confirmar -->|"EOF/bad"| eof18
 ```
 
 `[15]` solo llama a `resetScores()` con confirmación `S`; el TXT no certifica aquí todas las respuestas malformadas. `[20]` regresa al submenú mediante `break`. Se conserva la retirada de las tres pausas redundantes en `[15]/[20]`, sin retiradas adicionales ni un número de Enter garantizado. `[16]` exporta sin guardia local y `[14]/[19]` no tienen implementación; son límites documentados, no correcciones propuestas ([H §10, L1340–L1368](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1340-L1368); [H §11, L1423–L1446](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1423-L1446)). El permiso nivel ≥1 de `[17]`, aunque solo se anunciaba en nivel 2, es un **antecedente histórico de H** ([H L1347](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1347)); la guardia integrada de AUD-12 exige **nivel ≥2**, con denegación a 0/1 ([N §2, L32–L57](../informes/INFORME_INCREMENTAL_AUD12_BACKDOOR_17.txt#L32-L57)).
@@ -404,8 +427,8 @@ Antecedente al 02/12/2026: los 19 registros históricos incluían ARQ-01 **RESUE
 | ARQ-11 · CERRADA 05/12/2026 | P2 | Cierre autorizado 05/12/2026: AUD-12 ya integrado, guardia >=2 y sin falso segundo factor. Antecedente preservado en la fuente y en el registro v1.4. | [H §11, L1426–L1428](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1426-L1428) |
 | ARQ-12 · PENDIENTE | P2 | Fijación pública y administrativa. | [H §11, L1429–L1433](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1429-L1433) |
 | ARQ-13 · PENDIENTE | P3 | Opciones parciales y etiquetas. | [H §11, L1434–L1439](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1434-L1439) |
-| ARQ-14 · PENDIENTE | P3 | Contratos de pausas aún mixtos. El autor observó doble Enter en recorridos de ingreso y cancelación en Zorin OS (02/12/2026, 1b27c58). `MSGPAUSA()` es posible origen, PENDIENTE DE VERIFICACIÓN; sin causa ni duplicación de llamadas confirmadas. Se amplía el mismo registro. [Evidencia de cierre](../informes/INFORME_CIERRE_BD_02_03_A_20261202.txt). | [H §11, L1440–L1446](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1440-L1446) |
-| ARQ-15 · PENDIENTE | P3 | Entrada y formato de iniciales. | [H §11, L1447–L1453](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1447-L1453) |
+| ARQ-14 · PENDIENTE | P3 | Paquete2: causa de propiedad de linea y pausas redundantes identificada; corregida tecnicamente, PENDIENTE de validacion manual/cierre. Evidencia10/12/2026 en TXT consolidado externo. | [H §11, L1440–L1446](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1440-L1446) |
+| ARQ-15 · PENDIENTE | P3 | Paquete2: lecturas completas e iniciales ASCII alfanumericas implementadas; PENDIENTE de validacion manual/cierre. | [H §11, L1447–L1453](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1447-L1453) |
 | ARQ-16 · PENDIENTE | P2 | Errores de persistencia. | [H §11, L1454–L1459](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1454-L1459) |
 | ARQ-17 · PENDIENTE | P3 | Cabeceras y convenciones. | [H §11, L1460–L1465](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1460-L1465) |
 | ARQ-18 · PENDIENTE | P3 | Documentación y metadatos desactualizados. | [H §11, L1466–L1477](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1466-L1477) |
@@ -515,3 +538,28 @@ S ejecuta el borrado exclusivo de libres aprobado y muestra la MATRIZ resultante
 ## Cierre formal del paquete 1 — 09/12/2026
 
 Se registran los recorridos informados de cancelación, resolución/carga y limpiezas; no se añaden pasos ni se certifican ramas adicionales. Los doce diagramas de flujo permanecen intactos. Validaciones del autor en DELL/Zorin OS los días 8 y 9/12/2026, limitadas a lo expresamente informado. [Estado y alcance del cierre](../incidencias/REGISTRO_FINALIZACION_V14.md); [observaciones separadas](../incidencias/OBSERVACIONES_POST_PAQUETE_1_20261209.md). No hay nuevas compilaciones o pruebas. Los TXT anteriores conservan sus resultados históricos.
+
+## Paquete 2 — contratos vigentes, 10/12/2026
+
+Las entradas completas consumen su línea y MSGPAUSA espera un único acuse nuevo.
+No hay interpretación de100 en ese acuse ni en autenticación, jugabilidad,
+dificultad, configuración, carga, iniciales o confirmaciones principales.
+La misma política vale para errores y éxito con pausa;99 sigue sin pausa.
+
+COLUMNA inválida retorna a FILA, expresamente aprobado. Una jugada incorrecta
+sigue contando un fallo y continúa. Se conservan todos los mensajes de conflictos;
+si hay varios en la misma etapa final, comparten una pausa, no varios fallos.
+EOF/bad se comprueba antes de clear, índices y operaciones pendientes, también
+en herramientas anidadas. Si una acción fue confirmada antes del EOF de su pausa,
+se conserva y no se revierte artificialmente.
+
+100 exige línea completa sin datos posteriores, incluso en un campo intermedio
+de coordenadas; los grupos normales0 0 y0 0 0 siguen admitidos. [7] incluye su
+S/N en el alcance100, antes de borrar. Los17 puntos funcionales incluyen dos
+permisos que comparten el mismo lector S/N. No se añade una opción visible nueva.
+
+FL-07 conserva guardado/formato; FL-04 conserva generación y mensajes de inicio.
+La políticaB de permisos, reserva D11, cierres de paquete 1 y datos originales se
+mantienen. Las referencias históricas del cuerpo anterior son antecedentes;
+mapa de líneas vigente en FUNCIONES y en el informe consolidado incorporado
+[Informe consolidado del paquete 2](../informes/INFORME_IMPLEMENTACION_PAQUETE_2_20261210.txt).

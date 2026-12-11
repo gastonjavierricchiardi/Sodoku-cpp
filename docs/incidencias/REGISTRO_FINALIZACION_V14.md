@@ -1,5 +1,7 @@
 # Registro de finalización v1.4 — cierre actualizado el 09/12/2026
 
+> **Revisión vigente — paquete 2, 11/12/2026.** Implementación validada sobre 259bc8894fccb819738c67ebf511e2430e3f2810, alternativa B y D01–D09 autorizadas. Lecturas completas, una línea nueva de acuse, EOF/bad terminal y salida 100 en los 17 puntos administrativos con nivel >=2; MSGPAUSA queda excluida de 100. Rechazo de 100 con datos adicionales sin romper coordenadas agrupadas. ARQ-14, ARQ-15 e INC-EOF-01: corregidas técnicamente, **PENDIENTES de validación manual y cierre del autor**. El paquete 1 y sus cierres se conservan: **8 cerradas y 12 pendientes** del registro original; O12 histórico 14/17 más tres parciales, BD-02.2.A 15/18 y reserva D11 intactos. Programa v0.9.4 y DIRECTIVAS v1.4. Publicación autorizada solo en integration/backdoor-17-18; sin PR ni merge a main. Las notas anteriores fechadas conservan sus contextos históricos. [Informe consolidado del paquete 2](../informes/INFORME_IMPLEMENTACION_PAQUETE_2_20261210.txt).
+
 > **Cierre formal del paquete 1 — 09/12/2026.** Base `e72a71d40d30739369b3438d3dd11ee9b763b3d9`. El autor aprueba las validaciones manuales realizadas en DELL, Zorin OS, los días 08 y 09/12/2026, y cierra ARQ-02/03/04 en los recorridos expresamente informados. Balance original: **8 cerradas y 12 pendientes de 20**. BackDoor [7] conserva su aprobación funcional y estética. No se certifican rutas adicionales; O12 histórico 14/17 más tres parciales, BD-02.2.A 15/18 y reserva D11 se mantienen aparte, sin impedir el cierre autorizado dentro de su alcance. Código y 35 Mermaid intactos, sin nuevas pruebas. Las menciones anteriores a aceptación P1 pendiente o 15 pendientes son antecedentes del estado previo. Las nuevas observaciones se registran separadamente, sin convertirse en incidencias ni autorizar implementación. Cierre documental local sin commit/push. [Registro vigente](REGISTRO_FINALIZACION_V14.md); [observaciones para futuras intervenciones](OBSERVACIONES_POST_PAQUETE_1_20261209.md).
 
 Base de código del registro original del 05/12/2026: `3099d8d9cd445f8ec50c6245eeaacdfa27ec98e9`, rama `integration/backdoor-17-18`; programa v0.9.4. Registro documental autorizado por el autor. No implica cambios de código ni una publicación nueva. Los TXT históricos permanecen íntegros.
@@ -131,3 +133,32 @@ Esta asignación es trazabilidad del trabajo restante, **no diseño técnico nue
 ### Nuevas observaciones — registro separado, sin implementación
 
 El autor comunicó cuatro observaciones para paquete 3 (confirmar carga que reemplaza una partida, coherencia de horas/duración, 18 segundos frente a ranking 02:24 y contador de números agotados) y tres de jugabilidad/presentación (redibujado de victoria sin máscara ?, evaluar leyenda verde en [1] e información de BackDoor [13]). Se conservan separadamente en [Observaciones posteriores al paquete 1](OBSERVACIONES_POST_PAQUETE_1_20261209.md). No se asignan IDs ARQ/INC, prioridades, causas o estado de defecto confirmado; no se agregan a los 20 registros originales, no se duplican incidencias y no autorizan implementación o una nueva intervención.
+
+## Paquete 2 — actualización técnica del 10/12/2026
+
+ARQ-14 conserva P3 y su clasificación imprescindible; INC-EOF-01 ALTA/PENDIENTE;
+ARQ-15 P3/conveniente. Correcciones técnicas implementadas y verificadas de forma
+aislada; **pendientes de validación manual y cierre del autor**. Sin altas ni
+cierres:8 cerradas/12 pendientes de 20. No duplicar el registro de pausas.
+
+Evidencia del autor 10/12, DELL/Zorin previa al cambio: fila abc/15,columna abc y
+valor abc requirieron dos Enter; columna->fila aceptado;99 sin pausa,jugada incorrecta
+con un fallo yvalor 15 aprobados. Esta evidencia identifica el problema, no acredita
+la aceptación de la implementación nueva.
+
+100 se incorpora en 17 puntos BackDoor solo con nivel >= 2, antes de efectos y con
+rechazo de datos posteriores; no en acuses. La confirmación de [7] está incluida.
+Se preservan paquete 1,ARQ-02/03/04 cerradas,O12 histórico14/17 + 3 parciales,BD-02.2.A 15/18,
+reserva D11 y las observaciones separadas para paquetes posteriores.
+No se inicia paquete 3. Publicación del paquete 2 autorizada el 11/12/2026,
+sin cierre manual ni merge a main. Informe consolidado incorporado: [Informe consolidado del paquete 2](../informes/INFORME_IMPLEMENTACION_PAQUETE_2_20261210.txt).
+
+### Verificación automática de esta revisión
+
+45/45 grupos conformes: 644 procesos instrumentados normales, 163 con ASan/UBSan
+sin diagnósticos y cuatro recorridos de la aplicación completa con PTY.
+Los 35 Mermaid se parsearon y renderizaron; 23 bloques actualizados y 12 idénticos.
+Firmas públicas 51/51 compatibles, 53 prototipos y 54 implementaciones totales.
+GCC 14.2, C++17 -Wall -Wextra -pthread: sin errores ni advertencias.
+La evidencia manual del autor del 10/12 es previa; **validación manual nueva
+pendiente**, sin cierre de ARQ-14/15 ni INC-EOF-01. Publicación autorizada el 11/12/2026; el cierre manual continúa pendiente.

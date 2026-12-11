@@ -8,6 +8,7 @@
 #include <fstream>
 #include <iomanip>
 #include <iostream>
+#include <cstdlib>
 #include <limits> // numeric_limits
 #include <sstream>
 #include <string>
@@ -65,12 +66,13 @@ static void mostrarCeldasFijas(char simboloFija)
     }
 }
 
-static bool administrarPermisoAdministrativo(bool& permiso, int& respuesta);
+static bool administrarPermisoAdministrativo(bool& permiso, int& respuesta, int nivelAcceso);
+static bool leerConfirmacionBackDoor(int& respuesta);
 
 void subMenuBackDoor(int nivelAcceso) {
     colorTexto("verde");
     int opcion;
-    while (true) {
+    while (!cin.eof() && !cin.bad()) {
         limpiarPantalla();
         colorTexto("verde");
         switch (nivelAcceso) {
@@ -125,13 +127,11 @@ void subMenuBackDoor(int nivelAcceso) {
         // Opción para volver
         cout << "Seleccione una opción: " << std::flush;
 
-        if (!(cin >> opcion) || cin.eof()) {
-            if (cin.eof()) {
+        if (!leerEntero(opcion)) {
+            if (cin.eof() || cin.bad()) {
                 resetColor();
                 return;
             }
-            cin.clear();
-            cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
             mostrarError("Entrada inválida, ingrese un número.");
             continue;
         }
@@ -145,7 +145,8 @@ void subMenuBackDoor(int nivelAcceso) {
         if (opcion == CODIGO_SALIDA_TOTAL) {
             if (nivelAcceso >= 2) {
                 cout << "Saliendo del BackDoor y del programa..." << endl;
-                exit(0);
+                resetColor();
+                std::exit(0);
             } else {
                 mostrarError("Nivel insuficiente para salida total.");
                 continue;
@@ -249,10 +250,10 @@ void subMenuBackDoor(int nivelAcceso) {
                 colorTexto("verde");
                 cout << "✅ Tablero de prueba cargado exitosamente.\n";
                 resetColor();
+                MSGPAUSA();
             } else {
                 mostrarError("Nivel insuficiente para esta opción.");
             }
-            MSGPAUSA();
             break;
         } break;
         case 6: // [  6  ] Inyectar error lógico (repetidos)
@@ -263,10 +264,10 @@ void subMenuBackDoor(int nivelAcceso) {
                 colorTexto("rojo");
                 cout << "❌ Se inyectó un error lógico en la fila 1 (dos '9' consecutivos).\n";
                 resetColor();
+                MSGPAUSA();
             } else {
                 mostrarError("Nivel insuficiente para esta opción.");
             }
-            MSGPAUSA();
             break;
         case 7: // Confirmar el borrado de libres; conservar las fijas y el contexto.
             if (nivelAcceso >= 1) {
@@ -276,26 +277,23 @@ void subMenuBackDoor(int nivelAcceso) {
                 mostrarCeldasFijas('F');
                 resetColor();
                 cout << "¿Deseás borrar el contenido de las celdas libres? (S/N): " << std::flush;
-                cin >> std::ws;
-                opcion = cin.get();
-                if (cin.eof() || cin.fail()) {
-                    resetColor();
-                    return;
-                }
-                while (cin.peek() == ' ' || cin.peek() == '\t' || cin.peek() == '\r')
-                    cin.get();
-                if (cin.peek() != '\n')
-                    opcion = 0;
-                while (cin.peek() != '\n') {
-                    if (cin.eof() || cin.fail()) {
+                if (!leerConfirmacionBackDoor(opcion)) {
+                    if (cin.eof() || cin.bad()) {
                         resetColor();
                         return;
                     }
-                    cin.get();
-                }
-                if (opcion != 'S' && opcion != 's' && opcion != 'N' && opcion != 'n') {
                     mostrarError("Respuesta inválida. Ingrese S o N.");
                     break;
+                }
+                if (opcion == CODIGO_SALIDA_TOTAL) {
+                    if (nivelAcceso >= 2) {
+                        resetColor();
+                        cout << "Saliendo del BackDoor y del programa..." << endl;
+                        std::exit(0);
+                    } else {
+                        mostrarError("Nivel insuficiente para salida total.");
+                        break;
+                    }
                 }
                 if (opcion == 'S' || opcion == 's') {
                     for (opcion = 0; opcion < TAM * TAM; ++opcion)
@@ -325,9 +323,43 @@ void subMenuBackDoor(int nivelAcceso) {
                     mostrarCeldasFijas('1');
 
                     cout << "\nIngrese Fila (1–9): ";
-                    cin >> fila;
+                    if (!leerEntero(fila, true)) {
+                        if (cin.eof() || cin.bad()) {
+                            resetColor();
+                            return;
+                        }
+                        mostrarError("Coordenadas fuera de rango.");
+                        continue;
+                    }
+                    if (fila == CODIGO_SALIDA_TOTAL) {
+                        if (nivelAcceso >= 2) {
+                            resetColor();
+                            cout << "Saliendo del BackDoor y del programa..." << endl;
+                            std::exit(0);
+                        } else {
+                            mostrarError("Nivel insuficiente para salida total.");
+                            break;
+                        }
+                    }
                     cout << "Ingrese Columna (1–9): ";
-                    cin >> columna;
+                    if (!leerEntero(columna)) {
+                        if (cin.eof() || cin.bad()) {
+                            resetColor();
+                            return;
+                        }
+                        mostrarError("Coordenadas fuera de rango.");
+                        continue;
+                    }
+                    if (columna == CODIGO_SALIDA_TOTAL) {
+                        if (nivelAcceso >= 2) {
+                            resetColor();
+                            cout << "Saliendo del BackDoor y del programa..." << endl;
+                            std::exit(0);
+                        } else {
+                            mostrarError("Nivel insuficiente para salida total.");
+                            break;
+                        }
+                    }
 
                     if (fila == 0 && columna == 0)
                         break;
@@ -348,8 +380,24 @@ void subMenuBackDoor(int nivelAcceso) {
 
                             int confirmacion;
                             cout << "\n¿Deseás fijarla igual?\n[0 = Sí / 1 = No]: ";
-                            cin >> confirmacion;
-
+                            if (!leerEntero(confirmacion)) {
+                                if (cin.eof() || cin.bad()) {
+                                    resetColor();
+                                    return;
+                                }
+                                mostrarError("Confirmacion invalida. Use 0 o 1.");
+                                continue;
+                            }
+                            if (confirmacion == CODIGO_SALIDA_TOTAL) {
+                                if (nivelAcceso >= 2) {
+                                    resetColor();
+                                    cout << "Saliendo del BackDoor y del programa..." << endl;
+                                    std::exit(0);
+                                } else {
+                                    mostrarError("Nivel insuficiente para salida total.");
+                                    continue;
+                                }
+                            }
                             if (confirmacion != 0) {
                                 colorTexto("rojo");
                                 cout << "\n❌ Operación cancelada. La celda no fue fijada.\n";
@@ -390,11 +438,62 @@ void subMenuBackDoor(int nivelAcceso) {
                     mostrarMatriz(MATRIZ, "MATRIZ EN JUEGO");
                     // Mostrar estado actual de la fila editada opcionalmente
                     cout << "Ingrese Fila (1–9): ";
-                    cin >> fila;
+                    if (!leerEntero(fila, true)) {
+                        if (cin.eof() || cin.bad()) {
+                            resetColor();
+                            return;
+                        }
+                        mostrarError("Valores fuera de rango.");
+                        continue;
+                    }
+                    if (fila == CODIGO_SALIDA_TOTAL) {
+                        if (nivelAcceso >= 2) {
+                            resetColor();
+                            cout << "Saliendo del BackDoor y del programa..." << endl;
+                            std::exit(0);
+                        } else {
+                            mostrarError("Nivel insuficiente para salida total.");
+                            break;
+                        }
+                    }
                     cout << "Ingrese Columna (1–9): ";
-                    cin >> columna;
+                    if (!leerEntero(columna, true)) {
+                        if (cin.eof() || cin.bad()) {
+                            resetColor();
+                            return;
+                        }
+                        mostrarError("Valores fuera de rango.");
+                        continue;
+                    }
+                    if (columna == CODIGO_SALIDA_TOTAL) {
+                        if (nivelAcceso >= 2) {
+                            resetColor();
+                            cout << "Saliendo del BackDoor y del programa..." << endl;
+                            std::exit(0);
+                        } else {
+                            mostrarError("Nivel insuficiente para salida total.");
+                            break;
+                        }
+                    }
                     cout << "Ingrese Valor (1–9 o 0 para borrar): ";
-                    cin >> valor;
+                    if (!leerEntero(valor)) {
+                        if (cin.eof() || cin.bad()) {
+                            resetColor();
+                            return;
+                        }
+                        mostrarError("Valores fuera de rango.");
+                        continue;
+                    }
+                    if (valor == CODIGO_SALIDA_TOTAL) {
+                        if (nivelAcceso >= 2) {
+                            resetColor();
+                            cout << "Saliendo del BackDoor y del programa..." << endl;
+                            std::exit(0);
+                        } else {
+                            mostrarError("Nivel insuficiente para salida total.");
+                            break;
+                        }
+                    }
 
                     if (fila == 0 && columna == 0 && valor == 0)
                         break;
@@ -430,9 +529,43 @@ void subMenuBackDoor(int nivelAcceso) {
                     cout << "\n🔒 Estado de CELDAFIJA (celdas fijas = 1):\n\n";
                     mostrarCeldasFijas('1');
                     cout << "\nIngrese Fila (1–9): ";
-                    cin >> fila;
+                    if (!leerEntero(fila, true)) {
+                        if (cin.eof() || cin.bad()) {
+                            resetColor();
+                            return;
+                        }
+                        mostrarError("Coordenadas fuera de rango.");
+                        continue;
+                    }
+                    if (fila == CODIGO_SALIDA_TOTAL) {
+                        if (nivelAcceso >= 2) {
+                            resetColor();
+                            cout << "Saliendo del BackDoor y del programa..." << endl;
+                            std::exit(0);
+                        } else {
+                            mostrarError("Nivel insuficiente para salida total.");
+                            break;
+                        }
+                    }
                     cout << "Ingrese Columna (1–9): ";
-                    cin >> columna;
+                    if (!leerEntero(columna)) {
+                        if (cin.eof() || cin.bad()) {
+                            resetColor();
+                            return;
+                        }
+                        mostrarError("Coordenadas fuera de rango.");
+                        continue;
+                    }
+                    if (columna == CODIGO_SALIDA_TOTAL) {
+                        if (nivelAcceso >= 2) {
+                            resetColor();
+                            cout << "Saliendo del BackDoor y del programa..." << endl;
+                            std::exit(0);
+                        } else {
+                            mostrarError("Nivel insuficiente para salida total.");
+                            break;
+                        }
+                    }
                     if (fila == 0 && columna == 0)
                         break;
                     if (fila < 1 || fila > TAM || columna < 1 || columna > TAM) {
@@ -473,7 +606,24 @@ void subMenuBackDoor(int nivelAcceso) {
                     cout << "\n¿Desea DESFIJAR todas las celdas del tablero?\n";
                     cout << "[0 = Sí / 1 = No / 2 = Salir]: ";
                     /////////// VER ESTA VARIABLE SI LA CAMBIAMOS O SI SE PISA CON LA DEL MENÚ
-                    cin >> opcion; // VERLA
+                    if (!leerEntero(opcion)) {
+                        if (cin.eof() || cin.bad()) {
+                            resetColor();
+                            return;
+                        }
+                        mostrarError("Opción inválida. Use 0, 1 o 2.");
+                        break;
+                    }
+                    if (opcion == CODIGO_SALIDA_TOTAL) {
+                        if (nivelAcceso >= 2) {
+                            resetColor();
+                            cout << "Saliendo del BackDoor y del programa..." << endl;
+                            std::exit(0);
+                        } else {
+                            mostrarError("Nivel insuficiente para salida total.");
+                            break;
+                        }
+                    }
 
                     if (opcion == 2)
                         break;
@@ -515,22 +665,25 @@ void subMenuBackDoor(int nivelAcceso) {
                 cout << "¿Desea continuar?\n";
                 cout << "[0 = Sí / 1 = No]: ";
                 ////////// VER SI ESTAS VARIABLES SE PISAN CON LAS DEL MENÚ
-                if (!(cin >> opcion)) {
+                if (!leerEntero(opcion)) {
                     if (cin.eof() || cin.bad()) {
                         resetColor();
                         return;
                     }
-                    cin.clear();
                     mostrarError("Confirmacion invalida. Use 0 o 1.");
                     break;
                 }
-                while (cin.peek() == ' ' || cin.peek() == '\t' || cin.peek() == '\r')
-                    cin.get();
-                if (cin.eof() || cin.bad()) {
-                    resetColor();
-                    return;
+                if (opcion == CODIGO_SALIDA_TOTAL) {
+                    if (nivelAcceso >= 2) {
+                        resetColor();
+                        cout << "Saliendo del BackDoor y del programa..." << endl;
+                        std::exit(0);
+                    } else {
+                        mostrarError("Nivel insuficiente para salida total.");
+                        break;
+                    }
                 }
-                if (cin.peek() != '\n' || (opcion != 0 && opcion != 1)) {
+                if (opcion != 0 && opcion != 1) {
                     mostrarError("Confirmacion invalida. Use 0 o 1.");
                     break;
                 }
@@ -559,10 +712,28 @@ void subMenuBackDoor(int nivelAcceso) {
                 // Confirmar el borrado solo despues de validar el permiso.
                 {
                     // desde aquí: confirmar y resetear mejores tiempos
-                    char opcion;
+                    int opcion = 0;
                     do {
                         cout << "\n¿Desea borrar los mejores tiempos? (s/n): ";
-                        cin >> opcion;
+                        if (!leerConfirmacionBackDoor(opcion)) {
+                            if (cin.eof() || cin.bad()) {
+                                resetColor();
+                                return;
+                            }
+                            opcion = 0;
+                            mostrarError("Opción inválida, ingrese 's' o 'n'.");
+                            continue;
+                        }
+                        if (opcion == CODIGO_SALIDA_TOTAL) {
+                            if (nivelAcceso >= 2) {
+                                resetColor();
+                                cout << "Saliendo del BackDoor y del programa..." << endl;
+                                std::exit(0);
+                            } else {
+                                mostrarError("Nivel insuficiente para salida total.");
+                                return;
+                            }
+                        }
                         opcion = tolower(opcion);
                         if (opcion != 's' && opcion != 'n') {
                             mostrarError("Opción inválida, ingrese 's' o 'n'.");
@@ -599,7 +770,7 @@ void subMenuBackDoor(int nivelAcceso) {
         case 18: // Habilitar permisos administrativos para pruebas ([2] y [8]).
             if (nivelAcceso >= 1)
             {
-                while (true) {
+                while (!cin.eof() && !cin.bad()) {
                     limpiarPantalla();
                     colorTexto("verde");
                     cout << "========================================\n";
@@ -620,29 +791,24 @@ void subMenuBackDoor(int nivelAcceso) {
                     cout << "========================================\n";
                     cout << "Seleccione una opción: " << std::flush;
 
-                    if (!(cin >> opcion) || cin.eof()) {
+                    if (!leerEntero(opcion)) {
                         if (cin.eof() || cin.bad()) {
                             resetColor();
                             return;
                         }
-                        cin.clear();
-                        opcion = -1;
+                        mostrarError("Opción inválida. Use 0, 1, 2 o 3.");
+                        continue;
                     }
-
-                    while (cin.peek() == ' ' || cin.peek() == '\t' || cin.peek() == '\r')
-                        cin.get();
-                    if (cin.peek() != '\n')
-                        opcion = -1;
-
-                    // Conservar el salto de linea para la pausa existente.
-                    while (cin.peek() != '\n') {
-                        if (cin.eof() || cin.fail()) {
+                    if (opcion == CODIGO_SALIDA_TOTAL) {
+                        if (nivelAcceso >= 2) {
                             resetColor();
-                            return;
+                            cout << "Saliendo del BackDoor y del programa..." << endl;
+                            std::exit(0);
+                        } else {
+                            mostrarError("Nivel insuficiente para salida total.");
+                            continue;
                         }
-                        cin.get();
                     }
-
                     if (opcion < 0 || opcion > 3) {
                         mostrarError("Opción inválida. Use 0, 1, 2 o 3.");
                         continue;
@@ -655,13 +821,13 @@ void subMenuBackDoor(int nivelAcceso) {
                     if (opcion == 1 || opcion == 2) {
                         cout << (opcion == 1 ? "Ingreso a tablero resuelto\n" : "Resolución automática\n");
                         if (!administrarPermisoAdministrativo(
-                                opcion == 1 ? modoPruebasHabilitado : resolucionAutomaticaHabilitada, opcion)) {
+                                opcion == 1 ? modoPruebasHabilitado : resolucionAutomaticaHabilitada, opcion, nivelAcceso)) {
                             resetColor();
                             return;
                         }
                     }
                     else { // Administracion conjunta explicita aprobada.
-                        while (true) {
+                        while (!cin.eof() && !cin.bad()) {
                             colorTexto("verde");
                             cout << "========================================\n";
                             cout << "       ADMINISTRACIÓN CONJUNTA\n";
@@ -673,24 +839,23 @@ void subMenuBackDoor(int nivelAcceso) {
                             resetColor();
                             cout << "Conceder permisos no modifica el estado de la partida.\n";
                             cout << "Seleccione una opción: " << std::flush;
-                            if (!(cin >> opcion) || cin.eof()) {
+                            if (!leerEntero(opcion)) {
                                 if (cin.eof() || cin.bad()) {
                                     resetColor();
                                     return;
                                 }
-                                cin.clear();
-                                opcion = -1;
+                                mostrarError("Opción inválida. Use 0, 1 o 2.");
+                                continue;
                             }
-                            while (cin.peek() == ' ' || cin.peek() == '\t' || cin.peek() == '\r')
-                                cin.get();
-                            if (cin.peek() != '\n')
-                                opcion = -1;
-                            while (cin.peek() != '\n') {
-                                if (cin.eof() || cin.fail()) {
+                            if (opcion == CODIGO_SALIDA_TOTAL) {
+                                if (nivelAcceso >= 2) {
                                     resetColor();
-                                    return;
+                                    cout << "Saliendo del BackDoor y del programa..." << endl;
+                                    std::exit(0);
+                                } else {
+                                    mostrarError("Nivel insuficiente para salida total.");
+                                    continue;
                                 }
-                                cin.get();
                             }
                             if (opcion < 0 || opcion > 2) {
                                 mostrarError("Opción inválida. Use 0, 1 o 2.");
@@ -738,9 +903,14 @@ void subMenuBackDoor(int nivelAcceso) {
             break;
         }
     }
+    resetColor();
 }
 
 int validarNivelDeAcceso() {
+    if (cin.eof() || cin.bad()) {
+        resetColor();
+        return -1;
+    }
     limpiarPantalla();
     colorTexto("verde");
     cout << "Validación de ingreso de SuperUsuario: " << endl;
@@ -748,27 +918,12 @@ int validarNivelDeAcceso() {
     colorTexto("rojo");
 
     int clave = 0;
-    if (!(cin >> clave)) {
+    if (!leerEntero(clave)) {
         if (cin.eof() || cin.bad()) {
             resetColor();
             return -1;
         }
-        cin.clear();
         clave = 0;
-    } else {
-        while (cin.peek() == ' ' || cin.peek() == '\t' || cin.peek() == '\r')
-            cin.get();
-        if (cin.peek() != '\n')
-            clave = 0;
-    }
-
-    // Validar toda la entrada y dejar el salto de linea para la pausa.
-    while (cin.peek() != '\n') {
-        if (cin.eof() || cin.fail()) {
-            resetColor();
-            return -1;
-        }
-        cin.get();
     }
 
     if (clave != 0 && clave == CLAVE_NIVEL_2) {
@@ -789,36 +944,69 @@ int validarNivelDeAcceso() {
     return -1;
 }
 
-static bool administrarPermisoAdministrativo(bool& permiso, int& respuesta)
+static bool administrarPermisoAdministrativo(bool& permiso, int& respuesta, int nivelAcceso)
 {
+    if (cin.eof() || cin.bad())
+        return false;
     if (!permiso) {
         permiso = true;
         cout << "Permiso habilitado.\n";
         return true;
     }
-    while (true) {
+    while (!cin.eof() && !cin.bad()) {
         cout << "El permiso ya se encuentra habilitado.\n";
         cout << "¿Desea deshabilitarlo? (S/N): " << std::flush;
-        cin >> std::ws;
-        respuesta = cin.get();
-        if (cin.eof() || cin.fail())
-            return false;
-        while (cin.peek() == ' ' || cin.peek() == '\t' || cin.peek() == '\r')
-            cin.get();
-        if (cin.peek() != '\n')
-            respuesta = 0;
-        while (cin.peek() != '\n') {
-            if (cin.eof() || cin.fail())
+        if (!leerConfirmacionBackDoor(respuesta)) {
+            if (cin.eof() || cin.bad())
                 return false;
-            cin.get();
-        }
-        if (respuesta != 'S' && respuesta != 's' && respuesta != 'N' && respuesta != 'n') {
             mostrarError("Respuesta inválida. Ingrese S o N.");
             continue;
+        }
+        if (respuesta == CODIGO_SALIDA_TOTAL) {
+            if (nivelAcceso >= 2) {
+                resetColor();
+                cout << "Saliendo del BackDoor y del programa..." << endl;
+                std::exit(0);
+            } else {
+                mostrarError("Nivel insuficiente para salida total.");
+                continue;
+            }
         }
         if (respuesta == 'S' || respuesta == 's')
             permiso = false;
         cout << (permiso ? "El permiso permanece habilitado.\n" : "Permiso deshabilitado.\n");
         return true;
     }
+    return false;
+}
+
+
+// Lee S/N o la salida total completa; la autoridad se valida en el llamador.
+static bool leerConfirmacionBackDoor(int& respuesta) {
+    if (std::cin.eof() || std::cin.bad())
+        return false;
+
+    std::string entrada;
+    if (!(std::cin >> entrada) || std::cin.eof() || std::cin.bad())
+        return false;
+    while (std::cin.peek() == ' ' || std::cin.peek() == '\t' ||
+           std::cin.peek() == '\r')
+        std::cin.get();
+    if (std::cin.eof() || std::cin.bad())
+        return false;
+    if (std::cin.peek() != '\n') {
+        std::cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
+        return false;
+    }
+    std::cin.get();
+
+    if (entrada == "S" || entrada == "s")
+        respuesta = 'S';
+    else if (entrada == "N" || entrada == "n")
+        respuesta = 'N';
+    else if (entrada == "100")
+        respuesta = CODIGO_SALIDA_TOTAL;
+    else
+        return false;
+    return true;
 }

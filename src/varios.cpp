@@ -105,10 +105,11 @@ void limpiarPantalla() {
 ///////////////////////////////////////////////////////////////////////////////////////
 
 void MSGPAUSA() {
-    // Espera a que el usuario presione Enter
+    // Cada lectura completa consume su linea; la pausa espera un nuevo Enter.
+    if (std::cin.eof() || std::cin.bad() || std::cin.fail())
+        return;
     std::cout << "Presione Enter para continuar..." << std::flush;
     std::cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
-    std::cin.get(); // captura el Enter que el usuario presiona
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////
@@ -303,4 +304,42 @@ void configurarConsola() {
     }
 #endif
     resetColor();
+}
+
+// Lee un entero completo; solo los grupos de coordenadas conservan separadores.
+bool leerEntero(int& destino, bool permitirMasCampos) {
+    if (std::cin.eof() || std::cin.bad())
+        return false;
+
+    int candidato = 0;
+    if (!(std::cin >> candidato)) {
+        if (std::cin.eof() || std::cin.bad())
+            return false;
+        std::cin.clear();
+        std::cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
+        return false;
+    }
+    if (std::cin.eof() || std::cin.bad())
+        return false;
+
+    // La salida total siempre requiere una linea propia, incluso entre campos.
+    if (permitirMasCampos && candidato != CODIGO_SALIDA_TOTAL &&
+        (std::cin.peek() == ' ' || std::cin.peek() == '\t' ||
+         std::cin.peek() == '\r' || std::cin.peek() == '\n')) {
+        destino = candidato;
+        return true;
+    }
+
+    while (std::cin.peek() == ' ' || std::cin.peek() == '\t' ||
+           std::cin.peek() == '\r')
+        std::cin.get();
+    if (std::cin.eof() || std::cin.bad())
+        return false;
+    if (std::cin.peek() != '\n') {
+        std::cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
+        return false;
+    }
+    std::cin.get();
+    destino = candidato;
+    return true;
 }

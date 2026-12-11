@@ -197,7 +197,11 @@ void cargarPartidaDesdeArchivo() {
 
     int seleccion;
     std::cout << "Seleccione el numero de archivo a cargar (0 o " << CODIGO_SALIR << " para cancelar): ";
-    std::cin >> seleccion;
+    if (!leerEntero(seleccion)) {
+        if (!std::cin.eof() && !std::cin.bad())
+            mostrarError("Seleccion invalida.");
+        return;
+    }
 
     if (seleccion == 0 || seleccion == CODIGO_SALIR)
         return;
