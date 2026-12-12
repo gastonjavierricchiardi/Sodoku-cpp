@@ -741,8 +741,8 @@ void subMenuBackDoor(int nivelAcceso) {
                     } while (opcion != 's' && opcion != 'n');
 
                     if (opcion == 's') {
-                        resetScores();
-                        mostrarError("🏁 Mejores tiempos borrados.");
+                        if (resetScores())
+                            mostrarError("🏁 Mejores tiempos borrados.");
                     } else {
                         mostrarError("Acción de borrado cancelada.");
                     }

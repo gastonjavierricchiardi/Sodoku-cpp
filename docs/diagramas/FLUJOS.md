@@ -1,5 +1,7 @@
 # Flujos del programa — Sodoku C++ v0.9.4
 
+> **Paquete 3 — implementación local, 12/12/2026, base 1fe4276.** Tiempo activo acumulado y congelado; D11 competitiva ausente/todo cero; parser y reemplazo S/N transaccionales; guardados y ranking protegidos; agotados derivados. ARQ-05/06/07/16 corregidas técnicamente, **PENDIENTES de validación y cierre del autor**. Balance original: **11 cerradas y 9 pendientes**; Windows real **PENDIENTE**. Se preservan P1/P2, AUD-10, estética, permisos, O12 histórico14/17+3parciales y BD-02.2.A15/18. Programa v0.9.4 y DIRECTIVAS v1.4. Sin commit/push/PR/merge ni paquete4. Los estados fechados anteriores conservan su carácter histórico. [Informe consolidado incorporado](../informes/INFORME_IMPLEMENTACION_PAQUETE_3_20261212.txt).
+
 > **CIERRE DEFINITIVO DEL PAQUETE 2 — 11/12/2026.** El autor confirma validación manual satisfactoria en DELL/Zorin OS sobre 30deece7282a63bf86ca13e9435a358402bc6b62. **ARQ-14, ARQ-15 e INC-EOF-01 CERRADAS; salida administrativa [100] APROBADA**, con nivel >=2 y excluyendo MSGPAUSA. **20 registros originales = 11 cerradas + 9 pendientes**. La compilación real en Windows de esta revisión queda **PENDIENTE de validación multiplataforma**, como seguimiento separado, sin nueva incidencia ni reapertura del cierre. Se conservan el paquete 1, las 45 validaciones aprobadas, los 35 cuerpos Mermaid, O12 histórico 14/17 más tres parciales, BD-02.2.A 15/18 y reserva D11. Programa v0.9.4 y DIRECTIVAS v1.4. Esta revisión es exclusivamente documental, sin compilar, ejecutar, commit, push, PR, merge ni inicio del paquete 3. Los apartados fechados anteriores y los TXT conservan sus estados históricos; este cierre prevalece como estado vigente. [Registro y alcance del cierre](../incidencias/REGISTRO_FINALIZACION_V14.md); [implementación y evidencias previas](../informes/INFORME_IMPLEMENTACION_PAQUETE_2_20261210.txt). [Informe de cierre definitivo incorporado](../informes/INFORME_CIERRE_DEFINITIVO_PAQUETE_2_20261211.txt).
 
 > **Cierre formal del paquete 1 — 09/12/2026.** Base `e72a71d40d30739369b3438d3dd11ee9b763b3d9`. El autor aprueba las validaciones manuales realizadas en DELL, Zorin OS, los días 08 y 09/12/2026, y cierra ARQ-02/03/04 en los recorridos expresamente informados. Balance original: **8 cerradas y 12 pendientes de 20**. BackDoor [7] conserva su aprobación funcional y estética. No se certifican rutas adicionales; O12 histórico 14/17 más tres parciales, BD-02.2.A 15/18 y reserva D11 se mantienen aparte, sin impedir el cierre autorizado dentro de su alcance. Código y 35 Mermaid intactos, sin nuevas pruebas. Las menciones anteriores a aceptación P1 pendiente o 15 pendientes son antecedentes del estado previo. Las nuevas observaciones se registran separadamente, sin convertirse en incidencias ni autorizar implementación. Cierre documental local sin commit/push. [Registro vigente](../incidencias/REGISTRO_FINALIZACION_V14.md); [observaciones para futuras intervenciones](../incidencias/OBSERVACIONES_POST_PAQUETE_1_20261209.md).
@@ -130,28 +132,36 @@ COMPROBADO ESTÁTICAMENTE; alcance: [H §7.5–7.6, L1097–L1122](../informes/I
 
 ```mermaid
 flowchart TD
-    bucle["Antes de pedir otra jugada"] --> cierreEntrada{"EOF o bad detectado"}
-    cierreEntrada -->|"No"| limite{"endGame > 0 y intentosFallidos >= endGame"}
-    limite -->|"Sí"| perder["Acumular duración; partidaEnCurso=false; pausa y salida"]
+    bucle["Segmento activo; contar agotados desde MATRIZ"] --> corte{"EOF/bad o salida ordinaria"}
+    corte -->|"Si"| suspender["Acumular una vez; ts=0; conservar contexto"]
+    corte -->|"No"| limite{"Umbral Game Over"}
+    limite -->|"Si"| final["Congelar total acumulado y ts=0; C=false"]
     limite -->|"No"| ingreso["procesarIngresoUsuario"]
     ingreso --> estado{"IngresoStatus"}
     estado -->|"CANCELAR"| bucle
-    estado -->|"BACKDOOR"| admin["Autenticar y BackDoor; limpiar mascara"]
-    admin --> contexto{"M y C siguen activos"}
+    estado -->|"ERROR_SALIR"| suspender
+    estado -->|"BACKDOOR"| admin["Autenticar; herramientas; limpiar mascara"]
+    admin --> contexto{"M/C siguen activos"}
     contexto -->|"Si"| bucle
-    contexto -->|"No: reset o fixture"| cambio["Retornar sin jugar ni puntuar el contexto anterior"]
-    estado -->|"ERROR_SALIR: 0 o EOF/bad en ingreso"| salir["Retornar conservando datos; acumular duración"]
-    estado -->|"OK"| escribir["Escribir jugada en MATRIZ"]
-    escribir --> completa{"Comparación posterior MATRIZ / SOLUCION completa"}
-    completa -->|"No"| bucle
-    completa -->|"Sí"| ganar["Estadisticas; acumular duracion; C=false; S=true"]
-    ganar --> iniciales["Tres ASCII alfanumericas y linea completa; convertir a mayusculas; formar ScoreEntry"]
-    iniciales --> ranking["cargarScores; actualizarScores; guardarScores; mostrarScores"]
-cierreEntrada -->|"Si"| salir
-    iniciales -->|"EOF/bad sin iniciales aceptadas"| sinScore["Retorno sin fabricar score; victoria ya ocurrida conservada"]
+    contexto -->|"No: reset/fixture"| sustituido["Retornar sin sumar al nuevo contexto"]
+    estado -->|"OK"| escribir["Escribir el valor correcto en MATRIZ"]
+    escribir --> completo{"MATRIZ coincide con SOLUCION"}
+    completo -->|"No"| avisoNormal["Aviso y pausa si agotado; segmento sigue activo"]
+    avisoNormal --> bucle
+    completo -->|"Si"| congelar["Capturar tiempoFin; acumular una vez; ts=0"]
+    congelar --> avisoFinal["Mismo aviso de agotado y pausa; limpiar mascara"]
+    avisoFinal --> victoria["Resumen con hora capturada; luego S=true y C=false"]
+    victoria --> iniciales{"Tres iniciales validas; contrato P2"}
+    iniciales -->|"Invalida"| iniciales
+    iniciales -->|"EOF/bad"| sinScore["Victoria conservada; no fabricar score ni acumular otra vez"]
+    iniciales -->|"Si"| score["Score usa total y fecha congelados antes del Enter"]
+    score --> guardar{"guardarScores devuelve true"}
+    guardar -->|"Si"| mostrar["mostrarScores; misma pausa final; retorno"]
+    guardar -->|"No"| anterior["Restaurar ranking RAM; error con pausa; retorno"]
+    final --> pausa["Resumen de ultima sesion y total; pausa; retorno"]
 ```
 
-Tras el cierre ARQ-01, la salida ordinaria conserva `partidaEnCurso=true`; victoria y Game Over conservan `false`, y el descarte para una nueva se consuma solo al generar correctamente su sustituta. Las ramas de salida, cancelación y BackDoor evitan el chequeo posterior a `OK`. Game Over conserva tablero y contador. Antecedente H: la victoria no fijaba S y los retornos revocaban R. Paquete 1 fija S=true/C=false al ganar y conserva P/R al navegar. La corrección de las horas y de los fallos de persistencia sigue pendiente.
+Tras el cierre ARQ-01, la salida ordinaria conserva `partidaEnCurso=true`; victoria y Game Over conservan `false`, y el descarte para una nueva se consuma solo al generar correctamente su sustituta. Las ramas de salida, cancelación y BackDoor evitan el chequeo posterior a `OK`. Game Over conserva tablero y contador. Antecedente H: la victoria no fijaba S y los retornos revocaban R. Paquete 1 fija S=true/C=false al ganar y conserva P/R al navegar. La corrección técnica de horas y persistencia se incorpora en paquete 3; su cierre y Windows real siguen pendientes.
 
 BD-02.3: FL-05 mantiene su grafo y el control de Game Over previo al formulario. El resultado `BACKDOOR` desde los tres campos no pasa por `OK`, no escribe ni cuenta intento; vuelve al ingreso de FILA (`src/Sodoku.cpp:419–424`).
 
@@ -222,15 +232,21 @@ COMPROBADO ESTÁTICAMENTE; alcance: [H §7.7, L1124–L1131](../informes/INFORME
 
 ```mermaid
 flowchart TD
-    entrada["[6] guardarPartidaEnArchivo"] --> nivel{"Competitivo y nivelCargado fuera de 0..2"}
-    nivel -->|"Sí"| rechazar["Rechazar antes de crear archivo"]
-    nivel -->|"No"| nombre["Generar nombre de fecha/hora local"]
-    nombre --> matrices["Abrir salida; escribir Nivel, MATRIZ y CELDAFIJA"]
-    matrices --> internos["Reabrir en append; escribir datos internos"]
-    internos --> mensaje["Mensaje y pausa; retorno al llamador"]
+    entrada["Principal 6 o BackDoor 9"] --> nivel{"Nivel competitivo valido"}
+    nivel -->|"No"| error["Error y una pausa; sin archivo publicado"]
+    nivel -->|"Si"| snapshot["Fecha del guardado y duracion acumulada mas segmento activo"]
+    snapshot --> reservar{"Reservar directorio temporal nuevo"}
+    reservar -->|"Fallo o preexistente"| error
+    reservar -->|"Si"| escribir["Una apertura; formato existente completo"]
+    escribir --> comprobar{"flush y close correctos"}
+    comprobar -->|"No"| limpiar["Retirar solo temporal propio"]
+    comprobar -->|"Si"| publicar{"Crear enlace final exclusivo"}
+    publicar -->|"Fallo o colision"| limpiar
+    publicar -->|"Si"| exito["Retirar temporal; mensaje de exito existente y pausa"]
+    limpiar --> error
 ```
 
-El nombre sigue `YYYYMMDD-HHMMSS.txt`, relativo al directorio de trabajo. Se guarda `Nivel:0` en libre y `nivel+1` en competitivo. El bloque contiene `SOLUCION`, `INTENTOS`, `VICTORIA` derivada de `SODOKU_RESUELTO`, `INICIO` tomado al guardar y `DURACION_S:0`. No serializa los dos permisos administrativos. El grafo muestra la secuencia nominal; no atribuye atomicidad ni propagación de todos los fallos de E/S a los helpers `void` (ARQ-05/16).
+El nombre sigue `YYYYMMDD-HHMMSS.txt`, relativo al directorio de trabajo. Se guarda `Nivel:0` en libre y `nivel+1` en competitivo. El bloque conserva SOLUCION, INTENTOS, VICTORIA, INICIO del guardado y DURACION_S acumulada, incluido el segmento activo si existe. No serializa los dos permisos administrativos. Paquete 3 verifica escritura y publicacion antes de anunciar exito; no garantiza durabilidad frente a cortes electricos ni Windows real sin validar.
 
 ### FL-08. Carga validada antes de aplicar el candidato
 
@@ -238,27 +254,26 @@ COMPROBADO ESTÁTICAMENTE; alcance: [H §7.8, L1133–L1150](../informes/INFORME
 
 ```mermaid
 flowchart TD
-    entrada["[5]: listar partidas; seleccionar archivo"] --> elegir{"Lectura completa y seleccion valida"}
-    elegir -->|"0, 99, EOF/bad o rechazo de entrada"| previo["Conservar estado anterior"]
-    elegir -->|"Archivo elegido"| basico["Validar cabecera, MATRIZ y CELDAFIJA en temporales"]
-    basico --> interno{"Bloque interno presente"}
-    interno -->|"Si"| datos["Validar SOLUCION e INTENTOS; leer VICTORIA opcional"]
-    interno -->|"No"| antigua["SOLUCION cero; intentos cero; sin reconstruccion en paquete 1"]
-    datos --> candidato["S candidato sin herencia; libre nivel=-1 y C=false; competitivo por Nivel"]
-    antigua --> candidato
-    candidato --> completo{"Sin ceros y libre o coincide con referencia"}
-    completo -->|"Si"| cierre["S=true; C=false"]
-    completo -->|"No"| victoria{"VICTORIA indica cierre"}
-    victoria -->|"Si"| cierre
-    victoria -->|"No"| abierto["S=false; C segun modo"]
-    cierre --> aplicar["Aplicar candidato completo; P/R=false; conservar fijas guardadas"]
-    abierto --> aplicar
-    aplicar --> banner["Banner segun S/modo; no generar ni iniciar juego"]
-    basico -->|"Rechazo"| previo
-    datos -->|"Rechazo"| previo
+    entrada["Principal 5: listar solo archivos regulares"] --> seleccion{"Seleccion valida"}
+    seleccion -->|"0/99, EOF/bad o error"| previo["Conservar estado anterior"]
+    seleccion -->|"Si"| validar["Validar filas exactas y campos conocidos en candidato"]
+    validar --> referencia{"Competitivo y referencia ausente o toda cero"}
+    referencia -->|"Si"| solver{"Completar copia con resolverSudoku; restaurar rng"}
+    solver -->|"Sin solucion"| previo
+    solver -->|"Resuelto"| estado["Calcular cierre y modo; duracion candidata; ts=0"]
+    referencia -->|"No"| completa{"Referencia competitiva completa y valida, o modo libre"}
+    completa -->|"No"| previo
+    completa -->|"Si"| estado
+    estado --> contexto{"Hay contexto anterior"}
+    contexto -->|"No"| aplicar["Publicar matrices, fijas, tiempos y flags; P/R=false"]
+    contexto -->|"Si"| sn{"Confirmacion publica S/N completa"}
+    sn -->|"N, EOF o invalida"| previo
+    sn -->|"S"| aplicar
+    aplicar --> banner["Banner existente; no iniciar juego ni generar tablero"]
+    validar -->|"Formato/rango/clave incorrectos"| previo
 ```
 
-La comparación de completitud y la lectura del campo opcional se preparan sobre el candidato antes de aplicar globales. La carga no inicia `jugarPartida()`. La compatibilidad antigua exige cabecera `Nivel` y matrices requeridas; no admite por ese motivo cualquier archivo histórico de 18 líneas. El rechazo preserva globales de partida, con efectos posibles sobre `cin` y mensajes. Persisten los límites de sobrantes de `MATRIZ`/`CELDAFIJA`, el consumo parcial de `Nivel` y la coherencia entre matrices señalados por ARQ-07.
+La comparación de completitud y la lectura del campo opcional se preparan sobre el candidato antes de aplicar globales. La carga no inicia `jugarPartida()`. La compatibilidad antigua exige cabecera `Nivel` y matrices requeridas; no admite por ese motivo cualquier archivo histórico de 18 líneas. El rechazo preserva globales de partida, con efectos posibles sobre `cin` y mensajes. Paquete 3 rechaza sobrantes y conversiones parciales, reconstruye referencias competitivas ausentes/todo cero y rechaza las parciales. No impone igualdad universal a ediciones administrativas.
 
 ### FL-09. Resolución automática y sus dos confirmaciones
 
@@ -289,20 +304,19 @@ COMPROBADO ESTÁTICAMENTE; alcance: [H §7.10, L1166–L1177](../informes/INFORM
 
 ```mermaid
 flowchart TD
-    consulta["Menú principal [4]"] --> mostrar["mostrarScores para los tres niveles"]
-    mostrar --> cargar["Cada mostrarScores recarga con cargarScores"]
-    cargar --> leer["Inicializar memoria; leer si abre; no crear archivo ausente"]
-    leer --> presentar["Presentar top 5; consulta sin escritura del archivo"]
-    presentar --> pausa["Pausa del menú y retorno"]
-    victoria["Victoria ya ocurrida"] --> inicialesP2{"Tres iniciales ASCII alfanumericas y linea completa"}
-    inicialesP2 -->|"Si"| cargar2["cargarScores"]
-    inicialesP2 -->|"Invalida: repetir sin pausa nueva"| inicialesP2
-    inicialesP2 -->|"EOF/bad"| sinScore["Retornar sin fabricar score"]
-    cargar2 --> actualizar["actualizarScores"]
-    actualizar --> valido{"Nivel interno entre 0 y 2"}
-    valido -->|"No"| conservar["Retorno seguro sin modificar ranking en la actualización"]
-    valido -->|"Sí"| insertar["Insertar por menos errores; desempatar por menor duración"]
-    insertar --> guardar["guardarScores: puede crear o sobrescribir"]
+    consulta["Principal 4"] --> mostrar["mostrarScores; cargarScores; top5; sin escritura"]
+    victoria["Victoria: total ya congelado"] --> iniciales{"Iniciales validas segun P2"}
+    iniciales -->|"Invalida"| iniciales
+    iniciales -->|"EOF/bad"| retorno["Retorno sin fabricar score"]
+    iniciales -->|"Si"| candidato["Cargar ranking; respaldar RAM; insertar por errores y tiempo"]
+    candidato --> escribir["Temporal nuevo; una apertura; flush y close"]
+    escribir --> persistido{"Publicacion por rename correcta"}
+    persistido -->|"Si"| mostrar
+    persistido -->|"No"| rollback["Archivo anterior intacto; restaurar RAM; error y retorno"]
+    reset["BackDoor 15, nivel mayor o igual a 2 y S"] --> vaciar["Respaldar RAM y preparar entradas vacias"]
+    vaciar --> guardado{"guardarScores devuelve true"}
+    guardado -->|"Si"| ok["resetScores true; mensaje de borrado y pausa"]
+    guardado -->|"No"| fallo["Restaurar RAM; resetScores false; sin mensaje de exito"]
 ```
 
 Las dos rutas son contextos separados; no se afirma que la consulta llame a `guardarScores()`. La lectura puede modificar `scores` en memoria. La guardia de nivel pertenece a `actualizarScores()`; `mostrarScores()` no dispone de guardia propia aunque los llamadores normales usan 0/1/2. El retorno seguro de la actualización no impide por sí solo que un llamador continúe con sus siguientes operaciones.
@@ -358,7 +372,7 @@ flowchart TD
     borrar["[15]"] --> nivel15{"Nivel ≥ 2"}
     nivel15 -->|"No"| error15["Denegar; mostrarError incluye pausa"]
     nivel15 -->|"Sí"| confirmar{"S/N de borrado"}
-    confirmar -->|"S"| reset["resetScores; luego retorno al llamador"]
+    confirmar -->|"S"| reset["resetScores bool; exito solo si true; fallo restaura RAM; retorno"]
     confirmar -->|"N"| cancelar["Mensaje de cancelación; retorno al llamador"]
     fijar["[20]"] --> nivel20{"Nivel ≥ 2"}
     nivel20 -->|"No"| error20["Denegar; mostrarError incluye pausa"]
@@ -574,3 +588,79 @@ Cerrar registros no agrega ramas. EOF manual informado: Ctrl+D durante FILA,
 retorno a la terminal sin bloqueo. [100] manual: 100 1 rechazado y 100 aceptado
 desde confirmación [7]. Las demás rutas conservan la evidencia automatizada;
 no se certifican manuales adicionales. INC-EOF-01 se cierra en su registro separado.
+
+
+## Paquete 3 — contrato implementado localmente, 12/12/2026
+
+Base 1fe4276e1be68c11f3fc4f5ecab2b44ef075891f. D01–D10 y las nueve decisiones
+del autor aprobadas para implementar; el cierre de ARQ-05/06/07/16 permanece
+PENDIENTE de validación manual. No se trasladan pruebas manuales históricas
+como resultados de esta revisión. No cambian programa v0.9.4 ni DIRECTIVAS v1.4.
+
+Tiempo: duracionAcumulada guarda segmentos cerrados; tsSesionInicio es el
+segmento activo y0 significa inactivo. Se suman una vez al suspender/finalizar;
+las horas corresponden a la ultima sesion. Resumen y score congelan el mismo
+total antes de iniciales. INICIO sigue siendo fecha del guardado. Un archivo
+sin tiempo usa0, no hereda el anterior. Persistencia rechaza negativos y valores
+mayores que INT_MAX; tiempo de ejecución/snapshot se satura en INT_MAX
+(2147483647 segundos en este compilador) y los deltas negativos se toman como0.
+No se promete reloj monotono ante ajustes del reloj del sistema.
+Las fechas deben poder formatearse en YYYY (1..9999): un inicio o guardado
+fuera de rango se rechaza antes de cambiar datos. Si al finalizar no se puede
+formatear una fecha valida, se usa la copia de inicio para el timestamp; eso
+no certifica una hora final exacta con el reloj del sistema fuera de rango.
+
+Carga: validar candidato antes de preguntar. Texto exacto aprobado:
+Hay una partida en curso. Si cargás una partida guardada, se reemplazará la actual. ¿Deseás continuar? (S/N):
+S publica; N/EOF/invalida conserva el estado anterior. No se extiende100 a esta
+confirmación pública. Competitivo sin SOLUCION o toda0 se reconstruye en copia
+con el solver existente, sin generar partida ni consumir el rng global.
+Competitivo parcial no nulo o defectuoso se rechaza. Referencias completas
+válidas, VICTORIA de cierre editado, modo libre y fijas vacías se conservan.
+La referencia reconstruida es compatible, no necesariamente la original ni única.
+
+Escritura: temporal reservado en el mismo directorio y una apertura comprobada.
+Partidas se publican con enlace exclusivo: una colisión nunca sobrescribe.
+Ranking se publica por rename solo después de flush/close; guardarScores y
+resetScores devuelven bool y el fallo restaura RAM/archivo anterior.
+El éxito de BackDoor[15] depende del bool, con la misma guardia >=2.
+Los temporales preexistentes no se eliminan ni se listan. Un sistema de archivos
+que no soporte enlace/rename devuelve error seguro; Windows real sigue pendiente.
+No se garantiza durabilidad ante corte eléctrico ni coordinación general entre
+procesos concurrentes que editen rankings.
+
+Agotados: contar los dígitos con >=9 apariciones según MATRIZ, al comenzar el
+bucle y tras jugada válida; no acumular eventos ni persistir otro contador.
+No cambiar colores, F/guion, máscaras, avisos o protección de fijas.
+
+Informe único incorporado: [INFORME_IMPLEMENTACION_PAQUETE_3_20261212.txt](../informes/INFORME_IMPLEMENTACION_PAQUETE_3_20261212.txt).
+Evidencias complementarias en
+/workspace/PAQUETE_3_IMPLEMENTACION_20261212/. No se reescriben los TXT históricos.
+Balance11 cerradas/9pendientes; O12 histórico14/17+3parciales y BD-02.2.A15/18
+se conservan. Sin commit/push/PR/merge ni inicio del paquete4.
+
+
+## Ajuste puntual de victoria P3 — 12/12/2026
+
+Se corrige el orden temporal dentro de jugarPartida: despues de escribir un
+valor OK se compara MATRIZ con SOLUCION; si completa la partida se captura el
+instante final, se acumula una sola vez y se pone tsSesionInicio=0 ANTES del
+aviso rojo de numero agotado y su MSGPAUSA. El aviso, su pausa, colores,
+mascara y navegacion conservan el orden visible anterior. S/C se actualizan
+en el punto de cierre posterior al aviso, como antes.
+
+El resumen y el ranking reutilizan ese instante y total, sin otra suma ni
+lectura de reloj tras el Enter. La espera de iniciales y el Enter final tampoco
+se incluyen. Sin victoria, el aviso no cierra el segmento y suspender sigue
+acumulando normalmente. EOF durante el aviso o iniciales no duplica tiempo
+ni fabrica un score. No hay funciones o globales nuevas; tiempoFin se reutiliza
+en el alcance de la iteracion.
+
+Verificacion actual: P3-T01–T22 (174 registros normales,173 procesos y una
+comprobacion reutilizada),25 ASan/UBSan,10 controles focalizados y seis recorridos
+completos (cinco por pipe y uno por PTY con reloj real). En el PTY se demoraron
+2,2s en el aviso,2,2s en iniciales y2,2s en el Enter final: resumen/score346s,
+correspondientes a345 anteriores+1 de sesion, timestamp del ultimo valor.
+35 Mermaid se verifican sin agregar bloques; FL-05 y ED-01B reflejan el orden.
+Windows real y cierre del autor siguen PENDIENTES; balance11/9. Sin commit,
+push,PR,merge ni cierre de incidencias.

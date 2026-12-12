@@ -1,5 +1,7 @@
 # Funciones y llamadas de Sodoku C++
 
+> **Paquete 3 — implementación local, 12/12/2026, base 1fe4276.** Tiempo activo acumulado y congelado; D11 competitiva ausente/todo cero; parser y reemplazo S/N transaccionales; guardados y ranking protegidos; agotados derivados. ARQ-05/06/07/16 corregidas técnicamente, **PENDIENTES de validación y cierre del autor**. Balance original: **11 cerradas y 9 pendientes**; Windows real **PENDIENTE**. Se preservan P1/P2, AUD-10, estética, permisos, O12 histórico14/17+3parciales y BD-02.2.A15/18. Programa v0.9.4 y DIRECTIVAS v1.4. Sin commit/push/PR/merge ni paquete4. Los estados fechados anteriores conservan su carácter histórico. [Informe consolidado incorporado](../informes/INFORME_IMPLEMENTACION_PAQUETE_3_20261212.txt).
+
 > **CIERRE DEFINITIVO DEL PAQUETE 2 — 11/12/2026.** El autor confirma validación manual satisfactoria en DELL/Zorin OS sobre 30deece7282a63bf86ca13e9435a358402bc6b62. **ARQ-14, ARQ-15 e INC-EOF-01 CERRADAS; salida administrativa [100] APROBADA**, con nivel >=2 y excluyendo MSGPAUSA. **20 registros originales = 11 cerradas + 9 pendientes**. La compilación real en Windows de esta revisión queda **PENDIENTE de validación multiplataforma**, como seguimiento separado, sin nueva incidencia ni reapertura del cierre. Se conservan el paquete 1, las 45 validaciones aprobadas, los 35 cuerpos Mermaid, O12 histórico 14/17 más tres parciales, BD-02.2.A 15/18 y reserva D11. Programa v0.9.4 y DIRECTIVAS v1.4. Esta revisión es exclusivamente documental, sin compilar, ejecutar, commit, push, PR, merge ni inicio del paquete 3. Los apartados fechados anteriores y los TXT conservan sus estados históricos; este cierre prevalece como estado vigente. [Registro y alcance del cierre](../incidencias/REGISTRO_FINALIZACION_V14.md); [implementación y evidencias previas](../informes/INFORME_IMPLEMENTACION_PAQUETE_2_20261210.txt). [Informe de cierre definitivo incorporado](../informes/INFORME_CIERRE_DEFINITIVO_PAQUETE_2_20261211.txt).
 
 > **Cierre formal del paquete 1 — 09/12/2026.** Base `e72a71d40d30739369b3438d3dd11ee9b763b3d9`. El autor aprueba las validaciones manuales realizadas en DELL, Zorin OS, los días 08 y 09/12/2026, y cierra ARQ-02/03/04 en los recorridos expresamente informados. Balance original: **8 cerradas y 12 pendientes de 20**. BackDoor [7] conserva su aprobación funcional y estética. No se certifican rutas adicionales; O12 histórico 14/17 más tres parciales, BD-02.2.A 15/18 y reserva D11 se mantienen aparte, sin impedir el cierre autorizado dentro de su alcance. Código y 35 Mermaid intactos, sin nuevas pruebas. Las menciones anteriores a aceptación P1 pendiente o 15 pendientes son antecedentes del estado previo. Las nuevas observaciones se registran separadamente, sin convertirse en incidencias ni autorizar implementación. Cierre documental local sin commit/push. [Registro vigente](../incidencias/REGISTRO_FINALIZACION_V14.md); [observaciones para futuras intervenciones](../incidencias/OBSERVACIONES_POST_PAQUETE_1_20261209.md).
@@ -139,7 +141,7 @@ P2_LEER["leerEntero<br/>varios.cpp"]:::externa
 
 ### S2. Modos de ingreso e inicio de partida: operaciones
 
-16 nodos representados; 21 pares de llamadas. Fichas de las llamadoras o funciones aisladas: F06 ([L180–L195](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L180-L195)), F08 ([L204–L215](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L204-L215)), F09 ([L216–L239](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L216-L239)).
+Antecedente H: 16 nodos y 21 pares; P1/P3 agregan creacion unica y conteo derivado. El mapa actual completo figura al final. Fichas de las llamadoras o funciones aisladas: F06 ([L180–L195](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L180-L195)), F08 ([L204–L215](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L204-L215)), F09 ([L216–L239](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L216-L239)).
 
 ```mermaid
 ---
@@ -184,6 +186,8 @@ flowchart LR
     F09 -->|L230| F19
     F09 -.->|L232| F35
     F09 -->|L233| F17
+    P3_AGOTADO["F15 numeroAgotadoGlobal"]:::auxiliar
+    F09 -->|"P3: contador derivado del tablero"| P3_AGOTADO
     F09 -.->|L234| F34
     F09 -.->|L235| F33
     F09 -.->|L236| F29
@@ -443,7 +447,7 @@ P2_LEER["leerEntero<br/>varios.cpp"]:::externa
 
 ### A1. Persistencia, validación y mensajes
 
-13 nodos representados; 11 pares de llamadas. Fichas de las llamadoras o funciones aisladas: F25 ([L366–L375](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L366-L375)), F26 ([L376–L388](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L376-L388)), F28 ([L394–L402](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L394-L402)), F29 ([L403–L408](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L403-L408)), F31 ([L414–L419](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L414-L419)), F32 ([L420–L425](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L420-L425)).
+Antecedente H: 13 nodos y 11 pares; P2/P3 agregan el lector y D11. El mapa actual completo figura al final. Fichas de las llamadoras o funciones aisladas: F25 ([L366–L375](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L366-L375)), F26 ([L376–L388](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L376-L388)), F28 ([L394–L402](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L394-L402)), F29 ([L403–L408](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L403-L408)), F31 ([L414–L419](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L414-L419)), F32 ([L420–L425](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L420-L425)).
 
 ```mermaid
 ---
@@ -463,8 +467,8 @@ flowchart LR
     F28["F28 exportarMatrizACSV"]:::auxiliar
     F29["F29 cargarScores"]:::auxiliar
     F30["F30 actualizarScores"]:::auxiliar
-    F31["F31 guardarScores"]:::auxiliar
-    F32["F32 resetScores"]:::auxiliar
+    F31["F31 bool guardarScores()"]:::auxiliar
+    F32["F32 bool resetScores()"]:::auxiliar
     F35["F35 limpiarMascara<br/>pantalla.cpp"]:::externa
 
     F25 -->|L371| F22
@@ -472,6 +476,8 @@ flowchart LR
     F26 -->|L381| F24
     F26 -->|L382| F22
     F26 -->|L383| F27
+    P3_SOLVER["F49 resolverSudoku<br/>varios.cpp"]:::externa
+    F26 -.->|"P3: D11 sobre candidato; rng restaurado"| P3_SOLVER
     F26 -.->|L386| F03
     F26 -.->|L388| F35
     F28 -->|L399| F22
@@ -1308,3 +1314,250 @@ Las 51 firmas públicas compatibles, 53 prototipos y 54 implementaciones provien
 de la validación aprobada; se conservan por identidad de los archivos fuente,
 sin recompilar hoy. ACTUALIZAR aceptación; SIN IMPACTO en firmas, llamadas,
 recursión o los 14 bloques. No inventar pruebas manuales de otras funciones.
+
+
+## Paquete 3 — contrato implementado localmente, 12/12/2026
+
+Base 1fe4276e1be68c11f3fc4f5ecab2b44ef075891f. D01–D10 y las nueve decisiones
+del autor aprobadas para implementar; el cierre de ARQ-05/06/07/16 permanece
+PENDIENTE de validación manual. No se trasladan pruebas manuales históricas
+como resultados de esta revisión. No cambian programa v0.9.4 ni DIRECTIVAS v1.4.
+
+Tiempo: duracionAcumulada guarda segmentos cerrados; tsSesionInicio es el
+segmento activo y0 significa inactivo. Se suman una vez al suspender/finalizar;
+las horas corresponden a la ultima sesion. Resumen y score congelan el mismo
+total antes de iniciales. INICIO sigue siendo fecha del guardado. Un archivo
+sin tiempo usa0, no hereda el anterior. Persistencia rechaza negativos y valores
+mayores que INT_MAX; tiempo de ejecución/snapshot se satura en INT_MAX
+(2147483647 segundos en este compilador) y los deltas negativos se toman como0.
+No se promete reloj monotono ante ajustes del reloj del sistema.
+Las fechas deben poder formatearse en YYYY (1..9999): un inicio o guardado
+fuera de rango se rechaza antes de cambiar datos. Si al finalizar no se puede
+formatear una fecha valida, se usa la copia de inicio para el timestamp; eso
+no certifica una hora final exacta con el reloj del sistema fuera de rango.
+
+Carga: validar candidato antes de preguntar. Texto exacto aprobado:
+Hay una partida en curso. Si cargás una partida guardada, se reemplazará la actual. ¿Deseás continuar? (S/N):
+S publica; N/EOF/invalida conserva el estado anterior. No se extiende100 a esta
+confirmación pública. Competitivo sin SOLUCION o toda0 se reconstruye en copia
+con el solver existente, sin generar partida ni consumir el rng global.
+Competitivo parcial no nulo o defectuoso se rechaza. Referencias completas
+válidas, VICTORIA de cierre editado, modo libre y fijas vacías se conservan.
+La referencia reconstruida es compatible, no necesariamente la original ni única.
+
+Escritura: temporal reservado en el mismo directorio y una apertura comprobada.
+Partidas se publican con enlace exclusivo: una colisión nunca sobrescribe.
+Ranking se publica por rename solo después de flush/close; guardarScores y
+resetScores devuelven bool y el fallo restaura RAM/archivo anterior.
+El éxito de BackDoor[15] depende del bool, con la misma guardia >=2.
+Los temporales preexistentes no se eliminan ni se listan. Un sistema de archivos
+que no soporte enlace/rename devuelve error seguro; Windows real sigue pendiente.
+No se garantiza durabilidad ante corte eléctrico ni coordinación general entre
+procesos concurrentes que editen rankings.
+
+Agotados: contar los dígitos con >=9 apariciones según MATRIZ, al comenzar el
+bucle y tras jugada válida; no acumular eventos ni persistir otro contador.
+No cambiar colores, F/guion, máscaras, avisos o protección de fijas.
+
+Informe único incorporado: [INFORME_IMPLEMENTACION_PAQUETE_3_20261212.txt](../informes/INFORME_IMPLEMENTACION_PAQUETE_3_20261212.txt).
+Evidencias complementarias en
+/workspace/PAQUETE_3_IMPLEMENTACION_20261212/. No se reescriben los TXT históricos.
+Balance11 cerradas/9pendientes; O12 histórico14/17+3parciales y BD-02.2.A15/18
+se conservan. Sin commit/push/PR/merge ni inicio del paquete4.
+
+
+## Paquete 3 — firmas y ubicaciones vigentes sobre 1fe4276, 12/12/2026
+
+51 firmas publicas compatibles (100%), 53 prototipos y 54 implementaciones: mismas funciones, sin auxiliares nuevos. Solo guardarScores/resetScores cambian void por bool. Las tablas anteriores son antecedentes. Las etiquetas Lnnn dentro de los diagramas siguen apuntando al informe historico.
+
+| Firma completa | Implementacion actual | Declaracion(es) |
+| --- | --- | --- |
+| void limpiarTablero() | src/Sodoku.cpp:67–84 | src/Sodoku.h:40 |
+| void generarMascara(int fila, int columna, char mascara[TAM][TAM]) | src/Sodoku.cpp:86–93 | src/Sodoku.h:41 |
+| void mostrarMatriz(int matriz[TAM][TAM], std::string titulo) | src/Sodoku.cpp:95–118 | src/Sodoku.h:60 |
+| void generarMascaraCompletaPausa(char CARACTERPAUSA) | src/Sodoku.cpp:120–124 | src/Sodoku.h:42 |
+| void DibujarPantalla() | src/Sodoku.cpp:126–157 | src/Sodoku.h:44 |
+| void modoIngresoManual() | src/Sodoku.cpp:161–204 | src/Sodoku.h:45 |
+| int seleccionarDificultad() | src/Sodoku.cpp:206–244 | src/Sodoku.h:46 |
+| void iniciarJuego() | src/Sodoku.cpp:247–276 | src/Sodoku.h:47 |
+| void jugarPartida(int nivel) | src/Sodoku.cpp:280–552 | src/Sodoku.h:48 |
+| bool validaHorizontal(int matriz[TAM][TAM], int fila, int valor) | src/Sodoku.cpp:564–570 | src/Sodoku.h:49 |
+| bool validaVertical(int matriz[TAM][TAM], int columna, int valor) | src/Sodoku.cpp:572–578 | src/Sodoku.h:50 |
+| bool validaRecuadro(int matriz[TAM][TAM], int fila, int columna, int valor) | src/Sodoku.cpp:580–590 | src/Sodoku.h:51 |
+| void fijarCeldasActuales() | src/Sodoku.cpp:592–599 | src/Sodoku.h:52 |
+| bool hayCeldasFijas() | src/Sodoku.cpp:601–607 | src/Sodoku.h:53 |
+| bool numeroAgotadoGlobal(int numero) | src/Sodoku.cpp:609–621 | src/Sodoku.h:54 |
+| bool numeroPresenteEnCuadro(int fila, int columna, int numero) | src/Sodoku.cpp:623–635 | src/Sodoku.h:55 |
+| int cantidadRestante(int numero) | src/Sodoku.cpp:637–648 | src/Sodoku.h:56 |
+| void menuPrincipal() | src/Sodoku.cpp:651–974 | src/Sodoku.h:57 |
+| IngresoStatus procesarIngresoUsuario(int& fila, int& columna, int& valor) | src/Sodoku.cpp:976–1148 | src/Sodoku.h:62 |
+| void configurarGameOver() | src/Sodoku.cpp:1152–1223 | src/Sodoku.h:68 |
+| int main() | src/Sodoku.cpp:1228–1234 | src/Sodoku.h:59 |
+| void mostrarError(string mensaje) | src/archivos.cpp:30–35 | src/archivos.h:12 |
+| string generarNombreArchivo() | src/archivos.cpp:37–54 | src/archivos.h:10 |
+| vector<string> listarArchivosGuardados() | src/archivos.cpp:57–82 | src/archivos.h:11 |
+| void guardarPartidaEnArchivo() | src/archivos.cpp:85–170 | src/archivos.h:13 |
+| void cargarPartidaDesdeArchivo() | src/archivos.cpp:173–548 | src/archivos.h:14 |
+| bool sudokuValido(int matriz[TAM][TAM]) | src/archivos.cpp:551–597 | src/archivos.h:15 |
+| void exportarMatrizACSV() | src/archivos.cpp:599–630 | src/archivos.h:16 |
+| void cargarScores() | src/archivos.cpp:635–691 | src/archivos.h:31 |
+| void actualizarScores(const ScoreEntry& entrada) | src/archivos.cpp:696–714 | src/archivos.h:32 |
+| bool guardarScores() | src/archivos.cpp:719–769 | src/archivos.h:33 |
+| bool resetScores() | src/archivos.cpp:774–795 | src/archivos.h:34 |
+| static void mostrarCeldasFijas(char simboloFija) | src/backdoor.cpp:50–67 | static, linkage interno; sin header publico |
+| void subMenuBackDoor(int nivelAcceso) | src/backdoor.cpp:72–907 | src/Sodoku.h:58; src/backdoor.h:7 |
+| int validarNivelDeAcceso() | src/backdoor.cpp:909–945 | src/backdoor.h:8 |
+| static bool administrarPermisoAdministrativo(bool& permiso, int& respuesta, int nivelAcceso) | src/backdoor.cpp:947–981 | static, linkage interno; sin header publico |
+| static bool leerConfirmacionBackDoor(int& respuesta) | src/backdoor.cpp:985–1012 | static, linkage interno; sin header publico |
+| void limpiarMascara(char mascara[TAM][TAM]) | src/pantalla.cpp:24–28 | src/pantalla.h:7 |
+| void marcarFila(int fila) | src/pantalla.cpp:30–34 | src/pantalla.h:8 |
+| void marcarColumna(int columna) | src/pantalla.cpp:36–40 | src/pantalla.h:9 |
+| void marcarInterseccion(int fila, int columna) | src/pantalla.cpp:42–44 | src/pantalla.h:10 |
+| void mostrarScores(int nivel) | src/pantalla.cpp:49–85 | src/pantalla.h:11 |
+| void autor() | src/varios.cpp:36–79 | src/varios.h:26 |
+| void limpiarPantalla() | src/varios.cpp:87–103 | src/varios.h:29 |
+| void MSGPAUSA() | src/varios.cpp:107–113 | src/varios.h:27 |
+| void colorTexto(const std::string& color) | src/varios.cpp:116–133 | src/varios.h:30 |
+| void resetColor() | src/varios.cpp:136–138 | src/varios.h:31 |
+| bool generarTableroAleatorio(int nivel) | src/varios.cpp:142–193 | src/Sodoku.h:43; src/varios.h:34 |
+| bool generarSodokuResuelto() | src/varios.cpp:197–205 | src/varios.h:35 |
+| void vaciarCeldas(int nivel) | src/varios.cpp:209–247 | src/varios.h:38 |
+| bool esSeguro(int matriz[TAM][TAM], int fila, int columna, int numero) | src/varios.cpp:249–269 | src/varios.h:37 |
+| bool resolverSudoku(int matriz[TAM][TAM]) | src/varios.cpp:271–291 | src/varios.h:36 |
+| void configurarConsola() | src/varios.cpp:294–307 | src/varios.h:41 |
+| bool leerEntero(int& destino, bool permitirMasCampos) | src/varios.cpp:310–345 | src/varios.h:28 |
+
+Llamadas propias de las funciones modificadas (ubicaciones actuales; no sustituyen referencias historicas):
+
+| Llamadora | Funcion llamada | Archivo y linea |
+| --- | --- | --- |
+| jugarPartida | DibujarPantalla | src/Sodoku.cpp:344 |
+| jugarPartida | MSGPAUSA | src/Sodoku.cpp:393 |
+| jugarPartida | MSGPAUSA | src/Sodoku.cpp:443 |
+| jugarPartida | MSGPAUSA | src/Sodoku.cpp:548 |
+| jugarPartida | actualizarScores | src/Sodoku.cpp:541 |
+| jugarPartida | autor | src/Sodoku.cpp:343 |
+| jugarPartida | cantidadRestante | src/Sodoku.cpp:439 |
+| jugarPartida | cargarScores | src/Sodoku.cpp:538 |
+| jugarPartida | colorTexto | src/Sodoku.cpp:310 |
+| jugarPartida | colorTexto | src/Sodoku.cpp:357 |
+| jugarPartida | colorTexto | src/Sodoku.cpp:384 |
+| jugarPartida | colorTexto | src/Sodoku.cpp:440 |
+| jugarPartida | colorTexto | src/Sodoku.cpp:480 |
+| jugarPartida | colorTexto | src/Sodoku.cpp:495 |
+| jugarPartida | guardarScores | src/Sodoku.cpp:542 |
+| jugarPartida | limpiarMascara | src/Sodoku.cpp:282 |
+| jugarPartida | limpiarMascara | src/Sodoku.cpp:330 |
+| jugarPartida | limpiarMascara | src/Sodoku.cpp:409 |
+| jugarPartida | limpiarMascara | src/Sodoku.cpp:445 |
+| jugarPartida | limpiarMascara | src/Sodoku.cpp:452 |
+| jugarPartida | limpiarMascara | src/Sodoku.cpp:458 |
+| jugarPartida | limpiarPantalla | src/Sodoku.cpp:292 |
+| jugarPartida | limpiarPantalla | src/Sodoku.cpp:342 |
+| jugarPartida | mostrarError | src/Sodoku.cpp:289 |
+| jugarPartida | mostrarError | src/Sodoku.cpp:319 |
+| jugarPartida | mostrarError | src/Sodoku.cpp:408 |
+| jugarPartida | mostrarScores | src/Sodoku.cpp:546 |
+| jugarPartida | numeroAgotadoGlobal | src/Sodoku.cpp:347 |
+| jugarPartida | numeroAgotadoGlobal | src/Sodoku.cpp:476 |
+| jugarPartida | procesarIngresoUsuario | src/Sodoku.cpp:403 |
+| jugarPartida | resetColor | src/Sodoku.cpp:283 |
+| jugarPartida | resetColor | src/Sodoku.cpp:312 |
+| jugarPartida | resetColor | src/Sodoku.cpp:339 |
+| jugarPartida | resetColor | src/Sodoku.cpp:359 |
+| jugarPartida | resetColor | src/Sodoku.cpp:390 |
+| jugarPartida | resetColor | src/Sodoku.cpp:442 |
+| jugarPartida | resetColor | src/Sodoku.cpp:482 |
+| jugarPartida | resetColor | src/Sodoku.cpp:501 |
+| jugarPartida | subMenuBackDoor | src/Sodoku.cpp:451 |
+| jugarPartida | validarNivelDeAcceso | src/Sodoku.cpp:449 |
+| guardarPartidaEnArchivo | MSGPAUSA | src/archivos.cpp:169 |
+| guardarPartidaEnArchivo | colorTexto | src/archivos.cpp:166 |
+| guardarPartidaEnArchivo | generarNombreArchivo | src/archivos.cpp:111 |
+| guardarPartidaEnArchivo | mostrarError | src/archivos.cpp:87 |
+| guardarPartidaEnArchivo | mostrarError | src/archivos.cpp:93 |
+| guardarPartidaEnArchivo | mostrarError | src/archivos.cpp:98 |
+| guardarPartidaEnArchivo | mostrarError | src/archivos.cpp:113 |
+| guardarPartidaEnArchivo | mostrarError | src/archivos.cpp:121 |
+| guardarPartidaEnArchivo | mostrarError | src/archivos.cpp:127 |
+| guardarPartidaEnArchivo | mostrarError | src/archivos.cpp:162 |
+| guardarPartidaEnArchivo | resetColor | src/archivos.cpp:168 |
+| cargarPartidaDesdeArchivo | MSGPAUSA | src/archivos.cpp:528 |
+| cargarPartidaDesdeArchivo | MSGPAUSA | src/archivos.cpp:542 |
+| cargarPartidaDesdeArchivo | colorTexto | src/archivos.cpp:524 |
+| cargarPartidaDesdeArchivo | colorTexto | src/archivos.cpp:535 |
+| cargarPartidaDesdeArchivo | leerEntero | src/archivos.cpp:195 |
+| cargarPartidaDesdeArchivo | limpiarMascara | src/archivos.cpp:529 |
+| cargarPartidaDesdeArchivo | limpiarMascara | src/archivos.cpp:545 |
+| cargarPartidaDesdeArchivo | listarArchivosGuardados | src/archivos.cpp:177 |
+| cargarPartidaDesdeArchivo | mostrarError | src/archivos.cpp:179 |
+| cargarPartidaDesdeArchivo | mostrarError | src/archivos.cpp:184 |
+| cargarPartidaDesdeArchivo | mostrarError | src/archivos.cpp:197 |
+| cargarPartidaDesdeArchivo | mostrarError | src/archivos.cpp:204 |
+| cargarPartidaDesdeArchivo | mostrarError | src/archivos.cpp:210 |
+| cargarPartidaDesdeArchivo | mostrarError | src/archivos.cpp:216 |
+| cargarPartidaDesdeArchivo | mostrarError | src/archivos.cpp:223 |
+| cargarPartidaDesdeArchivo | mostrarError | src/archivos.cpp:228 |
+| cargarPartidaDesdeArchivo | mostrarError | src/archivos.cpp:244 |
+| cargarPartidaDesdeArchivo | mostrarError | src/archivos.cpp:251 |
+| cargarPartidaDesdeArchivo | mostrarError | src/archivos.cpp:259 |
+| cargarPartidaDesdeArchivo | mostrarError | src/archivos.cpp:272 |
+| cargarPartidaDesdeArchivo | mostrarError | src/archivos.cpp:279 |
+| cargarPartidaDesdeArchivo | mostrarError | src/archivos.cpp:287 |
+| cargarPartidaDesdeArchivo | mostrarError | src/archivos.cpp:293 |
+| cargarPartidaDesdeArchivo | mostrarError | src/archivos.cpp:316 |
+| cargarPartidaDesdeArchivo | mostrarError | src/archivos.cpp:331 |
+| cargarPartidaDesdeArchivo | mostrarError | src/archivos.cpp:338 |
+| cargarPartidaDesdeArchivo | mostrarError | src/archivos.cpp:346 |
+| cargarPartidaDesdeArchivo | mostrarError | src/archivos.cpp:350 |
+| cargarPartidaDesdeArchivo | mostrarError | src/archivos.cpp:356 |
+| cargarPartidaDesdeArchivo | mostrarError | src/archivos.cpp:361 |
+| cargarPartidaDesdeArchivo | mostrarError | src/archivos.cpp:366 |
+| cargarPartidaDesdeArchivo | mostrarError | src/archivos.cpp:381 |
+| cargarPartidaDesdeArchivo | mostrarError | src/archivos.cpp:386 |
+| cargarPartidaDesdeArchivo | mostrarError | src/archivos.cpp:394 |
+| cargarPartidaDesdeArchivo | mostrarError | src/archivos.cpp:399 |
+| cargarPartidaDesdeArchivo | mostrarError | src/archivos.cpp:411 |
+| cargarPartidaDesdeArchivo | mostrarError | src/archivos.cpp:425 |
+| cargarPartidaDesdeArchivo | mostrarError | src/archivos.cpp:430 |
+| cargarPartidaDesdeArchivo | mostrarError | src/archivos.cpp:440 |
+| cargarPartidaDesdeArchivo | mostrarError | src/archivos.cpp:458 |
+| cargarPartidaDesdeArchivo | mostrarError | src/archivos.cpp:462 |
+| cargarPartidaDesdeArchivo | mostrarError | src/archivos.cpp:499 |
+| cargarPartidaDesdeArchivo | mostrarMatriz | src/archivos.cpp:527 |
+| cargarPartidaDesdeArchivo | resetColor | src/archivos.cpp:526 |
+| cargarPartidaDesdeArchivo | resetColor | src/archivos.cpp:541 |
+| cargarPartidaDesdeArchivo | resolverSudoku | src/archivos.cpp:455 |
+| cargarPartidaDesdeArchivo | sudokuValido | src/archivos.cpp:292 |
+| cargarPartidaDesdeArchivo | sudokuValido | src/archivos.cpp:349 |
+| cargarPartidaDesdeArchivo | sudokuValido | src/archivos.cpp:457 |
+| guardarScores | mostrarError | src/archivos.cpp:724 |
+| guardarScores | mostrarError | src/archivos.cpp:730 |
+| guardarScores | mostrarError | src/archivos.cpp:764 |
+| resetScores | guardarScores | src/archivos.cpp:790 |
+
+
+## Ajuste puntual de victoria P3 — 12/12/2026
+
+Se corrige el orden temporal dentro de jugarPartida: despues de escribir un
+valor OK se compara MATRIZ con SOLUCION; si completa la partida se captura el
+instante final, se acumula una sola vez y se pone tsSesionInicio=0 ANTES del
+aviso rojo de numero agotado y su MSGPAUSA. El aviso, su pausa, colores,
+mascara y navegacion conservan el orden visible anterior. S/C se actualizan
+en el punto de cierre posterior al aviso, como antes.
+
+El resumen y el ranking reutilizan ese instante y total, sin otra suma ni
+lectura de reloj tras el Enter. La espera de iniciales y el Enter final tampoco
+se incluyen. Sin victoria, el aviso no cierra el segmento y suspender sigue
+acumulando normalmente. EOF durante el aviso o iniciales no duplica tiempo
+ni fabrica un score. No hay funciones o globales nuevas; tiempoFin se reutiliza
+en el alcance de la iteracion.
+
+Verificacion actual: P3-T01–T22 (174 registros normales,173 procesos y una
+comprobacion reutilizada),25 ASan/UBSan,10 controles focalizados y seis recorridos
+completos (cinco por pipe y uno por PTY con reloj real). En el PTY se demoraron
+2,2s en el aviso,2,2s en iniciales y2,2s en el Enter final: resumen/score346s,
+correspondientes a345 anteriores+1 de sesion, timestamp del ultimo valor.
+35 Mermaid se verifican sin agregar bloques; FL-05 y ED-01B reflejan el orden.
+Windows real y cierre del autor siguen PENDIENTES; balance11/9. Sin commit,
+push,PR,merge ni cierre de incidencias.

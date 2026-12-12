@@ -30,7 +30,7 @@ extern ScoreEntry scores[3][5];
 //  ─── Score Retro v0.9 ───
 void cargarScores();
 void actualizarScores(const ScoreEntry& entrada);
-void guardarScores();
-void resetScores();
+bool guardarScores();
+bool resetScores();
 
 #endif // ARCHIVOS_H

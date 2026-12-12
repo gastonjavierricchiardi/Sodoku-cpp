@@ -1,6 +1,8 @@
 // Cambiar la versión es desde: SODOKU.H VARIABLE VERSION
 // Sudoku C++ v:0.9.4
 // #include <algorithm> // para random_shuffle
+#include <algorithm>
+#include <climits>
 #include <chrono> // Para calcular el tiempo
 // #include <cstdlib>   // exit() está aquí, sin importar el sistema y srand, rand
 #include <cctype>  // std::toupper
@@ -309,23 +311,41 @@ void jugarPartida(int nivel) {
     cout << "📘 Nivel seleccionado: " << nombreDificultad << " (" << nivel << ")" << endl;
     resetColor();
 
-    // ⏱️ tiempos
+    // Tiempo de la ultima sesion; el total solo contiene segmentos ya cerrados.
     time_t tiempoInicio = time(nullptr);
-    tm* inicio = localtime(&tiempoInicio);
-    tsSesionInicio = tiempoInicio; // acumulo sesion
-
+    tm* inicioLocal = localtime(&tiempoInicio);
+    if (tiempoInicio == static_cast<time_t>(-1) || !inicioLocal ||
+        inicioLocal->tm_year < -1899 || inicioLocal->tm_year > 8099) {
+        mostrarError("No se pudo obtener la hora de inicio.");
+        return;
+    }
+    tm inicio = *inicioLocal;
+    tsSesionInicio = tiempoInicio;
+    duracionAcumulada = (std::max)(0L, (std::min)(duracionAcumulada, static_cast<long>(INT_MAX)));
     int numerosAgotados = 0;
+    int fila, columna, valor;
     bool seguir = true;
     while (seguir) {
         if (cin.eof() || cin.bad()) {
             limpiarMascara(MASCARA);
-            duracionAcumulada += static_cast<long>(difftime(time(nullptr), tsSesionInicio));
+            double segundosSesion = difftime(time(nullptr), tsSesionInicio);
+            if (segundosSesion > 0) {
+                if (segundosSesion >= INT_MAX - duracionAcumulada)
+                    duracionAcumulada = INT_MAX;
+                else
+                    duracionAcumulada += static_cast<long>(segundosSesion);
+            }
+            tsSesionInicio = 0;
             resetColor();
             return;
         }
         limpiarPantalla();
         autor();
         DibujarPantalla();
+        numerosAgotados = 0;
+        for (fila = 1; fila <= TAM; ++fila)
+            if (numeroAgotadoGlobal(fila))
+                ++numerosAgotados;
         bool completo = true;
 
         // GAME OVER
@@ -340,12 +360,26 @@ void jugarPartida(int nivel) {
 
             // resumen de sesion
             time_t tiempoFin = time(nullptr);
-            tm* fin = localtime(&tiempoFin);
-            int duracion = static_cast<int>(difftime(tiempoFin, tiempoInicio));
+            if (tiempoFin == static_cast<time_t>(-1))
+                tiempoFin = tiempoInicio;
+            tm fin = inicio;
+            if (tm* finLocal = localtime(&tiempoFin)) {
+                if (finLocal->tm_year >= -1899 && finLocal->tm_year <= 8099)
+                    fin = *finLocal;
+            }
+            double segundosSesion = difftime(tiempoFin, tsSesionInicio);
+            if (segundosSesion > 0) {
+                if (segundosSesion >= INT_MAX - duracionAcumulada)
+                    duracionAcumulada = INT_MAX;
+                else
+                    duracionAcumulada += static_cast<long>(segundosSesion);
+            }
+            tsSesionInicio = 0;
+            int duracion = static_cast<int>(duracionAcumulada);
             int minutos = duracion / 60, segundos = duracion % 60;
             char horaInicioStr[9], horaFinStr[9];
-            strftime(horaInicioStr, sizeof(horaInicioStr), "%H:%M:%S", inicio);
-            strftime(horaFinStr, sizeof(horaFinStr), "%H:%M:%S", fin);
+            strftime(horaInicioStr, sizeof(horaInicioStr), "%H:%M:%S", &inicio);
+            strftime(horaFinStr, sizeof(horaFinStr), "%H:%M:%S", &fin);
 
             colorTexto("cyan");
             cout << "\n⏱️ Hora de inicio  : " << horaInicioStr << endl;
@@ -355,7 +389,6 @@ void jugarPartida(int nivel) {
             cout << "❌ Intentos fallidos : " << intentosFallidos << endl;
             resetColor();
 
-            duracionAcumulada += static_cast<long>(difftime(time(nullptr), tsSesionInicio));
             partidaEnCurso = false;
             MSGPAUSA();
             break;
@@ -366,7 +399,7 @@ void jugarPartida(int nivel) {
              << endl;
         cout << "Cero (0) en cualquier momento para salir." << endl;
 
-        int fila, columna, valor;
+        time_t tiempoFin = tiempoInicio;
         IngresoStatus status = procesarIngresoUsuario(fila, columna, valor);
         switch (status) {
         case IngresoStatus::OK: {
@@ -380,8 +413,30 @@ void jugarPartida(int nivel) {
             // escribir valor
             MATRIZ[fila - 1][columna - 1] = valor;
 
+            // Comprobar antes de la pausa del numero agotado.
+            for (int i = 0; i < TAM && completo; ++i) {
+                for (int j = 0; j < TAM; ++j) {
+                    if (MATRIZ[i][j] != SOLUCION[i][j]) {
+                        completo = false;
+                        break;
+                    }
+                }
+            }
+            if (completo) {
+                tiempoFin = time(nullptr);
+                if (tiempoFin == static_cast<time_t>(-1))
+                    tiempoFin = tiempoInicio;
+                double segundosSesion = difftime(tiempoFin, tsSesionInicio);
+                if (segundosSesion > 0) {
+                    if (segundosSesion >= INT_MAX - duracionAcumulada)
+                        duracionAcumulada = INT_MAX;
+                    else
+                        duracionAcumulada += static_cast<long>(segundosSesion);
+                }
+                tsSesionInicio = 0;
+            }
+
             if (cantidadRestante(valor) == 0) {
-                numerosAgotados++;
                 colorTexto("rojo");
                 cout << "💥 ¡Atención! El número " << valor << " ha sido agotado." << endl;
                 resetColor();
@@ -402,33 +457,40 @@ void jugarPartida(int nivel) {
         case IngresoStatus::CANCELAR:
             limpiarMascara(MASCARA);
             continue;
-        case IngresoStatus::ERROR_SALIR:
-            duracionAcumulada += static_cast<long>(difftime(time(nullptr), tsSesionInicio));
+        case IngresoStatus::ERROR_SALIR: {
+            double segundosSesion = difftime(time(nullptr), tsSesionInicio);
+            if (segundosSesion > 0) {
+                if (segundosSesion >= INT_MAX - duracionAcumulada)
+                    duracionAcumulada = INT_MAX;
+                else
+                    duracionAcumulada += static_cast<long>(segundosSesion);
+            }
+            tsSesionInicio = 0;
             seguir = false;
             return;
         }
-
-        // Chequeo de victoria
-        for (int i = 0; i < TAM && completo; ++i) {
-            for (int j = 0; j < TAM; ++j) {
-                if (MATRIZ[i][j] != SOLUCION[i][j]) {
-                    completo = false;
-                    break;
-                }
-            }
         }
+
+        numerosAgotados = 0;
+        for (fila = 1; fila <= TAM; ++fila)
+            if (numeroAgotadoGlobal(fila))
+                ++numerosAgotados;
+
         if (completo) {
             colorTexto("verde");
             cout << "🎉 ¡Felicitaciones! Completaste el Sudoku." << endl;
             resetColor();
 
-            time_t tiempoFin = time(nullptr);
-            tm* fin = localtime(&tiempoFin);
-            int duracion = static_cast<int>(difftime(tiempoFin, tiempoInicio));
+            tm fin = inicio;
+            if (tm* finLocal = localtime(&tiempoFin)) {
+                if (finLocal->tm_year >= -1899 && finLocal->tm_year <= 8099)
+                    fin = *finLocal;
+            }
+            int duracion = static_cast<int>(duracionAcumulada);
             int minutos = duracion / 60, segundos = duracion % 60;
             char horaInicioStr[9], horaFinStr[9];
-            strftime(horaInicioStr, sizeof(horaInicioStr), "%H:%M:%S", inicio);
-            strftime(horaFinStr, sizeof(horaFinStr), "%H:%M:%S", fin);
+            strftime(horaInicioStr, sizeof(horaInicioStr), "%H:%M:%S", &inicio);
+            strftime(horaFinStr, sizeof(horaFinStr), "%H:%M:%S", &fin);
 
             colorTexto("cyan");
             cout << "\n⏱️ Hora de inicio  : " << horaInicioStr << endl;
@@ -438,7 +500,6 @@ void jugarPartida(int nivel) {
             cout << "❌ Intentos fallidos : " << intentosFallidos << endl;
             resetColor();
 
-            duracionAcumulada += static_cast<long>(difftime(time(nullptr), tsSesionInicio));
             partidaEnCurso = false;
             SODOKU_RESUELTO = true;
 
@@ -471,16 +532,17 @@ void jugarPartida(int nivel) {
             strncpy(nueva.iniciales, inic, 4);
             nueva.nivel = nivel;
             nueva.erroresFallidos = intentosFallidos;
-            nueva.duracionSegundos = static_cast<int>(difftime(time(nullptr), tiempoInicio));
+            nueva.duracionSegundos = duracion;
             nueva.erroresPermitidos = endGame;
-            {
-                time_t ahora = time(nullptr);
-                tm* t = localtime(&ahora);
-                strftime(nueva.timestamp, sizeof(nueva.timestamp), "%Y%m%d-%H%M%S", t);
-            }
+            strftime(nueva.timestamp, sizeof(nueva.timestamp), "%Y%m%d-%H%M%S", &fin);
             cargarScores();
+            ScoreEntry scoresAnteriores[3][5];
+            std::memcpy(scoresAnteriores, scores, sizeof(scores));
             actualizarScores(nueva);
-            guardarScores();
+            if (!guardarScores()) {
+                std::memcpy(scores, scoresAnteriores, sizeof(scores));
+                return;
+            }
             mostrarScores(nivel);
 
             MSGPAUSA();

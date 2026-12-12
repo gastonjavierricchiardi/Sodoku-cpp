@@ -1,5 +1,7 @@
 ## 🗂️ CHANGELOG – PROYECTO "Sodoku C++"
 
+> **Paquete 3 — implementación local, 12/12/2026, base 1fe4276.** Tiempo activo acumulado y congelado; D11 competitiva ausente/todo cero; parser y reemplazo S/N transaccionales; guardados y ranking protegidos; agotados derivados. ARQ-05/06/07/16 corregidas técnicamente, **PENDIENTES de validación y cierre del autor**. Balance original: **11 cerradas y 9 pendientes**; Windows real **PENDIENTE**. Se preservan P1/P2, AUD-10, estética, permisos, O12 histórico14/17+3parciales y BD-02.2.A15/18. Programa v0.9.4 y DIRECTIVAS v1.4. Sin commit/push/PR/merge ni paquete4. Los estados fechados anteriores conservan su carácter histórico. [Informe consolidado incorporado](informes/INFORME_IMPLEMENTACION_PAQUETE_3_20261212.txt).
+
 > **CIERRE DEFINITIVO DEL PAQUETE 2 — 11/12/2026.** El autor confirma validación manual satisfactoria en DELL/Zorin OS sobre 30deece7282a63bf86ca13e9435a358402bc6b62. **ARQ-14, ARQ-15 e INC-EOF-01 CERRADAS; salida administrativa [100] APROBADA**, con nivel >=2 y excluyendo MSGPAUSA. **20 registros originales = 11 cerradas + 9 pendientes**. La compilación real en Windows de esta revisión queda **PENDIENTE de validación multiplataforma**, como seguimiento separado, sin nueva incidencia ni reapertura del cierre. Se conservan el paquete 1, las 45 validaciones aprobadas, los 35 cuerpos Mermaid, O12 histórico 14/17 más tres parciales, BD-02.2.A 15/18 y reserva D11. Programa v0.9.4 y DIRECTIVAS v1.4. Esta revisión es exclusivamente documental, sin compilar, ejecutar, commit, push, PR, merge ni inicio del paquete 3. Los apartados fechados anteriores y los TXT conservan sus estados históricos; este cierre prevalece como estado vigente. [Registro y alcance del cierre](incidencias/REGISTRO_FINALIZACION_V14.md); [implementación y evidencias previas](informes/INFORME_IMPLEMENTACION_PAQUETE_2_20261210.txt). [Informe de cierre definitivo incorporado](informes/INFORME_CIERRE_DEFINITIVO_PAQUETE_2_20261211.txt).
 
 👤 **Autor:** Gastón Ricchiardi
@@ -614,3 +616,92 @@ sin nueva incidencia ni reapertura del cierre.
 No se modifica código ni se compila, ejecuta o repite pruebas. Los 35 cuerpos
 Mermaid y los antecedentes permanecen intactos. Programa v0.9.4 y DIRECTIVAS v1.4.
 Sin commit, push, PR, merge ni inicio del paquete 3.
+
+
+## Paquete 3 — contrato implementado localmente, 12/12/2026
+
+Base 1fe4276e1be68c11f3fc4f5ecab2b44ef075891f. D01–D10 y las nueve decisiones
+del autor aprobadas para implementar; el cierre de ARQ-05/06/07/16 permanece
+PENDIENTE de validación manual. No se trasladan pruebas manuales históricas
+como resultados de esta revisión. No cambian programa v0.9.4 ni DIRECTIVAS v1.4.
+
+Tiempo: duracionAcumulada guarda segmentos cerrados; tsSesionInicio es el
+segmento activo y0 significa inactivo. Se suman una vez al suspender/finalizar;
+las horas corresponden a la ultima sesion. Resumen y score congelan el mismo
+total antes de iniciales. INICIO sigue siendo fecha del guardado. Un archivo
+sin tiempo usa0, no hereda el anterior. Persistencia rechaza negativos y valores
+mayores que INT_MAX; tiempo de ejecución/snapshot se satura en INT_MAX
+(2147483647 segundos en este compilador) y los deltas negativos se toman como0.
+No se promete reloj monotono ante ajustes del reloj del sistema.
+Las fechas deben poder formatearse en YYYY (1..9999): un inicio o guardado
+fuera de rango se rechaza antes de cambiar datos. Si al finalizar no se puede
+formatear una fecha valida, se usa la copia de inicio para el timestamp; eso
+no certifica una hora final exacta con el reloj del sistema fuera de rango.
+
+Carga: validar candidato antes de preguntar. Texto exacto aprobado:
+Hay una partida en curso. Si cargás una partida guardada, se reemplazará la actual. ¿Deseás continuar? (S/N):
+S publica; N/EOF/invalida conserva el estado anterior. No se extiende100 a esta
+confirmación pública. Competitivo sin SOLUCION o toda0 se reconstruye en copia
+con el solver existente, sin generar partida ni consumir el rng global.
+Competitivo parcial no nulo o defectuoso se rechaza. Referencias completas
+válidas, VICTORIA de cierre editado, modo libre y fijas vacías se conservan.
+La referencia reconstruida es compatible, no necesariamente la original ni única.
+
+Escritura: temporal reservado en el mismo directorio y una apertura comprobada.
+Partidas se publican con enlace exclusivo: una colisión nunca sobrescribe.
+Ranking se publica por rename solo después de flush/close; guardarScores y
+resetScores devuelven bool y el fallo restaura RAM/archivo anterior.
+El éxito de BackDoor[15] depende del bool, con la misma guardia >=2.
+Los temporales preexistentes no se eliminan ni se listan. Un sistema de archivos
+que no soporte enlace/rename devuelve error seguro; Windows real sigue pendiente.
+No se garantiza durabilidad ante corte eléctrico ni coordinación general entre
+procesos concurrentes que editen rankings.
+
+Agotados: contar los dígitos con >=9 apariciones según MATRIZ, al comenzar el
+bucle y tras jugada válida; no acumular eventos ni persistir otro contador.
+No cambiar colores, F/guion, máscaras, avisos o protección de fijas.
+
+Informe único incorporado: [INFORME_IMPLEMENTACION_PAQUETE_3_20261212.txt](informes/INFORME_IMPLEMENTACION_PAQUETE_3_20261212.txt).
+Evidencias complementarias en
+/workspace/PAQUETE_3_IMPLEMENTACION_20261212/. No se reescriben los TXT históricos.
+Balance11 cerradas/9pendientes; O12 histórico14/17+3parciales y BD-02.2.A15/18
+se conservan. Sin commit/push/PR/merge ni inicio del paquete4.
+
+
+### Resultado tecnico local de la implementacion P3 — 12/12/2026
+
+GCC C++17 -Wall -Wextra -pthread: sin errores ni advertencias.
+P3-T01–T22: 174 verificaciones normales en 22 grupos (173 procesos y una
+comprobacion reutilizada de T01 para T06), 25 ejecuciones ASan/UBSan sin
+diagnosticos y seis recorridos completos (cinco por pipe y uno por PTY con reloj real).
+Los 35 Mermaid se parsearon/renderizaron:11 actualizados y24 identicos.
+Son pruebas aisladas, no validaciones manuales DELL/Zorin ni Windows real.
+Firmas51/51 compatibles (100%),53prototipos y54implementaciones sin funciones
+nuevas. git diff --check correcto. Datos y TXT originales conservados.
+ARQ-05/06/07/16 y el cierre de paquete3 quedan PENDIENTES del autor; balance11/9.
+
+
+## Ajuste puntual de victoria P3 — 12/12/2026
+
+Se corrige el orden temporal dentro de jugarPartida: despues de escribir un
+valor OK se compara MATRIZ con SOLUCION; si completa la partida se captura el
+instante final, se acumula una sola vez y se pone tsSesionInicio=0 ANTES del
+aviso rojo de numero agotado y su MSGPAUSA. El aviso, su pausa, colores,
+mascara y navegacion conservan el orden visible anterior. S/C se actualizan
+en el punto de cierre posterior al aviso, como antes.
+
+El resumen y el ranking reutilizan ese instante y total, sin otra suma ni
+lectura de reloj tras el Enter. La espera de iniciales y el Enter final tampoco
+se incluyen. Sin victoria, el aviso no cierra el segmento y suspender sigue
+acumulando normalmente. EOF durante el aviso o iniciales no duplica tiempo
+ni fabrica un score. No hay funciones o globales nuevas; tiempoFin se reutiliza
+en el alcance de la iteracion.
+
+Verificacion actual: P3-T01–T22 (174 registros normales,173 procesos y una
+comprobacion reutilizada),25 ASan/UBSan,10 controles focalizados y seis recorridos
+completos (cinco por pipe y uno por PTY con reloj real). En el PTY se demoraron
+2,2s en el aviso,2,2s en iniciales y2,2s en el Enter final: resumen/score346s,
+correspondientes a345 anteriores+1 de sesion, timestamp del ultimo valor.
+35 Mermaid se verifican sin agregar bloques; FL-05 y ED-01B reflejan el orden.
+Windows real y cierre del autor siguen PENDIENTES; balance11/9. Sin commit,
+push,PR,merge ni cierre de incidencias.

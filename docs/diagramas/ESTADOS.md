@@ -1,5 +1,7 @@
 # Estados de las partidas — Sodoku C++ v0.9.4
 
+> **Paquete 3 — implementación local, 12/12/2026, base 1fe4276.** Tiempo activo acumulado y congelado; D11 competitiva ausente/todo cero; parser y reemplazo S/N transaccionales; guardados y ranking protegidos; agotados derivados. ARQ-05/06/07/16 corregidas técnicamente, **PENDIENTES de validación y cierre del autor**. Balance original: **11 cerradas y 9 pendientes**; Windows real **PENDIENTE**. Se preservan P1/P2, AUD-10, estética, permisos, O12 histórico14/17+3parciales y BD-02.2.A15/18. Programa v0.9.4 y DIRECTIVAS v1.4. Sin commit/push/PR/merge ni paquete4. Los estados fechados anteriores conservan su carácter histórico. [Informe consolidado incorporado](../informes/INFORME_IMPLEMENTACION_PAQUETE_3_20261212.txt).
+
 > **CIERRE DEFINITIVO DEL PAQUETE 2 — 11/12/2026.** El autor confirma validación manual satisfactoria en DELL/Zorin OS sobre 30deece7282a63bf86ca13e9435a358402bc6b62. **ARQ-14, ARQ-15 e INC-EOF-01 CERRADAS; salida administrativa [100] APROBADA**, con nivel >=2 y excluyendo MSGPAUSA. **20 registros originales = 11 cerradas + 9 pendientes**. La compilación real en Windows de esta revisión queda **PENDIENTE de validación multiplataforma**, como seguimiento separado, sin nueva incidencia ni reapertura del cierre. Se conservan el paquete 1, las 45 validaciones aprobadas, los 35 cuerpos Mermaid, O12 histórico 14/17 más tres parciales, BD-02.2.A 15/18 y reserva D11. Programa v0.9.4 y DIRECTIVAS v1.4. Esta revisión es exclusivamente documental, sin compilar, ejecutar, commit, push, PR, merge ni inicio del paquete 3. Los apartados fechados anteriores y los TXT conservan sus estados históricos; este cierre prevalece como estado vigente. [Registro y alcance del cierre](../incidencias/REGISTRO_FINALIZACION_V14.md); [implementación y evidencias previas](../informes/INFORME_IMPLEMENTACION_PAQUETE_2_20261210.txt). [Informe de cierre definitivo incorporado](../informes/INFORME_CIERRE_DEFINITIVO_PAQUETE_2_20261211.txt).
 
 > **Cierre formal del paquete 1 — 09/12/2026.** Base `e72a71d40d30739369b3438d3dd11ee9b763b3d9`. El autor aprueba las validaciones manuales realizadas en DELL, Zorin OS, los días 08 y 09/12/2026, y cierra ARQ-02/03/04 en los recorridos expresamente informados. Balance original: **8 cerradas y 12 pendientes de 20**. BackDoor [7] conserva su aprobación funcional y estética. No se certifican rutas adicionales; O12 histórico 14/17 más tres parciales, BD-02.2.A 15/18 y reserva D11 se mantienen aparte, sin impedir el cierre autorizado dentro de su alcance. Código y 35 Mermaid intactos, sin nuevas pruebas. Las menciones anteriores a aceptación P1 pendiente o 15 pendientes son antecedentes del estado previo. Las nuevas observaciones se registran separadamente, sin convertirse en incidencias ni autorizar implementación. Cierre documental local sin commit/push. [Registro vigente](../incidencias/REGISTRO_FINALIZACION_V14.md); [observaciones para futuras intervenciones](../incidencias/OBSERVACIONES_POST_PAQUETE_1_20261209.md).
@@ -106,14 +108,16 @@ COMPROBADO ESTÁTICAMENTE; alcance: [H §7.6, L1112–L1122](../informes/INFORME
 ```mermaid
 stateDiagram-v2
     direction LR
-    state "Contexto competitivo E02 o E03" as Juego
-    state "E07: victoria tras OK" as E07
-    state "E08: Game Over" as E08
-    state "Menú con datos conservados" as Menu
-    Juego --> E07: OK y coincidencia completa; S=true; C=false
-    Juego --> E08: umbral previo a la siguiente jugada
-    E07 --> Menu: registro con iniciales validas o EOF sin fabricar score; retorno
-    E08 --> Menu: pausa y retorno
+    state "Contexto competitivo activo" as Juego
+    state "Ultimo valor correcto; tiempo congelado" as TiempoFijo
+    state "Victoria S=true y C=false" as Victoria
+    state "Game Over C=false" as Perdida
+    state "Menu con datos conservados" as Menu
+    Juego --> TiempoFijo: OK y coincidencia; capturar fin, acumular una vez, ts=0
+    TiempoFijo --> Victoria: aviso y pausa conservados; resumen; aplicar C/S
+    Juego --> Perdida: umbral previo a jugada; congelar total y ts=0
+    Victoria --> Menu: iniciales o EOF; duracion congelada antes de ambos Enter
+    Perdida --> Menu: resumen de ultima sesion y total; pausa
 ```
 
 La revisión local ARQ-01 conserva curso `true` tanto en E02 como en E03; la diferencia descrita en H queda como antecedente. Los finales comunes de esta proyección siguen poniendo curso `false`. Paquete 1 añade `SODOKU_RESUELTO=true` a la victoria; Game Over no borra el tablero ni reinicia los fallos. El límite positivo y el umbral se detallan en la tabla de variables y en FL-05.
@@ -124,24 +128,27 @@ COMPROBADO ESTÁTICAMENTE; alcance: [H §7.8, L1133–L1150](../informes/INFORME
 
 ```mermaid
 stateDiagram-v2
-    state "Estado anterior" as Previas
-    state "Candidato independiente" as Candidato
-    state "Competitiva parcial: M/C=true, S=false" as Abierta
-    state "Libre parcial: M/C/S=false, nivel=-1" as Libre
-    state "Cerrada: S=true y C=false; no implica completo tras editar" as Cerrada
-    Previas --> Candidato: leer y validar temporales
-    Candidato --> Previas: cancelar, EOF/bad o rechazar sin aplicar
-    Candidato --> Abierta: aceptar competitiva abierta
-    Candidato --> Libre: aceptar libre abierta
-    Candidato --> Cerrada: completo coherente o VICTORIA de cierre
-    note right of Candidato
-        Aplicacion aceptada revoca P/R.
-        Sin SOL antigua no se reconstruye.
-        Fijas y matrices se conservan.
+    state "Estado anterior integro" as Previas
+    state "Candidato local independiente" as Candidato
+    state "Candidato valido" as Valido
+    state "Competitiva abierta" as Abierta
+    state "Libre abierta" as Libre
+    state "Cerrada S=true C=false" as Cerrada
+    Previas --> Candidato: leer filas y metadatos estrictos
+    Candidato --> Previas: rechazo o D11 irresoluble
+    Candidato --> Valido: referencia completa, libre o D11 reconstruida
+    Valido --> Previas: N, EOF o S/N invalida; sin mutar globals ni rng
+    Valido --> Abierta: S o contexto vacio; competitivo no cerrado
+    Valido --> Libre: S o contexto vacio; libre no cerrado
+    Valido --> Cerrada: S o contexto vacio; completo coherente o VICTORIA
+    note right of Valido
+        Competitivo parcial no cero se rechaza.
+        Fijas vacias y referencia completa se preservan.
+        Aceptar aplica duracion y ts=0, revoca P/R.
     end note
 ```
 
-La preservación se refiere al estado global de la partida; `cin`, mensajes y pausas pueden cambiar. Al aceptar, se revocan ambos permisos y el modo se deriva de `Nivel` original: libre y fácil no se confunden por compartir índice normalizado 0. El campo opcional `VICTORIA` de la rama no completa no se representa como prueba de que el tablero sea válido o esté completo. `INICIO` y `DURACION_S` no se restauran ([H §8.2, L1212–L1228](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1212-L1228)).
+La preservación se refiere al estado global de la partida; `cin`, mensajes y pausas pueden cambiar. Al aceptar, se revocan ambos permisos y el modo se deriva de `Nivel` original: libre y fácil no se confunden por compartir índice normalizado 0. El campo opcional `VICTORIA` de la rama no completa no se representa como prueba de que el tablero sea válido o esté completo. En paquete 3, DURACION_S se restaura sin herencia; INICIO se valida como fecha del guardado y tsSesionInicio queda0. El antecedente historico no restauraba esos campos ([H §8.2, L1212–L1228](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1212-L1228)).
 
 ### ED-03. Cancelación y aceptación de resolución automática
 
@@ -388,3 +395,79 @@ Cerrar una incidencia es un acto documental, no una transición nueva de partida
 No se modifican MATRIZ, SOLUCION, CELDAFIJA, MASCARA, nivel, intentos o P/R/M/C/S.
 El autor aprueba [100] y el cierre de EOF, pausas y entradas sobre 30deece.
 D11 y los tiempos siguen pendientes; no se certifica compilación real en Windows.
+
+
+## Paquete 3 — contrato implementado localmente, 12/12/2026
+
+Base 1fe4276e1be68c11f3fc4f5ecab2b44ef075891f. D01–D10 y las nueve decisiones
+del autor aprobadas para implementar; el cierre de ARQ-05/06/07/16 permanece
+PENDIENTE de validación manual. No se trasladan pruebas manuales históricas
+como resultados de esta revisión. No cambian programa v0.9.4 ni DIRECTIVAS v1.4.
+
+Tiempo: duracionAcumulada guarda segmentos cerrados; tsSesionInicio es el
+segmento activo y0 significa inactivo. Se suman una vez al suspender/finalizar;
+las horas corresponden a la ultima sesion. Resumen y score congelan el mismo
+total antes de iniciales. INICIO sigue siendo fecha del guardado. Un archivo
+sin tiempo usa0, no hereda el anterior. Persistencia rechaza negativos y valores
+mayores que INT_MAX; tiempo de ejecución/snapshot se satura en INT_MAX
+(2147483647 segundos en este compilador) y los deltas negativos se toman como0.
+No se promete reloj monotono ante ajustes del reloj del sistema.
+Las fechas deben poder formatearse en YYYY (1..9999): un inicio o guardado
+fuera de rango se rechaza antes de cambiar datos. Si al finalizar no se puede
+formatear una fecha valida, se usa la copia de inicio para el timestamp; eso
+no certifica una hora final exacta con el reloj del sistema fuera de rango.
+
+Carga: validar candidato antes de preguntar. Texto exacto aprobado:
+Hay una partida en curso. Si cargás una partida guardada, se reemplazará la actual. ¿Deseás continuar? (S/N):
+S publica; N/EOF/invalida conserva el estado anterior. No se extiende100 a esta
+confirmación pública. Competitivo sin SOLUCION o toda0 se reconstruye en copia
+con el solver existente, sin generar partida ni consumir el rng global.
+Competitivo parcial no nulo o defectuoso se rechaza. Referencias completas
+válidas, VICTORIA de cierre editado, modo libre y fijas vacías se conservan.
+La referencia reconstruida es compatible, no necesariamente la original ni única.
+
+Escritura: temporal reservado en el mismo directorio y una apertura comprobada.
+Partidas se publican con enlace exclusivo: una colisión nunca sobrescribe.
+Ranking se publica por rename solo después de flush/close; guardarScores y
+resetScores devuelven bool y el fallo restaura RAM/archivo anterior.
+El éxito de BackDoor[15] depende del bool, con la misma guardia >=2.
+Los temporales preexistentes no se eliminan ni se listan. Un sistema de archivos
+que no soporte enlace/rename devuelve error seguro; Windows real sigue pendiente.
+No se garantiza durabilidad ante corte eléctrico ni coordinación general entre
+procesos concurrentes que editen rankings.
+
+Agotados: contar los dígitos con >=9 apariciones según MATRIZ, al comenzar el
+bucle y tras jugada válida; no acumular eventos ni persistir otro contador.
+No cambiar colores, F/guion, máscaras, avisos o protección de fijas.
+
+Informe único incorporado: [INFORME_IMPLEMENTACION_PAQUETE_3_20261212.txt](../informes/INFORME_IMPLEMENTACION_PAQUETE_3_20261212.txt).
+Evidencias complementarias en
+/workspace/PAQUETE_3_IMPLEMENTACION_20261212/. No se reescriben los TXT históricos.
+Balance11 cerradas/9pendientes; O12 histórico14/17+3parciales y BD-02.2.A15/18
+se conservan. Sin commit/push/PR/merge ni inicio del paquete4.
+
+
+## Ajuste puntual de victoria P3 — 12/12/2026
+
+Se corrige el orden temporal dentro de jugarPartida: despues de escribir un
+valor OK se compara MATRIZ con SOLUCION; si completa la partida se captura el
+instante final, se acumula una sola vez y se pone tsSesionInicio=0 ANTES del
+aviso rojo de numero agotado y su MSGPAUSA. El aviso, su pausa, colores,
+mascara y navegacion conservan el orden visible anterior. S/C se actualizan
+en el punto de cierre posterior al aviso, como antes.
+
+El resumen y el ranking reutilizan ese instante y total, sin otra suma ni
+lectura de reloj tras el Enter. La espera de iniciales y el Enter final tampoco
+se incluyen. Sin victoria, el aviso no cierra el segmento y suspender sigue
+acumulando normalmente. EOF durante el aviso o iniciales no duplica tiempo
+ni fabrica un score. No hay funciones o globales nuevas; tiempoFin se reutiliza
+en el alcance de la iteracion.
+
+Verificacion actual: P3-T01–T22 (174 registros normales,173 procesos y una
+comprobacion reutilizada),25 ASan/UBSan,10 controles focalizados y seis recorridos
+completos (cinco por pipe y uno por PTY con reloj real). En el PTY se demoraron
+2,2s en el aviso,2,2s en iniciales y2,2s en el Enter final: resumen/score346s,
+correspondientes a345 anteriores+1 de sesion, timestamp del ultimo valor.
+35 Mermaid se verifican sin agregar bloques; FL-05 y ED-01B reflejan el orden.
+Windows real y cierre del autor siguen PENDIENTES; balance11/9. Sin commit,
+push,PR,merge ni cierre de incidencias.

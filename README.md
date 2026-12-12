@@ -1,5 +1,7 @@
 # Sodoku C++
 
+> **Paquete 3 — implementación local, 12/12/2026, base 1fe4276.** Tiempo activo acumulado y congelado; D11 competitiva ausente/todo cero; parser y reemplazo S/N transaccionales; guardados y ranking protegidos; agotados derivados. ARQ-05/06/07/16 corregidas técnicamente, **PENDIENTES de validación y cierre del autor**. Balance original: **11 cerradas y 9 pendientes**; Windows real **PENDIENTE**. Se preservan P1/P2, AUD-10, estética, permisos, O12 histórico14/17+3parciales y BD-02.2.A15/18. Programa v0.9.4 y DIRECTIVAS v1.4. Sin commit/push/PR/merge ni paquete4. Los estados fechados anteriores conservan su carácter histórico. [Informe consolidado incorporado](docs/informes/INFORME_IMPLEMENTACION_PAQUETE_3_20261212.txt).
+
 Proyecto de Sudoku por consola en C++, con modo de juego competitivo, persistencia de partidas, validaciones lógicas y herramientas internas de administración.
 
 ## Estado del proyecto
@@ -108,3 +110,35 @@ En `docs/` se conserva documentación de trabajo del proyecto:
 ## Licencia
 
 Este proyecto se distribuye bajo licencia **MIT**. Ver archivo `LICENSE`.
+
+## Seguimiento de validacion — paquete 3 local
+
+La implementación local del paquete3 sobre1fe4276 conserva v0.9.4. La compilación
+real en Windows sigue PENDIENTE; las pruebas Linux y los35 Mermaid no la sustituyen.
+Cierre de incidencias pendiente del autor. No se inicia paquete4.
+
+
+## Ajuste puntual de victoria P3 — 12/12/2026
+
+Se corrige el orden temporal dentro de jugarPartida: despues de escribir un
+valor OK se compara MATRIZ con SOLUCION; si completa la partida se captura el
+instante final, se acumula una sola vez y se pone tsSesionInicio=0 ANTES del
+aviso rojo de numero agotado y su MSGPAUSA. El aviso, su pausa, colores,
+mascara y navegacion conservan el orden visible anterior. S/C se actualizan
+en el punto de cierre posterior al aviso, como antes.
+
+El resumen y el ranking reutilizan ese instante y total, sin otra suma ni
+lectura de reloj tras el Enter. La espera de iniciales y el Enter final tampoco
+se incluyen. Sin victoria, el aviso no cierra el segmento y suspender sigue
+acumulando normalmente. EOF durante el aviso o iniciales no duplica tiempo
+ni fabrica un score. No hay funciones o globales nuevas; tiempoFin se reutiliza
+en el alcance de la iteracion.
+
+Verificacion actual: P3-T01–T22 (174 registros normales,173 procesos y una
+comprobacion reutilizada),25 ASan/UBSan,10 controles focalizados y seis recorridos
+completos (cinco por pipe y uno por PTY con reloj real). En el PTY se demoraron
+2,2s en el aviso,2,2s en iniciales y2,2s en el Enter final: resumen/score346s,
+correspondientes a345 anteriores+1 de sesion, timestamp del ultimo valor.
+35 Mermaid se verifican sin agregar bloques; FL-05 y ED-01B reflejan el orden.
+Windows real y cierre del autor siguen PENDIENTES; balance11/9. Sin commit,
+push,PR,merge ni cierre de incidencias.

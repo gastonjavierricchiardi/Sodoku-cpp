@@ -37,6 +37,8 @@ void mostrarError(string mensaje) {
 string generarNombreArchivo() {
     time_t ahora = time(0);
     tm* tiempo = localtime(&ahora);
+    if (!tiempo)
+        return "";
 
     ostringstream nombre;
     nombre << (tiempo->tm_year + 1900)
@@ -57,14 +59,21 @@ vector<string> listarArchivosGuardados() {
 
     namespace fs = std::filesystem;
 
-    for (const auto& entrada : fs::directory_iterator(".")) {
-        string nombre = entrada.path().filename().string();
+    std::error_code error;
+    fs::directory_iterator entrada(".", error), fin;
+    while (!error && entrada != fin) {
+        string nombre = entrada->path().filename().string();
         if (nombre.size() == 19 && nombre[8] == '-' && nombre.substr(15) == ".txt" &&
             nombre.substr(0, 8).find_first_not_of("0123456789") == string::npos &&
-            nombre.substr(9, 6).find_first_not_of("0123456789") == string::npos) {
+            nombre.substr(9, 6).find_first_not_of("0123456789") == string::npos &&
+            entrada->is_regular_file(error)) {
             archivos.push_back(nombre);
         }
+        if (!error)
+            entrada.increment(error);
     }
+    if (error)
+        throw fs::filesystem_error("No se pudieron listar las partidas", ".", error);
 
     // Ordenar alfabéticamente = orden cronológico por el patrón de nombre
     std::sort(archivos.begin(), archivos.end());
@@ -78,102 +87,82 @@ void guardarPartidaEnArchivo() {
         mostrarError("No se puede guardar: el tablero competitivo no tiene un nivel valido.");
         return;
     }
+    time_t t = time(nullptr);
+    tm* fecha = localtime(&t);
+    if (t == static_cast<time_t>(-1) || !fecha || fecha->tm_year < -1899 || fecha->tm_year > 8099) {
+        mostrarError("No se pudo obtener la fecha del guardado.");
+        return;
+    }
+    char buf[20];
+    if (strftime(buf, sizeof(buf), "%Y%m%d-%H%M%S", fecha) != 15) {
+        mostrarError("No se pudo formatear la fecha del guardado.");
+        return;
+    }
+    long duracionGuardada = (std::max)(0L, (std::min)(duracionAcumulada, static_cast<long>(INT_MAX)));
+    if (tsSesionInicio > 0) {
+        double segundosSesion = difftime(t, tsSesionInicio);
+        if (segundosSesion > 0) {
+            if (segundosSesion >= INT_MAX - duracionGuardada)
+                duracionGuardada = INT_MAX;
+            else
+                duracionGuardada += static_cast<long>(segundosSesion);
+        }
+    }
     string nombreArchivo = generarNombreArchivo();
-    ofstream archivo(nombreArchivo);
-
+    if (nombreArchivo.size() != 19) {
+        mostrarError("No se pudo obtener el nombre del guardado.");
+        return;
+    }
+    namespace fs = std::filesystem;
+    std::error_code error, limpieza;
+    fs::path temporal = nombreArchivo + ".tmp";
+    // Reservar el temporal sin truncar ni eliminar un archivo preexistente.
+    if (!fs::create_directory(temporal, error)) {
+        mostrarError("No se pudo reservar el archivo temporal de la partida.");
+        return;
+    }
+    ofstream archivo(temporal / "datos");
     if (!archivo.is_open()) {
+        fs::remove(temporal, limpieza);
         mostrarError("No se pudo crear el archivo para guardar la partida.");
         return;
     }
-
-    // 1) Guardar la dificultad para reanudar la partida
-    // archivo << "Nivel:" << nivelCargado << '\n';
-    // Guardar 0=libre, 1=facil, 2=medio, 3=dificil, sin cambiar el formato.
     archivo << "Nivel:" << (modoCompetitivo ? nivelCargado + 1 : 0) << '\n';
-
-    // 2) Guardar MATRIZ (sin encabezado)
-    for (int i = 0; i < TAM; i++) {
-        for (int j = 0; j < TAM; j++) {
-            archivo << MATRIZ[i][j] << " ";
-        }
-        archivo << endl;
+    for (int i = 0; i < TAM; ++i) {
+        for (int j = 0; j < TAM; ++j)
+            archivo << MATRIZ[i][j] << ' ';
+        archivo << '\n';
     }
-
-    // 3) Guardar CELDAFIJA (sin encabezado)
-    for (int i = 0; i < TAM; i++) {
-        for (int j = 0; j < TAM; j++) {
-            archivo << (CELDAFIJA[i][j] ? "1" : "0") << " ";
-        }
-        archivo << endl;
+    for (int i = 0; i < TAM; ++i) {
+        for (int j = 0; j < TAM; ++j)
+            archivo << (CELDAFIJA[i][j] ? 1 : 0) << ' ';
+        archivo << '\n';
     }
-
+    archivo << "// ---- DATOS INTERNOS ----\n";
+    for (int i = 0; i < TAM; ++i) {
+        for (int j = 0; j < TAM; ++j)
+            archivo << SOLUCION[i][j] << ' ';
+        archivo << '\n';
+    }
+    archivo << "INTENTOS: " << intentosFallidos << '\n';
+    archivo << "VICTORIA: " << (SODOKU_RESUELTO ? 1 : 0) << '\n';
+    archivo << "INICIO: " << buf << '\n';
+    archivo << "DURACION_S: " << duracionGuardada << '\n';
+    archivo.flush();
+    bool escrituraCorrecta = archivo.good();
     archivo.close();
-
-    // 4) Guardar datos internos: SOLUCION + INTENTOS + VICTORIA + INICIO + DURACION_S
-    {
-        ofstream extras(nombreArchivo, ios::app);
-        if (!extras.is_open()) {
-            mostrarError("No se pudo abrir el archivo para guardar extras.");
-            return;
-        }
-
-        extras << "// ---- DATOS INTERNOS ----\n";
-
-        // (a) SOLUCION — 9 filas primero (LO QUE TU LOADER ESPERA)
-        for (int i = 0; i < TAM; ++i) {
-            for (int j = 0; j < TAM; ++j)
-                extras << SOLUCION[i][j] << ' ';
-            extras << '\n';
-        }
-
-        // (b) INTENTOS
-        extras << "INTENTOS: " << intentosFallidos << '\n';
-
-        // (c) VICTORIA
-        extras << "VICTORIA: " << (SODOKU_RESUELTO ? 1 : 0) << '\n';
-
-        // (d) INICIO y DURACION_S (después de SOLUCION/INTENTOS/VICTORIA)
-        std::time_t t = std::time(nullptr);
-        std::tm* tm = std::localtime(&t);
-        char buf[20];
-        std::strftime(buf, sizeof(buf), "%Y%m%d-%H%M%S", tm);
-        extras << "INICIO: " << buf << '\n';
-        extras << "DURACION_S: 0\n";
-
-        extras.close();
+    escrituraCorrecta = escrituraCorrecta && !archivo.fail();
+    if (escrituraCorrecta) {
+        // Publicacion exclusiva: un enlace nuevo no reemplaza un destino existente.
+        fs::create_hard_link(temporal / "datos", nombreArchivo, error);
+    }
+    fs::remove(temporal / "datos", limpieza);
+    fs::remove(temporal, limpieza);
+    if (!escrituraCorrecta || error) {
+        mostrarError("No se pudo guardar la partida; no se reemplazo ningun archivo existente.");
+        return;
     }
 
-    /*
-    // 4) Guardar datos internos: solución + intentos fallidos
-    ofstream extras(nombreArchivo, ios::app);
-    if (extras.is_open()) {
-        extras << "// ---- DATOS INTERNOS ----\n";
-
-            //////////////////////////////////////////////////////////////
-
-            // Timestamp de inicio (formato YYYYMMDD-HHMMSS) y duracion placeholder
-            std::time_t t = std::time(nullptr);
-            std::tm* tm = std::localtime(&t);
-            char buf[20];
-            std::strftime(buf, sizeof(buf), "%Y%m%d-%H%M%S", tm);
-
-            extras << "INICIO: " << buf << '\n';
-            extras << "DURACION_S: 0\n";
-
-            //////////////////////////////////////////////////////////////
-
-            for (int i = 0; i < TAM; i++) {
-                for (int j = 0; j < TAM; j++) {
-                    extras << SOLUCION[i][j] << " ";
-                }
-                extras << '\n';
-            }
-
-            extras << "INTENTOS: " << intentosFallidos << '\n';
-            extras.close();
-        }
-
-        */
     colorTexto("verde");
     cout << "💾 Partida guardada correctamente en: " << nombreArchivo << endl;
     resetColor();
@@ -183,7 +172,13 @@ void guardarPartidaEnArchivo() {
 // Carga de partida desde archivo (con soporte para reanudar nivel guardado)
 void cargarPartidaDesdeArchivo() {
     std::string linea;
-    std::vector<std::string> archivos = listarArchivosGuardados();
+    std::vector<std::string> archivos;
+    try {
+        archivos = listarArchivosGuardados();
+    } catch (const std::filesystem::filesystem_error&) {
+        mostrarError("No se pudieron listar los archivos de partida.");
+        return;
+    }
 
     if (archivos.empty()) {
         mostrarError("No hay archivos de partida disponibles.");
@@ -223,14 +218,14 @@ void cargarPartidaDesdeArchivo() {
     }
 
     int nivelLeido;
-    try {
-        nivelLeido = std::stoi(linea.substr(6));
-    } catch (...) {
+    std::istringstream datosNivel(linea.substr(6));
+    if (!(datosNivel >> nivelLeido)) {
         mostrarError("Nivel invalido en el archivo de partida.");
         return;
     }
-    if (nivelLeido < 0 || nivelLeido > 3) {
-        mostrarError("Nivel fuera de rango en partida guardada.");
+    datosNivel >> std::ws;
+    if (!datosNivel.eof() || nivelLeido < 0 || nivelLeido > 3) {
+        mostrarError("Nivel fuera de rango o malformado en partida guardada.");
         return;
     }
     bool partidaEnCursoTemporal = (nivelLeido > 0);
@@ -244,14 +239,15 @@ void cargarPartidaDesdeArchivo() {
         std::istringstream ss(linea);
         int valor;
         std::vector<int> filaValores;
-        while (ss >> valor) {
+        while ((int)filaValores.size() < TAM && ss >> valor) {
             if (valor < 0 || valor > TAM) {
                 mostrarError("Valor fuera de rango en MATRIZ.");
                 return;
             }
             filaValores.push_back(valor);
         }
-        if ((int)filaValores.size() != TAM) {
+        ss >> std::ws;
+        if ((int)filaValores.size() != TAM || !ss.eof()) {
             mostrarError("Formato incorrecto en fila de MATRIZ.");
             return;
         }
@@ -271,14 +267,15 @@ void cargarPartidaDesdeArchivo() {
         std::istringstream ss(linea);
         int valor;
         std::vector<int> filaValores;
-        while (ss >> valor) {
+        while ((int)filaValores.size() < TAM && ss >> valor) {
             if (valor != 0 && valor != 1) {
                 mostrarError("CELDAFIJA debe ser 0 o 1.");
                 return;
             }
             filaValores.push_back(valor);
         }
-        if ((int)filaValores.size() != TAM) {
+        ss >> std::ws;
+        if ((int)filaValores.size() != TAM || !ss.eof()) {
             mostrarError("Formato incorrecto en fila de CELDAFIJA.");
             return;
         }
@@ -304,11 +301,24 @@ void cargarPartidaDesdeArchivo() {
             solucionTemporal[f][c] = SOLUCION[f][c];
         }
     }
-    int intentosFallidosTemporal = intentosFallidos;
+    int intentosFallidosTemporal = 0;
+    long duracionTemporal = 0;
     bool sodokuResueltoTemporal = false;
 
     // 6) Bloque opcional: // ---- DATOS INTERNOS ----
-    bool tieneDatosInternos = std::getline(archivo, linea) && linea.rfind("// ---- DATOS INTERNOS", 0) == 0;
+    bool tieneDatosInternos = false;
+    while (std::getline(archivo, linea)) {
+        linea.erase(0, linea.find_first_not_of(" \t\r"));
+        linea.erase(linea.find_last_not_of(" \t\r") + 1);
+        if (linea.empty())
+            continue;
+        if (linea != "// ---- DATOS INTERNOS ----") {
+            mostrarError("Bloque de datos internos malformado.");
+            return;
+        }
+        tieneDatosInternos = true;
+        break;
+    }
     if (tieneDatosInternos) {
         // 6.a) SOLUCION (9 filas)
         fila = 0;
@@ -357,33 +367,101 @@ void cargarPartidaDesdeArchivo() {
             return;
         }
 
-        // VICTORIA conserva un cierre deliberado aunque el tablero haya sido editado.
-        // 6.d) VICTORIA (opcional). Si no esta, NO consumimos la linea siguiente.
-        std::streampos posAntesVictoria = archivo.tellg();
-        if (std::getline(archivo, linea) && linea.rfind("VICTORIA:", 0) == 0) {
-            int v = 0;
-            try {
-                v = std::stoi(linea.substr(9));
-            } catch (...) {
-                v = 0;
-            }
-            sodokuResueltoTemporal = (v != 0);
-        } else {
-            sodokuResueltoTemporal = false;
-            if (archivo.good()) {
-                archivo.clear();
-                archivo.seekg(posAntesVictoria);
+        // Campos opcionales conocidos: completos, sin duplicados ni conversion parcial.
+        bool victoriaLeida = false, inicioLeido = false, duracionLeida = false;
+        while (std::getline(archivo, linea)) {
+            linea.erase(0, linea.find_first_not_of(" \t\r"));
+            linea.erase(linea.find_last_not_of(" \t\r") + 1);
+            if (linea.empty())
+                continue;
+            if (linea.rfind("VICTORIA:", 0) == 0 && !victoriaLeida) {
+                int v;
+                std::istringstream datos(linea.substr(9));
+                if (!(datos >> v) || (v != 0 && v != 1)) {
+                    mostrarError("VICTORIA invalida.");
+                    return;
+                }
+                datos >> std::ws;
+                if (!datos.eof()) {
+                    mostrarError("Contenido sobrante en VICTORIA.");
+                    return;
+                }
+                sodokuResueltoTemporal = (v == 1);
+                victoriaLeida = true;
+            } else if (linea.rfind("DURACION_S:", 0) == 0 && !duracionLeida) {
+                std::istringstream datos(linea.substr(11));
+                if (!(datos >> duracionTemporal) || duracionTemporal < 0 || duracionTemporal > INT_MAX) {
+                    mostrarError("DURACION_S invalida.");
+                    return;
+                }
+                datos >> std::ws;
+                if (!datos.eof()) {
+                    mostrarError("Contenido sobrante en DURACION_S.");
+                    return;
+                }
+                duracionLeida = true;
+            } else if (linea.rfind("INICIO:", 0) == 0 && !inicioLeido) {
+                std::string valorFecha;
+                std::istringstream datos(linea.substr(7));
+                datos >> valorFecha;
+                datos >> std::ws;
+                if (valorFecha.size() != 15 || valorFecha[8] != '-' || !datos.eof() ||
+                    valorFecha.substr(0, 8).find_first_not_of("0123456789") != std::string::npos ||
+                    valorFecha.substr(9).find_first_not_of("0123456789") != std::string::npos) {
+                    mostrarError("INICIO invalido.");
+                    return;
+                }
+                std::tm fecha = {};
+                std::istringstream datosFecha(valorFecha);
+                datosFecha >> std::get_time(&fecha, "%Y%m%d-%H%M%S");
+                int anio = fecha.tm_year + 1900;
+                int diasMes = (fecha.tm_mon == 3 || fecha.tm_mon == 5 ||
+                               fecha.tm_mon == 8 || fecha.tm_mon == 10) ? 30 : 31;
+                if (fecha.tm_mon == 1)
+                    diasMes = (anio % 4 == 0 && (anio % 100 != 0 || anio % 400 == 0)) ? 29 : 28;
+                if (datosFecha.fail() || anio < 1 || fecha.tm_mday < 1 || fecha.tm_mday > diasMes ||
+                    fecha.tm_hour < 0 || fecha.tm_hour > 23 || fecha.tm_min < 0 || fecha.tm_min > 59 ||
+                    fecha.tm_sec < 0 || fecha.tm_sec > 59) {
+                    mostrarError("Fecha INICIO invalida.");
+                    return;
+                }
+                inicioLeido = true;
+            } else {
+                mostrarError("Dato interno desconocido o duplicado.");
+                return;
             }
         }
-
     } else {
-        // Sin bloque interno: inicializar por defecto
         for (int i = 0; i < TAM; ++i)
             for (int j = 0; j < TAM; ++j)
                 solucionTemporal[i][j] = 0;
-        intentosFallidosTemporal = 0;
-        sodokuResueltoTemporal = false;
-
+    }
+    if (archivo.bad()) {
+        mostrarError("Error al leer la partida.");
+        return;
+    }
+    // D11: reconstruir solo referencias ausentes o completamente vacias.
+    if (nivelLeido > 0) {
+        int valoresSolucion = 0;
+        for (int f = 0; f < TAM; ++f)
+            for (int c = 0; c < TAM; ++c)
+                if (solucionTemporal[f][c] != 0)
+                    ++valoresSolucion;
+        if (valoresSolucion == 0) {
+            for (int f = 0; f < TAM; ++f)
+                for (int c = 0; c < TAM; ++c)
+                    solucionTemporal[f][c] = matrizTemporal[f][c];
+            std::mt19937 rngAnterior = rng;
+            bool resuelta = resolverSudoku(solucionTemporal);
+            rng = rngAnterior;
+            if (!resuelta || !sudokuValido(solucionTemporal)) {
+                mostrarError("No se pudo reconstruir SOLUCION para esta partida.");
+                return;
+            }
+        } else if (valoresSolucion != TAM * TAM) {
+            mostrarError("SOLUCION competitiva incompleta.");
+            return;
+        }
     }
 
     // Completo y coherente cierra el candidato sin heredar banderas anteriores.
@@ -401,6 +479,28 @@ void cargarPartidaDesdeArchivo() {
     if (sodokuResueltoTemporal)
         partidaEnCursoTemporal = false;
 
+    // Confirmar solo un candidato valido; N/EOF/error conservan el contexto anterior.
+    bool hayDatos = modoCompetitivo || partidaEnCurso || SODOKU_RESUELTO ||
+        modoPruebasHabilitado || resolucionAutomaticaHabilitada || nivelCargado != -1 ||
+        intentosFallidos != 0 || tsSesionInicio != 0 || duracionAcumulada != 0;
+    for (int f = 0; f < TAM && !hayDatos; ++f)
+        for (int c = 0; c < TAM; ++c)
+            if (MATRIZ[f][c] != 0 || SOLUCION[f][c] != 0 || CELDAFIJA[f][c])
+                hayDatos = true;
+    if (hayDatos) {
+        std::cout << "Hay una partida en curso. Si cargás una partida guardada, se reemplazará la actual. ¿Deseás continuar? (S/N): ";
+        if (!std::getline(std::cin, linea) || std::cin.eof() || std::cin.bad())
+            return;
+        linea.erase(0, linea.find_first_not_of(" \t\r"));
+        linea.erase(linea.find_last_not_of(" \t\r") + 1);
+        if (linea == "N" || linea == "n")
+            return;
+        if (linea != "S" && linea != "s") {
+            mostrarError("Respuesta invalida. Ingrese S o N.");
+            return;
+        }
+    }
+
     // 7) Aplicar el estado aceptado
     for (int f = 0; f < TAM; ++f) {
         for (int c = 0; c < TAM; ++c) {
@@ -417,6 +517,8 @@ void cargarPartidaDesdeArchivo() {
     // Usar la cabecera original: el indice normalizado confunde libre y facil.
     modoCompetitivo = (nivelLeido > 0);
     resolucionAutomaticaHabilitada = false;
+    duracionAcumulada = duracionTemporal;
+    tsSesionInicio = 0;
 
     if (SODOKU_RESUELTO) {
         colorTexto("verde");
@@ -614,11 +716,19 @@ void actualizarScores(const ScoreEntry& entrada) {
 // ----------------------------------------------------------------
 // Guarda la matriz 'scores' en ARCHIVO_SCORES
 // ----------------------------------------------------------------
-void guardarScores() {
-    std::ofstream f(ARCHIVO_SCORES);
+bool guardarScores() {
+    namespace fs = std::filesystem;
+    std::error_code error, limpieza;
+    fs::path temporal = std::string(ARCHIVO_SCORES) + ".tmp";
+    if (!fs::create_directory(temporal, error)) {
+        mostrarError("No se pudo reservar el archivo temporal de scores.");
+        return false;
+    }
+    std::ofstream f(temporal / "datos");
     if (!f.is_open()) {
+        fs::remove(temporal, limpieza);
         mostrarError("No se pudo abrir el archivo de scores.");
-        return;
+        return false;
     }
 
     // Para cada nivel, de 0 a 2
@@ -642,13 +752,28 @@ void guardarScores() {
         }
     }
 
+    f.flush();
+    bool escrituraCorrecta = f.good();
     f.close();
+    escrituraCorrecta = escrituraCorrecta && !f.fail();
+    if (escrituraCorrecta)
+        fs::rename(temporal / "datos", ARCHIVO_SCORES, error);
+    if (!escrituraCorrecta || error) {
+        fs::remove(temporal / "datos", limpieza);
+        fs::remove(temporal, limpieza);
+        mostrarError("No se pudo guardar el ranking; se conserva el archivo anterior.");
+        return false;
+    }
+    fs::remove(temporal, limpieza);
+    return true;
 }
 
 // ----------------------------------------------------------------
 // Resetea los 5 mejores scores por nivel y sobrescribe el archivo
 // ----------------------------------------------------------------
-void resetScores() {
+bool resetScores() {
+    ScoreEntry scoresAnteriores[3][5];
+    std::memcpy(scoresAnteriores, scores, sizeof(scores));
     for (int lvl = 0; lvl < 3; ++lvl) {
         for (int i = 0; i < 5; ++i) {
 
@@ -662,5 +787,9 @@ void resetScores() {
             };
         }
     }
-    guardarScores();
+    if (!guardarScores()) {
+        std::memcpy(scores, scoresAnteriores, sizeof(scores));
+        return false;
+    }
+    return true;
 }
