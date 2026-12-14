@@ -1,0 +1,850 @@
+INFORME_CIERRE_DEFINITIVO_PAQUETE_3_20261214.txt
+SODOKU C++ v0.9.4 — CIERRE DOCUMENTAL DEFINITIVO DEL PAQUETE 3
+Fecha de registro: 14/12/2026 UTC, comprobada en el entorno.
+DIRECTIVAS v1.4. Rama: integration/backdoor-17-18
+Commit de implementación de referencia: 0dfe0c97a1973d3dfa97653b3e6b98d52ed7d6b5
+El autor aprueba el cierre mediante esta solicitud. La fecha exacta de ejecución
+de sus pruebas manuales y un número de ensayos individuales no fueron informados.
+Captura de cierre preparada antes del commit/push documental autorizados; el SHA
+de publicación y su sincronización se informan en el resumen posterior.
+
+1. RESULTADO DEL CIERRE
+=======================
+PAQUETE 3 CERRADO DEFINITIVAMENTE dentro de su alcance aprobado.
+ARQ-05, ARQ-06, ARQ-07 y ARQ-16: CERRADAS por autorización expresa del autor,
+con validación manual DELL/Zorin OS y evidencia automatizada ya aprobada.
+Balance de los20registros originales:15cerradas y5pendientes; ninguna alta o fusión.
+Windows real permanece PENDIENTE para la validación integral.
+Se registra PENDIENTE la revisión e incorporación de modificaciones locales del
+autor en docs/ApuntaMemoriaDePendientes.md al preparar el cierre final en main.
+No se incorpora ni da por realizada esa conciliación en este cierre.
+No cambia código, datos, estética, jugabilidad, arquitectura ni35cuerpos Mermaid.
+No se recompila, ejecuta el juego o repite pruebas. Publicación autorizada solo
+en integration/backdoor-17-18, sin PR, merge a main ni inicio de paquete4.
+
+2. VALIDACIÓN MANUAL COMUNICADA POR EL AUTOR
+============================================
+Entorno comunicado: DELL/Zorin OS. Evidencia expresamente aprobada:
+M01 | Compilación sin advertencias. | APROBADA POR EL AUTOR.
+M02 | Acumulación y recuperación de tiempos. | APROBADA POR EL AUTOR.
+M03 | Cancelación y confirmación de reemplazo de partidas. | APROBADA POR EL AUTOR.
+M04 | Rechazo de archivos defectuosos. | APROBADA POR EL AUTOR.
+M05 | Reconstrucción válida de SOLUCION en partidas antiguas. | APROBADA POR EL AUTOR.
+M06 | Coincidencia de duración entre resumen y ranking. | APROBADA POR EL AUTOR.
+M07 | Contador de números agotados correcto. | APROBADA POR EL AUTOR.
+M08 | Guardados satisfactorios. | APROBADA POR EL AUTOR.
+Los ocho renglones agrupan su mensaje; no significan8/8ensayos independientes,
+ni certifican manualmente escenarios no descritos, otras plataformas o fechas.
+No se atribuye a Codex la ejecución de esas pruebas. No se inventa cantidad
+de reanudaciones, dificultades, archivos, versiones de compilador o pruebas de disco.
+El cierre expreso combina esta aceptación con las evidencias automáticas previas.
+
+3. INCIDENCIAS CERRADAS Y ALCANCE
+=================================
+ARQ-05 [prioridad históricaP2]: CERRADA14/12/2026.
+Aceptación del tiempo activo acumulado, guardado/recuperación y total congelado
+común al resumen y ranking. La implementación se detiene al último valor correcto,
+antes de la espera del Enter por agotado y del ingreso de iniciales.
+Las horas describen la última sesión; INICIO del archivo sigue siendo guardado.
+No se atribuye retrospectivamente una causa individual al antiguo18seg/02:24.
+
+ARQ-06 [P2]: CERRADA14/12/2026.
+Dependencia temporal cubierta por la copia de std::tm y la aceptación del
+funcionamiento de tiempos del paquete. La reproducción automática previa de
+localtime se conserva; no se fabrica una prueba manual aislada adicional.
+
+ARQ-07 [P2]: CERRADA14/12/2026.
+Validación estricta, candidato transaccional, confirmación de reemplazo y
+compatibilidad antigua aceptadas. Se conservan partidas libres y fijas vacías.
+La referencia competitiva ausente/toda0 se reconstruye compatible; parcial o
+defectuosa se rechaza. Referencias completas válidas se mantienen sin exigir
+unicidad matemática o igualdad universal de una edición administrativa.
+
+ARQ-16 [P2]: CERRADA14/12/2026.
+Guardados satisfactorios aprobados, apoyados por comprobaciones previas de
+escritura/publicación, colisión y ranking con bool/rollback. La aceptación no
+inventa cortes eléctricos ni todos los fallos de E/S probados manualmente.
+Los límites de atomicidad, filesystem y concurrencia documentados se conservan.
+
+D11: aceptada funcionalmente dentro de la política expresamente implementada.
+No se afirma recuperar la SOLUCION original o única ni la duración histórica
+no persistida por archivos antiguos. No se reparan archivos corruptos en disco.
+Las cuatro observaciones de paquete3 posteriores aP1 se aceptan en su alcance.
+Las otras tres observaciones de presentación siguen como futuras, sin ejecutar
+redibujado final, nueva leyenda de[1] o mejora de[13], ni crear IDs nuevos.
+
+4. EVIDENCIAS ANTERIORES CONSERVADAS, SIN REEJECUCIÓN
+=====================================================
+Informe histórico de implementación con ajuste de victoria:
+docs/informes/INFORME_IMPLEMENTACION_PAQUETE_3_20261212.txt | 3899 líneas | 245794 bytes
+SHA-256: 2a54ab6b237dd403a4243f689895520f1d55cbbba61603a55e30119b786c185b
+P3-T01–T22:22grupos conformes,174registros;173procesos normales y un cotejo
+de horasT06 reutilizado deT01. No se suman como174procesos independientes.
+25ejecuciones ASan/UBSan sin diagnósticos;10controles focalizados de pausa,
+victoria, EOF y saturación;6recorridos completos,5porpipe y1PTY con reloj real.
+El PTY previo verificó346segundos en resumen/score:345anteriores+1de sesión,
+pese a demoras deliberadas de unos2,2s en aviso, iniciales y Enter final.
+Es evidencia automatizada previa, distinta de la aprobación manual del autor.
+35/35Mermaid parseados/renderizados en implementación;51/51firmas públicas
+compatibles(100%),53ocurrencias de prototipos y54implementaciones conservadas.
+Compilación automática previa GCC C++17-Wall-Wextra-pthread sin advertencias.
+Este cierre solo lee resultados y compara integridad; no invoca esos ejecutables.
+
+/workspace/PAQUETE_3_IMPLEMENTACION_20261212/entrega.json | SHA-256 69688c5a272aceb016da2cbf4f7518d735f597112daa897358f3eab4c687a7cd
+/workspace/PAQUETE_3_IMPLEMENTACION_20261212/resultados.json | SHA-256 7e3e62bfa59b61e338fb3cbd23083f7f907e81efa99b78b7a4d9c563e763ab2c
+/workspace/PAQUETE_3_IMPLEMENTACION_20261212/sanitizadores.json | SHA-256 889ca3a84498a917e821dc1bb2c8aa61d564430fbf2801e8a0e596e6e5d6a2a1
+/workspace/PAQUETE_3_IMPLEMENTACION_20261212/nativas.json | SHA-256 ab189ee72fdb6d016f0ef0db14fa17182519c3cb9e0288d057ccda1d63bb7d15
+/workspace/PAQUETE_3_IMPLEMENTACION_20261212/mermaid/summary.json | SHA-256 33dcb3d2b0cd5b947d7e0dfeb00f59f19888c014f6d4c2eec29bd78a443dc864
+/workspace/PAQUETE_3_AJUSTE_VICTORIA_20261212/focalizadas.json | SHA-256 7b27797bda588553f4c6d65db3ab46b5a90c0def7a873eb4274c028c117e9fb1
+
+5. BALANCE VIGENTE Y SEGUIMIENTOS
+=================================
+Cerradas15: ARQ-01, ARQ-02, ARQ-03, ARQ-04, ARQ-05, ARQ-06, ARQ-07, ARQ-09, ARQ-10, ARQ-11, ARQ-14, ARQ-15, ARQ-16, INC-5C48CD4-01, INC-EOF-01.
+Pendientes5: ARQ-08, ARQ-12, ARQ-13, ARQ-17, ARQ-18.
+Clasificación pendiente:3imprescindibles(ARQ-08/13/18),1conveniente(ARQ-12),
+1postergable(ARQ-17, salvo impedimento demostrado en una plataforma objetivo).
+Se añaden cuatro cierres a los once anteriores, sin altas, fusiones o cambios
+de prioridad histórica. El balance11/9deP2 y las revisiones anteriores quedan
+como antecedentes fechados, no como el balance actual.
+Los cierres P1/P2 se preservan. INC-JUG-01/02 y seguimientos separados no se
+duplican en los20registros. O12histórico14/17+3parciales y BD-02.2.A15/18
+mantienen sus propios alcances; no se elevan por esta aceptación.
+No se cierra ARQ-18 por actualizar documentación ni ARQ-17 por publicar el cierre.
+
+6. WINDOWS REAL Y APUNTES LOCALES DEL AUTOR
+===========================================
+WINDOWS REAL: PENDIENTE para validación integral; no bloquea el cierre aprobado
+en DELL/Zorin OS ni suma otro registro. No se certifica por Linux, sondas de
+macros min/max o compilación cruzada. Cuando se autorice: registrar equipo,
+sistema, compilador, flags y resultado, incluidos locks/filesystem y publicación.
+
+APUNTES LOCALES: PENDIENTE para el cierre final en main.
+Archivo: docs/ApuntaMemoriaDePendientes.md.
+Versión presente en este entorno: 1401 bytes; SHA-256 35e4ef6fbf18c2b58f2ae8909dc5e96ee402af3adba385019af39add426604d4
+Está versionado y sin cambios locales en esta instancia. Eso no demuestra que
+ya contenga las modificaciones locales del autor en DELL.
+Antes del cierre final en main: recuperar la versión local del autor, comparar
+con la versión de la rama, revisar/conciliar sus notas e incorporar los cambios
+de forma controlada dentro de la integración final que se autorice.
+Se registra el seguimiento en CHANGELOG, registro de incidencias e índice de
+diagramas. No se modifica Apunta, no se considera ya incorporado y no se hace merge.
+El seguimiento no inicia paquete4 ni agrega una incidencia al balance original.
+
+7. DOCUMENTOS, LÍNEAS Y CONTROL DE IMPACTO
+==========================================
+
+README.md
+  replace: antes L3–L3; después L3–L3
+  insert: antes inserción después deL144; después L145–L162
+  SHA-256 posterior: d06e031be9ee15a7328f6c7baef2cc1e01e20c340e1ad02da9d3c6521765d747
+
+docs/CHANGELOG_Sodoku_C++.md
+  replace: antes L3–L3; después L3–L3
+  replace: antes L556–L556; después L556–L556
+  replace: antes L667–L667; después L667–L667
+  insert: antes inserción después deL707; después L708–L732
+  SHA-256 posterior: 6ab6d8af9b1392b7c4a5bd90717eeeb4230ebce3227ee8a91aaa70422302b234
+
+docs/CONVENCIONES.md
+  replace: antes L3–L3; después L3–L3
+  replace: antes L346–L346; después L346–L346
+  replace: antes L427–L427; después L427–L427
+  insert: antes inserción después deL454; después L455–L472
+  SHA-256 posterior: b2952009bb83e4226bc773c4570f8b2ed34a987023786529c47f7ac66615f585
+
+docs/DIRECTIVAS.md
+  replace: antes L3–L3; después L3–L3
+  replace: antes L287–L287; después L287–L287
+  replace: antes L291–L291; después L291–L291
+  replace: antes L420–L420; después L420–L420
+  insert: antes inserción después deL447; después L448–L465
+  SHA-256 posterior: 5ec5bfd94a0abb856684ed6cbe717b0fc95fd5b21305498c8e0c1b0ce0fda499
+
+docs/UX.md
+  replace: antes L3–L3; después L3–L3
+  replace: antes L275–L275; después L275–L275
+  replace: antes L392–L392; después L392–L392
+  insert: antes inserción después deL419; después L420–L437
+  SHA-256 posterior: 4497c7328b433f361a8c1be4798aef070441e7c3058d827e3d5ba0e50a4912ef
+
+docs/diagramas/ARQUITECTURA.md
+  replace: antes L3–L3; después L3–L3
+  replace: antes L277–L277; después L277–L277
+  insert: antes inserción después deL304; después L305–L326
+  SHA-256 posterior: 96383586fd85cae81d39775c591f73179374ac066291e48ff50599de141c7367
+
+docs/diagramas/ESTADOS.md
+  replace: antes L3–L3; después L3–L3
+  replace: antes L263–L265; después L263–L265
+  replace: antes L274–L274; después L274–L274
+  replace: antes L353–L353; después L353–L353
+  replace: antes L446–L446; después L446–L446
+  insert: antes inserción después deL473; después L474–L495
+  SHA-256 posterior: 1fb80673417a61548f649bcea58a3b2207410e7cd7ba0b3ac05b534f7087f038
+
+docs/diagramas/FLUJOS.md
+  replace: antes L3–L3; después L3–L3
+  replace: antes L435–L437; después L435–L437
+  replace: antes L446–L446; después L446–L446
+  replace: antes L639–L639; después L639–L639
+  insert: antes inserción después deL666; después L667–L688
+  SHA-256 posterior: 72251a270003bb3cff08421dbf77d2837e659874b3f330ec21662d16525df3ca
+
+docs/diagramas/FUNCIONES.md
+  replace: antes L3–L3; después L3–L3
+  replace: antes L1365–L1365; después L1365–L1365
+  insert: antes inserción después deL1563; después L1564–L1585
+  SHA-256 posterior: 71b871b36440217eb224cb27f241ca29e0bdfaf701296fa3751ab46d98f3c1c8
+
+docs/diagramas/INTERFAZ.md
+  replace: antes L3–L3; después L3–L3
+  replace: antes L358–L360; después L358–L360
+  replace: antes L369–L369; después L369–L369
+  replace: antes L644–L644; después L644–L644
+  insert: antes inserción después deL671; después L672–L693
+  SHA-256 posterior: f212ebef0f2ddbc77fe5bf0134bad3f52159ce5b00f5ef0f24ba5e6cb5201916
+
+docs/diagramas/README.md
+  replace: antes L3–L3; después L3–L3
+  replace: antes L94–L94; después L94–L94
+  replace: antes L192–L192; después L192–L192
+  insert: antes inserción después deL232; después L233–L257
+  SHA-256 posterior: c39160ad3e0155314f775aed07ad3497299807243b177a5cd260ea8a766dc7e1
+
+docs/incidencias/OBSERVACIONES_POST_PAQUETE_1_20261209.md
+  replace: antes L3–L3; después L3–L3
+  replace: antes L5–L5; después L5–L5
+  replace: antes L96–L96; después L96–L96
+  insert: antes inserción después deL128; después L129–L151
+  SHA-256 posterior: d8c893e14715f195a1b18bb1d0b249e75cfe77d61dcb6e96a38bddbe894768ae
+
+docs/incidencias/REGISTRO_FINALIZACION_V14.md
+  replace: antes L1–L1; después L1–L1
+  replace: antes L3–L3; después L3–L3
+  replace: antes L20–L20; después L20–L26
+  replace: antes L22–L22; después L28–L28
+  replace: antes L24–L27; después L30–L34
+  replace: antes L78–L78; después L85–L85
+  replace: antes L276–L276; después L283–L283
+  insert: antes inserción después deL316; después L324–L378
+  SHA-256 posterior: 3a21acaaab6627de39dfac0cc01202c21ab4e1efa140fd6083e4239914505a3d
+
+ACTUALIZADOS: READMEprincipal, CHANGELOG, CONVENCIONES, DIRECTIVAS, UX,
+las cinco vistas de diagramas y su índice, registro de finalización y observacionesP1.
+Los cuatro estados en las tablas de FLUJOS/ESTADOS/INTERFAZ se cierran
+conservando prioridades y referencias a líneas de los informes históricos.
+El resto de textos fechados mantiene sus antecedentes; el encabezado y cierre
+actual identifican explícitamente qué estado prevalece.
+
+docs/diagramas/ARQUITECTURA.md: ACTUALIZAR aceptación y registro; SIN IMPACTO en
+  topología, firmas, llamadas, estados, navegación, estética o cuerpos Mermaid.
+docs/diagramas/FUNCIONES.md: ACTUALIZAR aceptación y registro; SIN IMPACTO en
+  topología, firmas, llamadas, estados, navegación, estética o cuerpos Mermaid.
+docs/diagramas/FLUJOS.md: ACTUALIZAR aceptación y registro; SIN IMPACTO en
+  topología, firmas, llamadas, estados, navegación, estética o cuerpos Mermaid.
+docs/diagramas/ESTADOS.md: ACTUALIZAR aceptación y registro; SIN IMPACTO en
+  topología, firmas, llamadas, estados, navegación, estética o cuerpos Mermaid.
+docs/diagramas/INTERFAZ.md: ACTUALIZAR aceptación y registro; SIN IMPACTO en
+  topología, firmas, llamadas, estados, navegación, estética o cuerpos Mermaid.
+35/35cuerpos idénticos a0dfe0c9por SHA-256. Se conserva su parse/render anterior
+por identidad, sin afirmar un nuevo parseado/renderizado en esta intervención.
+No se renumeran etiquetas Lnnn históricas ni cambian ubicaciones de código.
+Este TXT nuevo se incorpora en docs/informes; sus enlaces relativos quedan
+verificados antes del commit. El diff siguiente cubre13Markdown: no se incluye
+este archivo dentro de su propio diff, para evitar autorreferencia recursiva.
+
+8. INTEGRIDAD Y CUMPLIMIENTO
+============================
+Estado inicial: rama de integración correcta, HEAD0dfe0c9, Git limpio.
+Estado previo al commit autorizado:13Markdown modificados y esteTXT nuevo.
+73archivos preexistentes inventariados,60sin cambios y13documentos actualizados.
+11CPP/H idénticos;37TXT originales, datos, ranking y binario previo conservados.
+ApuntaMemoriaDePendientes.md intacto. Mismos permisos/estética/lógica, sin
+funciones, variables, tipos, constantes o módulos nuevos.
+Índice sin cambios hasta la incorporación explícita de los14archivos autorizados.
+Refs/stash/main sin cambios en esta captura; no se aplica stash.
+DIRECTIVASv1.4 y programav0.9.4 conservados. Se aplica control documental§7
+y protocolo§8. No se compila, prueba, ejecuta el juego, creaPR o integra main.
+gitdiff--check: correcto. La autorización vigente incluye commit/push documental
+solo en integration/backdoor-17-18; el resultado remoto se comprueba después.
+No se incluyen auditorías ajenas, binarios,ZIP, datos o evidencias auxiliares.
+
+## integration/backdoor-17-18...origin/integration/backdoor-17-18
+ M README.md
+ M docs/CHANGELOG_Sodoku_C++.md
+ M docs/CONVENCIONES.md
+ M docs/DIRECTIVAS.md
+ M docs/UX.md
+ M docs/diagramas/ARQUITECTURA.md
+ M docs/diagramas/ESTADOS.md
+ M docs/diagramas/FLUJOS.md
+ M docs/diagramas/FUNCIONES.md
+ M docs/diagramas/INTERFAZ.md
+ M docs/diagramas/README.md
+ M docs/incidencias/OBSERVACIONES_POST_PAQUETE_1_20261209.md
+ M docs/incidencias/REGISTRO_FINALIZACION_V14.md
+Nuevo documento a incorporar: docs/informes/INFORME_CIERRE_DEFINITIVO_PAQUETE_3_20261214.txt
+Balance del diff documental previo a esteTXT (+/-por archivo):
+19	1	README.md
+28	3	docs/CHANGELOG_Sodoku_C++.md
+21	3	docs/CONVENCIONES.md
+22	4	docs/DIRECTIVAS.md
+21	3	docs/UX.md
+24	2	docs/diagramas/ARQUITECTURA.md
+29	7	docs/diagramas/ESTADOS.md
+28	6	docs/diagramas/FLUJOS.md
+24	2	docs/diagramas/FUNCIONES.md
+28	6	docs/diagramas/INTERFAZ.md
+28	3	docs/diagramas/README.md
+26	3	docs/incidencias/OBSERVACIONES_POST_PAQUETE_1_20261209.md
+72	10	docs/incidencias/REGISTRO_FINALIZACION_V14.md
+
+9. DIFF DOCUMENTAL COMPLETO RESPECTO DE0dfe0c9
+==============================================
+Formato: gitdiff --no-ext-diff --no-color --full-index --unified=0.
+Todos los hunks de13Markdown, sin omisiones. SHA-256: e8cac19f846c855cad60008682b4a8f559e96f2718b0c151ec2bd0d5b5a0eca7
+----- INICIO DEL DIFF DOCUMENTAL COMPLETO -----
+diff --git a/README.md b/README.md
+index 55e06d410d3bfd0d02b7ba0734f3e22d3c91777b..40fecd37a3b09608cc5fe25097e548facd1cc310 100644
+--- a/README.md
++++ b/README.md
+@@ -3 +3 @@
+-> **Paquete 3 — implementación local, 12/12/2026, base 1fe4276.** Tiempo activo acumulado y congelado; D11 competitiva ausente/todo cero; parser y reemplazo S/N transaccionales; guardados y ranking protegidos; agotados derivados. ARQ-05/06/07/16 corregidas técnicamente, **PENDIENTES de validación y cierre del autor**. Balance original: **11 cerradas y 9 pendientes**; Windows real **PENDIENTE**. Se preservan P1/P2, AUD-10, estética, permisos, O12 histórico14/17+3parciales y BD-02.2.A15/18. Programa v0.9.4 y DIRECTIVAS v1.4. Sin commit/push/PR/merge ni paquete4. Los estados fechados anteriores conservan su carácter histórico. [Informe consolidado incorporado](docs/informes/INFORME_IMPLEMENTACION_PAQUETE_3_20261212.txt).
++> **CIERRE DEFINITIVO DEL PAQUETE 3 — registro del 14/12/2026 UTC.** El autor aprueba la validación manual en DELL/Zorin OS y autoriza cerrar **ARQ-05, ARQ-06, ARQ-07 y ARQ-16** sobre la implementación publicada en 0dfe0c97a1973d3dfa97653b3e6b98d52ed7d6b5. **20 registros originales = 15 cerradas y 5 pendientes**. **Windows real PENDIENTE para la validación integral**, sin bloquear este cierre ni agregar una incidencia. Programa v0.9.4 y DIRECTIVAS v1.4 conservados. Código, estética, datos y 35 cuerpos Mermaid intactos; no se repiten compilaciones o pruebas. Publicación documental autorizada solo en integration/backdoor-17-18; sin PR, merge a main ni paquete 4. La fecha exacta de las pruebas manuales no fue informada; las secciones fechadas y los TXT anteriores mantienen su contexto histórico. [Informe de cierre definitivo](docs/informes/INFORME_CIERRE_DEFINITIVO_PAQUETE_3_20261214.txt).
+@@ -144,0 +145,18 @@ push,PR,merge ni cierre de incidencias.
++
++
++## Cierre definitivo del paquete 3 — registro 14/12/2026
++
++El autor confirma compilación sin advertencias, acumulación y recuperación de tiempos,
++cancelación/confirmación de reemplazo, rechazo de archivos defectuosos, reconstrucción
++válida de SOLUCION antigua, igualdad de duración entre resumen/ranking, contador
++de agotados correcto y guardados satisfactorios. Es evidencia comunicada por el autor,
++no una nueva ejecución de Codex ni un número de ensayos independientes.
++
++ARQ-05/06/07/16 quedan CERRADAS dentro del alcance aprobado de paquete 3.
++La reserva D11 queda aceptada en su política autorizada: reconstrucción competitiva
++ausente/toda cero, sin atribuir solución original o única; referencias competitivas
++parciales o defectuosas se rechazan, preservando fijas vacías, partidas libres y
++referencias completas válidas.
++No se altera ninguna regla al registrar este cierre. Balance: 15 cerradas y 5 pendientes de 20 originales;
++Windows real sigue PENDIENTE para validación integral. O12 histórico 14/17 más 3 parciales,
++BD-02.2.A 15/18 y otros seguimientos conservan su alcance, sin cierres por inferencia.
+diff --git a/docs/CHANGELOG_Sodoku_C++.md b/docs/CHANGELOG_Sodoku_C++.md
+index 748cc92aec52ca8bda50c5e1df8d21e3d2afc793..029afce53ddf5392f8bbd830b238cc28aee74e18 100644
+--- a/docs/CHANGELOG_Sodoku_C++.md
++++ b/docs/CHANGELOG_Sodoku_C++.md
+@@ -3 +3 @@
+-> **Paquete 3 — implementación local, 12/12/2026, base 1fe4276.** Tiempo activo acumulado y congelado; D11 competitiva ausente/todo cero; parser y reemplazo S/N transaccionales; guardados y ranking protegidos; agotados derivados. ARQ-05/06/07/16 corregidas técnicamente, **PENDIENTES de validación y cierre del autor**. Balance original: **11 cerradas y 9 pendientes**; Windows real **PENDIENTE**. Se preservan P1/P2, AUD-10, estética, permisos, O12 histórico14/17+3parciales y BD-02.2.A15/18. Programa v0.9.4 y DIRECTIVAS v1.4. Sin commit/push/PR/merge ni paquete4. Los estados fechados anteriores conservan su carácter histórico. [Informe consolidado incorporado](informes/INFORME_IMPLEMENTACION_PAQUETE_3_20261212.txt).
++> **CIERRE DEFINITIVO DEL PAQUETE 3 — registro del 14/12/2026 UTC.** El autor aprueba la validación manual en DELL/Zorin OS y autoriza cerrar **ARQ-05, ARQ-06, ARQ-07 y ARQ-16** sobre la implementación publicada en 0dfe0c97a1973d3dfa97653b3e6b98d52ed7d6b5. **20 registros originales = 15 cerradas y 5 pendientes**. **Windows real PENDIENTE para la validación integral**, sin bloquear este cierre ni agregar una incidencia. Programa v0.9.4 y DIRECTIVAS v1.4 conservados. Código, estética, datos y 35 cuerpos Mermaid intactos; no se repiten compilaciones o pruebas. Publicación documental autorizada solo en integration/backdoor-17-18; sin PR, merge a main ni paquete 4. La fecha exacta de las pruebas manuales no fue informada; las secciones fechadas y los TXT anteriores mantienen su contexto histórico. [Informe de cierre definitivo](informes/INFORME_CIERRE_DEFINITIVO_PAQUETE_3_20261214.txt).
+@@ -556 +556 @@ Validación de esta revisión: compilación GCC C++17 -Wall -Wextra -pthread y p
+-ARQ-02/03/04: implementación y verificación automática efectuadas, **PENDIENTES de revisión/validación manual y cierre**. Conservar 15 pendientes, los cuatro cierres autorizados, INC-EOF-01 ALTA/PENDIENTE, ARQ-14 P3/PENDIENTE, O12 histórico14/17 más tres parcialmente verificadas y BD-02.2.A15/18. El alcance acotado no cierra ARQ-07/08/14 ni la cobertura general EOF. Sin commit, push, PR, merge o cambio de rama; programa v0.9.4 y DIRECTIVASv1.4.
++ARQ-02/03/04: implementación y verificación automática efectuadas, **PENDIENTES de revisión/validación manual y cierre**. Conservar 15 pendientes, los cuatro cierres autorizados, INC-EOF-01 ALTA/PENDIENTE, ARQ-14 P3/PENDIENTE, O12 histórico14/17 más tres parcialmente verificadas y BD-02.2.A 15/18. El alcance acotado no cierra ARQ-07/08/14 ni la cobertura general EOF. Sin commit, push, PR, merge o cambio de rama; programa v0.9.4 y DIRECTIVASv1.4.
+@@ -667 +667 @@ Evidencias complementarias en
+-Balance11 cerradas/9pendientes; O12 histórico14/17+3parciales y BD-02.2.A15/18
++Balance11 cerradas/9pendientes; O12 histórico 14/17 más 3 parciales y BD-02.2.A 15/18
+@@ -707,0 +708,25 @@ push,PR,merge ni cierre de incidencias.
++
++
++## Cierre definitivo del paquete 3 — registro 14/12/2026
++
++El autor confirma compilación sin advertencias, acumulación y recuperación de tiempos,
++cancelación/confirmación de reemplazo, rechazo de archivos defectuosos, reconstrucción
++válida de SOLUCION antigua, igualdad de duración entre resumen/ranking, contador
++de agotados correcto y guardados satisfactorios. Es evidencia comunicada por el autor,
++no una nueva ejecución de Codex ni un número de ensayos independientes.
++
++ARQ-05/06/07/16 quedan CERRADAS dentro del alcance aprobado de paquete 3.
++La reserva D11 queda aceptada en su política autorizada: reconstrucción competitiva
++ausente/toda cero, sin atribuir solución original o única; referencias competitivas
++parciales o defectuosas se rechazan, preservando fijas vacías, partidas libres y
++referencias completas válidas.
++No se altera ninguna regla al registrar este cierre. Balance: 15 cerradas y 5 pendientes de 20 originales;
++Windows real sigue PENDIENTE para validación integral. O12 histórico 14/17 más 3 parciales,
++BD-02.2.A 15/18 y otros seguimientos conservan su alcance, sin cierres por inferencia.
++
++Seguimiento para el cierre final en main: **PENDIENTE revisar y conciliar las
++modificaciones locales del autor en [ApuntaMemoriaDePendientes.md](ApuntaMemoriaDePendientes.md) y
++luego incorporarlas en la integración final autorizada**. No se consideran ya
++recuperadas o incorporadas: este entorno tiene ese archivo sin cambios locales.
++Se preserva su contenido actual. No se autoriza ni ejecuta un merge en esta tarea.
++Este seguimiento no agrega un registro al balance original ni inicia el paquete 4.
+diff --git a/docs/CONVENCIONES.md b/docs/CONVENCIONES.md
+index 6cb31d2ad9a9cf3f9210a1c01ec05ba288702aeb..be53c6f3f44eede17a85010f5d6e8dca0707953d 100644
+--- a/docs/CONVENCIONES.md
++++ b/docs/CONVENCIONES.md
+@@ -3 +3 @@
+-> **Paquete 3 — implementación local, 12/12/2026, base 1fe4276.** Tiempo activo acumulado y congelado; D11 competitiva ausente/todo cero; parser y reemplazo S/N transaccionales; guardados y ranking protegidos; agotados derivados. ARQ-05/06/07/16 corregidas técnicamente, **PENDIENTES de validación y cierre del autor**. Balance original: **11 cerradas y 9 pendientes**; Windows real **PENDIENTE**. Se preservan P1/P2, AUD-10, estética, permisos, O12 histórico14/17+3parciales y BD-02.2.A15/18. Programa v0.9.4 y DIRECTIVAS v1.4. Sin commit/push/PR/merge ni paquete4. Los estados fechados anteriores conservan su carácter histórico. [Informe consolidado incorporado](informes/INFORME_IMPLEMENTACION_PAQUETE_3_20261212.txt).
++> **CIERRE DEFINITIVO DEL PAQUETE 3 — registro del 14/12/2026 UTC.** El autor aprueba la validación manual en DELL/Zorin OS y autoriza cerrar **ARQ-05, ARQ-06, ARQ-07 y ARQ-16** sobre la implementación publicada en 0dfe0c97a1973d3dfa97653b3e6b98d52ed7d6b5. **20 registros originales = 15 cerradas y 5 pendientes**. **Windows real PENDIENTE para la validación integral**, sin bloquear este cierre ni agregar una incidencia. Programa v0.9.4 y DIRECTIVAS v1.4 conservados. Código, estética, datos y 35 cuerpos Mermaid intactos; no se repiten compilaciones o pruebas. Publicación documental autorizada solo en integration/backdoor-17-18; sin PR, merge a main ni paquete 4. La fecha exacta de las pruebas manuales no fue informada; las secciones fechadas y los TXT anteriores mantienen su contexto histórico. [Informe de cierre definitivo](informes/INFORME_CIERRE_DEFINITIVO_PAQUETE_3_20261214.txt).
+@@ -346 +346 @@ Validación de esta revisión: compilación GCC C++17 -Wall -Wextra -pthread y p
+-ARQ-02/03/04: implementación y verificación automática efectuadas, **PENDIENTES de revisión/validación manual y cierre**. Conservar 15 pendientes, los cuatro cierres autorizados, INC-EOF-01 ALTA/PENDIENTE, ARQ-14 P3/PENDIENTE, O12 histórico14/17 más tres parcialmente verificadas y BD-02.2.A15/18. El alcance acotado no cierra ARQ-07/08/14 ni la cobertura general EOF. Sin commit, push, PR, merge o cambio de rama; programa v0.9.4 y DIRECTIVASv1.4.
++ARQ-02/03/04: implementación y verificación automática efectuadas, **PENDIENTES de revisión/validación manual y cierre**. Conservar 15 pendientes, los cuatro cierres autorizados, INC-EOF-01 ALTA/PENDIENTE, ARQ-14 P3/PENDIENTE, O12 histórico14/17 más tres parcialmente verificadas y BD-02.2.A 15/18. El alcance acotado no cierra ARQ-07/08/14 ni la cobertura general EOF. Sin commit, push, PR, merge o cambio de rama; programa v0.9.4 y DIRECTIVASv1.4.
+@@ -427 +427 @@ Evidencias complementarias en
+-Balance11 cerradas/9pendientes; O12 histórico14/17+3parciales y BD-02.2.A15/18
++Balance11 cerradas/9pendientes; O12 histórico 14/17 más 3 parciales y BD-02.2.A 15/18
+@@ -454,0 +455,18 @@ push,PR,merge ni cierre de incidencias.
++
++
++## Cierre definitivo del paquete 3 — registro 14/12/2026
++
++El autor confirma compilación sin advertencias, acumulación y recuperación de tiempos,
++cancelación/confirmación de reemplazo, rechazo de archivos defectuosos, reconstrucción
++válida de SOLUCION antigua, igualdad de duración entre resumen/ranking, contador
++de agotados correcto y guardados satisfactorios. Es evidencia comunicada por el autor,
++no una nueva ejecución de Codex ni un número de ensayos independientes.
++
++ARQ-05/06/07/16 quedan CERRADAS dentro del alcance aprobado de paquete 3.
++La reserva D11 queda aceptada en su política autorizada: reconstrucción competitiva
++ausente/toda cero, sin atribuir solución original o única; referencias competitivas
++parciales o defectuosas se rechazan, preservando fijas vacías, partidas libres y
++referencias completas válidas.
++No se altera ninguna regla al registrar este cierre. Balance: 15 cerradas y 5 pendientes de 20 originales;
++Windows real sigue PENDIENTE para validación integral. O12 histórico 14/17 más 3 parciales,
++BD-02.2.A 15/18 y otros seguimientos conservan su alcance, sin cierres por inferencia.
+diff --git a/docs/DIRECTIVAS.md b/docs/DIRECTIVAS.md
+index 45879422b303d7c93f165934cd6c6eadb872226b..56e0b91be929affb1c664dcbe0cf4cb594062a2d 100644
+--- a/docs/DIRECTIVAS.md
++++ b/docs/DIRECTIVAS.md
+@@ -3 +3 @@
+-> **Paquete 3 — implementación local, 12/12/2026, base 1fe4276.** Tiempo activo acumulado y congelado; D11 competitiva ausente/todo cero; parser y reemplazo S/N transaccionales; guardados y ranking protegidos; agotados derivados. ARQ-05/06/07/16 corregidas técnicamente, **PENDIENTES de validación y cierre del autor**. Balance original: **11 cerradas y 9 pendientes**; Windows real **PENDIENTE**. Se preservan P1/P2, AUD-10, estética, permisos, O12 histórico14/17+3parciales y BD-02.2.A15/18. Programa v0.9.4 y DIRECTIVAS v1.4. Sin commit/push/PR/merge ni paquete4. Los estados fechados anteriores conservan su carácter histórico. [Informe consolidado incorporado](informes/INFORME_IMPLEMENTACION_PAQUETE_3_20261212.txt).
++> **CIERRE DEFINITIVO DEL PAQUETE 3 — registro del 14/12/2026 UTC.** El autor aprueba la validación manual en DELL/Zorin OS y autoriza cerrar **ARQ-05, ARQ-06, ARQ-07 y ARQ-16** sobre la implementación publicada en 0dfe0c97a1973d3dfa97653b3e6b98d52ed7d6b5. **20 registros originales = 15 cerradas y 5 pendientes**. **Windows real PENDIENTE para la validación integral**, sin bloquear este cierre ni agregar una incidencia. Programa v0.9.4 y DIRECTIVAS v1.4 conservados. Código, estética, datos y 35 cuerpos Mermaid intactos; no se repiten compilaciones o pruebas. Publicación documental autorizada solo en integration/backdoor-17-18; sin PR, merge a main ni paquete 4. La fecha exacta de las pruebas manuales no fue informada; las secciones fechadas y los TXT anteriores mantienen su contexto histórico. [Informe de cierre definitivo](informes/INFORME_CIERRE_DEFINITIVO_PAQUETE_3_20261214.txt).
+@@ -287 +287 @@ Validación de esta revisión: compilación GCC C++17 -Wall -Wextra -pthread y p
+-ARQ-02/03/04: implementación y verificación automática efectuadas, **PENDIENTES de revisión/validación manual y cierre**. Conservar 15 pendientes, los cuatro cierres autorizados, INC-EOF-01 ALTA/PENDIENTE, ARQ-14 P3/PENDIENTE, O12 histórico14/17 más tres parcialmente verificadas y BD-02.2.A15/18. El alcance acotado no cierra ARQ-07/08/14 ni la cobertura general EOF. Sin commit, push, PR, merge o cambio de rama; programa v0.9.4 y DIRECTIVASv1.4.
++ARQ-02/03/04: implementación y verificación automática efectuadas, **PENDIENTES de revisión/validación manual y cierre**. Conservar 15 pendientes, los cuatro cierres autorizados, INC-EOF-01 ALTA/PENDIENTE, ARQ-14 P3/PENDIENTE, O12 histórico14/17 más tres parcialmente verificadas y BD-02.2.A 15/18. El alcance acotado no cierra ARQ-07/08/14 ni la cobertura general EOF. Sin commit, push, PR, merge o cambio de rama; programa v0.9.4 y DIRECTIVASv1.4.
+@@ -291 +291 @@ ARQ-02/03/04: implementación y verificación automática efectuadas, **PENDIENT
+-Base 2dc9bf8. Restaurar S/N en [2] y entrada directa a dificultad cuando corresponda; retirar selector 1/2/0. Recuperar exclusivamente los dos avisos originales de inicio/dificultad y sus colores/presentacion. No reintroducir nombres locales eliminados: usar nivelIndex existente para imprimir la dificultad. Mantener respuestas completas, EOF seguro, cancelacion sin perdida de contexto ni pausa adicional, una generacion por nueva y ninguna por reanudacion. No restaurar revocaciones por navegacion ni el desbloqueo S2; otras opciones y helpers intactos. Verificar casos con datos ficticios aislados y recorridos de la aplicacion completa; no trasladar resultados historicos como pruebas nuevas. Conservar 35 Mermaid, reserva D11, 15 pendientes, O12 historico14/17 con tres parciales y BD-02.2.A15/18. Sin commit/push. La metodologia v1.4 y el protocolo §8 no cambian.
++Base 2dc9bf8. Restaurar S/N en [2] y entrada directa a dificultad cuando corresponda; retirar selector 1/2/0. Recuperar exclusivamente los dos avisos originales de inicio/dificultad y sus colores/presentacion. No reintroducir nombres locales eliminados: usar nivelIndex existente para imprimir la dificultad. Mantener respuestas completas, EOF seguro, cancelacion sin perdida de contexto ni pausa adicional, una generacion por nueva y ninguna por reanudacion. No restaurar revocaciones por navegacion ni el desbloqueo S2; otras opciones y helpers intactos. Verificar casos con datos ficticios aislados y recorridos de la aplicacion completa; no trasladar resultados historicos como pruebas nuevas. Conservar 35 Mermaid, reserva D11, 15 pendientes, O12 historico14/17 con tres parciales y BD-02.2.A 15/18. Sin commit/push. La metodologia v1.4 y el protocolo §8 no cambian.
+@@ -420 +420 @@ Evidencias complementarias en
+-Balance11 cerradas/9pendientes; O12 histórico14/17+3parciales y BD-02.2.A15/18
++Balance11 cerradas/9pendientes; O12 histórico 14/17 más 3 parciales y BD-02.2.A 15/18
+@@ -447,0 +448,18 @@ push,PR,merge ni cierre de incidencias.
++
++
++## Cierre definitivo del paquete 3 — registro 14/12/2026
++
++El autor confirma compilación sin advertencias, acumulación y recuperación de tiempos,
++cancelación/confirmación de reemplazo, rechazo de archivos defectuosos, reconstrucción
++válida de SOLUCION antigua, igualdad de duración entre resumen/ranking, contador
++de agotados correcto y guardados satisfactorios. Es evidencia comunicada por el autor,
++no una nueva ejecución de Codex ni un número de ensayos independientes.
++
++ARQ-05/06/07/16 quedan CERRADAS dentro del alcance aprobado de paquete 3.
++La reserva D11 queda aceptada en su política autorizada: reconstrucción competitiva
++ausente/toda cero, sin atribuir solución original o única; referencias competitivas
++parciales o defectuosas se rechazan, preservando fijas vacías, partidas libres y
++referencias completas válidas.
++No se altera ninguna regla al registrar este cierre. Balance: 15 cerradas y 5 pendientes de 20 originales;
++Windows real sigue PENDIENTE para validación integral. O12 histórico 14/17 más 3 parciales,
++BD-02.2.A 15/18 y otros seguimientos conservan su alcance, sin cierres por inferencia.
+diff --git a/docs/UX.md b/docs/UX.md
+index 3d1f732658056b64b1edffcc7cd57a9d095fd61a..fffa89d33e4c25cc8669740e27ea1219de95d7da 100644
+--- a/docs/UX.md
++++ b/docs/UX.md
+@@ -3 +3 @@
+-> **Paquete 3 — implementación local, 12/12/2026, base 1fe4276.** Tiempo activo acumulado y congelado; D11 competitiva ausente/todo cero; parser y reemplazo S/N transaccionales; guardados y ranking protegidos; agotados derivados. ARQ-05/06/07/16 corregidas técnicamente, **PENDIENTES de validación y cierre del autor**. Balance original: **11 cerradas y 9 pendientes**; Windows real **PENDIENTE**. Se preservan P1/P2, AUD-10, estética, permisos, O12 histórico14/17+3parciales y BD-02.2.A15/18. Programa v0.9.4 y DIRECTIVAS v1.4. Sin commit/push/PR/merge ni paquete4. Los estados fechados anteriores conservan su carácter histórico. [Informe consolidado incorporado](informes/INFORME_IMPLEMENTACION_PAQUETE_3_20261212.txt).
++> **CIERRE DEFINITIVO DEL PAQUETE 3 — registro del 14/12/2026 UTC.** El autor aprueba la validación manual en DELL/Zorin OS y autoriza cerrar **ARQ-05, ARQ-06, ARQ-07 y ARQ-16** sobre la implementación publicada en 0dfe0c97a1973d3dfa97653b3e6b98d52ed7d6b5. **20 registros originales = 15 cerradas y 5 pendientes**. **Windows real PENDIENTE para la validación integral**, sin bloquear este cierre ni agregar una incidencia. Programa v0.9.4 y DIRECTIVAS v1.4 conservados. Código, estética, datos y 35 cuerpos Mermaid intactos; no se repiten compilaciones o pruebas. Publicación documental autorizada solo en integration/backdoor-17-18; sin PR, merge a main ni paquete 4. La fecha exacta de las pruebas manuales no fue informada; las secciones fechadas y los TXT anteriores mantienen su contexto histórico. [Informe de cierre definitivo](informes/INFORME_CIERRE_DEFINITIVO_PAQUETE_3_20261214.txt).
+@@ -275 +275 @@ Validación de esta revisión: compilación GCC C++17 -Wall -Wextra -pthread y p
+-ARQ-02/03/04: implementación y verificación automática efectuadas, **PENDIENTES de revisión/validación manual y cierre**. Conservar 15 pendientes, los cuatro cierres autorizados, INC-EOF-01 ALTA/PENDIENTE, ARQ-14 P3/PENDIENTE, O12 histórico14/17 más tres parcialmente verificadas y BD-02.2.A15/18. El alcance acotado no cierra ARQ-07/08/14 ni la cobertura general EOF. Sin commit, push, PR, merge o cambio de rama; programa v0.9.4 y DIRECTIVASv1.4.
++ARQ-02/03/04: implementación y verificación automática efectuadas, **PENDIENTES de revisión/validación manual y cierre**. Conservar 15 pendientes, los cuatro cierres autorizados, INC-EOF-01 ALTA/PENDIENTE, ARQ-14 P3/PENDIENTE, O12 histórico14/17 más tres parcialmente verificadas y BD-02.2.A 15/18. El alcance acotado no cierra ARQ-07/08/14 ni la cobertura general EOF. Sin commit, push, PR, merge o cambio de rama; programa v0.9.4 y DIRECTIVASv1.4.
+@@ -392 +392 @@ Evidencias complementarias en
+-Balance11 cerradas/9pendientes; O12 histórico14/17+3parciales y BD-02.2.A15/18
++Balance11 cerradas/9pendientes; O12 histórico 14/17 más 3 parciales y BD-02.2.A 15/18
+@@ -419,0 +420,18 @@ push,PR,merge ni cierre de incidencias.
++
++
++## Cierre definitivo del paquete 3 — registro 14/12/2026
++
++El autor confirma compilación sin advertencias, acumulación y recuperación de tiempos,
++cancelación/confirmación de reemplazo, rechazo de archivos defectuosos, reconstrucción
++válida de SOLUCION antigua, igualdad de duración entre resumen/ranking, contador
++de agotados correcto y guardados satisfactorios. Es evidencia comunicada por el autor,
++no una nueva ejecución de Codex ni un número de ensayos independientes.
++
++ARQ-05/06/07/16 quedan CERRADAS dentro del alcance aprobado de paquete 3.
++La reserva D11 queda aceptada en su política autorizada: reconstrucción competitiva
++ausente/toda cero, sin atribuir solución original o única; referencias competitivas
++parciales o defectuosas se rechazan, preservando fijas vacías, partidas libres y
++referencias completas válidas.
++No se altera ninguna regla al registrar este cierre. Balance: 15 cerradas y 5 pendientes de 20 originales;
++Windows real sigue PENDIENTE para validación integral. O12 histórico 14/17 más 3 parciales,
++BD-02.2.A 15/18 y otros seguimientos conservan su alcance, sin cierres por inferencia.
+diff --git a/docs/diagramas/ARQUITECTURA.md b/docs/diagramas/ARQUITECTURA.md
+index a48b37b0405d00382c74260aeda3214afcb8ae8f..ebe3d5db9178e233f2754c4541accfdff5284184 100644
+--- a/docs/diagramas/ARQUITECTURA.md
++++ b/docs/diagramas/ARQUITECTURA.md
+@@ -3 +3 @@
+-> **Paquete 3 — implementación local, 12/12/2026, base 1fe4276.** Tiempo activo acumulado y congelado; D11 competitiva ausente/todo cero; parser y reemplazo S/N transaccionales; guardados y ranking protegidos; agotados derivados. ARQ-05/06/07/16 corregidas técnicamente, **PENDIENTES de validación y cierre del autor**. Balance original: **11 cerradas y 9 pendientes**; Windows real **PENDIENTE**. Se preservan P1/P2, AUD-10, estética, permisos, O12 histórico14/17+3parciales y BD-02.2.A15/18. Programa v0.9.4 y DIRECTIVAS v1.4. Sin commit/push/PR/merge ni paquete4. Los estados fechados anteriores conservan su carácter histórico. [Informe consolidado incorporado](../informes/INFORME_IMPLEMENTACION_PAQUETE_3_20261212.txt).
++> **CIERRE DEFINITIVO DEL PAQUETE 3 — registro del 14/12/2026 UTC.** El autor aprueba la validación manual en DELL/Zorin OS y autoriza cerrar **ARQ-05, ARQ-06, ARQ-07 y ARQ-16** sobre la implementación publicada en 0dfe0c97a1973d3dfa97653b3e6b98d52ed7d6b5. **20 registros originales = 15 cerradas y 5 pendientes**. **Windows real PENDIENTE para la validación integral**, sin bloquear este cierre ni agregar una incidencia. Programa v0.9.4 y DIRECTIVAS v1.4 conservados. Código, estética, datos y 35 cuerpos Mermaid intactos; no se repiten compilaciones o pruebas. Publicación documental autorizada solo en integration/backdoor-17-18; sin PR, merge a main ni paquete 4. La fecha exacta de las pruebas manuales no fue informada; las secciones fechadas y los TXT anteriores mantienen su contexto histórico. [Informe de cierre definitivo](../informes/INFORME_CIERRE_DEFINITIVO_PAQUETE_3_20261214.txt).
+@@ -277 +277 @@ Evidencias complementarias en
+-Balance11 cerradas/9pendientes; O12 histórico14/17+3parciales y BD-02.2.A15/18
++Balance11 cerradas/9pendientes; O12 histórico 14/17 más 3 parciales y BD-02.2.A 15/18
+@@ -304,0 +305,22 @@ push,PR,merge ni cierre de incidencias.
++
++
++## Cierre definitivo del paquete 3 — registro 14/12/2026
++
++El autor confirma compilación sin advertencias, acumulación y recuperación de tiempos,
++cancelación/confirmación de reemplazo, rechazo de archivos defectuosos, reconstrucción
++válida de SOLUCION antigua, igualdad de duración entre resumen/ranking, contador
++de agotados correcto y guardados satisfactorios. Es evidencia comunicada por el autor,
++no una nueva ejecución de Codex ni un número de ensayos independientes.
++
++ARQ-05/06/07/16 quedan CERRADAS dentro del alcance aprobado de paquete 3.
++La reserva D11 queda aceptada en su política autorizada: reconstrucción competitiva
++ausente/toda cero, sin atribuir solución original o única; referencias competitivas
++parciales o defectuosas se rechazan, preservando fijas vacías, partidas libres y
++referencias completas válidas.
++No se altera ninguna regla al registrar este cierre. Balance: 15 cerradas y 5 pendientes de 20 originales;
++Windows real sigue PENDIENTE para validación integral. O12 histórico 14/17 más 3 parciales,
++BD-02.2.A 15/18 y otros seguimientos conservan su alcance, sin cierres por inferencia.
++
++Control §7: ACTUALIZAR aceptación/registro; SIN IMPACTO en módulos, firmas,
++llamadas, estados, interfaz o cuerpos Mermaid. Se preserva su validación anterior
++por identidad de los 35 bloques; no hay nueva compilación, prueba o renderizado.
+diff --git a/docs/diagramas/ESTADOS.md b/docs/diagramas/ESTADOS.md
+index 7b89d6aad9870aaded23cdf6b68116c81c9fc2a4..ada3677fb08a24138ce760cdf328dcaf5f4754f3 100644
+--- a/docs/diagramas/ESTADOS.md
++++ b/docs/diagramas/ESTADOS.md
+@@ -3 +3 @@
+-> **Paquete 3 — implementación local, 12/12/2026, base 1fe4276.** Tiempo activo acumulado y congelado; D11 competitiva ausente/todo cero; parser y reemplazo S/N transaccionales; guardados y ranking protegidos; agotados derivados. ARQ-05/06/07/16 corregidas técnicamente, **PENDIENTES de validación y cierre del autor**. Balance original: **11 cerradas y 9 pendientes**; Windows real **PENDIENTE**. Se preservan P1/P2, AUD-10, estética, permisos, O12 histórico14/17+3parciales y BD-02.2.A15/18. Programa v0.9.4 y DIRECTIVAS v1.4. Sin commit/push/PR/merge ni paquete4. Los estados fechados anteriores conservan su carácter histórico. [Informe consolidado incorporado](../informes/INFORME_IMPLEMENTACION_PAQUETE_3_20261212.txt).
++> **CIERRE DEFINITIVO DEL PAQUETE 3 — registro del 14/12/2026 UTC.** El autor aprueba la validación manual en DELL/Zorin OS y autoriza cerrar **ARQ-05, ARQ-06, ARQ-07 y ARQ-16** sobre la implementación publicada en 0dfe0c97a1973d3dfa97653b3e6b98d52ed7d6b5. **20 registros originales = 15 cerradas y 5 pendientes**. **Windows real PENDIENTE para la validación integral**, sin bloquear este cierre ni agregar una incidencia. Programa v0.9.4 y DIRECTIVAS v1.4 conservados. Código, estética, datos y 35 cuerpos Mermaid intactos; no se repiten compilaciones o pruebas. Publicación documental autorizada solo en integration/backdoor-17-18; sin PR, merge a main ni paquete 4. La fecha exacta de las pruebas manuales no fue informada; las secciones fechadas y los TXT anteriores mantienen su contexto histórico. [Informe de cierre definitivo](../informes/INFORME_CIERRE_DEFINITIVO_PAQUETE_3_20261214.txt).
+@@ -263,3 +263,3 @@ Antecedente al 02/12/2026: los 19 registros históricos incluían ARQ-01 **RESUE
+-| ARQ-05 · PENDIENTE | P2 | Persistencia parcial del tiempo y estadísticas. | [H §11, L1392–L1396](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1392-L1396) |
+-| ARQ-06 · PENDIENTE | P2 | Punteros de localtime. | [H §11, L1397–L1401](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1397-L1401) |
+-| ARQ-07 · PENDIENTE | P2 | Formato y coherencia no uniformes. | [H §11, L1402–L1410](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1402-L1410) |
++| ARQ-05 · CERRADA 14/12/2026 | P2 | Cierre autorizado por el autor tras validación manual DELL/Zorin OS; implementación 0dfe0c9. Prioridad y referencia históricas conservadas. | [H §11, L1392–L1396](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1392-L1396) |
++| ARQ-06 · CERRADA 14/12/2026 | P2 | Cierre autorizado por el autor tras validación manual DELL/Zorin OS; implementación 0dfe0c9. Prioridad y referencia históricas conservadas. | [H §11, L1397–L1401](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1397-L1401) |
++| ARQ-07 · CERRADA 14/12/2026 | P2 | Cierre autorizado por el autor tras validación manual DELL/Zorin OS; implementación 0dfe0c9. Prioridad y referencia históricas conservadas. | [H §11, L1402–L1410](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1402-L1410) |
+@@ -274 +274 @@ Antecedente al 02/12/2026: los 19 registros históricos incluían ARQ-01 **RESUE
+-| ARQ-16 · PENDIENTE | P2 | Errores de persistencia. | [H §11, L1454–L1459](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1454-L1459) |
++| ARQ-16 · CERRADA 14/12/2026 | P2 | Cierre autorizado por el autor tras validación manual DELL/Zorin OS; implementación 0dfe0c9. Prioridad y referencia históricas conservadas. | [H §11, L1454–L1459](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1454-L1459) |
+@@ -353 +353 @@ Carga: S temporal parte de false, sin herencia de otra partida. Completo coheren
+-ARQ-02/03/04 quedan corregidas y comprobadas automáticamente dentro de paquete 1, **PENDIENTES de revisión/validación manual y cierre del autor**. No se anticipa el cierre integral de ARQ-07/08/14 o INC-EOF-01. El balance continúa 15 pendientes hasta aprobación de cierres, además de O12 parcial y BD-02.2.A15/18.
++ARQ-02/03/04 quedan corregidas y comprobadas automáticamente dentro de paquete 1, **PENDIENTES de revisión/validación manual y cierre del autor**. No se anticipa el cierre integral de ARQ-07/08/14 o INC-EOF-01. El balance continúa 15 pendientes hasta aprobación de cierres, además de O12 parcial y BD-02.2.A 15/18.
+@@ -446 +446 @@ Evidencias complementarias en
+-Balance11 cerradas/9pendientes; O12 histórico14/17+3parciales y BD-02.2.A15/18
++Balance11 cerradas/9pendientes; O12 histórico 14/17 más 3 parciales y BD-02.2.A 15/18
+@@ -473,0 +474,22 @@ push,PR,merge ni cierre de incidencias.
++
++
++## Cierre definitivo del paquete 3 — registro 14/12/2026
++
++El autor confirma compilación sin advertencias, acumulación y recuperación de tiempos,
++cancelación/confirmación de reemplazo, rechazo de archivos defectuosos, reconstrucción
++válida de SOLUCION antigua, igualdad de duración entre resumen/ranking, contador
++de agotados correcto y guardados satisfactorios. Es evidencia comunicada por el autor,
++no una nueva ejecución de Codex ni un número de ensayos independientes.
++
++ARQ-05/06/07/16 quedan CERRADAS dentro del alcance aprobado de paquete 3.
++La reserva D11 queda aceptada en su política autorizada: reconstrucción competitiva
++ausente/toda cero, sin atribuir solución original o única; referencias competitivas
++parciales o defectuosas se rechazan, preservando fijas vacías, partidas libres y
++referencias completas válidas.
++No se altera ninguna regla al registrar este cierre. Balance: 15 cerradas y 5 pendientes de 20 originales;
++Windows real sigue PENDIENTE para validación integral. O12 histórico 14/17 más 3 parciales,
++BD-02.2.A 15/18 y otros seguimientos conservan su alcance, sin cierres por inferencia.
++
++Control §7: ACTUALIZAR aceptación/registro; SIN IMPACTO en módulos, firmas,
++llamadas, estados, interfaz o cuerpos Mermaid. Se preserva su validación anterior
++por identidad de los 35 bloques; no hay nueva compilación, prueba o renderizado.
+diff --git a/docs/diagramas/FLUJOS.md b/docs/diagramas/FLUJOS.md
+index 3257fbd998bfbcc73caec26cc4fc746976d60120..5413bd708afc941315c94898f7ea50a941959164 100644
+--- a/docs/diagramas/FLUJOS.md
++++ b/docs/diagramas/FLUJOS.md
+@@ -3 +3 @@
+-> **Paquete 3 — implementación local, 12/12/2026, base 1fe4276.** Tiempo activo acumulado y congelado; D11 competitiva ausente/todo cero; parser y reemplazo S/N transaccionales; guardados y ranking protegidos; agotados derivados. ARQ-05/06/07/16 corregidas técnicamente, **PENDIENTES de validación y cierre del autor**. Balance original: **11 cerradas y 9 pendientes**; Windows real **PENDIENTE**. Se preservan P1/P2, AUD-10, estética, permisos, O12 histórico14/17+3parciales y BD-02.2.A15/18. Programa v0.9.4 y DIRECTIVAS v1.4. Sin commit/push/PR/merge ni paquete4. Los estados fechados anteriores conservan su carácter histórico. [Informe consolidado incorporado](../informes/INFORME_IMPLEMENTACION_PAQUETE_3_20261212.txt).
++> **CIERRE DEFINITIVO DEL PAQUETE 3 — registro del 14/12/2026 UTC.** El autor aprueba la validación manual en DELL/Zorin OS y autoriza cerrar **ARQ-05, ARQ-06, ARQ-07 y ARQ-16** sobre la implementación publicada en 0dfe0c97a1973d3dfa97653b3e6b98d52ed7d6b5. **20 registros originales = 15 cerradas y 5 pendientes**. **Windows real PENDIENTE para la validación integral**, sin bloquear este cierre ni agregar una incidencia. Programa v0.9.4 y DIRECTIVAS v1.4 conservados. Código, estética, datos y 35 cuerpos Mermaid intactos; no se repiten compilaciones o pruebas. Publicación documental autorizada solo en integration/backdoor-17-18; sin PR, merge a main ni paquete 4. La fecha exacta de las pruebas manuales no fue informada; las secciones fechadas y los TXT anteriores mantienen su contexto histórico. [Informe de cierre definitivo](../informes/INFORME_CIERRE_DEFINITIVO_PAQUETE_3_20261214.txt).
+@@ -435,3 +435,3 @@ Antecedente al 02/12/2026: los 19 registros históricos incluían ARQ-01 **RESUE
+-| ARQ-05 · PENDIENTE | P2 | Persistencia parcial del tiempo y estadísticas. | [H §11, L1392–L1396](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1392-L1396) |
+-| ARQ-06 · PENDIENTE | P2 | Punteros de localtime. | [H §11, L1397–L1401](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1397-L1401) |
+-| ARQ-07 · PENDIENTE | P2 | Formato y coherencia no uniformes. | [H §11, L1402–L1410](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1402-L1410) |
++| ARQ-05 · CERRADA 14/12/2026 | P2 | Cierre autorizado por el autor tras validación manual DELL/Zorin OS; implementación 0dfe0c9. Prioridad y referencia históricas conservadas. | [H §11, L1392–L1396](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1392-L1396) |
++| ARQ-06 · CERRADA 14/12/2026 | P2 | Cierre autorizado por el autor tras validación manual DELL/Zorin OS; implementación 0dfe0c9. Prioridad y referencia históricas conservadas. | [H §11, L1397–L1401](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1397-L1401) |
++| ARQ-07 · CERRADA 14/12/2026 | P2 | Cierre autorizado por el autor tras validación manual DELL/Zorin OS; implementación 0dfe0c9. Prioridad y referencia históricas conservadas. | [H §11, L1402–L1410](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1402-L1410) |
+@@ -446 +446 @@ Antecedente al 02/12/2026: los 19 registros históricos incluían ARQ-01 **RESUE
+-| ARQ-16 · PENDIENTE | P2 | Errores de persistencia. | [H §11, L1454–L1459](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1454-L1459) |
++| ARQ-16 · CERRADA 14/12/2026 | P2 | Cierre autorizado por el autor tras validación manual DELL/Zorin OS; implementación 0dfe0c9. Prioridad y referencia históricas conservadas. | [H §11, L1454–L1459](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1454-L1459) |
+@@ -639 +639 @@ Evidencias complementarias en
+-Balance11 cerradas/9pendientes; O12 histórico14/17+3parciales y BD-02.2.A15/18
++Balance11 cerradas/9pendientes; O12 histórico 14/17 más 3 parciales y BD-02.2.A 15/18
+@@ -666,0 +667,22 @@ push,PR,merge ni cierre de incidencias.
++
++
++## Cierre definitivo del paquete 3 — registro 14/12/2026
++
++El autor confirma compilación sin advertencias, acumulación y recuperación de tiempos,
++cancelación/confirmación de reemplazo, rechazo de archivos defectuosos, reconstrucción
++válida de SOLUCION antigua, igualdad de duración entre resumen/ranking, contador
++de agotados correcto y guardados satisfactorios. Es evidencia comunicada por el autor,
++no una nueva ejecución de Codex ni un número de ensayos independientes.
++
++ARQ-05/06/07/16 quedan CERRADAS dentro del alcance aprobado de paquete 3.
++La reserva D11 queda aceptada en su política autorizada: reconstrucción competitiva
++ausente/toda cero, sin atribuir solución original o única; referencias competitivas
++parciales o defectuosas se rechazan, preservando fijas vacías, partidas libres y
++referencias completas válidas.
++No se altera ninguna regla al registrar este cierre. Balance: 15 cerradas y 5 pendientes de 20 originales;
++Windows real sigue PENDIENTE para validación integral. O12 histórico 14/17 más 3 parciales,
++BD-02.2.A 15/18 y otros seguimientos conservan su alcance, sin cierres por inferencia.
++
++Control §7: ACTUALIZAR aceptación/registro; SIN IMPACTO en módulos, firmas,
++llamadas, estados, interfaz o cuerpos Mermaid. Se preserva su validación anterior
++por identidad de los 35 bloques; no hay nueva compilación, prueba o renderizado.
+diff --git a/docs/diagramas/FUNCIONES.md b/docs/diagramas/FUNCIONES.md
+index a49a978f6d4441d209a41e9f7a138368e1c24e29..906cfb58e5a0f0bd1393d80bca63e4e0b9b0a7bf 100644
+--- a/docs/diagramas/FUNCIONES.md
++++ b/docs/diagramas/FUNCIONES.md
+@@ -3 +3 @@
+-> **Paquete 3 — implementación local, 12/12/2026, base 1fe4276.** Tiempo activo acumulado y congelado; D11 competitiva ausente/todo cero; parser y reemplazo S/N transaccionales; guardados y ranking protegidos; agotados derivados. ARQ-05/06/07/16 corregidas técnicamente, **PENDIENTES de validación y cierre del autor**. Balance original: **11 cerradas y 9 pendientes**; Windows real **PENDIENTE**. Se preservan P1/P2, AUD-10, estética, permisos, O12 histórico14/17+3parciales y BD-02.2.A15/18. Programa v0.9.4 y DIRECTIVAS v1.4. Sin commit/push/PR/merge ni paquete4. Los estados fechados anteriores conservan su carácter histórico. [Informe consolidado incorporado](../informes/INFORME_IMPLEMENTACION_PAQUETE_3_20261212.txt).
++> **CIERRE DEFINITIVO DEL PAQUETE 3 — registro del 14/12/2026 UTC.** El autor aprueba la validación manual en DELL/Zorin OS y autoriza cerrar **ARQ-05, ARQ-06, ARQ-07 y ARQ-16** sobre la implementación publicada en 0dfe0c97a1973d3dfa97653b3e6b98d52ed7d6b5. **20 registros originales = 15 cerradas y 5 pendientes**. **Windows real PENDIENTE para la validación integral**, sin bloquear este cierre ni agregar una incidencia. Programa v0.9.4 y DIRECTIVAS v1.4 conservados. Código, estética, datos y 35 cuerpos Mermaid intactos; no se repiten compilaciones o pruebas. Publicación documental autorizada solo en integration/backdoor-17-18; sin PR, merge a main ni paquete 4. La fecha exacta de las pruebas manuales no fue informada; las secciones fechadas y los TXT anteriores mantienen su contexto histórico. [Informe de cierre definitivo](../informes/INFORME_CIERRE_DEFINITIVO_PAQUETE_3_20261214.txt).
+@@ -1365 +1365 @@ Evidencias complementarias en
+-Balance11 cerradas/9pendientes; O12 histórico14/17+3parciales y BD-02.2.A15/18
++Balance11 cerradas/9pendientes; O12 histórico 14/17 más 3 parciales y BD-02.2.A 15/18
+@@ -1563,0 +1564,22 @@ push,PR,merge ni cierre de incidencias.
++
++
++## Cierre definitivo del paquete 3 — registro 14/12/2026
++
++El autor confirma compilación sin advertencias, acumulación y recuperación de tiempos,
++cancelación/confirmación de reemplazo, rechazo de archivos defectuosos, reconstrucción
++válida de SOLUCION antigua, igualdad de duración entre resumen/ranking, contador
++de agotados correcto y guardados satisfactorios. Es evidencia comunicada por el autor,
++no una nueva ejecución de Codex ni un número de ensayos independientes.
++
++ARQ-05/06/07/16 quedan CERRADAS dentro del alcance aprobado de paquete 3.
++La reserva D11 queda aceptada en su política autorizada: reconstrucción competitiva
++ausente/toda cero, sin atribuir solución original o única; referencias competitivas
++parciales o defectuosas se rechazan, preservando fijas vacías, partidas libres y
++referencias completas válidas.
++No se altera ninguna regla al registrar este cierre. Balance: 15 cerradas y 5 pendientes de 20 originales;
++Windows real sigue PENDIENTE para validación integral. O12 histórico 14/17 más 3 parciales,
++BD-02.2.A 15/18 y otros seguimientos conservan su alcance, sin cierres por inferencia.
++
++Control §7: ACTUALIZAR aceptación/registro; SIN IMPACTO en módulos, firmas,
++llamadas, estados, interfaz o cuerpos Mermaid. Se preserva su validación anterior
++por identidad de los 35 bloques; no hay nueva compilación, prueba o renderizado.
+diff --git a/docs/diagramas/INTERFAZ.md b/docs/diagramas/INTERFAZ.md
+index e0ef5b19e978debb6c97a6057ca7c80ec8a90df8..d3270e0231c2bbc55692b81f6c51506c03f5dffa 100644
+--- a/docs/diagramas/INTERFAZ.md
++++ b/docs/diagramas/INTERFAZ.md
+@@ -3 +3 @@
+-> **Paquete 3 — implementación local, 12/12/2026, base 1fe4276.** Tiempo activo acumulado y congelado; D11 competitiva ausente/todo cero; parser y reemplazo S/N transaccionales; guardados y ranking protegidos; agotados derivados. ARQ-05/06/07/16 corregidas técnicamente, **PENDIENTES de validación y cierre del autor**. Balance original: **11 cerradas y 9 pendientes**; Windows real **PENDIENTE**. Se preservan P1/P2, AUD-10, estética, permisos, O12 histórico14/17+3parciales y BD-02.2.A15/18. Programa v0.9.4 y DIRECTIVAS v1.4. Sin commit/push/PR/merge ni paquete4. Los estados fechados anteriores conservan su carácter histórico. [Informe consolidado incorporado](../informes/INFORME_IMPLEMENTACION_PAQUETE_3_20261212.txt).
++> **CIERRE DEFINITIVO DEL PAQUETE 3 — registro del 14/12/2026 UTC.** El autor aprueba la validación manual en DELL/Zorin OS y autoriza cerrar **ARQ-05, ARQ-06, ARQ-07 y ARQ-16** sobre la implementación publicada en 0dfe0c97a1973d3dfa97653b3e6b98d52ed7d6b5. **20 registros originales = 15 cerradas y 5 pendientes**. **Windows real PENDIENTE para la validación integral**, sin bloquear este cierre ni agregar una incidencia. Programa v0.9.4 y DIRECTIVAS v1.4 conservados. Código, estética, datos y 35 cuerpos Mermaid intactos; no se repiten compilaciones o pruebas. Publicación documental autorizada solo en integration/backdoor-17-18; sin PR, merge a main ni paquete 4. La fecha exacta de las pruebas manuales no fue informada; las secciones fechadas y los TXT anteriores mantienen su contexto histórico. [Informe de cierre definitivo](../informes/INFORME_CIERRE_DEFINITIVO_PAQUETE_3_20261214.txt).
+@@ -358,3 +358,3 @@ Antecedente al 02/12/2026: los 19 registros históricos incluían ARQ-01 **RESUE
+-| ARQ-05 · PENDIENTE | P2 | Persistencia parcial del tiempo y estadísticas. | [H §11, L1392–L1396](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1392-L1396) |
+-| ARQ-06 · PENDIENTE | P2 | Punteros de localtime. | [H §11, L1397–L1401](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1397-L1401) |
+-| ARQ-07 · PENDIENTE | P2 | Formato y coherencia no uniformes. | [H §11, L1402–L1410](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1402-L1410) |
++| ARQ-05 · CERRADA 14/12/2026 | P2 | Cierre autorizado por el autor tras validación manual DELL/Zorin OS; implementación 0dfe0c9. Prioridad y referencia históricas conservadas. | [H §11, L1392–L1396](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1392-L1396) |
++| ARQ-06 · CERRADA 14/12/2026 | P2 | Cierre autorizado por el autor tras validación manual DELL/Zorin OS; implementación 0dfe0c9. Prioridad y referencia históricas conservadas. | [H §11, L1397–L1401](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1397-L1401) |
++| ARQ-07 · CERRADA 14/12/2026 | P2 | Cierre autorizado por el autor tras validación manual DELL/Zorin OS; implementación 0dfe0c9. Prioridad y referencia históricas conservadas. | [H §11, L1402–L1410](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1402-L1410) |
+@@ -369 +369 @@ Antecedente al 02/12/2026: los 19 registros históricos incluían ARQ-01 **RESUE
+-| ARQ-16 · PENDIENTE | P2 | Errores de persistencia. | [H §11, L1454–L1459](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1454-L1459) |
++| ARQ-16 · CERRADA 14/12/2026 | P2 | Cierre autorizado por el autor tras validación manual DELL/Zorin OS; implementación 0dfe0c9. Prioridad y referencia históricas conservadas. | [H §11, L1454–L1459](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1454-L1459) |
+@@ -644 +644 @@ Evidencias complementarias en
+-Balance11 cerradas/9pendientes; O12 histórico14/17+3parciales y BD-02.2.A15/18
++Balance11 cerradas/9pendientes; O12 histórico 14/17 más 3 parciales y BD-02.2.A 15/18
+@@ -671,0 +672,22 @@ push,PR,merge ni cierre de incidencias.
++
++
++## Cierre definitivo del paquete 3 — registro 14/12/2026
++
++El autor confirma compilación sin advertencias, acumulación y recuperación de tiempos,
++cancelación/confirmación de reemplazo, rechazo de archivos defectuosos, reconstrucción
++válida de SOLUCION antigua, igualdad de duración entre resumen/ranking, contador
++de agotados correcto y guardados satisfactorios. Es evidencia comunicada por el autor,
++no una nueva ejecución de Codex ni un número de ensayos independientes.
++
++ARQ-05/06/07/16 quedan CERRADAS dentro del alcance aprobado de paquete 3.
++La reserva D11 queda aceptada en su política autorizada: reconstrucción competitiva
++ausente/toda cero, sin atribuir solución original o única; referencias competitivas
++parciales o defectuosas se rechazan, preservando fijas vacías, partidas libres y
++referencias completas válidas.
++No se altera ninguna regla al registrar este cierre. Balance: 15 cerradas y 5 pendientes de 20 originales;
++Windows real sigue PENDIENTE para validación integral. O12 histórico 14/17 más 3 parciales,
++BD-02.2.A 15/18 y otros seguimientos conservan su alcance, sin cierres por inferencia.
++
++Control §7: ACTUALIZAR aceptación/registro; SIN IMPACTO en módulos, firmas,
++llamadas, estados, interfaz o cuerpos Mermaid. Se preserva su validación anterior
++por identidad de los 35 bloques; no hay nueva compilación, prueba o renderizado.
+diff --git a/docs/diagramas/README.md b/docs/diagramas/README.md
+index fe396eec391068ed02181549670a1bfe180bb9a5..29726675c61b94e7c46afff26e920f2b44323721 100644
+--- a/docs/diagramas/README.md
++++ b/docs/diagramas/README.md
+@@ -3 +3 @@
+-> **Paquete 3 — implementación local, 12/12/2026, base 1fe4276.** Tiempo activo acumulado y congelado; D11 competitiva ausente/todo cero; parser y reemplazo S/N transaccionales; guardados y ranking protegidos; agotados derivados. ARQ-05/06/07/16 corregidas técnicamente, **PENDIENTES de validación y cierre del autor**. Balance original: **11 cerradas y 9 pendientes**; Windows real **PENDIENTE**. Se preservan P1/P2, AUD-10, estética, permisos, O12 histórico14/17+3parciales y BD-02.2.A15/18. Programa v0.9.4 y DIRECTIVAS v1.4. Sin commit/push/PR/merge ni paquete4. Los estados fechados anteriores conservan su carácter histórico. [Informe consolidado incorporado](../informes/INFORME_IMPLEMENTACION_PAQUETE_3_20261212.txt).
++> **CIERRE DEFINITIVO DEL PAQUETE 3 — registro del 14/12/2026 UTC.** El autor aprueba la validación manual en DELL/Zorin OS y autoriza cerrar **ARQ-05, ARQ-06, ARQ-07 y ARQ-16** sobre la implementación publicada en 0dfe0c97a1973d3dfa97653b3e6b98d52ed7d6b5. **20 registros originales = 15 cerradas y 5 pendientes**. **Windows real PENDIENTE para la validación integral**, sin bloquear este cierre ni agregar una incidencia. Programa v0.9.4 y DIRECTIVAS v1.4 conservados. Código, estética, datos y 35 cuerpos Mermaid intactos; no se repiten compilaciones o pruebas. Publicación documental autorizada solo en integration/backdoor-17-18; sin PR, merge a main ni paquete 4. La fecha exacta de las pruebas manuales no fue informada; las secciones fechadas y los TXT anteriores mantienen su contexto histórico. [Informe de cierre definitivo](../informes/INFORME_CIERRE_DEFINITIVO_PAQUETE_3_20261214.txt).
+@@ -94 +94 @@ Validación de esta revisión: compilación GCC C++17 -Wall -Wextra -pthread y p
+-ARQ-02/03/04: implementación y verificación automática efectuadas, **PENDIENTES de revisión/validación manual y cierre**. Conservar 15 pendientes, los cuatro cierres autorizados, INC-EOF-01 ALTA/PENDIENTE, ARQ-14 P3/PENDIENTE, O12 histórico14/17 más tres parcialmente verificadas y BD-02.2.A15/18. El alcance acotado no cierra ARQ-07/08/14 ni la cobertura general EOF. Sin commit, push, PR, merge o cambio de rama; programa v0.9.4 y DIRECTIVASv1.4.
++ARQ-02/03/04: implementación y verificación automática efectuadas, **PENDIENTES de revisión/validación manual y cierre**. Conservar 15 pendientes, los cuatro cierres autorizados, INC-EOF-01 ALTA/PENDIENTE, ARQ-14 P3/PENDIENTE, O12 histórico14/17 más tres parcialmente verificadas y BD-02.2.A 15/18. El alcance acotado no cierra ARQ-07/08/14 ni la cobertura general EOF. Sin commit, push, PR, merge o cambio de rama; programa v0.9.4 y DIRECTIVASv1.4.
+@@ -192 +192 @@ Evidencias complementarias en
+-Balance11 cerradas/9pendientes; O12 histórico14/17+3parciales y BD-02.2.A15/18
++Balance11 cerradas/9pendientes; O12 histórico 14/17 más 3 parciales y BD-02.2.A 15/18
+@@ -232,0 +233,25 @@ push,PR,merge ni cierre de incidencias.
++
++
++## Cierre definitivo del paquete 3 — registro 14/12/2026
++
++El autor confirma compilación sin advertencias, acumulación y recuperación de tiempos,
++cancelación/confirmación de reemplazo, rechazo de archivos defectuosos, reconstrucción
++válida de SOLUCION antigua, igualdad de duración entre resumen/ranking, contador
++de agotados correcto y guardados satisfactorios. Es evidencia comunicada por el autor,
++no una nueva ejecución de Codex ni un número de ensayos independientes.
++
++ARQ-05/06/07/16 quedan CERRADAS dentro del alcance aprobado de paquete 3.
++La reserva D11 queda aceptada en su política autorizada: reconstrucción competitiva
++ausente/toda cero, sin atribuir solución original o única; referencias competitivas
++parciales o defectuosas se rechazan, preservando fijas vacías, partidas libres y
++referencias completas válidas.
++No se altera ninguna regla al registrar este cierre. Balance: 15 cerradas y 5 pendientes de 20 originales;
++Windows real sigue PENDIENTE para validación integral. O12 histórico 14/17 más 3 parciales,
++BD-02.2.A 15/18 y otros seguimientos conservan su alcance, sin cierres por inferencia.
++
++Seguimiento para el cierre final en main: **PENDIENTE revisar y conciliar las
++modificaciones locales del autor en [ApuntaMemoriaDePendientes.md](../ApuntaMemoriaDePendientes.md) y
++luego incorporarlas en la integración final autorizada**. No se consideran ya
++recuperadas o incorporadas: este entorno tiene ese archivo sin cambios locales.
++Se preserva su contenido actual. No se autoriza ni ejecuta un merge en esta tarea.
++Este seguimiento no agrega un registro al balance original ni inicia el paquete 4.
+diff --git a/docs/incidencias/OBSERVACIONES_POST_PAQUETE_1_20261209.md b/docs/incidencias/OBSERVACIONES_POST_PAQUETE_1_20261209.md
+index 1179eff1ad92b26253c9bb812810232e64469238..062e1402ed2312921b8613723f0c35c11a425d7d 100644
+--- a/docs/incidencias/OBSERVACIONES_POST_PAQUETE_1_20261209.md
++++ b/docs/incidencias/OBSERVACIONES_POST_PAQUETE_1_20261209.md
+@@ -3 +3 @@
+-> **Paquete 3 — implementación local, 12/12/2026, base 1fe4276.** Tiempo activo acumulado y congelado; D11 competitiva ausente/todo cero; parser y reemplazo S/N transaccionales; guardados y ranking protegidos; agotados derivados. ARQ-05/06/07/16 corregidas técnicamente, **PENDIENTES de validación y cierre del autor**. Balance original: **11 cerradas y 9 pendientes**; Windows real **PENDIENTE**. Se preservan P1/P2, AUD-10, estética, permisos, O12 histórico14/17+3parciales y BD-02.2.A15/18. Programa v0.9.4 y DIRECTIVAS v1.4. Sin commit/push/PR/merge ni paquete4. Los estados fechados anteriores conservan su carácter histórico. [Informe consolidado incorporado](../informes/INFORME_IMPLEMENTACION_PAQUETE_3_20261212.txt).
++> **CIERRE DEFINITIVO DEL PAQUETE 3 — registro del 14/12/2026 UTC.** El autor aprueba la validación manual en DELL/Zorin OS y autoriza cerrar **ARQ-05, ARQ-06, ARQ-07 y ARQ-16** sobre la implementación publicada en 0dfe0c97a1973d3dfa97653b3e6b98d52ed7d6b5. **20 registros originales = 15 cerradas y 5 pendientes**. **Windows real PENDIENTE para la validación integral**, sin bloquear este cierre ni agregar una incidencia. Programa v0.9.4 y DIRECTIVAS v1.4 conservados. Código, estética, datos y 35 cuerpos Mermaid intactos; no se repiten compilaciones o pruebas. Publicación documental autorizada solo en integration/backdoor-17-18; sin PR, merge a main ni paquete 4. La fecha exacta de las pruebas manuales no fue informada; las secciones fechadas y los TXT anteriores mantienen su contexto histórico. [Informe de cierre definitivo](../informes/INFORME_CIERRE_DEFINITIVO_PAQUETE_3_20261214.txt).
+@@ -5 +5 @@
+-Estado: **REGISTRO DE OBSERVACIONES PARA FUTURAS INTERVENCIONES; SIN IMPLEMENTACIÓN AUTORIZADA**.
++Estado original al 09/12/2026: **REGISTRO DE OBSERVACIONES PARA FUTURAS INTERVENCIONES; SIN IMPLEMENTACIÓN AUTORIZADA**.
+@@ -96 +96 @@ Evidencias complementarias en
+-Balance11 cerradas/9pendientes; O12 histórico14/17+3parciales y BD-02.2.A15/18
++Balance11 cerradas/9pendientes; O12 histórico 14/17 más 3 parciales y BD-02.2.A 15/18
+@@ -128,0 +129,23 @@ push,PR,merge ni cierre de incidencias.
++
++
++## Cierre definitivo del paquete 3 — registro 14/12/2026
++
++El autor confirma compilación sin advertencias, acumulación y recuperación de tiempos,
++cancelación/confirmación de reemplazo, rechazo de archivos defectuosos, reconstrucción
++válida de SOLUCION antigua, igualdad de duración entre resumen/ranking, contador
++de agotados correcto y guardados satisfactorios. Es evidencia comunicada por el autor,
++no una nueva ejecución de Codex ni un número de ensayos independientes.
++
++ARQ-05/06/07/16 quedan CERRADAS dentro del alcance aprobado de paquete 3.
++La reserva D11 queda aceptada en su política autorizada: reconstrucción competitiva
++ausente/toda cero, sin atribuir solución original o única; referencias competitivas
++parciales o defectuosas se rechazan, preservando fijas vacías, partidas libres y
++referencias completas válidas.
++No se altera ninguna regla al registrar este cierre. Balance: 15 cerradas y 5 pendientes de 20 originales;
++Windows real sigue PENDIENTE para validación integral. O12 histórico 14/17 más 3 parciales,
++BD-02.2.A 15/18 y otros seguimientos conservan su alcance, sin cierres por inferencia.
++
++Estado vigente: las cuatro observaciones de paquete3 se aceptan con el cierre
++actual. Se conserva el antecedente18seg/02:24 sin atribuir retrospectivamente
++una causa individual no demostrada. Las tres observaciones de presentación
++restantes siguen como futuras, sin implementación ni IDs nuevos.
+diff --git a/docs/incidencias/REGISTRO_FINALIZACION_V14.md b/docs/incidencias/REGISTRO_FINALIZACION_V14.md
+index a17853db1fbfb48612b1e049afc368ffa9d308fa..64e219a703305336fe09b1ae2be5a7ead4726539 100644
+--- a/docs/incidencias/REGISTRO_FINALIZACION_V14.md
++++ b/docs/incidencias/REGISTRO_FINALIZACION_V14.md
+@@ -1 +1 @@
+-# Registro de finalización v1.4 — cierre actualizado el 11/12/2026
++# Registro de finalización v1.4 — cierre actualizado el 14/12/2026
+@@ -3 +3 @@
+-> **Paquete 3 — implementación local, 12/12/2026, base 1fe4276.** Tiempo activo acumulado y congelado; D11 competitiva ausente/todo cero; parser y reemplazo S/N transaccionales; guardados y ranking protegidos; agotados derivados. ARQ-05/06/07/16 corregidas técnicamente, **PENDIENTES de validación y cierre del autor**. Balance original: **11 cerradas y 9 pendientes**; Windows real **PENDIENTE**. Se preservan P1/P2, AUD-10, estética, permisos, O12 histórico14/17+3parciales y BD-02.2.A15/18. Programa v0.9.4 y DIRECTIVAS v1.4. Sin commit/push/PR/merge ni paquete4. Los estados fechados anteriores conservan su carácter histórico. [Informe consolidado incorporado](../informes/INFORME_IMPLEMENTACION_PAQUETE_3_20261212.txt).
++> **CIERRE DEFINITIVO DEL PAQUETE 3 — registro del 14/12/2026 UTC.** El autor aprueba la validación manual en DELL/Zorin OS y autoriza cerrar **ARQ-05, ARQ-06, ARQ-07 y ARQ-16** sobre la implementación publicada en 0dfe0c97a1973d3dfa97653b3e6b98d52ed7d6b5. **20 registros originales = 15 cerradas y 5 pendientes**. **Windows real PENDIENTE para la validación integral**, sin bloquear este cierre ni agregar una incidencia. Programa v0.9.4 y DIRECTIVAS v1.4 conservados. Código, estética, datos y 35 cuerpos Mermaid intactos; no se repiten compilaciones o pruebas. Publicación documental autorizada solo en integration/backdoor-17-18; sin PR, merge a main ni paquete 4. La fecha exacta de las pruebas manuales no fue informada; las secciones fechadas y los TXT anteriores mantienen su contexto histórico. [Informe de cierre definitivo](../informes/INFORME_CIERRE_DEFINITIVO_PAQUETE_3_20261214.txt).
+@@ -20 +20,7 @@ Base de código del registro original del 05/12/2026: `3099d8d9cd445f8ec50c6245e
+-**Balance vigente al 11/12/2026: 11 cerradas y 9 pendientes de los 20 registros originales.** Cerradas: ARQ-01/02/03/04/09/10/11/14/15, INC-5C48CD4-01 e INC-EOF-01. Pendientes: ARQ-05/06/07/08/12/13/16/17/18. El cierre actual agrega únicamente ARQ-14, ARQ-15 e INC-EOF-01 a los ocho cierres previos. INC-JUG-01/02, O12, BD-02.2.A, las siete observaciones posteriores a P1 y la validación Windows se siguen por separado, sin sumarse al registro original.
++**Balance vigente al 14/12/2026: 15 cerradas y 5 pendientes de los 20 registros originales.**
++Cerradas: ARQ-01/02/03/04/05/06/07/09/10/11/14/15/16, INC-5C48CD4-01 e INC-EOF-01.
++Pendientes: ARQ-08/12/13/17/18. El cierre actual agrega únicamente ARQ-05/06/07/16
++a los once cierres previos, por autorización expresa y validación manual comunicada.
++No hay altas, fusiones ni reclasificaciones de prioridad. INC-JUG-01/02, O12,
++BD-02.2.A, las observaciones posteriores a P1, Windows y la conciliación futura
++de los apuntes locales del autor se siguen aparte, sin sumarse al registro original.
+@@ -22 +28 @@ Base de código del registro original del 05/12/2026: `3099d8d9cd445f8ec50c6245e
+-## Clasificación vigente tras el cierre — 11/12/2026
++## Clasificación vigente tras el cierre — 14/12/2026
+@@ -24,4 +30,5 @@ Base de código del registro original del 05/12/2026: `3099d8d9cd445f8ec50c6245e
+-- **Imprescindibles pendientes (6):** ARQ-05/07/08/13/16/18.
+-- **Convenientes pendientes (2):** ARQ-06/12.
+-- **Postergable (1):** ARQ-17, salvo impedimento concreto de estabilidad/compilación en la plataforma objetivo.
+-- **Cerradas de la línea base (11):** ARQ-01/02/03/04/09/10/11/14/15, INC-5C48CD4-01 e INC-EOF-01. Las tres bajas actuales son cierres expresos, no reclasificaciones de prioridad.
++- **Imprescindibles pendientes (3):** ARQ-08/13/18.
++- **Conveniente pendiente (1):** ARQ-12.
++- **Postergable (1):** ARQ-17, salvo impedimento concreto en la plataforma objetivo.
++- **Cerradas de la línea base (15):** ARQ-01/02/03/04/05/06/07/09/10/11/14/15/16,
++  INC-5C48CD4-01 e INC-EOF-01. Las cuatro bajas son cierres autorizados de paquete3.
+@@ -78 +85 @@ Validación de esta revisión: compilación GCC C++17 -Wall -Wextra -pthread y p
+-ARQ-02/03/04: implementación y verificación automática efectuadas, **PENDIENTES de revisión/validación manual y cierre**. Conservar 15 pendientes, los cuatro cierres autorizados, INC-EOF-01 ALTA/PENDIENTE, ARQ-14 P3/PENDIENTE, O12 histórico14/17 más tres parcialmente verificadas y BD-02.2.A15/18. El alcance acotado no cierra ARQ-07/08/14 ni la cobertura general EOF. Sin commit, push, PR, merge o cambio de rama; programa v0.9.4 y DIRECTIVASv1.4.
++ARQ-02/03/04: implementación y verificación automática efectuadas, **PENDIENTES de revisión/validación manual y cierre**. Conservar 15 pendientes, los cuatro cierres autorizados, INC-EOF-01 ALTA/PENDIENTE, ARQ-14 P3/PENDIENTE, O12 histórico14/17 más tres parcialmente verificadas y BD-02.2.A 15/18. El alcance acotado no cierra ARQ-07/08/14 ni la cobertura general EOF. Sin commit, push, PR, merge o cambio de rama; programa v0.9.4 y DIRECTIVASv1.4.
+@@ -276 +283 @@ Evidencias complementarias en
+-Balance11 cerradas/9pendientes; O12 histórico14/17+3parciales y BD-02.2.A15/18
++Balance11 cerradas/9pendientes; O12 histórico 14/17 más 3 parciales y BD-02.2.A 15/18
+@@ -316,0 +324,55 @@ push,PR,merge ni cierre de incidencias.
++
++
++## Cierre definitivo del paquete 3 — registro 14/12/2026
++
++El autor confirma compilación sin advertencias, acumulación y recuperación de tiempos,
++cancelación/confirmación de reemplazo, rechazo de archivos defectuosos, reconstrucción
++válida de SOLUCION antigua, igualdad de duración entre resumen/ranking, contador
++de agotados correcto y guardados satisfactorios. Es evidencia comunicada por el autor,
++no una nueva ejecución de Codex ni un número de ensayos independientes.
++
++ARQ-05/06/07/16 quedan CERRADAS dentro del alcance aprobado de paquete 3.
++La reserva D11 queda aceptada en su política autorizada: reconstrucción competitiva
++ausente/toda cero, sin atribuir solución original o única; referencias competitivas
++parciales o defectuosas se rechazan, preservando fijas vacías, partidas libres y
++referencias completas válidas.
++No se altera ninguna regla al registrar este cierre. Balance: 15 cerradas y 5 pendientes de 20 originales;
++Windows real sigue PENDIENTE para validación integral. O12 histórico 14/17 más 3 parciales,
++BD-02.2.A 15/18 y otros seguimientos conservan su alcance, sin cierres por inferencia.
++
++Seguimiento para el cierre final en main: **PENDIENTE revisar y conciliar las
++modificaciones locales del autor en [ApuntaMemoriaDePendientes.md](../ApuntaMemoriaDePendientes.md) y
++luego incorporarlas en la integración final autorizada**. No se consideran ya
++recuperadas o incorporadas: este entorno tiene ese archivo sin cambios locales.
++Se preserva su contenido actual. No se autoriza ni ejecuta un merge en esta tarea.
++Este seguimiento no agrega un registro al balance original ni inicia el paquete 4.
++
++### Evidencia manual exacta comunicada por el autor
++
++Entorno: DELL/Zorin OS. Fecha de registro de aprobación 14/12/2026 UTC;
++fecha de ejecución y número de ensayos individuales no informados.
++
++| Evidencia agrupada comunicada | Resultado |
++| --- | --- |
++| Compilación sin advertencias. | APROBADA POR EL AUTOR. |
++| Acumulación y recuperación de tiempos. | APROBADA POR EL AUTOR. |
++| Cancelación y confirmación de reemplazo de partidas. | APROBADA POR EL AUTOR. |
++| Rechazo de archivos defectuosos. | APROBADA POR EL AUTOR. |
++| Reconstrucción válida de SOLUCION en partidas antiguas. | APROBADA POR EL AUTOR. |
++| Coincidencia de duración entre resumen y ranking. | APROBADA POR EL AUTOR. |
++| Contador de números agotados correcto. | APROBADA POR EL AUTOR. |
++| Guardados satisfactorios. | APROBADA POR EL AUTOR. |
++
++Los ocho renglones son agrupaciones del mensaje, no 8/8 ensayos independientes.
++La evidencia manual complementa el informe de implementación 0dfe0c9 y la
++validación automatizada conservada:174 verificaciones/22 grupos, 25 ASan/UBSan,
++10 focalizadas y 6 recorridos completos (5pipe+1PTY). No se repiten aquí.
++El PTY previo comprobó 346 s en resumen/score con 345 anteriores + 1 de sesión,
++tras demoras de 2,2 s en aviso, iniciales y Enter final; no es una prueba manual del autor.
++
++| Registro | Prioridad histórica | Cierre actual y límite |
++| --- | --- | --- |
++| ARQ-05 | P2 | CERRADA 14/12/2026: tiempo activo, recuperación y duración congelada coherente; no acredita Windows. |
++| ARQ-06 | P2 | CERRADA 14/12/2026: copia de horas y aceptación del funcionamiento temporal; no se inventa otra prueba manual independiente de localtime. |
++| ARQ-07 | P2 | CERRADA 14/12/2026: validación/compatibilidad aprobadas; no se aceptan archivos defectuosos ni se exige unicidad. |
++| ARQ-16 | P2 | CERRADA 14/12/2026: guardados aprobados y evidencia automática de fallos preservada; no se afirman cortes eléctricos o todos los fallos de disco probados manualmente. |
+----- FIN DEL DIFF DOCUMENTAL COMPLETO -----
+
+10. ESTADO Y PROTOCOLO DE FINALIZACIÓN
+======================================
+Cierre documental definitivo del paquete3 completado, listo para publicación
+autorizada. La captura no anticipa un SHA de sí misma: el commit publicado y
+la coincidencia HEADlocal/remoto se comunican al completar commit y push.
+ARQ-05/06/07/16CERRADAS;15cerradas/5pendientes. Windowsreal y conciliación
+de apuntes locales del autor para cierre final en main continúanPENDIENTES.
+No se inicia paquete4 ni se ejecuta ninguna operación del programa.
+
+FIN DE LA TAREA — NO QUEDAN OPERACIONES EN EJECUCIÓN. ESPERO AUTORIZACIÓN DEL AUTOR.
