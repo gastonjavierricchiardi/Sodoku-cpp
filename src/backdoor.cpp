@@ -19,10 +19,10 @@ using std::endl;
 
 // Dependencias de archivos separados.
 #include "Sodoku.h"
-#include "archivos.h"   // usa guardar/cargar/mostrarError/scores
+#include "archivos.h"   // usa guardar/cargar/mostrarError/SCORES
 #include "constantes.h" // para FECHA_VERSION, HORA_VERSION, VERSION
 #include "pantalla.h"
-#include "varios.h" // usa colorTexto, MSGPAUSA, etc.
+#include "varios.h" // usa colorTexto, msgPausa, etc.
 
 // Claves de BACKDOOR definidas aqui; declaraciones externas en backdoor.h.
 int CLAVE_NIVEL_0 = 0000;
@@ -34,15 +34,15 @@ int CLAVE_NIVEL_2 = 1111;
 /*
 | Nivel | Rol             | Descripción general                                                              |
 | ----- | --------------- | -------------------------------------------------------------------------------- |
-| `0`   | Usuario inicial | Solo consulta e inspección del estado interno                                    |
-| `1`   | Usuario medio   | Puede ejecutar herramientas de testeo, pre-carga y validación                    |
+| `0`   | Usuario inicial | Reservado; acceso deshabilitado                                                  |
+| `1`   | Usuario medio   | Reservado; acceso deshabilitado                                                  |
 | `2`   | SuperUsuario    | Accede a edición manual, modificación directa de estructuras, y sistema de score |
 | ----- | --------------- | -------------------------------------------------------------------------------- |
 | Opción                                 | Nivel mínimo |
 | -------------------------------------- | ------------ |
 | `'1'` a `'4'`                          | >= 0         |
 | `'5'` a `'9'`                          | >= 1         |
-| `'10'`, `'12'`, `'13'`, `'14'`, `'15'`, `'20'` | >= 2         |
+| `'10'`, `'11'`, `'12'`, `'13'`, `'15'`, `'17'`, `'20'`, `'100'` | >= 2 |
 | -------------------------------------- | ------------ |
 */
 // Consultar rankings: opcion [4] del menu principal, disponible desde nivel 0.
@@ -98,7 +98,7 @@ void subMenuBackDoor(int nivelAcceso) {
             cout << "[ 17  ] Mostrar Matriz Resuelta\n";
             cout << "[  8  ] Fijar celda por coordenada\n";
             cout << "[ 10  ] Editar MATRIZ manualmente\n";
-            cout << "[ 11  ] Editar CELDAFIJA\n";
+            cout << "[ 11  ] Desfijar celda por coordenada\n";
             cout << "[ 12  ] Quitar todas las CELDAFIJA\n";
             cout << "[ 20  ] Fijar celdas actuales como fijas" << endl;
             cout << "\n✔️  DIAGNÓSTICO Y TESTEOS\n";
@@ -153,18 +153,18 @@ void subMenuBackDoor(int nivelAcceso) {
             }
         }
         // cout << "La opción seleccionada es: " << opcion << endl;
-        // MSGPAUSA(); // OPCIONES DEL MENU:
+        // msgPausa(); // OPCIONES DEL MENU:
         switch (opcion) {
         case 1: // Mostrar matriz
             mostrarMatriz(MATRIZ, "MATRIZ EN JUEGO");
-            MSGPAUSA();
+            msgPausa();
             break;
         case 2: // [  2  ] Mostrar CELDAFIJA
             colorTexto("amarillo");
             cout << "🔒 CELDAS FIJAS (F = fija, . = libre):\n\n";
             mostrarCeldasFijas('F');
             resetColor();
-            MSGPAUSA();
+            msgPausa();
             break;
         case 3: // [  3  ] Mostrar MASCARA
             colorTexto("amarillo");
@@ -192,7 +192,7 @@ void subMenuBackDoor(int nivelAcceso) {
                 cout << "\n";
             }
             resetColor();
-            MSGPAUSA();
+            msgPausa();
             break;
         case 4: // Validar tablero actual (sudokuValido)
         {
@@ -208,7 +208,7 @@ void subMenuBackDoor(int nivelAcceso) {
                 cout << "❌ MATRIZ INVÁLIDA (contiene errores lógicos).\n";
             }
             resetColor();
-            MSGPAUSA();
+            msgPausa();
             break;
         } break;
         // NUEVO NIVEL DE ACCESO //
@@ -250,7 +250,7 @@ void subMenuBackDoor(int nivelAcceso) {
                 colorTexto("verde");
                 cout << "✅ Tablero de prueba cargado exitosamente.\n";
                 resetColor();
-                MSGPAUSA();
+                msgPausa();
             } else {
                 mostrarError("Nivel insuficiente para esta opción.");
             }
@@ -264,7 +264,7 @@ void subMenuBackDoor(int nivelAcceso) {
                 colorTexto("rojo");
                 cout << "❌ Se inyectó un error lógico en la fila 1 (dos '9' consecutivos).\n";
                 resetColor();
-                MSGPAUSA();
+                msgPausa();
             } else {
                 mostrarError("Nivel insuficiente para esta opción.");
             }
@@ -301,7 +301,7 @@ void subMenuBackDoor(int nivelAcceso) {
                             MATRIZ[opcion / TAM][opcion % TAM] = 0;
                     mostrarMatriz(MATRIZ, "MATRIZ EN JUEGO");
                 }
-                MSGPAUSA();
+                msgPausa();
             } else {
                 mostrarError("Nivel insuficiente para esta opción.");
             }
@@ -402,7 +402,7 @@ void subMenuBackDoor(int nivelAcceso) {
                                 colorTexto("rojo");
                                 cout << "\n❌ Operación cancelada. La celda no fue fijada.\n";
                                 resetColor();
-                                MSGPAUSA();
+                                msgPausa();
                                 continue;
                             }
                         }
@@ -412,7 +412,7 @@ void subMenuBackDoor(int nivelAcceso) {
                         cout << "\n✅ Celda [" << fila << "," << columna << "] marcada como fija correctamente.\n";
                     }
                     resetColor();
-                    MSGPAUSA();
+                    msgPausa();
                 } while (true);
             } else {
                 mostrarError("Nivel insuficiente para esta opción.");
@@ -508,20 +508,20 @@ void subMenuBackDoor(int nivelAcceso) {
                     colorTexto("verde");
                     cout << "✅ Celda [" << fila << "," << columna << "] actualizada con valor " << valor << ".\n";
                     resetColor();
-                    MSGPAUSA();
+                    msgPausa();
 
                 } while (true);
             } else {
                 mostrarError("Nivel insuficiente para esta opción.");
             }
             break;
-        case 11: // [ 11  ] Editar CELDAFIJA
+        case 11: // [ 11  ] Desfijar celda por coordenada
             if (nivelAcceso >= 2) {
                 int fila, columna;
                 do {
                     limpiarPantalla();
                     colorTexto("cyan");
-                    cout << "✏️  EDICIÓN DE CELDAFIJA\n";
+                    cout << "✏️  DESFIJAR CELDA POR COORDENADA\n";
                     cout << "(Ingrese 0 0 para salir)\n\n";
                     resetColor();
                     mostrarMatriz(MATRIZ, "MATRIZ EN JUEGO");
@@ -581,7 +581,7 @@ void subMenuBackDoor(int nivelAcceso) {
                         cout << "\n⚠️  La celda [" << fila << "," << columna << "] no estaba marcada como fija.\n";
                     }
                     resetColor();
-                    MSGPAUSA();
+                    msgPausa();
                 } while (true);
             } else {
                 mostrarError("Nivel insuficiente para esta opción.");
@@ -644,7 +644,7 @@ void subMenuBackDoor(int nivelAcceso) {
                     }
 
                     resetColor();
-                    MSGPAUSA();
+                    msgPausa();
 
                 } while (false);
             } else {
@@ -661,7 +661,7 @@ void subMenuBackDoor(int nivelAcceso) {
 
                 mostrarMatriz(MATRIZ, "MATRIZ EN JUEGO");
 
-                cout << "\n⚠️  Esta acción borrará todos los valores y celdas fijas del tablero.\n";
+                cout << "\n⚠️  Se reiniciará el contexto de la partida en memoria: tablero, solución, celdas fijas, permisos, dificultad, intentos y tiempos. No se borrarán partidas guardadas ni rankings.\n";
                 cout << "¿Desea continuar?\n";
                 cout << "[0 = Sí / 1 = No]: ";
                 ////////// VER SI ESTAS VARIABLES SE PISAN CON LAS DEL MENÚ
@@ -699,7 +699,7 @@ void subMenuBackDoor(int nivelAcceso) {
                 }
 
                 resetColor();
-                MSGPAUSA();
+                msgPausa();
             } else {
                 mostrarError("Nivel insuficiente para esta opción.");
             }
@@ -762,7 +762,7 @@ void subMenuBackDoor(int nivelAcceso) {
             if (nivelAcceso >= 2) {
 
                 mostrarMatriz(SOLUCION, "SOLUCIÓN DEL TABLERO");
-                MSGPAUSA();
+                msgPausa();
             } else {
                 mostrarError("Nivel insuficiente para esta opción.");
             }
@@ -777,13 +777,13 @@ void subMenuBackDoor(int nivelAcceso) {
                     cout << "       PERMISOS ADMINISTRATIVOS\n";
                     cout << "========================================\n";
                     cout << "[ 1 ] Ingreso a tablero resuelto    ";
-                    colorTexto(modoPruebasHabilitado ? "verde" : "rojo");
-                    cout << (modoPruebasHabilitado ? "ACTIVO" : "INACTIVO") << "\n";
+                    colorTexto(MODO_PRUEBAS_HABILITADO ? "verde" : "rojo");
+                    cout << (MODO_PRUEBAS_HABILITADO ? "ACTIVO" : "INACTIVO") << "\n";
                     resetColor();
                     colorTexto("verde");
                     cout << "[ 2 ] Resolución automática         ";
-                    colorTexto(resolucionAutomaticaHabilitada ? "verde" : "rojo");
-                    cout << (resolucionAutomaticaHabilitada ? "ACTIVO" : "INACTIVO") << "\n";
+                    colorTexto(RESOLUCION_AUTOMATICA_HABILITADA ? "verde" : "rojo");
+                    cout << (RESOLUCION_AUTOMATICA_HABILITADA ? "ACTIVO" : "INACTIVO") << "\n";
                     resetColor();
                     colorTexto("verde");
                     cout << "[ 3 ] Administrar ambos permisos\n";
@@ -821,7 +821,7 @@ void subMenuBackDoor(int nivelAcceso) {
                     if (opcion == 1 || opcion == 2) {
                         cout << (opcion == 1 ? "Ingreso a tablero resuelto\n" : "Resolución automática\n");
                         if (!administrarPermisoAdministrativo(
-                                opcion == 1 ? modoPruebasHabilitado : resolucionAutomaticaHabilitada, opcion, nivelAcceso)) {
+                                opcion == 1 ? MODO_PRUEBAS_HABILITADO : RESOLUCION_AUTOMATICA_HABILITADA, opcion, nivelAcceso)) {
                             resetColor();
                             return;
                         }
@@ -864,12 +864,12 @@ void subMenuBackDoor(int nivelAcceso) {
                             if (opcion == CODIGO_SALIR_MENU)
                                 break;
                             if (opcion == 1) {
-                                modoPruebasHabilitado = true;
-                                resolucionAutomaticaHabilitada = true;
+                                MODO_PRUEBAS_HABILITADO = true;
+                                RESOLUCION_AUTOMATICA_HABILITADA = true;
                                 cout << "Ambos permisos habilitados; partida conservada.\n";
                             } else {
-                                modoPruebasHabilitado = false;
-                                resolucionAutomaticaHabilitada = false;
+                                MODO_PRUEBAS_HABILITADO = false;
+                                RESOLUCION_AUTOMATICA_HABILITADA = false;
                                 cout << "Ambos permisos deshabilitados.\n";
                             }
                             break;
@@ -878,7 +878,7 @@ void subMenuBackDoor(int nivelAcceso) {
                             continue;
                     }
                     resetColor();
-                    MSGPAUSA();
+                    msgPausa();
                 }
             }
             else
@@ -886,7 +886,7 @@ void subMenuBackDoor(int nivelAcceso) {
                 mostrarError("Nivel insuficiente para esta opción.");
             }
             break;
-        case 19: // borrar scores.
+        case 19: // Reservado: futura eliminacion individual de puntajes; opcion oculta.
             break;
         case 20: // [ 20  ] Fijar celdas actuales como fijas
             if (nivelAcceso >= 2)
@@ -929,7 +929,7 @@ int validarNivelDeAcceso() {
     if (clave != 0 && clave == CLAVE_NIVEL_2) {
         colorTexto("verde");
         cout << "✅ Acceso concedido como SuperUsuario.\n";
-        MSGPAUSA();
+        msgPausa();
         if (cin.eof() || cin.fail()) {
             resetColor();
             return -1;
@@ -940,7 +940,7 @@ int validarNivelDeAcceso() {
     colorTexto("rojo");
     cout << "❌ Acceso denegado.\n";
     resetColor();
-    MSGPAUSA();
+    msgPausa();
     return -1;
 }
 

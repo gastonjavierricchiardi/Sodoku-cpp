@@ -25,9 +25,9 @@ extern bool SODOKU_RESUELTO;             // Cierre logico por resolucion de la p
 constexpr int MAX_INTENTOS_FALLIDOS = 3;
 
 // ──────────── Extensiones y nombres de archivos ─────────
-constexpr const char* EXTENSION_PARTIDA = ".sodoku";
+constexpr const char* EXTENSION_PARTIDA = ".txt";
 constexpr const char* ARCHIVO_SCORES = "scores.txt";
 
 // ──────────── Otras globales necesarias ─────────────────
-extern time_t tsSesionInicio;  // marca inicio de la sesion actual de juego
-extern long duracionAcumulada; // segundos acumulados entre sesiones
+extern time_t TS_SESION_INICIO;  // marca inicio de la sesion actual de juego
+extern long DURACION_ACUMULADA; // segundos acumulados entre sesiones

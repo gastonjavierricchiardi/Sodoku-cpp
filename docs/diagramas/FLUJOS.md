@@ -1,5 +1,7 @@
 # Flujos del programa — Sodoku C++ v0.9.4
 
+> **P4 + D10 — normalizacion autorizada aplicada el 15/12/2026.** Se conservan P4, v0.9.4, DIRECTIVAS v1.4 y el balance15cerradas/5pendientes. Validacion manual y Windows real pendientes; sin cierre o publicacion.
+
 > **CIERRE DEFINITIVO DEL PAQUETE 3 — registro del 14/12/2026 UTC.** El autor aprueba la validación manual en DELL/Zorin OS y autoriza cerrar **ARQ-05, ARQ-06, ARQ-07 y ARQ-16** sobre la implementación publicada en 0dfe0c97a1973d3dfa97653b3e6b98d52ed7d6b5. **20 registros originales = 15 cerradas y 5 pendientes**. **Windows real PENDIENTE para la validación integral**, sin bloquear este cierre ni agregar una incidencia. Programa v0.9.4 y DIRECTIVAS v1.4 conservados. Código, estética, datos y 35 cuerpos Mermaid intactos; no se repiten compilaciones o pruebas. Publicación documental autorizada solo en integration/backdoor-17-18; sin PR, merge a main ni paquete 4. La fecha exacta de las pruebas manuales no fue informada; las secciones fechadas y los TXT anteriores mantienen su contexto histórico. [Informe de cierre definitivo](../informes/INFORME_CIERRE_DEFINITIVO_PAQUETE_3_20261214.txt).
 
 > **CIERRE DEFINITIVO DEL PAQUETE 2 — 11/12/2026.** El autor confirma validación manual satisfactoria en DELL/Zorin OS sobre 30deece7282a63bf86ca13e9435a358402bc6b62. **ARQ-14, ARQ-15 e INC-EOF-01 CERRADAS; salida administrativa [100] APROBADA**, con nivel >=2 y excluyendo MSGPAUSA. **20 registros originales = 11 cerradas + 9 pendientes**. La compilación real en Windows de esta revisión queda **PENDIENTE de validación multiplataforma**, como seguimiento separado, sin nueva incidencia ni reapertura del cierre. Se conservan el paquete 1, las 45 validaciones aprobadas, los 35 cuerpos Mermaid, O12 histórico 14/17 más tres parciales, BD-02.2.A 15/18 y reserva D11. Programa v0.9.4 y DIRECTIVAS v1.4. Esta revisión es exclusivamente documental, sin compilar, ejecutar, commit, push, PR, merge ni inicio del paquete 3. Los apartados fechados anteriores y los TXT conservan sus estados históricos; este cierre prevalece como estado vigente. [Registro y alcance del cierre](../incidencias/REGISTRO_FINALIZACION_V14.md); [implementación y evidencias previas](../informes/INFORME_IMPLEMENTACION_PAQUETE_2_20261210.txt). [Informe de cierre definitivo incorporado](../informes/INFORME_CIERRE_DEFINITIVO_PAQUETE_2_20261211.txt).
@@ -46,9 +48,14 @@ flowchart LR
     menu -->|"[4]"| ranking["Consultar tres dificultades del ranking"]
     menu -->|"[5]"| cargar["Cargar candidato desde archivo"]
     menu -->|"[6]"| guardar["Guardar según modo y nivel"]
-    menu -->|"[7] o [9]"| desarrollo["Solo aviso de desarrollo"]
+    menu -->|"[7] consulta"| validar{"sudokuValido"}
+    validar -->|"No"| invalido["Error; una pausa; sin cambios"]
+    validar -->|"Si"| completo{"Sin ceros"}
+    completo -->|"No"| parcial["Incompleto sin conflictos; una pausa"]
+    completo -->|"Si"| valido["Completo valido; una pausa; sin victoria o score"]
+    menu -->|"[9]"| creditos["autor y una pausa"]
     menu -->|"[8]"| resolver["Resolver: comprobar permiso y confirmar"]
-    menu -->|"[10]"| fijar["Fijar celdas: ruta pública"]
+    menu -->|"[10]"| fijar["Fijar ocupadas: publico libre y competitivo"]
     menu --> configuracion["Configurar Game Over: función existente"]
     menu --> admin["Autenticar y entrar a BackDoor"]
     menu --> salida["Opción de salida: revocar permiso de resolución"]
@@ -150,7 +157,8 @@ flowchart TD
     avisoNormal --> bucle
     completo -->|"Si"| congelar["Capturar tiempoFin; acumular una vez; ts=0"]
     congelar --> avisoFinal["Mismo aviso de agotado y pausa; limpiar mascara"]
-    avisoFinal --> victoria["Resumen con hora capturada; luego S=true y C=false"]
+    avisoFinal --> redibujar["dibujarPantalla con mascara limpia; sin nueva pausa"]
+    redibujar --> victoria["Resumen con hora capturada; luego S=true y C=false"]
     victoria --> iniciales{"Tres iniciales validas; contrato P2"}
     iniciales -->|"Invalida"| iniciales
     iniciales -->|"EOF/bad"| sinScore["Victoria conservada; no fabricar score ni acumular otra vez"]
@@ -258,7 +266,7 @@ flowchart TD
     seleccion -->|"0/99, EOF/bad o error"| previo["Conservar estado anterior"]
     seleccion -->|"Si"| validar["Validar filas exactas y campos conocidos en candidato"]
     validar --> referencia{"Competitivo y referencia ausente o toda cero"}
-    referencia -->|"Si"| solver{"Completar copia con resolverSudoku; restaurar rng"}
+    referencia -->|"Si"| solver{"Completar copia con resolverSudoku; restaurar RNG"}
     solver -->|"Sin solucion"| previo
     solver -->|"Resuelto"| estado["Calcular cierre y modo; duracion candidata; ts=0"]
     referencia -->|"No"| completa{"Referencia competitiva completa y valida, o modo libre"}
@@ -288,7 +296,7 @@ flowchart TD
     confirmar -->|"S"| validar{"Rango 0 a TAM y sudokuValido"}
     validar -->|"No"| invalido["Rechazar sin gastar R"]
     validar -->|"Si"| consumir["Solo competitivo: R=false antes de resolver copia"]
-    consumir --> copia{"resolverSudoku en copia"}
+    consumir --> copia{"resolverSudoku en copia; base sin ceros retorna sudokuValido"}
     copia -->|"No"| error["Informar fallo; globales intactas; intento ya usado"]
     copia -->|"Si"| preview["Animar contador y mostrar copia sin escribir MATRIZ"]
     preview --> sobrescribir{"S/N completo para sobreescribir"}
@@ -392,7 +400,7 @@ flowchart TD
     sn -->|"N"| conservar["Conservar ambos permisos y S"]
     sn -->|"Inválida"| errorSN["mostrarError incluye pausa; volver a preguntar S/N"]
     errorSN --> sn
-    habilitar --> pausa18["Mensaje; resetColor; MSGPAUSA"]
+    habilitar --> pausa18["Mensaje; resetColor; msgPausa"]
     revocar --> pausa18
     conservar --> pausa18
     pausa18 -->|"N2: redibujar permisos"| selector
@@ -686,3 +694,40 @@ BD-02.2.A 15/18 y otros seguimientos conservan su alcance, sin cierres por infer
 Control §7: ACTUALIZAR aceptación/registro; SIN IMPACTO en módulos, firmas,
 llamadas, estados, interfaz o cuerpos Mermaid. Se preserva su validación anterior
 por identidad de los 35 bloques; no hay nueva compilación, prueba o renderizado.
+
+## Paquete 4 — implementacion tecnica 15/12/2026; aceptacion pendiente
+
+Base 9ea43f3c7402c50f35170601057fcec8d42dac2f, rama integration/backdoor-17-18.
+Prevalecen las decisiones definitivas del autor: D02 solo terminal, D04 publico
+en ambos modos, D06 reservas [14]/[19] conservadas. Programa v0.9.4 / DIRECTIVAS v1.4;
+v0.9.5 se establecera solo tras validacion integral/publicacion autorizada.
+Registro P4 previo a D10 (el cierre de incidencias sigue pendiente):20 originales = 15 cerradas
+y 5 pendientes (ARQ-08/12/13/17/18). Windows real PENDIENTE; O12 historico 14/17
+mas 3 parciales y BD-02.2.A 15/18 se conservan, sin certificar pruebas adicionales.
+Informe unico externo: INFORME_IMPLEMENTACION_PAQUETE_4_20261215.txt en /workspace/;
+no se agrega un enlace ficticio a un TXT aun no incorporado al repositorio.
+TXT historicos y sus etiquetas Lnnn intactos; la nueva trazabilidad los complementa.
+
+FL-01 separa consulta[7] y creditos[9], conservando fijacion publica[10] en
+ambos modos. FL-05 agrega solo redibujado con mascara limpia; reloj ya congelado.
+FL-09 explicita el retorno terminal del solver; prevalidacion, R y copia intactos.
+FL-02/03/04/06/07/08/10/11/12 conservan contratos P1/P2/P3. Reservas14/19 sin operar,
+[15] borrado general, sin alias. false mantiene handlers de generacion,[8] y D11.
+
+## D10 — normalizacion de15identificadores, 15/12/2026
+
+Los rotulos usan los nombres actuales de funciones y banderas; las decisiones, guardias y retornos son iguales.
+
+[Tabla completa de15renombrados autorizados y alcance](../CONVENCIONES.md#d10-normalizacion-autorizada).
+
+La global CARACTERPAUSA se conserva; solo su parametro homonimo y declaracion
+usan caracterPausa. ANCHO es local al menu. scores.txt mantiene nombre y contenido.
+Las21modificaciones P4 previas se preservan; pantalla.cpp y varios.h se suman
+por referencias necesarias:23archivos modificados, sin stage/commit/publicacion.
+La normalizacion no modifica tipos, valores, funciones disponibles, algoritmos,
+formatos, mensajes, colores o version. Las fichas historicas conservan nombres
+originales; los rotulos actuales usan la equivalencia, sin renumerar Lnnn/Fnn.
+Balance15cerradas/5pendientes; Windows real y aceptacion manual pendientes.
+Informe unico externo: INFORME_NORMALIZACION_D10_PAQUETE_4_20261215.txt.
+El informe P4 anterior se conserva integro; no se agregan enlaces a un TXT externo
+aun no incorporado al repositorio.

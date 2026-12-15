@@ -1,8 +1,10 @@
 ---
 
+> **P4 + D10 — normalizacion autorizada aplicada el 15/12/2026.** Se conservan P4, v0.9.4, DIRECTIVAS v1.4 y el balance15cerradas/5pendientes. Validacion manual y Windows real pendientes; sin cierre o publicacion.
+
 > **CIERRE DEFINITIVO DEL PAQUETE 3 — registro del 14/12/2026 UTC.** El autor aprueba la validación manual en DELL/Zorin OS y autoriza cerrar **ARQ-05, ARQ-06, ARQ-07 y ARQ-16** sobre la implementación publicada en 0dfe0c97a1973d3dfa97653b3e6b98d52ed7d6b5. **20 registros originales = 15 cerradas y 5 pendientes**. **Windows real PENDIENTE para la validación integral**, sin bloquear este cierre ni agregar una incidencia. Programa v0.9.4 y DIRECTIVAS v1.4 conservados. Código, estética, datos y 35 cuerpos Mermaid intactos; no se repiten compilaciones o pruebas. Publicación documental autorizada solo en integration/backdoor-17-18; sin PR, merge a main ni paquete 4. La fecha exacta de las pruebas manuales no fue informada; las secciones fechadas y los TXT anteriores mantienen su contexto histórico. [Informe de cierre definitivo](informes/INFORME_CIERRE_DEFINITIVO_PAQUETE_3_20261214.txt).
 
-> **CIERRE DEFINITIVO DEL PAQUETE 2 — 11/12/2026.** El autor confirma validación manual satisfactoria en DELL/Zorin OS sobre 30deece7282a63bf86ca13e9435a358402bc6b62. **ARQ-14, ARQ-15 e INC-EOF-01 CERRADAS; salida administrativa [100] APROBADA**, con nivel >=2 y excluyendo MSGPAUSA. **20 registros originales = 11 cerradas + 9 pendientes**. La compilación real en Windows de esta revisión queda **PENDIENTE de validación multiplataforma**, como seguimiento separado, sin nueva incidencia ni reapertura del cierre. Se conservan el paquete 1, las 45 validaciones aprobadas, los 35 cuerpos Mermaid, O12 histórico 14/17 más tres parciales, BD-02.2.A 15/18 y reserva D11. Programa v0.9.4 y DIRECTIVAS v1.4. Esta revisión es exclusivamente documental, sin compilar, ejecutar, commit, push, PR, merge ni inicio del paquete 3. Los apartados fechados anteriores y los TXT conservan sus estados históricos; este cierre prevalece como estado vigente. [Registro y alcance del cierre](incidencias/REGISTRO_FINALIZACION_V14.md); [implementación y evidencias previas](informes/INFORME_IMPLEMENTACION_PAQUETE_2_20261210.txt). [Informe de cierre definitivo incorporado](informes/INFORME_CIERRE_DEFINITIVO_PAQUETE_2_20261211.txt).
+> **CIERRE DEFINITIVO DEL PAQUETE 2 — 11/12/2026.** El autor confirma validación manual satisfactoria en DELL/Zorin OS sobre 30deece7282a63bf86ca13e9435a358402bc6b62. **ARQ-14, ARQ-15 e INC-EOF-01 CERRADAS; salida administrativa [100] APROBADA**, con nivel >=2 y excluyendo msgPausa. **20 registros originales = 11 cerradas + 9 pendientes**. La compilación real en Windows de esta revisión queda **PENDIENTE de validación multiplataforma**, como seguimiento separado, sin nueva incidencia ni reapertura del cierre. Se conservan el paquete 1, las 45 validaciones aprobadas, los 35 cuerpos Mermaid, O12 histórico 14/17 más tres parciales, BD-02.2.A 15/18 y reserva D11. Programa v0.9.4 y DIRECTIVAS v1.4. Esta revisión es exclusivamente documental, sin compilar, ejecutar, commit, push, PR, merge ni inicio del paquete 3. Los apartados fechados anteriores y los TXT conservan sus estados históricos; este cierre prevalece como estado vigente. [Registro y alcance del cierre](incidencias/REGISTRO_FINALIZACION_V14.md); [implementación y evidencias previas](informes/INFORME_IMPLEMENTACION_PAQUETE_2_20261210.txt). [Informe de cierre definitivo incorporado](informes/INFORME_CIERRE_DEFINITIVO_PAQUETE_2_20261211.txt).
 
 > **Cierre formal del paquete 1 — 09/12/2026.** Base `e72a71d40d30739369b3438d3dd11ee9b763b3d9`. El autor aprueba las validaciones manuales realizadas en DELL, Zorin OS, los días 08 y 09/12/2026, y cierra ARQ-02/03/04 en los recorridos expresamente informados. Balance original: **8 cerradas y 12 pendientes de 20**. BackDoor [7] conserva su aprobación funcional y estética. No se certifican rutas adicionales; O12 histórico 14/17 más tres parciales, BD-02.2.A 15/18 y reserva D11 se mantienen aparte, sin impedir el cierre autorizado dentro de su alcance. Código y 35 Mermaid intactos, sin nuevas pruebas. Las menciones anteriores a aceptación P1 pendiente o 15 pendientes son antecedentes del estado previo. Las nuevas observaciones se registran separadamente, sin convertirse en incidencias ni autorizar implementación. Cierre documental local sin commit/push. [Registro vigente](incidencias/REGISTRO_FINALIZACION_V14.md); [observaciones para futuras intervenciones](incidencias/OBSERVACIONES_POST_PAQUETE_1_20261209.md).
 
@@ -33,7 +35,7 @@
 * **Validaciones**:
 
   * Verificar rango 1–9 y `cin.fail()`
-  * Mostrar mensaje de error y `MSGPAUSA()`
+  * Mostrar mensaje de error y `msgPausa()`
   * Tras cancelación (99), volver al prompt de fila sin cambiar nada
   * Tras backdoor (98), invocar **validarNivelDeAcceso()** y **subMenuBackDoor()**
   * Detectar agotamiento global (`numeroAgotadoGlobal`)
@@ -51,14 +53,14 @@
   3. Cancelar → limpiar máscara, volver a prompt de fila
 * **Validaciones**:
 
-  * Si input inválido en selección, error + `MSGPAUSA()` + volver a menú de opciones
+  * Si input inválido en selección, error + `msgPausa()` + volver a menú de opciones
 
 ---
 
 ## 3. Cancelar ingreso
 
 * **Código**: 99
-* **Comportamiento vigente del comando 99 en VALOR**: retorna `CANCELAR`, no incrementa `intentosFallidos`; el llamador limpia máscara y vuelve a FILA. En FILA/COLUMNA 99 conserva el error de rango, sin contar intento.
+* **Comportamiento vigente del comando 99 en VALOR**: retorna `CANCELAR`, no incrementa `INTENTOS_FALLIDOS`; el llamador limpia máscara y vuelve a FILA. En FILA/COLUMNA 99 conserva el error de rango, sin contar intento.
 
 ---
 
@@ -82,14 +84,14 @@
 
   1. Desde menú principal, opción 2:
 
-     * Si existe `partidaEnCurso`, preguntar “¿Reanudarla? (s/n)”
-     * **S** → `jugarPartida(nivelCargado)`
-     * **N** → limpiar flags (`partidaEnCurso = false; nivelCargado = -1;`) y continuar
+     * Si existe `PARTIDA_EN_CURSO`, preguntar “¿Reanudarla? (s/n)”
+     * **S** → `jugarPartida(NIVEL_CARGADO)`
+     * **N** → limpiar flags (`PARTIDA_EN_CURSO = false; NIVEL_CARGADO = -1;`) y continuar
   2. Llamar `iniciarJuego()`:
 
-     * Si `nivelCargado < 0`, `seleccionarDificultad()` → guardar en `nivelCargado`
+     * Si `NIVEL_CARGADO < 0`, `seleccionarDificultad()` → guardar en `NIVEL_CARGADO`
      * Mostrar dificultad seleccionada
-     * `jugarPartida(nivelCargado)`
+     * `jugarPartida(NIVEL_CARGADO)`
 
 ---
 
@@ -103,21 +105,21 @@
 
      * Mostrar lista de archivos (`listarArchivosGuardados()`)
      * Seleccionar o cancelar (0/99)
-     * Leer primera línea `Nivel:X` y mapear a `nivelCargado`
+     * Leer primera línea `Nivel:X` y mapear a `NIVEL_CARGADO`
      * Validar y cargar matrices temporales
      * Validar lógico con `sudokuValido()`
      * Aplicar el candidato validado a matrices y banderas; curso `true` para incompletas y `false` para completas reconocidas
      * Si existe bloque interno (`// ---- DATOS INTERNOS ----`):
 
-       * Cargar `SOLUCION` y `intentosFallidos`
+       * Cargar `SOLUCION` y `INTENTOS_FALLIDOS`
        * Mostrar mensaje:
 
          * `✅ Estadísticas cargadas` si `INTENTOS > 0` o `SODOKU_RESUELTO=true`
          * `⚠️ Sin estadísticas previas` en caso contrario
      * Si no existe bloque interno:
 
-       * Inicializar `SOLUCION` en ceros, `intentosFallidos=0`, mostrar `⚠️ Sin estadísticas previas`
-  2. Luego, al elegir opción 2, detecta `partidaEnCurso` y permite reanudar
+       * Inicializar `SOLUCION` en ceros, `INTENTOS_FALLIDOS=0`, mostrar `⚠️ Sin estadísticas previas`
+  2. Luego, al elegir opción 2, detecta `PARTIDA_EN_CURSO` y permite reanudar
 
 ---
 
@@ -127,8 +129,8 @@
 
 * **Game Over**:
 
-  * Contador `intentosFallidos` vs. `endGame`
-  * Al alcanzar, mostrar mensaje, bajar `partidaEnCurso`, volver a menú
+  * Contador `INTENTOS_FALLIDOS` vs. `END_GAME`
+  * Al alcanzar, mostrar mensaje, bajar `PARTIDA_EN_CURSO`, volver a menú
 * **Victoria**:
 
   * Detectar `MATRIZ == SOLUCION`
@@ -136,10 +138,10 @@
   * **Registro de score**:
 
     1. Pedir iniciales (3 caracteres alfanuméricos)
-    2. Construir `ScoreEntry` con `erroresFallidos`, `duracion`, `endGame`
+    2. Construir `ScoreEntry` con `erroresFallidos`, `duracion`, `END_GAME`
     3. `cargarScores()`, `actualizarScores()`, `guardarScores()`
     4. Mostrar top 5 con `mostrarScores(nivel)`
-  * Bajar `partidaEnCurso`, volver a menú
+  * Bajar `PARTIDA_EN_CURSO`, volver a menú
 
 ---
 
@@ -157,7 +159,7 @@
      * `// ---- DATOS INTERNOS ----`
      * 9 líneas de `SOLUCION`
      * `INTENTOS: n`
-  3. Mostrar confirmación y `MSGPAUSA()`
+  3. Mostrar confirmación y `msgPausa()`
 
 ---
 
@@ -184,7 +186,7 @@
   * Actualizar `SOLUCION` global para validaciones futuras
 * **Integración BackDoor**:
 
-  * BD-02.4.C: BackDoor [18] abre un selector: 1 habilita ingreso al completo con P; 2 un intento de resolución con R; 3 ambos y S=false; 0 vuelve al BackDoor sin cambios ni pausa. Las individuales conservan S y el otro permiso. No es un interruptor de S ni una victoria automática.
+  * **Antecedente BD-02.4.C, superado por P1 en su efecto sobre S:** BackDoor [18] abre un selector: 1 habilita ingreso al completo con P; 2 un intento de resolución con R; 3 ambos y S=false; 0 vuelve al BackDoor sin cambios ni pausa. Las individuales conservan S y el otro permiso. No es un interruptor de S ni una victoria automática.
 
 ---
 
@@ -225,7 +227,7 @@ Implementación publicada en `850ee79f518a7e2ebba56508556761cabbf519a3` (base `a
 
 Se valida toda la línea, se rechazan sufijos/texto/desbordamientos y se reintenta tras el error y su pausa. EOF antes de línea completa retorna sin nueva concesión ni pausa. No se arreglan los helpers ni EOF transversal. Conservar 0/99/98 del formulario y la protección de fijas.
 
-P permite pedir ingreso a un tablero completo que coincide con SOLUCION, aun con S=true; no desbloquea por sí solo un parcial con S=true. R permite un intento de [8] competitivo y se consume incluso al cancelar; se conserva su revocación al regresar de manual/competitivo. El permiso debe concederse desde principal para usarlo allí. [3] mantiene el desbloqueo legado.
+**Antecedente BD-02.4.D, no contrato vigente P1/P4:** P permite pedir ingreso a un tablero completo que coincide con SOLUCION, aun con S=true; no desbloquea por sí solo un parcial con S=true. R permite un intento de [8] competitivo y se consume incluso al cancelar; se conserva su revocación al regresar de manual/competitivo. El permiso debe concederse desde principal para usarlo allí. [3] mantiene el desbloqueo legado.
 
 AUD-10 continúa permitiendo victorias intencionales para probar puntuación normal; no se escribe score por conceder o por ingresar al tablero completo. Persistencia, formatos y tiempos no cambian. Validación aceptada por el autor en Zorin OS, Dell Latitude 3410, el 04/12/2026; C cerrada dentro de su alcance, con observación evolutiva M02 para diseño BD-02.4.D; 19 registros pendientes preservados y BD-02.2.A permanece en 15/18 manuales aprobadas.
 
@@ -435,3 +437,48 @@ referencias completas válidas.
 No se altera ninguna regla al registrar este cierre. Balance: 15 cerradas y 5 pendientes de 20 originales;
 Windows real sigue PENDIENTE para validación integral. O12 histórico 14/17 más 3 parciales,
 BD-02.2.A 15/18 y otros seguimientos conservan su alcance, sin cierres por inferencia.
+
+## Paquete 4 — implementacion tecnica 15/12/2026; aceptacion pendiente
+
+Base 9ea43f3c7402c50f35170601057fcec8d42dac2f, rama integration/backdoor-17-18.
+Prevalecen las decisiones definitivas del autor: D02 solo terminal, D04 publico
+en ambos modos, D06 reservas [14]/[19] conservadas. Programa v0.9.4 / DIRECTIVAS v1.4;
+v0.9.5 se establecera solo tras validacion integral/publicacion autorizada.
+Registro P4 previo a D10 (el cierre de incidencias sigue pendiente):20 originales = 15 cerradas
+y 5 pendientes (ARQ-08/12/13/17/18). Windows real PENDIENTE; O12 historico 14/17
+mas 3 parciales y BD-02.2.A 15/18 se conservan, sin certificar pruebas adicionales.
+Informe unico externo: INFORME_IMPLEMENTACION_PAQUETE_4_20261215.txt en /workspace/;
+no se agrega un enlace ficticio a un TXT aun no incorporado al repositorio.
+TXT historicos y sus etiquetas Lnnn intactos; la nueva trazabilidad los complementa.
+
+- [7]: `El tablero contiene valores o conflictos invalidos.`,
+  `Tablero incompleto, sin conflictos logicos.` o `Sudoku completo y valido.`.
+  Una pausa por resultado; no modifica partida, SOLUCION ni ranking.
+- [9]: mismos creditos, contenido y colores de autor(), una sola pausa.
+- [10]: publico libre/competitivo, fija valores no cero y conserva fijas vacias.
+- [1]: `[TABLERO LIBRE]` verde solo con !MODO_COMPETITIVO y algun dato o fija.
+- Victoria: dibujarPantalla tras limpiar mascara y antes de felicitar; sin nueva
+  pausa, lectura de reloj o suma de tiempo. Se conservan F/guion y agotados.
+- [11] BackDoor: Desfijar celda por coordenada; solo desfija como antes.
+- [14] sigue visible en desarrollo; [19] oculta, reservada para borrado individual;
+  [15] conserva borrado general. No hay nuevas escrituras administrativas de score.
+- [13] conserva colores, 0/1, 100 y pausas; el aviso describe el reset en memoria
+  de tablero/solucion/fijas/permisos/dificultad/intentos/tiempos, sin borrar archivos.
+
+## D10 — normalizacion de15identificadores, 15/12/2026
+
+Se actualizan nombres y referencias vigentes, conservando registros previos e informes historicos.
+
+[Tabla completa de15renombrados autorizados y alcance](CONVENCIONES.md#d10-normalizacion-autorizada).
+
+La global CARACTERPAUSA se conserva; solo su parametro homonimo y declaracion
+usan caracterPausa. ANCHO es local al menu. scores.txt mantiene nombre y contenido.
+Las21modificaciones P4 previas se preservan; pantalla.cpp y varios.h se suman
+por referencias necesarias:23archivos modificados, sin stage/commit/publicacion.
+La normalizacion no modifica tipos, valores, funciones disponibles, algoritmos,
+formatos, mensajes, colores o version. Las fichas historicas conservan nombres
+originales; los rotulos actuales usan la equivalencia, sin renumerar Lnnn/Fnn.
+Balance15cerradas/5pendientes; Windows real y aceptacion manual pendientes.
+Informe unico externo: INFORME_NORMALIZACION_D10_PAQUETE_4_20261215.txt.
+El informe P4 anterior se conserva integro; no se agregan enlaces a un TXT externo
+aun no incorporado al repositorio.

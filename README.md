@@ -1,5 +1,7 @@
 # Sodoku C++
 
+> **P4 + D10 — normalizacion autorizada aplicada el 15/12/2026.** Se conservan P4, v0.9.4, DIRECTIVAS v1.4 y el balance15cerradas/5pendientes. Validacion manual y Windows real pendientes; sin cierre o publicacion.
+
 > **CIERRE DEFINITIVO DEL PAQUETE 3 — registro del 14/12/2026 UTC.** El autor aprueba la validación manual en DELL/Zorin OS y autoriza cerrar **ARQ-05, ARQ-06, ARQ-07 y ARQ-16** sobre la implementación publicada en 0dfe0c97a1973d3dfa97653b3e6b98d52ed7d6b5. **20 registros originales = 15 cerradas y 5 pendientes**. **Windows real PENDIENTE para la validación integral**, sin bloquear este cierre ni agregar una incidencia. Programa v0.9.4 y DIRECTIVAS v1.4 conservados. Código, estética, datos y 35 cuerpos Mermaid intactos; no se repiten compilaciones o pruebas. Publicación documental autorizada solo en integration/backdoor-17-18; sin PR, merge a main ni paquete 4. La fecha exacta de las pruebas manuales no fue informada; las secciones fechadas y los TXT anteriores mantienen su contexto histórico. [Informe de cierre definitivo](docs/informes/INFORME_CIERRE_DEFINITIVO_PAQUETE_3_20261214.txt).
 
 Proyecto de Sudoku por consola en C++, con modo de juego competitivo, persistencia de partidas, validaciones lógicas y herramientas internas de administración.
@@ -160,3 +162,39 @@ referencias completas válidas.
 No se altera ninguna regla al registrar este cierre. Balance: 15 cerradas y 5 pendientes de 20 originales;
 Windows real sigue PENDIENTE para validación integral. O12 histórico 14/17 más 3 parciales,
 BD-02.2.A 15/18 y otros seguimientos conservan su alcance, sin cierres por inferencia.
+
+## Paquete 4 — implementacion tecnica 15/12/2026; aceptacion pendiente
+
+Base 9ea43f3c7402c50f35170601057fcec8d42dac2f, rama integration/backdoor-17-18.
+Prevalecen las decisiones definitivas del autor: D02 solo terminal, D04 publico
+en ambos modos, D06 reservas [14]/[19] conservadas. Programa v0.9.4 / DIRECTIVAS v1.4;
+v0.9.5 se establecera solo tras validacion integral/publicacion autorizada.
+Registro P4 previo a D10 (el cierre de incidencias sigue pendiente):20 originales = 15 cerradas
+y 5 pendientes (ARQ-08/12/13/17/18). Windows real PENDIENTE; O12 historico 14/17
+mas 3 parciales y BD-02.2.A 15/18 se conservan, sin certificar pruebas adicionales.
+Informe unico externo: INFORME_IMPLEMENTACION_PAQUETE_4_20261215.txt en /workspace/;
+no se agrega un enlace ficticio a un TXT aun no incorporado al repositorio.
+TXT historicos y sus etiquetas Lnnn intactos; la nueva trazabilidad los complementa.
+
+P4 conserva GCC C++17 -Wall -Wextra -pthread, v0.9.4 y DIRECTIVAS v1.4.
+Las consultas/metadatos/presentacion implementadas no son publicacion 0.9.5 ni
+certificacion Windows. Documentacion vigente en docs/diagramas y DIRECTIVAS;
+el inventario inicial fue aprobado y sus15renombrados se aplican en D10, descrito abajo.
+
+## D10 — normalizacion de15identificadores, 15/12/2026
+
+Se actualizan nombres y referencias vigentes, conservando registros previos e informes historicos.
+
+[Tabla completa de15renombrados autorizados y alcance](docs/CONVENCIONES.md#d10-normalizacion-autorizada).
+
+La global CARACTERPAUSA se conserva; solo su parametro homonimo y declaracion
+usan caracterPausa. ANCHO es local al menu. scores.txt mantiene nombre y contenido.
+Las21modificaciones P4 previas se preservan; pantalla.cpp y varios.h se suman
+por referencias necesarias:23archivos modificados, sin stage/commit/publicacion.
+La normalizacion no modifica tipos, valores, funciones disponibles, algoritmos,
+formatos, mensajes, colores o version. Las fichas historicas conservan nombres
+originales; los rotulos actuales usan la equivalencia, sin renumerar Lnnn/Fnn.
+Balance15cerradas/5pendientes; Windows real y aceptacion manual pendientes.
+Informe unico externo: INFORME_NORMALIZACION_D10_PAQUETE_4_20261215.txt.
+El informe P4 anterior se conserva integro; no se agregan enlaces a un TXT externo
+aun no incorporado al repositorio.

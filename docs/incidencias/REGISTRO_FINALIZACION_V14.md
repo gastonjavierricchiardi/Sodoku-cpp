@@ -1,5 +1,7 @@
 # Registro de finalización v1.4 — cierre actualizado el 14/12/2026
 
+> **P4 + D10 — normalizacion autorizada aplicada el 15/12/2026.** Se conservan P4, v0.9.4, DIRECTIVAS v1.4 y el balance15cerradas/5pendientes. Validacion manual y Windows real pendientes; sin cierre o publicacion.
+
 > **CIERRE DEFINITIVO DEL PAQUETE 3 — registro del 14/12/2026 UTC.** El autor aprueba la validación manual en DELL/Zorin OS y autoriza cerrar **ARQ-05, ARQ-06, ARQ-07 y ARQ-16** sobre la implementación publicada en 0dfe0c97a1973d3dfa97653b3e6b98d52ed7d6b5. **20 registros originales = 15 cerradas y 5 pendientes**. **Windows real PENDIENTE para la validación integral**, sin bloquear este cierre ni agregar una incidencia. Programa v0.9.4 y DIRECTIVAS v1.4 conservados. Código, estética, datos y 35 cuerpos Mermaid intactos; no se repiten compilaciones o pruebas. Publicación documental autorizada solo en integration/backdoor-17-18; sin PR, merge a main ni paquete 4. La fecha exacta de las pruebas manuales no fue informada; las secciones fechadas y los TXT anteriores mantienen su contexto histórico. [Informe de cierre definitivo](../informes/INFORME_CIERRE_DEFINITIVO_PAQUETE_3_20261214.txt).
 
 > **CIERRE DEFINITIVO DEL PAQUETE 2 — 11/12/2026.** El autor confirma validación manual satisfactoria en DELL/Zorin OS sobre 30deece7282a63bf86ca13e9435a358402bc6b62. **ARQ-14, ARQ-15 e INC-EOF-01 CERRADAS; salida administrativa [100] APROBADA**, con nivel >=2 y excluyendo MSGPAUSA. **20 registros originales = 11 cerradas + 9 pendientes**. La compilación real en Windows de esta revisión queda **PENDIENTE de validación multiplataforma**, como seguimiento separado, sin nueva incidencia ni reapertura del cierre. Se conservan el paquete 1, las 45 validaciones aprobadas, los 35 cuerpos Mermaid, O12 histórico 14/17 más tres parciales, BD-02.2.A 15/18 y reserva D11. Programa v0.9.4 y DIRECTIVAS v1.4. Esta revisión es exclusivamente documental, sin compilar, ejecutar, commit, push, PR, merge ni inicio del paquete 3. Los apartados fechados anteriores y los TXT conservan sus estados históricos; este cierre prevalece como estado vigente. [Registro y alcance del cierre](REGISTRO_FINALIZACION_V14.md); [implementación y evidencias previas](../informes/INFORME_IMPLEMENTACION_PAQUETE_2_20261210.txt). [Informe de cierre definitivo incorporado](../informes/INFORME_CIERRE_DEFINITIVO_PAQUETE_2_20261211.txt).
@@ -376,3 +378,46 @@ tras demoras de 2,2 s en aviso, iniciales y Enter final; no es una prueba manual
 | ARQ-06 | P2 | CERRADA 14/12/2026: copia de horas y aceptación del funcionamiento temporal; no se inventa otra prueba manual independiente de localtime. |
 | ARQ-07 | P2 | CERRADA 14/12/2026: validación/compatibilidad aprobadas; no se aceptan archivos defectuosos ni se exige unicidad. |
 | ARQ-16 | P2 | CERRADA 14/12/2026: guardados aprobados y evidencia automática de fallos preservada; no se afirman cortes eléctricos o todos los fallos de disco probados manualmente. |
+
+## Paquete 4 — implementacion tecnica 15/12/2026; aceptacion pendiente
+
+Base 9ea43f3c7402c50f35170601057fcec8d42dac2f, rama integration/backdoor-17-18.
+Prevalecen las decisiones definitivas del autor: D02 solo terminal, D04 publico
+en ambos modos, D06 reservas [14]/[19] conservadas. Programa v0.9.4 / DIRECTIVAS v1.4;
+v0.9.5 se establecera solo tras validacion integral/publicacion autorizada.
+Registro P4 previo a D10 (el cierre de incidencias sigue pendiente):20 originales = 15 cerradas
+y 5 pendientes (ARQ-08/12/13/17/18). Windows real PENDIENTE; O12 historico 14/17
+mas 3 parciales y BD-02.2.A 15/18 se conservan, sin certificar pruebas adicionales.
+Informe unico externo: INFORME_IMPLEMENTACION_PAQUETE_4_20261215.txt en /workspace/;
+no se agrega un enlace ficticio a un TXT aun no incorporado al repositorio.
+TXT historicos y sus etiquetas Lnnn intactos; la nueva trazabilidad los complementa.
+
+| Registro | Estado tecnico P4, sin cierre del autor |
+| --- | --- |
+| ARQ-08 | D01 y D02 terminal implementadas; PENDIENTE aceptacion. |
+| ARQ-12 | Fijacion publica en ambos modos por decision expresa; PENDIENTE aceptacion. |
+| ARQ-13 | [7]/[9] implementadas y[11] rotulada;[14]/[19] reservadas por decision. PENDIENTE aceptacion. |
+| ARQ-18 | Metadatos/contratos/rutas conciliados; PENDIENTE aceptacion. |
+| ARQ-17 | D10 normalizado por autorizacion posterior; Windows real/portabilidad PENDIENTE. |
+
+Las tres observaciones visuales se implementan por D11-D13, sin nuevos IDs.
+La conciliacion de cambios locales del autor en ApuntaMemoriaDePendientes sigue
+reservada al cierre final en main; no se modifica ahora ese archivo.
+
+## D10 — normalizacion de15identificadores, 15/12/2026
+
+Se actualizan nombres y referencias vigentes, conservando registros previos e informes historicos.
+
+[Tabla completa de15renombrados autorizados y alcance](../CONVENCIONES.md#d10-normalizacion-autorizada).
+
+La global CARACTERPAUSA se conserva; solo su parametro homonimo y declaracion
+usan caracterPausa. ANCHO es local al menu. scores.txt mantiene nombre y contenido.
+Las21modificaciones P4 previas se preservan; pantalla.cpp y varios.h se suman
+por referencias necesarias:23archivos modificados, sin stage/commit/publicacion.
+La normalizacion no modifica tipos, valores, funciones disponibles, algoritmos,
+formatos, mensajes, colores o version. Las fichas historicas conservan nombres
+originales; los rotulos actuales usan la equivalencia, sin renumerar Lnnn/Fnn.
+Balance15cerradas/5pendientes; Windows real y aceptacion manual pendientes.
+Informe unico externo: INFORME_NORMALIZACION_D10_PAQUETE_4_20261215.txt.
+El informe P4 anterior se conserva integro; no se agregan enlaces a un TXT externo
+aun no incorporado al repositorio.

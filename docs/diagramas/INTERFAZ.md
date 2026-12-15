@@ -1,5 +1,7 @@
 # Interfaz de consola y navegación — Sodoku C++ v0.9.4
 
+> **P4 + D10 — normalizacion autorizada aplicada el 15/12/2026.** Se conservan P4, v0.9.4, DIRECTIVAS v1.4 y el balance15cerradas/5pendientes. Validacion manual y Windows real pendientes; sin cierre o publicacion.
+
 > **CIERRE DEFINITIVO DEL PAQUETE 3 — registro del 14/12/2026 UTC.** El autor aprueba la validación manual en DELL/Zorin OS y autoriza cerrar **ARQ-05, ARQ-06, ARQ-07 y ARQ-16** sobre la implementación publicada en 0dfe0c97a1973d3dfa97653b3e6b98d52ed7d6b5. **20 registros originales = 15 cerradas y 5 pendientes**. **Windows real PENDIENTE para la validación integral**, sin bloquear este cierre ni agregar una incidencia. Programa v0.9.4 y DIRECTIVAS v1.4 conservados. Código, estética, datos y 35 cuerpos Mermaid intactos; no se repiten compilaciones o pruebas. Publicación documental autorizada solo en integration/backdoor-17-18; sin PR, merge a main ni paquete 4. La fecha exacta de las pruebas manuales no fue informada; las secciones fechadas y los TXT anteriores mantienen su contexto histórico. [Informe de cierre definitivo](../informes/INFORME_CIERRE_DEFINITIVO_PAQUETE_3_20261214.txt).
 
 > **CIERRE DEFINITIVO DEL PAQUETE 2 — 11/12/2026.** El autor confirma validación manual satisfactoria en DELL/Zorin OS sobre 30deece7282a63bf86ca13e9435a358402bc6b62. **ARQ-14, ARQ-15 e INC-EOF-01 CERRADAS; salida administrativa [100] APROBADA**, con nivel >=2 y excluyendo MSGPAUSA. **20 registros originales = 11 cerradas + 9 pendientes**. La compilación real en Windows de esta revisión queda **PENDIENTE de validación multiplataforma**, como seguimiento separado, sin nueva incidencia ni reapertura del cierre. Se conservan el paquete 1, las 45 validaciones aprobadas, los 35 cuerpos Mermaid, O12 histórico 14/17 más tres parciales, BD-02.2.A 15/18 y reserva D11. Programa v0.9.4 y DIRECTIVAS v1.4. Esta revisión es exclusivamente documental, sin compilar, ejecutar, commit, push, PR, merge ni inicio del paquete 3. Los apartados fechados anteriores y los TXT conservan sus estados históricos; este cierre prevalece como estado vigente. [Registro y alcance del cierre](../incidencias/REGISTRO_FINALIZACION_V14.md); [implementación y evidencias previas](../informes/INFORME_IMPLEMENTACION_PAQUETE_2_20261210.txt). [Informe de cierre definitivo incorporado](../informes/INFORME_CIERRE_DEFINITIVO_PAQUETE_2_20261211.txt).
@@ -40,24 +42,24 @@ Los TXT no transcriben íntegramente cada menú, prompt, color, tecla de retorno
 Evidencia: [H §7.1–7.3, L1057–L1083](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1057-L1083); [H §3, L281–L307](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L281-L307); [H §10, L1357–L1359](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1357-L1359); [H §11, L1434–L1437](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1434-L1437). Los números mostrados están documentados; los rótulos describen la función sin afirmar el texto literal del menú.
 
 ```text
-+----------------------------------------------------------+
-| SODOKU C++ v0.9.4 — MAQUETA DOCUMENTAL                     |
++-----------------------------------------------------------+
+| SODOKU C++ v0.9.4 — MAQUETA DOCUMENTAL                    |
 | Créditos / marca de versión: <texto no transcrito aquí>   |
-+----------------------------------------------------------+
-| [1] Ingreso y edición manual                             |
-| [2] Ingreso competitivo                                  |
++-----------------------------------------------------------+
+| [1] Ingreso manual [TABLERO LIBRE] (si corresponde)       |
+| [2] Ingreso competitivo                                   |
 | [3] Limpieza explícita del menú                           |
-| [4] Consulta de rankings                                 |
-| [5] Carga de una partida                                 |
-| [6] Guardado de una partida                              |
-| [7] Aviso de desarrollo                                  |
+| [4] Consulta de rankings                                  |
+| [5] Carga de una partida                                  |
+| [6] Guardado de una partida                               |
+| [7] Validar: invalido, incompleto o completo              |
 | [8] Resolución automática con guardia y confirmaciones    |
-| [9] Aviso de desarrollo                                  |
+| [9] Creditos mediante autor()                             |
 | [10] Fijación pública de celdas                           |
-+----------------------------------------------------------+
++-----------------------------------------------------------+
 | Otras rutas existentes: configuración de Game Over,       |
 | BackDoor y salida. Sus números/textos no se reconstruyen. |
-+----------------------------------------------------------+
++-----------------------------------------------------------+
 ```
 
 `autor()` presenta versión, créditos y tiempo calculado desde una fecha fija. El incremental registra cambios de créditos sin transcribir su contenido; la maqueta conserva ese límite. No se atribuye una fecha de compilación real a la marca de versión ([H §3, L479–L485](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L479-L485); [H §1, L62–L70](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L62-L70); [I §1, L29–L46](../informes/INFORME_ACTUALIZACION_ARQUITECTURA_5c48cd4.txt#L29-L46)).
@@ -214,9 +216,11 @@ HERRAMIENTAS PÚBLICAMENTE DESCRITAS — NO ES MENÚ LITERAL
   [16] Exportar CSV                   sin guardia local documentada
   [17] Mostrar solución               guardia: nivel >= 2
   [18] Habilitar permisos de pruebas  guardia: nivel >= 1
-  [20] Fijar todas las celdas          guardia: nivel >= 2
+  [20] Fijar celdas ocupadas          guardia: nivel >= 2
   [100] Terminar proceso              guardia: nivel >= 2
-  [14] / [19]                         sin implementación
+  [11] Desfijar celda por coordenada  guardia: nivel >= 2
+  [14] Asignar puntaje manual         visible, en desarrollo, reservado
+  [19] Eliminacion individual futura  oculta y reservada, sin operacion
 ```
 
 `[15]/[20]` pueden alcanzar sus `case` aun estando ocultas; las guardias operan antes del borrado/fijación. `[15]` autorizado confirma S/N y retorna al llamador; `[20]` usa `break` y redibuja el submenú. `[100]` autorizado termina el proceso.
@@ -318,6 +322,10 @@ flowchart LR
     menu --> ranking["[4] Rankings"]
     menu --> carga["[5] Carga"]
     menu --> guarda["[6] Guardado"]
+    menu --> consulta["[7] Consulta invalido, parcial o completo"]
+    menu --> creditos["[9] autor y una pausa"]
+    consulta --> menu
+    creditos --> menu
     menu --> resolver["[8] Resolución"]
     menu --> acceso["Acceso administrativo desde menú"]
     acceso -->|"Solo nivel 2"| admin["BackDoor"]
@@ -691,3 +699,46 @@ BD-02.2.A 15/18 y otros seguimientos conservan su alcance, sin cierres por infer
 Control §7: ACTUALIZAR aceptación/registro; SIN IMPACTO en módulos, firmas,
 llamadas, estados, interfaz o cuerpos Mermaid. Se preserva su validación anterior
 por identidad de los 35 bloques; no hay nueva compilación, prueba o renderizado.
+
+## Paquete 4 — implementacion tecnica 15/12/2026; aceptacion pendiente
+
+Base 9ea43f3c7402c50f35170601057fcec8d42dac2f, rama integration/backdoor-17-18.
+Prevalecen las decisiones definitivas del autor: D02 solo terminal, D04 publico
+en ambos modos, D06 reservas [14]/[19] conservadas. Programa v0.9.4 / DIRECTIVAS v1.4;
+v0.9.5 se establecera solo tras validacion integral/publicacion autorizada.
+Registro P4 previo a D10 (el cierre de incidencias sigue pendiente):20 originales = 15 cerradas
+y 5 pendientes (ARQ-08/12/13/17/18). Windows real PENDIENTE; O12 historico 14/17
+mas 3 parciales y BD-02.2.A 15/18 se conservan, sin certificar pruebas adicionales.
+Informe unico externo: INFORME_IMPLEMENTACION_PAQUETE_4_20261215.txt en /workspace/;
+no se agrega un enlace ficticio a un TXT aun no incorporado al repositorio.
+TXT historicos y sus etiquetas Lnnn intactos; la nueva trazabilidad los complementa.
+
+UI-01: `[TABLERO LIBRE]` verde cuando !MODO_COMPETITIVO y existe una celda
+con MATRIZ!=0 o CELDAFIJA=true, incluso vacia. [4] solo retira 85%;[7]/[9] ya operan.
+UI-02/06: redibujado con dibujarPantalla tras limpiar mascara al ganar, sin nuevas
+pausas y con tiempo congelado. UI-07:[11]Desfijar celda por coordenada;[14]/[19] reservadas.
+UI-08:[7] tres resultados de consulta y una pausa;[9] autor y una pausa. [13] conserva
+presentacion y advertencia roja con este texto literal:
+
+> Se reiniciará el contexto de la partida en memoria: tablero, solución, celdas fijas, permisos, dificultad, intentos y tiempos. No se borrarán partidas guardadas ni rankings.
+
+UI-NAV agrega solo consulta[7]/creditos[9] y retornos. Navegacion,98,100,permisos
+y autenticacion conservados. Validacion visual final del autor/Windows pendiente.
+
+## D10 — normalizacion de15identificadores, 15/12/2026
+
+Se actualizan referencias tecnicas; textos, colores, prompts y navegacion del programa permanecen iguales.
+
+[Tabla completa de15renombrados autorizados y alcance](../CONVENCIONES.md#d10-normalizacion-autorizada).
+
+La global CARACTERPAUSA se conserva; solo su parametro homonimo y declaracion
+usan caracterPausa. ANCHO es local al menu. scores.txt mantiene nombre y contenido.
+Las21modificaciones P4 previas se preservan; pantalla.cpp y varios.h se suman
+por referencias necesarias:23archivos modificados, sin stage/commit/publicacion.
+La normalizacion no modifica tipos, valores, funciones disponibles, algoritmos,
+formatos, mensajes, colores o version. Las fichas historicas conservan nombres
+originales; los rotulos actuales usan la equivalencia, sin renumerar Lnnn/Fnn.
+Balance15cerradas/5pendientes; Windows real y aceptacion manual pendientes.
+Informe unico externo: INFORME_NORMALIZACION_D10_PAQUETE_4_20261215.txt.
+El informe P4 anterior se conserva integro; no se agregan enlaces a un TXT externo
+aun no incorporado al repositorio.

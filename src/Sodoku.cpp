@@ -1,4 +1,4 @@
-// Cambiar la versión es desde: SODOKU.H VARIABLE VERSION
+// Version, fecha y hora centralizadas en constantes.h.
 // Sudoku C++ v:0.9.4
 // #include <algorithm> // para random_shuffle
 #include <algorithm>
@@ -24,11 +24,11 @@ using namespace std;
 
 // ********** Dependencias de archivos separados. **********
 #include "Sodoku.h"     // resolverSudoku, mostrarMatriz, TAM
-#include "archivos.h"   // usa guardar/cargar/mostrarError/scores
+#include "archivos.h"   // usa guardar/cargar/mostrarError/SCORES
 #include "backdoor.h"   // Se usa para el BackDoor
 #include "constantes.h" // para FECHA_VERSION, HORA_VERSION, VERSION
 #include "pantalla.h"
-#include "varios.h" // usa colorTexto, MSGPAUSA, etc.
+#include "varios.h" // usa colorTexto, msgPausa, etc.
 // ─── Plataforma Windows ───
 // ___ Tema windows:
 #ifdef _WIN32
@@ -49,17 +49,17 @@ int MATRIZ[TAM][TAM] = {0};
 bool CELDAFIJA[TAM][TAM] = {false};
 int SOLUCION[TAM][TAM];
 char CARACTERPAUSA = 'X';            // Caracter para pausa, se puede cambiar
-int endGame = MAX_INTENTOS_FALLIDOS; // Número de intentos fallidos para terminar el juego
-bool partidaEnCurso = false;         // Flag para saber si hay una partida suspendida
-int nivelCargado = -1;               // Flag para saber si hay una partida suspendida
+int END_GAME = MAX_INTENTOS_FALLIDOS; // Número de intentos fallidos para terminar el juego
+bool PARTIDA_EN_CURSO = false;         // Flag para saber si hay una partida suspendida
+int NIVEL_CARGADO = -1;               // Flag para saber si hay una partida suspendida
 bool SODOKU_RESUELTO = false;        // Cierre por resolucion, distinto de la completitud del tablero.
-bool modoPruebasHabilitado = false;
-bool modoCompetitivo = false; // Contexto del tablero, independiente del menu activo.
-bool resolucionAutomaticaHabilitada = false; // Permiso de un intento confirmado de [8] competitivo.
-int intentosFallidos = 0;            // Contador de intentos fallidos que tambien se usa para grabar el Game Over
+bool MODO_PRUEBAS_HABILITADO = false;
+bool MODO_COMPETITIVO = false; // Contexto del tablero, independiente del menu activo.
+bool RESOLUCION_AUTOMATICA_HABILITADA = false; // Permiso de un intento confirmado de [8] competitivo.
+int INTENTOS_FALLIDOS = 0;            // Contador de intentos fallidos que tambien se usa para grabar el Game Over
 // Tema acumulador de tiempo de sesión
-time_t tsSesionInicio = 0;
-long duracionAcumulada = 0;
+time_t TS_SESION_INICIO = 0;
+long DURACION_ACUMULADA = 0;
 
 // Definición de funciones
 //---------------------------------------------------------------------------------------
@@ -72,15 +72,15 @@ void limpiarTablero() {
             CELDAFIJA[i][j] = false;
         }
     limpiarMascara(MASCARA);
-    modoCompetitivo = false;
-    partidaEnCurso = false;
+    MODO_COMPETITIVO = false;
+    PARTIDA_EN_CURSO = false;
     SODOKU_RESUELTO = false;
-    modoPruebasHabilitado = false;
-    resolucionAutomaticaHabilitada = false;
-    nivelCargado = -1;
-    intentosFallidos = 0;
-    tsSesionInicio = 0;
-    duracionAcumulada = 0;
+    MODO_PRUEBAS_HABILITADO = false;
+    RESOLUCION_AUTOMATICA_HABILITADA = false;
+    NIVEL_CARGADO = -1;
+    INTENTOS_FALLIDOS = 0;
+    TS_SESION_INICIO = 0;
+    DURACION_ACUMULADA = 0;
 }
 //---------------------------------------------------------------------------------------
 void generarMascara(int fila, int columna, char mascara[TAM][TAM]) {
@@ -117,13 +117,13 @@ void mostrarMatriz(int matriz[TAM][TAM], std::string titulo) {
     resetColor();
 }
 //---------------------------------------------------------------------------------------
-void generarMascaraCompletaPausa(char CARACTERPAUSA) {
+void generarMascaraCompletaPausa(char caracterPausa) {
     for (int i = 0; i < TAM; i++)
         for (int j = 0; j < TAM; j++)
-            MASCARA[i][j] = CARACTERPAUSA;
+            MASCARA[i][j] = caracterPausa;
 }
 //---------------------------------------------------------------------------------------
-void DibujarPantalla() {
+void dibujarPantalla() {
     cout << "     1 2 3   4 5 6   7 8 9" << endl;
     cout << "   +-------+-------+-------+" << endl;
     for (int i = 0; i < TAM; i++) {
@@ -164,7 +164,7 @@ void modoIngresoManual() {
     while (seguir && !cin.eof() && !cin.bad()) {
         limpiarPantalla();
         autor();
-        DibujarPantalla();
+        dibujarPantalla();
         cout << "Cero (0) en cualquier momento para salir." << endl;
         // NUEVO BLOQUE:
         // ─── Inicio de refactor R-01 ───
@@ -174,13 +174,13 @@ void modoIngresoManual() {
         case IngresoStatus::OK:
             // Colocar valor y chequeo de agotamiento
             MATRIZ[fila - 1][columna - 1] = valor;
-            if (!modoCompetitivo)
+            if (!MODO_COMPETITIVO)
                 SODOKU_RESUELTO = false;
             if (cantidadRestante(valor) == 0) {
                 colorTexto("rojo");
                 cout << "💥 ¡Atención! El número " << valor << " ha sido agotado. Ya no podrá ser ingresado nuevamente." << endl;
                 resetColor();
-                MSGPAUSA();
+                msgPausa();
             }
             limpiarMascara(MASCARA);
             break;
@@ -261,15 +261,15 @@ void iniciarJuego() {
         return;
 
     // Publicar el nuevo contexto solo despues de generar correctamente.
-    nivelCargado = nivelIndex;
-    intentosFallidos = 0;
-    tsSesionInicio = 0;
-    duracionAcumulada = 0;
-    modoCompetitivo = true;
-    partidaEnCurso = true;
+    NIVEL_CARGADO = nivelIndex;
+    INTENTOS_FALLIDOS = 0;
+    TS_SESION_INICIO = 0;
+    DURACION_ACUMULADA = 0;
+    MODO_COMPETITIVO = true;
+    PARTIDA_EN_CURSO = true;
     SODOKU_RESUELTO = false;
-    modoPruebasHabilitado = false;
-    resolucionAutomaticaHabilitada = false;
+    MODO_PRUEBAS_HABILITADO = false;
+    RESOLUCION_AUTOMATICA_HABILITADA = false;
     limpiarMascara(MASCARA);
     fijarCeldasActuales();
     jugarPartida(nivelIndex);
@@ -283,8 +283,8 @@ void jugarPartida(int nivel) {
         resetColor();
         return;
     }
-    if (!modoCompetitivo || !partidaEnCurso || SODOKU_RESUELTO ||
-        nivel < 0 || nivel > 2 || nivel != nivelCargado) {
+    if (!MODO_COMPETITIVO || !PARTIDA_EN_CURSO || SODOKU_RESUELTO ||
+        nivel < 0 || nivel > 2 || nivel != NIVEL_CARGADO) {
         if (!cin.eof() && !cin.bad())
             mostrarError("No hay una partida competitiva abierta con ese nivel.");
         return;
@@ -320,28 +320,28 @@ void jugarPartida(int nivel) {
         return;
     }
     tm inicio = *inicioLocal;
-    tsSesionInicio = tiempoInicio;
-    duracionAcumulada = (std::max)(0L, (std::min)(duracionAcumulada, static_cast<long>(INT_MAX)));
+    TS_SESION_INICIO = tiempoInicio;
+    DURACION_ACUMULADA = (std::max)(0L, (std::min)(DURACION_ACUMULADA, static_cast<long>(INT_MAX)));
     int numerosAgotados = 0;
     int fila, columna, valor;
     bool seguir = true;
     while (seguir) {
         if (cin.eof() || cin.bad()) {
             limpiarMascara(MASCARA);
-            double segundosSesion = difftime(time(nullptr), tsSesionInicio);
+            double segundosSesion = difftime(time(nullptr), TS_SESION_INICIO);
             if (segundosSesion > 0) {
-                if (segundosSesion >= INT_MAX - duracionAcumulada)
-                    duracionAcumulada = INT_MAX;
+                if (segundosSesion >= INT_MAX - DURACION_ACUMULADA)
+                    DURACION_ACUMULADA = INT_MAX;
                 else
-                    duracionAcumulada += static_cast<long>(segundosSesion);
+                    DURACION_ACUMULADA += static_cast<long>(segundosSesion);
             }
-            tsSesionInicio = 0;
+            TS_SESION_INICIO = 0;
             resetColor();
             return;
         }
         limpiarPantalla();
         autor();
-        DibujarPantalla();
+        dibujarPantalla();
         numerosAgotados = 0;
         for (fila = 1; fila <= TAM; ++fila)
             if (numeroAgotadoGlobal(fila))
@@ -349,8 +349,8 @@ void jugarPartida(int nivel) {
         bool completo = true;
 
         // GAME OVER
-        if (endGame > 0 && intentosFallidos >= endGame) {
-            cout << "❌ Intentos fallidos: " << intentosFallidos
+        if (END_GAME > 0 && INTENTOS_FALLIDOS >= END_GAME) {
+            cout << "❌ Intentos fallidos: " << INTENTOS_FALLIDOS
                  << "   |   🔢 Números agotados: " << numerosAgotados << endl
                  << endl;
 
@@ -367,15 +367,15 @@ void jugarPartida(int nivel) {
                 if (finLocal->tm_year >= -1899 && finLocal->tm_year <= 8099)
                     fin = *finLocal;
             }
-            double segundosSesion = difftime(tiempoFin, tsSesionInicio);
+            double segundosSesion = difftime(tiempoFin, TS_SESION_INICIO);
             if (segundosSesion > 0) {
-                if (segundosSesion >= INT_MAX - duracionAcumulada)
-                    duracionAcumulada = INT_MAX;
+                if (segundosSesion >= INT_MAX - DURACION_ACUMULADA)
+                    DURACION_ACUMULADA = INT_MAX;
                 else
-                    duracionAcumulada += static_cast<long>(segundosSesion);
+                    DURACION_ACUMULADA += static_cast<long>(segundosSesion);
             }
-            tsSesionInicio = 0;
-            int duracion = static_cast<int>(duracionAcumulada);
+            TS_SESION_INICIO = 0;
+            int duracion = static_cast<int>(DURACION_ACUMULADA);
             int minutos = duracion / 60, segundos = duracion % 60;
             char horaInicioStr[9], horaFinStr[9];
             strftime(horaInicioStr, sizeof(horaInicioStr), "%H:%M:%S", &inicio);
@@ -386,15 +386,15 @@ void jugarPartida(int nivel) {
             cout << "⏱️ Hora de fin     : " << horaFinStr << endl;
             cout << "⏱️ Duración total  : " << minutos << " min " << segundos << " seg." << endl;
             cout << "🔢 Números agotados  : " << numerosAgotados << endl;
-            cout << "❌ Intentos fallidos : " << intentosFallidos << endl;
+            cout << "❌ Intentos fallidos : " << INTENTOS_FALLIDOS << endl;
             resetColor();
 
-            partidaEnCurso = false;
-            MSGPAUSA();
+            PARTIDA_EN_CURSO = false;
+            msgPausa();
             break;
         }
 
-        cout << "❌ Intentos fallidos: " << intentosFallidos
+        cout << "❌ Intentos fallidos: " << INTENTOS_FALLIDOS
              << "   |   🔢 Números agotados: " << numerosAgotados << endl
              << endl;
         cout << "Cero (0) en cualquier momento para salir." << endl;
@@ -426,21 +426,21 @@ void jugarPartida(int nivel) {
                 tiempoFin = time(nullptr);
                 if (tiempoFin == static_cast<time_t>(-1))
                     tiempoFin = tiempoInicio;
-                double segundosSesion = difftime(tiempoFin, tsSesionInicio);
+                double segundosSesion = difftime(tiempoFin, TS_SESION_INICIO);
                 if (segundosSesion > 0) {
-                    if (segundosSesion >= INT_MAX - duracionAcumulada)
-                        duracionAcumulada = INT_MAX;
+                    if (segundosSesion >= INT_MAX - DURACION_ACUMULADA)
+                        DURACION_ACUMULADA = INT_MAX;
                     else
-                        duracionAcumulada += static_cast<long>(segundosSesion);
+                        DURACION_ACUMULADA += static_cast<long>(segundosSesion);
                 }
-                tsSesionInicio = 0;
+                TS_SESION_INICIO = 0;
             }
 
             if (cantidadRestante(valor) == 0) {
                 colorTexto("rojo");
                 cout << "💥 ¡Atención! El número " << valor << " ha sido agotado." << endl;
                 resetColor();
-                MSGPAUSA();
+                msgPausa();
             }
             limpiarMascara(MASCARA);
             break;
@@ -450,7 +450,7 @@ void jugarPartida(int nivel) {
             if (nivelBD != -1)
                 subMenuBackDoor(nivelBD);
             limpiarMascara(MASCARA);
-            if (!modoCompetitivo || !partidaEnCurso)
+            if (!MODO_COMPETITIVO || !PARTIDA_EN_CURSO)
                 return;
             continue;
         }
@@ -458,14 +458,14 @@ void jugarPartida(int nivel) {
             limpiarMascara(MASCARA);
             continue;
         case IngresoStatus::ERROR_SALIR: {
-            double segundosSesion = difftime(time(nullptr), tsSesionInicio);
+            double segundosSesion = difftime(time(nullptr), TS_SESION_INICIO);
             if (segundosSesion > 0) {
-                if (segundosSesion >= INT_MAX - duracionAcumulada)
-                    duracionAcumulada = INT_MAX;
+                if (segundosSesion >= INT_MAX - DURACION_ACUMULADA)
+                    DURACION_ACUMULADA = INT_MAX;
                 else
-                    duracionAcumulada += static_cast<long>(segundosSesion);
+                    DURACION_ACUMULADA += static_cast<long>(segundosSesion);
             }
-            tsSesionInicio = 0;
+            TS_SESION_INICIO = 0;
             seguir = false;
             return;
         }
@@ -477,6 +477,7 @@ void jugarPartida(int nivel) {
                 ++numerosAgotados;
 
         if (completo) {
+            dibujarPantalla();
             colorTexto("verde");
             cout << "🎉 ¡Felicitaciones! Completaste el Sudoku." << endl;
             resetColor();
@@ -486,7 +487,7 @@ void jugarPartida(int nivel) {
                 if (finLocal->tm_year >= -1899 && finLocal->tm_year <= 8099)
                     fin = *finLocal;
             }
-            int duracion = static_cast<int>(duracionAcumulada);
+            int duracion = static_cast<int>(DURACION_ACUMULADA);
             int minutos = duracion / 60, segundos = duracion % 60;
             char horaInicioStr[9], horaFinStr[9];
             strftime(horaInicioStr, sizeof(horaInicioStr), "%H:%M:%S", &inicio);
@@ -497,13 +498,13 @@ void jugarPartida(int nivel) {
             cout << "⏱️ Hora de fin     : " << horaFinStr << endl;
             cout << "⏱️ Duración total  : " << minutos << " min " << segundos << " seg." << endl;
             cout << "🔢 Números agotados  : " << numerosAgotados << endl;
-            cout << "❌ Intentos fallidos : " << intentosFallidos << endl;
+            cout << "❌ Intentos fallidos : " << INTENTOS_FALLIDOS << endl;
             resetColor();
 
-            partidaEnCurso = false;
+            PARTIDA_EN_CURSO = false;
             SODOKU_RESUELTO = true;
 
-            // (scores retro)  —— sin cambios
+            // (SCORES retro)  —— sin cambios
             char inic[4];
             std::string iniciales;
             do {
@@ -531,21 +532,21 @@ void jugarPartida(int nivel) {
             ScoreEntry nueva;
             strncpy(nueva.iniciales, inic, 4);
             nueva.nivel = nivel;
-            nueva.erroresFallidos = intentosFallidos;
+            nueva.erroresFallidos = INTENTOS_FALLIDOS;
             nueva.duracionSegundos = duracion;
-            nueva.erroresPermitidos = endGame;
+            nueva.erroresPermitidos = END_GAME;
             strftime(nueva.timestamp, sizeof(nueva.timestamp), "%Y%m%d-%H%M%S", &fin);
             cargarScores();
             ScoreEntry scoresAnteriores[3][5];
-            std::memcpy(scoresAnteriores, scores, sizeof(scores));
+            std::memcpy(scoresAnteriores, SCORES, sizeof(SCORES));
             actualizarScores(nueva);
             if (!guardarScores()) {
-                std::memcpy(scores, scoresAnteriores, sizeof(scores));
+                std::memcpy(SCORES, scoresAnteriores, sizeof(SCORES));
                 return;
             }
             mostrarScores(nivel);
 
-            MSGPAUSA();
+            msgPausa();
             break;
         }
     }
@@ -656,25 +657,40 @@ void menuPrincipal() {
         limpiarPantalla();
         autor();
         cout << "=========== 🕹️ MODO JUEGO ===========" << endl;
-        cout << "[  1 ] Ingreso manual de datos." << endl;
+        cout << "[  1 ] Ingreso manual de datos.";
+        if (!MODO_COMPETITIVO) {
+            bool hayTableroLibre = false;
+            for (int fila = 0; fila < TAM && !hayTableroLibre; ++fila)
+                for (int columna = 0; columna < TAM; ++columna)
+                    if (MATRIZ[fila][columna] != 0 || CELDAFIJA[fila][columna]) {
+                        hayTableroLibre = true;
+                        break;
+                    }
+            if (hayTableroLibre) {
+                colorTexto("verde");
+                cout << " [TABLERO LIBRE]";
+                resetColor();
+            }
+        }
+        cout << endl;
         cout << "[  2 ] Modo competitivo (con niveles)";
-        if (modoPruebasHabilitado) {
+        if (MODO_PRUEBAS_HABILITADO) {
             colorTexto("verde");
             cout << " [MODO PRUEBAS HABILITADO]";
             resetColor();
         }
         cout << endl;
         cout << "[  3 ] Limpiar tablero completo." << endl;
-        cout << "[  4 ] Mejores tiempos registrados.                 [ 85% DE COMPLETADO]" << endl; // Scores
+        cout << "[  4 ] Mejores tiempos registrados." << endl; // Scores
         cout << endl;
         cout << "=========== 💾 ARCHIVOS ===========" << endl;
         cout << "[  5 ] Cargar partida desde archivo." << endl;
         cout << "[  6 ] Guardar partida en archivo." << endl;
         cout << endl;
         cout << "=========== ✔️ VALIDACIONES ===========" << endl;
-        cout << "[  7 ] Validar Sudoku completo.                     [ESTA DESARROLLADO, FALTA IMPLEMENTAR]" << endl;
+        cout << "[  7 ] Validar Sudoku completo." << endl;
         cout << "[  8 ] Resolver automáticamente";
-        if (resolucionAutomaticaHabilitada) {
+        if (RESOLUCION_AUTOMATICA_HABILITADA) {
             colorTexto("verde");
             cout << " [RESOLUCIÓN AUTORIZADA]";
             resetColor();
@@ -682,7 +698,7 @@ void menuPrincipal() {
         cout << endl;
         cout << endl;
         cout << "=========== 🛠️ OTROS ===========" << endl;
-        cout << "[  9 ] Ver créditos del juego.                      [EN DESARROLLO]" << endl;
+        cout << "[  9 ] Ver créditos del juego." << endl;
         cout << "[ 10 ] Fijar celdas actuales como fijas." << endl;
         cout << "[ 11 ] Configurar Game Over (intentos máximos)" << endl;
         cout << "[ " << CODIGO_BACKDOOR << " ] Ingreso a Submenu Backdoor" << endl;
@@ -698,11 +714,11 @@ void menuPrincipal() {
 
         switch (opcion) {
         case CODIGO_SALIR_MENU:
-            resolucionAutomaticaHabilitada = false;
+            RESOLUCION_AUTOMATICA_HABILITADA = false;
             salir = true;
             break;
         case 1: // Ingreso libre; no degradar una partida competitiva existente.
-            if (modoCompetitivo) {
+            if (MODO_COMPETITIVO) {
                 mostrarError("El tablero es competitivo. Reanude con [2] o limpie con [3] para ingresar datos libres.");
                 break;
             }
@@ -714,7 +730,7 @@ void menuPrincipal() {
             for (int fila = 0; fila < TAM && tableroResuelto; ++fila)
                 for (int columna = 0; columna < TAM; ++columna)
                     if (MATRIZ[fila][columna] < 1 || MATRIZ[fila][columna] > TAM ||
-                        (modoCompetitivo && MATRIZ[fila][columna] != SOLUCION[fila][columna])) {
+                        (MODO_COMPETITIVO && MATRIZ[fila][columna] != SOLUCION[fila][columna])) {
                         tableroResuelto = false;
                         break;
                     }
@@ -722,12 +738,12 @@ void menuPrincipal() {
                 tableroResuelto = false;
 
             std::string respuesta;
-            int nivelPruebas = nivelCargado;
-            if ((modoCompetitivo && partidaEnCurso && !SODOKU_RESUELTO && !tableroResuelto) ||
-                (modoPruebasHabilitado && (SODOKU_RESUELTO || tableroResuelto) &&
-                 (modoCompetitivo || tableroResuelto) &&
-                 !(endGame > 0 && intentosFallidos >= endGame))) {
-                if (modoCompetitivo && partidaEnCurso && !SODOKU_RESUELTO && !tableroResuelto) {
+            int nivelPruebas = NIVEL_CARGADO;
+            if ((MODO_COMPETITIVO && PARTIDA_EN_CURSO && !SODOKU_RESUELTO && !tableroResuelto) ||
+                (MODO_PRUEBAS_HABILITADO && (SODOKU_RESUELTO || tableroResuelto) &&
+                 (MODO_COMPETITIVO || tableroResuelto) &&
+                 !(END_GAME > 0 && INTENTOS_FALLIDOS >= END_GAME))) {
+                if (MODO_COMPETITIVO && PARTIDA_EN_CURSO && !SODOKU_RESUELTO && !tableroResuelto) {
                     cout << "⚠️  Hay una partida cargada. ¿Reanudarla? (s/n): ";
                 } else {
                     cout << "El Sudoku ya está resuelto.\n";
@@ -748,21 +764,21 @@ void menuPrincipal() {
                 }
                 cin.get();
                 if (respuesta == "S" || respuesta == "s") {
-                    if (modoCompetitivo && partidaEnCurso && !SODOKU_RESUELTO && !tableroResuelto) {
-                        jugarPartida(nivelCargado);
+                    if (MODO_COMPETITIVO && PARTIDA_EN_CURSO && !SODOKU_RESUELTO && !tableroResuelto) {
+                        jugarPartida(NIVEL_CARGADO);
                         break;
                     }
-                    if (!modoCompetitivo || nivelPruebas < 0 || nivelPruebas > 2) {
+                    if (!MODO_COMPETITIVO || nivelPruebas < 0 || nivelPruebas > 2) {
                         int opcionNivel = seleccionarDificultad();
                         if (opcionNivel == CODIGO_SALIR_MENU)
                             break;
                         nivelPruebas = opcionNivel - 1;
                     }
-                    if (!modoCompetitivo)
+                    if (!MODO_COMPETITIVO)
                         memcpy(SOLUCION, MATRIZ, sizeof(SOLUCION));
-                    nivelCargado = nivelPruebas;
-                    modoCompetitivo = true;
-                    partidaEnCurso = true;
+                    NIVEL_CARGADO = nivelPruebas;
+                    MODO_COMPETITIVO = true;
+                    PARTIDA_EN_CURSO = true;
                     SODOKU_RESUELTO = false;
                     jugarPartida(nivelPruebas);
                     break;
@@ -776,9 +792,9 @@ void menuPrincipal() {
         } break;
 
         case 3: { // Limpiar el contexto completo, aun sin celdas fijas.
-            bool hayDatos = modoCompetitivo || partidaEnCurso || SODOKU_RESUELTO ||
-                modoPruebasHabilitado || resolucionAutomaticaHabilitada || nivelCargado != -1 ||
-                intentosFallidos != 0 || tsSesionInicio != 0 || duracionAcumulada != 0;
+            bool hayDatos = MODO_COMPETITIVO || PARTIDA_EN_CURSO || SODOKU_RESUELTO ||
+                MODO_PRUEBAS_HABILITADO || RESOLUCION_AUTOMATICA_HABILITADA || NIVEL_CARGADO != -1 ||
+                INTENTOS_FALLIDOS != 0 || TS_SESION_INICIO != 0 || DURACION_ACUMULADA != 0;
             for (int i = 0; i < TAM; ++i)
                 for (int j = 0; j < TAM; ++j)
                     if (MATRIZ[i][j] != 0 || SOLUCION[i][j] != 0 || CELDAFIJA[i][j])
@@ -805,7 +821,7 @@ void menuPrincipal() {
             }
             limpiarTablero();
             cout << "Tablero y estado de la partida limpiados correctamente." << endl;
-            MSGPAUSA();
+            msgPausa();
         } break;
         case 4: // "[ 4 ] Mejores tiempos registrados"
             cout << "Ingreso al sistema de scores " << opcion << endl;
@@ -817,7 +833,7 @@ void menuPrincipal() {
             mostrarScores(0); // +++ FACIL +++
             mostrarScores(1); // +++ MEDIO +++
             mostrarScores(2); // +++ DIFICIL +++
-            MSGPAUSA();
+            msgPausa();
             break;
         case 5: // "[ 5 ] Cargar partida desde archivo"
             cargarPartidaDesdeArchivo();
@@ -825,12 +841,25 @@ void menuPrincipal() {
         case 6: // "[ 6 ] Guardar partida en archivo"
             guardarPartidaEnArchivo();
             break;
-        case 7: // "[ 7 ] Validar Sudoku completo        [EN DESARROLLO]"
-            cout << "Funcionalidad en desarrollo..." << endl;
-            MSGPAUSA();
+        case 7: { // Validacion de consulta; no concede victoria ni modifica datos.
+            if (!sudokuValido(MATRIZ)) {
+                mostrarError("El tablero contiene valores o conflictos invalidos.");
+                break;
+            }
+            bool completo = true;
+            for (int fila = 0; fila < TAM && completo; ++fila)
+                for (int columna = 0; columna < TAM; ++columna)
+                    if (MATRIZ[fila][columna] == 0) {
+                        completo = false;
+                        break;
+                    }
+            cout << (completo ? "Sudoku completo y valido."
+                              : "Tablero incompleto, sin conflictos logicos.") << endl;
+            msgPausa();
             break;
+        }
         case 8: { // "[ 8 ] Resolver automáticamente"
-            if (modoCompetitivo && !resolucionAutomaticaHabilitada) {
+            if (MODO_COMPETITIVO && !RESOLUCION_AUTOMATICA_HABILITADA) {
                 mostrarError("Resolucion automatica bloqueada en modo competitivo. Requiere autorizacion de BackDoor [18].");
                 break;
             }
@@ -867,8 +896,8 @@ void menuPrincipal() {
                 mostrarError("El tablero contiene valores o conflictos invalidos.");
                 break;
             }
-            if (modoCompetitivo)
-                resolucionAutomaticaHabilitada = false;
+            if (MODO_COMPETITIVO)
+                RESOLUCION_AUTOMATICA_HABILITADA = false;
 
             // Trabajar solo en copia hasta aceptar la sobreescritura.
             int copia[TAM][TAM];
@@ -886,7 +915,7 @@ void menuPrincipal() {
                 for (int j = 0; j < TAM; ++j)
                     if (MATRIZ[i][j] == 0)
                         ++vacios;
-            const int ancho = 20;
+            const int ANCHO = 20;
             int llenadas = 0;
             cout << "\nResolviendo...\n";
             for (int i = 0; i < TAM; ++i) {
@@ -894,11 +923,11 @@ void menuPrincipal() {
                     if (MATRIZ[i][j] == 0) {
                         ++llenadas;
                         int pct = llenadas * 100 / vacios;
-                        int barras = llenadas * ancho / vacios;
+                        int barras = llenadas * ANCHO / vacios;
                         cout << "\r"
                              << setw(3) << pct << "% ["
                              << string(barras, '=') << '>'
-                             << string(ancho - barras, ' ')
+                             << string(ANCHO - barras, ' ')
                              << "]" << flush;
 #ifdef _WIN32
                         Sleep(50);
@@ -936,13 +965,13 @@ void menuPrincipal() {
                 memcpy(MATRIZ, copia, sizeof(copia));
                 memcpy(SOLUCION, copia, sizeof(copia)); // sincroniza también la solución
                 SODOKU_RESUELTO = true;
-                partidaEnCurso = false;
+                PARTIDA_EN_CURSO = false;
             }
-            MSGPAUSA();
+            msgPausa();
         } break;
-        case 9: // "[ 9 ] Ver créditos del juego         [EN DESARROLLO]"
-            cout << "Funcionalidad en desarrollo..." << endl;
-            MSGPAUSA();
+        case 9: // Creditos con el contenido y presentacion existentes.
+            autor();
+            msgPausa();
             break;
         case 10: // "[ 10 ] Fijar celdas actuales como fijas"
             colorTexto("verde");
@@ -1001,7 +1030,7 @@ IngresoStatus procesarIngresoUsuario(int& fila, int& columna, int& valor) {
     marcarFila(fila - 1);
     limpiarPantalla();
     autor();
-    DibujarPantalla();
+    dibujarPantalla();
 
     // Columna
     cout << "Para cancelar el ingreso, introduzca un número fuera del rango. No suma intentos fallidos.\n";
@@ -1027,7 +1056,7 @@ IngresoStatus procesarIngresoUsuario(int& fila, int& columna, int& valor) {
     marcarInterseccion(fila - 1, columna - 1);
     limpiarPantalla();
     autor();
-    DibujarPantalla();
+    dibujarPantalla();
 
     // Si la celda es fija, no permitir (defensa en profundidad)
     if (CELDAFIJA[fila - 1][columna - 1]) {
@@ -1059,7 +1088,7 @@ IngresoStatus procesarIngresoUsuario(int& fila, int& columna, int& valor) {
         }
         if (decision == 2) {
             MATRIZ[fila - 1][columna - 1] = 0;
-            if (!modoCompetitivo)
+            if (!MODO_COMPETITIVO)
                 SODOKU_RESUELTO = false;
             limpiarMascara(MASCARA);
             return IngresoStatus::CANCELAR;
@@ -1094,11 +1123,11 @@ IngresoStatus procesarIngresoUsuario(int& fila, int& columna, int& valor) {
     }
 
     // En competitivo, comparar con la referencia de esta partida.
-    if (modoCompetitivo) {
+    if (MODO_COMPETITIVO) {
         int esperado = SOLUCION[fila - 1][columna - 1];
         if (esperado != 0 && valor != esperado) {
             mostrarError("Valor incorrecto segun la solucion.");
-            ++intentosFallidos; // cuenta intento (regla)
+            ++INTENTOS_FALLIDOS; // cuenta intento (regla)
             limpiarMascara(MASCARA);
             return IngresoStatus::CANCELAR;
         }
@@ -1107,13 +1136,13 @@ IngresoStatus procesarIngresoUsuario(int& fila, int& columna, int& valor) {
     // Reglas de Sudoku (cuentan intento)
     if (numeroAgotadoGlobal(valor)) {
         mostrarError("🚫 Número ya fue utilizado 9 veces.");
-        ++intentosFallidos;
+        ++INTENTOS_FALLIDOS;
         limpiarMascara(MASCARA);
         return IngresoStatus::CANCELAR;
     }
     if (numeroPresenteEnCuadro(fila - 1, columna - 1, valor)) {
         mostrarError("⚠️ Ese número ya está presente en este subcuadro 3x3.");
-        ++intentosFallidos;
+        ++INTENTOS_FALLIDOS;
         limpiarMascara(MASCARA);
         return IngresoStatus::CANCELAR;
     }
@@ -1138,8 +1167,8 @@ IngresoStatus procesarIngresoUsuario(int& fila, int& columna, int& valor) {
         hayError = true;
     }
     if (hayError) {
-        MSGPAUSA();
-        ++intentosFallidos;
+        msgPausa();
+        ++INTENTOS_FALLIDOS;
         limpiarMascara(MASCARA);
         return IngresoStatus::CANCELAR;
     }
@@ -1157,7 +1186,7 @@ void configurarGameOver() {
     limpiarPantalla();
     autor();
     cout << "🔧 Configurar Game Over\n\n";
-    cout << "Intentos fallidos maximos actuales: " << endGame << "\n";
+    cout << "Intentos fallidos maximos actuales: " << END_GAME << "\n";
     cout << "Ingrese nuevo valor (> 0) o 0 para cancelar: ";
 
     int nuevo;
@@ -1185,7 +1214,7 @@ void configurarGameOver() {
             colorTexto("amarillo");
             cout << "Operacion cancelada. Volviendo al menu...\n";
             resetColor();
-            MSGPAUSA();
+            msgPausa();
             limpiarPantalla();
             return;
         }
@@ -1214,11 +1243,11 @@ void configurarGameOver() {
         cout << "Ingrese nuevo valor (> 0) o 0 para cancelar: ";
     }
 
-    endGame = nuevo;
+    END_GAME = nuevo;
     colorTexto("verde");
-    cout << "\n✔ Ahora Game Over se activa a los " << endGame << " intentos fallidos.\n";
+    cout << "\n✔ Ahora Game Over se activa a los " << END_GAME << " intentos fallidos.\n";
     resetColor();
-    MSGPAUSA();
+    msgPausa();
     limpiarPantalla();
 }
 //---------------------------------------------------------------------------------------

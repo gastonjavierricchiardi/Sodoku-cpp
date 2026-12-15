@@ -1,5 +1,7 @@
 # Funciones y llamadas de Sodoku C++
 
+> **P4 + D10 — normalizacion autorizada aplicada el 15/12/2026.** Se conservan P4, v0.9.4, DIRECTIVAS v1.4 y el balance15cerradas/5pendientes. Validacion manual y Windows real pendientes; sin cierre o publicacion.
+
 > **CIERRE DEFINITIVO DEL PAQUETE 3 — registro del 14/12/2026 UTC.** El autor aprueba la validación manual en DELL/Zorin OS y autoriza cerrar **ARQ-05, ARQ-06, ARQ-07 y ARQ-16** sobre la implementación publicada en 0dfe0c97a1973d3dfa97653b3e6b98d52ed7d6b5. **20 registros originales = 15 cerradas y 5 pendientes**. **Windows real PENDIENTE para la validación integral**, sin bloquear este cierre ni agregar una incidencia. Programa v0.9.4 y DIRECTIVAS v1.4 conservados. Código, estética, datos y 35 cuerpos Mermaid intactos; no se repiten compilaciones o pruebas. Publicación documental autorizada solo en integration/backdoor-17-18; sin PR, merge a main ni paquete 4. La fecha exacta de las pruebas manuales no fue informada; las secciones fechadas y los TXT anteriores mantienen su contexto histórico. [Informe de cierre definitivo](../informes/INFORME_CIERRE_DEFINITIVO_PAQUETE_3_20261214.txt).
 
 > **CIERRE DEFINITIVO DEL PAQUETE 2 — 11/12/2026.** El autor confirma validación manual satisfactoria en DELL/Zorin OS sobre 30deece7282a63bf86ca13e9435a358402bc6b62. **ARQ-14, ARQ-15 e INC-EOF-01 CERRADAS; salida administrativa [100] APROBADA**, con nivel >=2 y excluyendo MSGPAUSA. **20 registros originales = 11 cerradas + 9 pendientes**. La compilación real en Windows de esta revisión queda **PENDIENTE de validación multiplataforma**, como seguimiento separado, sin nueva incidencia ni reapertura del cierre. Se conservan el paquete 1, las 45 validaciones aprobadas, los 35 cuerpos Mermaid, O12 histórico 14/17 más tres parciales, BD-02.2.A 15/18 y reserva D11. Programa v0.9.4 y DIRECTIVAS v1.4. Esta revisión es exclusivamente documental, sin compilar, ejecutar, commit, push, PR, merge ni inicio del paquete 3. Los apartados fechados anteriores y los TXT conservan sus estados históricos; este cierre prevalece como estado vigente. [Registro y alcance del cierre](../incidencias/REGISTRO_FINALIZACION_V14.md); [implementación y evidencias previas](../informes/INFORME_IMPLEMENTACION_PAQUETE_2_20261210.txt). [Informe de cierre definitivo incorporado](../informes/INFORME_CIERRE_DEFINITIVO_PAQUETE_2_20261211.txt).
@@ -112,7 +114,7 @@ flowchart LR
     F21 -->|L347| F18
     F27["F27 sudokuValido<br/>archivos.cpp"]:::externa
     F01 -.->|"P1: reset de mascara"| F35
-    F18 -.->|"P1: completitud y prevalidacion"| F27
+    F18 -.->|"P1/P4: completitud, prevalidacion y consulta 7"| F27
     F18 -->|L289| F06
     F18 -->|L290| F07
     F18 -->|L291| F09
@@ -151,7 +153,7 @@ config:
         nodeSpacing: 35
 ---
 flowchart LR
-    F05["F05 DibujarPantalla"]:::auxiliar
+    F05["F05 dibujarPantalla"]:::auxiliar
     F06["F06 modoIngresoManual"]:::principal
     F07["F07 seleccionarDificultad"]:::auxiliar
     F08["F08 iniciarJuego"]:::principal
@@ -199,6 +201,7 @@ flowchart LR
     classDef auxiliar fill:#ffffff,stroke:#475569,color:#111827
     classDef externa fill:#f1f5f9,stroke:#64748b,stroke-dasharray:4 3,color:#111827
     classDef sinEntradas fill:#fef3c7,stroke:#92400e,color:#111827
+    F09 -.->|"P4: redibujar victoria tras limpiar mascara; reloj congelado"| F05
 ```
 
 ### S3. Validación, máscara y auxiliares: operaciones
@@ -215,7 +218,7 @@ config:
 flowchart LR
     F02["F02 generarMascara"]:::sinEntradas
     F04["F04 generarMascaraCompletaPausa"]:::sinEntradas
-    F05["F05 DibujarPantalla"]:::auxiliar
+    F05["F05 dibujarPantalla"]:::auxiliar
     F10["F10 validaHorizontal"]:::auxiliar
     F11["F11 validaVertical"]:::auxiliar
     F12["F12 validaRecuadro"]:::auxiliar
@@ -263,7 +266,7 @@ flowchart LR
     F22["F22 mostrarError<br/>archivos.cpp"]:::externa
     F40["F40 autor<br/>varios.cpp"]:::externa
     F41["F41 limpiarPantalla<br/>varios.cpp"]:::externa
-    F42["F42 MSGPAUSA<br/>varios.cpp"]:::externa
+    F42["F42 msgPausa<br/>varios.cpp"]:::externa
     F43["F43 colorTexto<br/>varios.cpp"]:::externa
     F44["F44 resetColor<br/>varios.cpp"]:::externa
 
@@ -297,7 +300,7 @@ flowchart LR
     F08["F08 iniciarJuego"]:::principal
     F40["F40 autor<br/>varios.cpp"]:::externa
     F41["F41 limpiarPantalla<br/>varios.cpp"]:::externa
-    F42["F42 MSGPAUSA<br/>varios.cpp"]:::externa
+    F42["F42 msgPausa<br/>varios.cpp"]:::externa
     F43["F43 colorTexto<br/>varios.cpp"]:::externa
     F44["F44 resetColor<br/>varios.cpp"]:::externa
 
@@ -334,7 +337,7 @@ flowchart LR
     F22["F22 mostrarError<br/>archivos.cpp"]:::externa
     F40["F40 autor<br/>varios.cpp"]:::externa
     F41["F41 limpiarPantalla<br/>varios.cpp"]:::externa
-    F42["F42 MSGPAUSA<br/>varios.cpp"]:::externa
+    F42["F42 msgPausa<br/>varios.cpp"]:::externa
     F43["F43 colorTexto<br/>varios.cpp"]:::externa
     F44["F44 resetColor<br/>varios.cpp"]:::externa
 
@@ -364,7 +367,7 @@ config:
 ---
 flowchart LR
     F03["F03 mostrarMatriz"]:::auxiliar
-    F05["F05 DibujarPantalla"]:::auxiliar
+    F05["F05 dibujarPantalla"]:::auxiliar
     F07["F07 seleccionarDificultad"]:::auxiliar
     F13["F13 fijarCeldasActuales"]:::auxiliar
     F22["F22 mostrarError<br/>archivos.cpp"]:::externa
@@ -403,7 +406,7 @@ flowchart LR
     F22["F22 mostrarError<br/>archivos.cpp"]:::externa
     F40["F40 autor<br/>varios.cpp"]:::externa
     F41["F41 limpiarPantalla<br/>varios.cpp"]:::externa
-    F42["F42 MSGPAUSA<br/>varios.cpp"]:::externa
+    F42["F42 msgPausa<br/>varios.cpp"]:::externa
     F43["F43 colorTexto<br/>varios.cpp"]:::externa
     F44["F44 resetColor<br/>varios.cpp"]:::externa
 
@@ -477,7 +480,7 @@ flowchart LR
     F26 -->|L382| F22
     F26 -->|L383| F27
     P3_SOLVER["F49 resolverSudoku<br/>varios.cpp"]:::externa
-    F26 -.->|"P3: D11 sobre candidato; rng restaurado"| P3_SOLVER
+    F26 -.->|"P3: D11 sobre candidato; RNG restaurado"| P3_SOLVER
     F26 -.->|L386| F03
     F26 -.->|L388| F35
     F28 -->|L399| F22
@@ -507,7 +510,7 @@ config:
 flowchart LR
     F22["F22 mostrarError"]:::auxiliar
     F25["F25 guardarPartidaEnArchivo"]:::auxiliar
-    F42["F42 MSGPAUSA<br/>varios.cpp"]:::externa
+    F42["F42 msgPausa<br/>varios.cpp"]:::externa
     F43["F43 colorTexto<br/>varios.cpp"]:::externa
     F44["F44 resetColor<br/>varios.cpp"]:::externa
 
@@ -538,7 +541,7 @@ config:
 flowchart LR
     F26["F26 cargarPartidaDesdeArchivo"]:::auxiliar
     F28["F28 exportarMatrizACSV"]:::auxiliar
-    F42["F42 MSGPAUSA<br/>varios.cpp"]:::externa
+    F42["F42 msgPausa<br/>varios.cpp"]:::externa
     F43["F43 colorTexto<br/>varios.cpp"]:::externa
     F44["F44 resetColor<br/>varios.cpp"]:::externa
 
@@ -662,7 +665,7 @@ flowchart LR
     BD_AUX_01["BD-AUX-01 mostrarCeldasFijas<br/>static; backdoor.cpp"]:::auxiliar
     BD_AUX_02["BD-AUX-02 administrarPermisoAdministrativo<br/>static; bool y respuesta por referencia"]:::auxiliar
     F41["F41 limpiarPantalla<br/>varios.cpp"]:::externa
-    F42["F42 MSGPAUSA<br/>varios.cpp"]:::externa
+    F42["F42 msgPausa<br/>varios.cpp"]:::externa
     F43["F43 colorTexto<br/>varios.cpp"]:::externa
     F44["F44 resetColor<br/>varios.cpp"]:::externa
 
@@ -784,7 +787,7 @@ Las once firmas y las declaraciones permanecen iguales. Los rangos actuales de l
 
 ### V1. Generación, resolución y utilidades
 
-12 nodos representados; 14 pares de llamadas. Fichas de las llamadoras o funciones aisladas: F40 ([L479–L485](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L479-L485)), F41 ([L486–L490](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L486-L490)), F42 ([L491–L495](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L491-L495)), F43 ([L496–L500](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L496-L500)), F44 ([L501–L505](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L501-L505)), F45 ([L506–L516](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L506-L516)), F46 ([L517–L522](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L517-L522)), F47 ([L523–L529](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L523-L529)), F48 ([L530–L534](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L530-L534)), F49 ([L535–L541](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L535-L541)), F50 ([L542–L547](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L542-L547)).
+Antecedente H: 12 nodos y 14 pares. El grafo vigente incorpora tambien leerEntero de P2 y sudokuValido de P4, con el nuevo retorno terminal F49->F27. Fichas historicas de las llamadoras o funciones aisladas: F40 ([L479–L485](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L479-L485)), F41 ([L486–L490](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L486-L490)), F42 ([L491–L495](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L491-L495)), F43 ([L496–L500](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L496-L500)), F44 ([L501–L505](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L501-L505)), F45 ([L506–L516](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L506-L516)), F46 ([L517–L522](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L517-L522)), F47 ([L523–L529](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L523-L529)), F48 ([L530–L534](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L530-L534)), F49 ([L535–L541](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L535-L541)), F50 ([L542–L547](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L542-L547)).
 
 ```mermaid
 ---
@@ -797,7 +800,7 @@ flowchart LR
     F22["F22 mostrarError<br/>archivos.cpp"]:::externa
     F40["F40 autor"]:::auxiliar
     F41["F41 limpiarPantalla"]:::auxiliar
-    F42["F42 MSGPAUSA"]:::auxiliar
+    F42["F42 msgPausa"]:::auxiliar
     F43["F43 colorTexto"]:::auxiliar
     F44["F44 resetColor"]:::auxiliar
     F45["F45 generarTableroAleatorio retorna bool"]:::auxiliar
@@ -827,6 +830,8 @@ flowchart LR
     classDef externa fill:#f1f5f9,stroke:#64748b,stroke-dasharray:4 3,color:#111827
     classDef sinEntradas fill:#fef3c7,stroke:#92400e,color:#111827
 P2_LEER["leerEntero(int ref, bool)<br/>validacion sin mensajes ni permisos"]:::auxiliar
+    F27["F27 sudokuValido<br/>archivos.cpp"]:::externa
+    F49 -.->|"P4: validar solo retorno sin ceros"| F27
 ```
 
 ## 7. Entradas, funciones sin llamadas entrantes y recursión
@@ -1583,3 +1588,417 @@ BD-02.2.A 15/18 y otros seguimientos conservan su alcance, sin cierres por infer
 Control §7: ACTUALIZAR aceptación/registro; SIN IMPACTO en módulos, firmas,
 llamadas, estados, interfaz o cuerpos Mermaid. Se preserva su validación anterior
 por identidad de los 35 bloques; no hay nueva compilación, prueba o renderizado.
+
+## Paquete 4 — implementacion tecnica 15/12/2026; aceptacion pendiente
+
+Base 9ea43f3c7402c50f35170601057fcec8d42dac2f, rama integration/backdoor-17-18.
+Prevalecen las decisiones definitivas del autor: D02 solo terminal, D04 publico
+en ambos modos, D06 reservas [14]/[19] conservadas. Programa v0.9.4 / DIRECTIVAS v1.4;
+v0.9.5 se establecera solo tras validacion integral/publicacion autorizada.
+Registro P4 previo a D10 (el cierre de incidencias sigue pendiente):20 originales = 15 cerradas
+y 5 pendientes (ARQ-08/12/13/17/18). Windows real PENDIENTE; O12 historico 14/17
+mas 3 parciales y BD-02.2.A 15/18 se conservan, sin certificar pruebas adicionales.
+Informe unico externo: INFORME_IMPLEMENTACION_PAQUETE_4_20261215.txt en /workspace/;
+no se agrega un enlace ficticio a un TXT aun no incorporado al repositorio.
+TXT historicos y sus etiquetas Lnnn intactos; la nueva trazabilidad los complementa.
+
+Firmas compatibles:51 publicas, 53 ocurrencias de prototipos,54 implementaciones
+(3 auxiliares static). S1 refleja consulta[7], S2 llamada adicional F09->F05 al ganar,
+V1 F49->F27 solo terminal. F18->F40 incluye ahora creditos[9]. F18/F08/F33->F13
+conservan fijacion. Sin funciones nuevas; nombres actualizados por D10; Fnn/Lnnn historicos intactos.
+El mapa siguiente corresponde al codigo P4, sin inventar un nuevo commit.
+
+### Mapa actual P4 + D10: firmas y ubicaciones
+
+| Firma | Implementacion | Declaraciones |
+| --- | --- | --- |
+| `void limpiarTablero()` | src/Sodoku.cpp:L67-L84 | src/Sodoku.h:L37 |
+| `void generarMascara(int fila, int columna, char mascara[TAM][TAM])` | src/Sodoku.cpp:L86-L93 | src/Sodoku.h:L38 |
+| `void mostrarMatriz(int matriz[TAM][TAM], std::string titulo)` | src/Sodoku.cpp:L95-L118 | src/Sodoku.h:L57 |
+| `void generarMascaraCompletaPausa(char caracterPausa)` | src/Sodoku.cpp:L120-L124 | src/Sodoku.h:L39 |
+| `void dibujarPantalla()` | src/Sodoku.cpp:L126-L157 | src/Sodoku.h:L41 |
+| `void modoIngresoManual()` | src/Sodoku.cpp:L161-L204 | src/Sodoku.h:L42 |
+| `int seleccionarDificultad()` | src/Sodoku.cpp:L206-L244 | src/Sodoku.h:L43 |
+| `void iniciarJuego()` | src/Sodoku.cpp:L247-L276 | src/Sodoku.h:L44 |
+| `void jugarPartida(int nivel)` | src/Sodoku.cpp:L280-L553 | src/Sodoku.h:L45 |
+| `bool validaHorizontal(int matriz[TAM][TAM], int fila, int valor)` | src/Sodoku.cpp:L565-L571 | src/Sodoku.h:L46 |
+| `bool validaVertical(int matriz[TAM][TAM], int columna, int valor)` | src/Sodoku.cpp:L573-L579 | src/Sodoku.h:L47 |
+| `bool validaRecuadro(int matriz[TAM][TAM], int fila, int columna, int valor)` | src/Sodoku.cpp:L581-L591 | src/Sodoku.h:L48 |
+| `void fijarCeldasActuales()` | src/Sodoku.cpp:L593-L600 | src/Sodoku.h:L49 |
+| `bool hayCeldasFijas()` | src/Sodoku.cpp:L602-L608 | src/Sodoku.h:L50 |
+| `bool numeroAgotadoGlobal(int numero)` | src/Sodoku.cpp:L610-L622 | src/Sodoku.h:L51 |
+| `bool numeroPresenteEnCuadro(int fila, int columna, int numero)` | src/Sodoku.cpp:L624-L636 | src/Sodoku.h:L52 |
+| `int cantidadRestante(int numero)` | src/Sodoku.cpp:L638-L649 | src/Sodoku.h:L53 |
+| `void menuPrincipal()` | src/Sodoku.cpp:L652-L1003 | src/Sodoku.h:L54 |
+| `IngresoStatus procesarIngresoUsuario(int& fila, int& columna, int& valor)` | src/Sodoku.cpp:L1005-L1177 | src/Sodoku.h:L59 |
+| `void configurarGameOver()` | src/Sodoku.cpp:L1181-L1252 | src/Sodoku.h:L65 |
+| `int main()` | src/Sodoku.cpp:L1257-L1263 | src/Sodoku.h:L56 |
+| `void mostrarError(string mensaje)` | src/archivos.cpp:L30-L35 | src/archivos.h:L12 |
+| `string generarNombreArchivo()` | src/archivos.cpp:L37-L54 | src/archivos.h:L10 |
+| `vector<string> listarArchivosGuardados()` | src/archivos.cpp:L57-L82 | src/archivos.h:L11 |
+| `void guardarPartidaEnArchivo()` | src/archivos.cpp:L85-L170 | src/archivos.h:L13 |
+| `void cargarPartidaDesdeArchivo()` | src/archivos.cpp:L173-L548 | src/archivos.h:L14 |
+| `bool sudokuValido(int matriz[TAM][TAM])` | src/archivos.cpp:L551-L599 | src/archivos.h:L15 |
+| `void exportarMatrizACSV()` | src/archivos.cpp:L601-L632 | src/archivos.h:L16 |
+| `void cargarScores()` | src/archivos.cpp:L637-L693 | src/archivos.h:L31 |
+| `void actualizarScores(const ScoreEntry& entrada)` | src/archivos.cpp:L698-L716 | src/archivos.h:L32 |
+| `bool guardarScores()` | src/archivos.cpp:L721-L771 | src/archivos.h:L33 |
+| `bool resetScores()` | src/archivos.cpp:L776-L797 | src/archivos.h:L34 |
+| `static void mostrarCeldasFijas(char simboloFija)` | src/backdoor.cpp:L50-L67 | Interna, sin prototipo en headers |
+| `void subMenuBackDoor(int nivelAcceso)` | src/backdoor.cpp:L72-L907 | src/Sodoku.h:L55; src/backdoor.h:L7 |
+| `int validarNivelDeAcceso()` | src/backdoor.cpp:L909-L945 | src/backdoor.h:L8 |
+| `static bool administrarPermisoAdministrativo(bool& permiso, int& respuesta, int nivelAcceso)` | src/backdoor.cpp:L947-L981 | Interna, sin prototipo en headers |
+| `static bool leerConfirmacionBackDoor(int& respuesta)` | src/backdoor.cpp:L985-L1012 | Interna, sin prototipo en headers |
+| `void limpiarMascara(char mascara[TAM][TAM])` | src/pantalla.cpp:L24-L28 | src/pantalla.h:L7 |
+| `void marcarFila(int fila)` | src/pantalla.cpp:L30-L34 | src/pantalla.h:L8 |
+| `void marcarColumna(int columna)` | src/pantalla.cpp:L36-L40 | src/pantalla.h:L9 |
+| `void marcarInterseccion(int fila, int columna)` | src/pantalla.cpp:L42-L44 | src/pantalla.h:L10 |
+| `void mostrarScores(int nivel)` | src/pantalla.cpp:L49-L85 | src/pantalla.h:L11 |
+| `void autor()` | src/varios.cpp:L36-L79 | src/varios.h:L26 |
+| `void limpiarPantalla()` | src/varios.cpp:L87-L103 | src/varios.h:L29 |
+| `void msgPausa()` | src/varios.cpp:L107-L113 | src/varios.h:L27 |
+| `void colorTexto(const std::string& color)` | src/varios.cpp:L116-L133 | src/varios.h:L30 |
+| `void resetColor()` | src/varios.cpp:L136-L138 | src/varios.h:L31 |
+| `bool generarTableroAleatorio(int nivel)` | src/varios.cpp:L142-L193 | src/Sodoku.h:L40; src/varios.h:L34 |
+| `bool generarSodokuResuelto()` | src/varios.cpp:L197-L205 | src/varios.h:L35 |
+| `void vaciarCeldas(int nivel)` | src/varios.cpp:L209-L247 | src/varios.h:L38 |
+| `bool esSeguro(int matriz[TAM][TAM], int fila, int columna, int numero)` | src/varios.cpp:L249-L269 | src/varios.h:L37 |
+| `bool resolverSudoku(int matriz[TAM][TAM])` | src/varios.cpp:L271-L291 | src/varios.h:L36 |
+| `void configurarConsola()` | src/varios.cpp:L294-L307 | src/varios.h:L41 |
+| `bool leerEntero(int& destino, bool permitirMasCampos)` | src/varios.cpp:L310-L345 | src/varios.h:L28 |
+
+### Sitios actuales P4 + D10 de funciones intervenidas
+
+| Llamadora | Llamada | Sitio |
+| --- | --- | --- |
+| dibujarPantalla | colorTexto | src/Sodoku.cpp:L134 |
+| dibujarPantalla | colorTexto | src/Sodoku.cpp:L136 |
+| dibujarPantalla | colorTexto | src/Sodoku.cpp:L151 |
+| dibujarPantalla | numeroAgotadoGlobal | src/Sodoku.cpp:L150 |
+| dibujarPantalla | resetColor | src/Sodoku.cpp:L138 |
+| dibujarPantalla | resetColor | src/Sodoku.cpp:L153 |
+| jugarPartida | actualizarScores | src/Sodoku.cpp:L542 |
+| jugarPartida | autor | src/Sodoku.cpp:L343 |
+| jugarPartida | cantidadRestante | src/Sodoku.cpp:L439 |
+| jugarPartida | cargarScores | src/Sodoku.cpp:L539 |
+| jugarPartida | colorTexto | src/Sodoku.cpp:L310 |
+| jugarPartida | colorTexto | src/Sodoku.cpp:L357 |
+| jugarPartida | colorTexto | src/Sodoku.cpp:L384 |
+| jugarPartida | colorTexto | src/Sodoku.cpp:L440 |
+| jugarPartida | colorTexto | src/Sodoku.cpp:L481 |
+| jugarPartida | colorTexto | src/Sodoku.cpp:L496 |
+| jugarPartida | dibujarPantalla | src/Sodoku.cpp:L344 |
+| jugarPartida | dibujarPantalla | src/Sodoku.cpp:L480 |
+| jugarPartida | guardarScores | src/Sodoku.cpp:L543 |
+| jugarPartida | limpiarMascara | src/Sodoku.cpp:L282 |
+| jugarPartida | limpiarMascara | src/Sodoku.cpp:L330 |
+| jugarPartida | limpiarMascara | src/Sodoku.cpp:L409 |
+| jugarPartida | limpiarMascara | src/Sodoku.cpp:L445 |
+| jugarPartida | limpiarMascara | src/Sodoku.cpp:L452 |
+| jugarPartida | limpiarMascara | src/Sodoku.cpp:L458 |
+| jugarPartida | limpiarPantalla | src/Sodoku.cpp:L292 |
+| jugarPartida | limpiarPantalla | src/Sodoku.cpp:L342 |
+| jugarPartida | mostrarError | src/Sodoku.cpp:L289 |
+| jugarPartida | mostrarError | src/Sodoku.cpp:L319 |
+| jugarPartida | mostrarError | src/Sodoku.cpp:L408 |
+| jugarPartida | mostrarScores | src/Sodoku.cpp:L547 |
+| jugarPartida | msgPausa | src/Sodoku.cpp:L393 |
+| jugarPartida | msgPausa | src/Sodoku.cpp:L443 |
+| jugarPartida | msgPausa | src/Sodoku.cpp:L549 |
+| jugarPartida | numeroAgotadoGlobal | src/Sodoku.cpp:L347 |
+| jugarPartida | numeroAgotadoGlobal | src/Sodoku.cpp:L476 |
+| jugarPartida | procesarIngresoUsuario | src/Sodoku.cpp:L403 |
+| jugarPartida | resetColor | src/Sodoku.cpp:L283 |
+| jugarPartida | resetColor | src/Sodoku.cpp:L312 |
+| jugarPartida | resetColor | src/Sodoku.cpp:L339 |
+| jugarPartida | resetColor | src/Sodoku.cpp:L359 |
+| jugarPartida | resetColor | src/Sodoku.cpp:L390 |
+| jugarPartida | resetColor | src/Sodoku.cpp:L442 |
+| jugarPartida | resetColor | src/Sodoku.cpp:L483 |
+| jugarPartida | resetColor | src/Sodoku.cpp:L502 |
+| jugarPartida | subMenuBackDoor | src/Sodoku.cpp:L451 |
+| jugarPartida | validarNivelDeAcceso | src/Sodoku.cpp:L449 |
+| menuPrincipal | autor | src/Sodoku.cpp:L658 |
+| menuPrincipal | autor | src/Sodoku.cpp:L831 |
+| menuPrincipal | autor | src/Sodoku.cpp:L973 |
+| menuPrincipal | cargarPartidaDesdeArchivo | src/Sodoku.cpp:L839 |
+| menuPrincipal | colorTexto | src/Sodoku.cpp:L670 |
+| menuPrincipal | colorTexto | src/Sodoku.cpp:L678 |
+| menuPrincipal | colorTexto | src/Sodoku.cpp:L694 |
+| menuPrincipal | colorTexto | src/Sodoku.cpp:L788 |
+| menuPrincipal | colorTexto | src/Sodoku.cpp:L803 |
+| menuPrincipal | colorTexto | src/Sodoku.cpp:L977 |
+| menuPrincipal | configurarGameOver | src/Sodoku.cpp:L985 |
+| menuPrincipal | fijarCeldasActuales | src/Sodoku.cpp:L980 |
+| menuPrincipal | guardarPartidaEnArchivo | src/Sodoku.cpp:L842 |
+| menuPrincipal | iniciarJuego | src/Sodoku.cpp:L791 |
+| menuPrincipal | jugarPartida | src/Sodoku.cpp:L768 |
+| menuPrincipal | jugarPartida | src/Sodoku.cpp:L783 |
+| menuPrincipal | leerEntero | src/Sodoku.cpp:L708 |
+| menuPrincipal | limpiarPantalla | src/Sodoku.cpp:L657 |
+| menuPrincipal | limpiarPantalla | src/Sodoku.cpp:L728 |
+| menuPrincipal | limpiarPantalla | src/Sodoku.cpp:L830 |
+| menuPrincipal | limpiarTablero | src/Sodoku.cpp:L822 |
+| menuPrincipal | modoIngresoManual | src/Sodoku.cpp:L725 |
+| menuPrincipal | mostrarError | src/Sodoku.cpp:L711 |
+| menuPrincipal | mostrarError | src/Sodoku.cpp:L722 |
+| menuPrincipal | mostrarError | src/Sodoku.cpp:L762 |
+| menuPrincipal | mostrarError | src/Sodoku.cpp:L817 |
+| menuPrincipal | mostrarError | src/Sodoku.cpp:L846 |
+| menuPrincipal | mostrarError | src/Sodoku.cpp:L863 |
+| menuPrincipal | mostrarError | src/Sodoku.cpp:L880 |
+| menuPrincipal | mostrarError | src/Sodoku.cpp:L896 |
+| menuPrincipal | mostrarError | src/Sodoku.cpp:L908 |
+| menuPrincipal | mostrarError | src/Sodoku.cpp:L956 |
+| menuPrincipal | mostrarError | src/Sodoku.cpp:L999 |
+| menuPrincipal | mostrarMatriz | src/Sodoku.cpp:L944 |
+| menuPrincipal | mostrarScores | src/Sodoku.cpp:L833 |
+| menuPrincipal | mostrarScores | src/Sodoku.cpp:L834 |
+| menuPrincipal | mostrarScores | src/Sodoku.cpp:L835 |
+| menuPrincipal | msgPausa | src/Sodoku.cpp:L824 |
+| menuPrincipal | msgPausa | src/Sodoku.cpp:L836 |
+| menuPrincipal | msgPausa | src/Sodoku.cpp:L858 |
+| menuPrincipal | msgPausa | src/Sodoku.cpp:L970 |
+| menuPrincipal | msgPausa | src/Sodoku.cpp:L974 |
+| menuPrincipal | resetColor | src/Sodoku.cpp:L672 |
+| menuPrincipal | resetColor | src/Sodoku.cpp:L680 |
+| menuPrincipal | resetColor | src/Sodoku.cpp:L696 |
+| menuPrincipal | resetColor | src/Sodoku.cpp:L790 |
+| menuPrincipal | resetColor | src/Sodoku.cpp:L805 |
+| menuPrincipal | resetColor | src/Sodoku.cpp:L982 |
+| menuPrincipal | resetColor | src/Sodoku.cpp:L994 |
+| menuPrincipal | resetColor | src/Sodoku.cpp:L1002 |
+| menuPrincipal | resolverSudoku | src/Sodoku.cpp:L907 |
+| menuPrincipal | seleccionarDificultad | src/Sodoku.cpp:L772 |
+| menuPrincipal | subMenuBackDoor | src/Sodoku.cpp:L991 |
+| menuPrincipal | sudokuValido | src/Sodoku.cpp:L737 |
+| menuPrincipal | sudokuValido | src/Sodoku.cpp:L845 |
+| menuPrincipal | sudokuValido | src/Sodoku.cpp:L895 |
+| menuPrincipal | validarNivelDeAcceso | src/Sodoku.cpp:L989 |
+| subMenuBackDoor | administrarPermisoAdministrativo | src/backdoor.cpp:L823 |
+| subMenuBackDoor | colorTexto | src/backdoor.cpp:L73 |
+| subMenuBackDoor | colorTexto | src/backdoor.cpp:L77 |
+| subMenuBackDoor | colorTexto | src/backdoor.cpp:L163 |
+| subMenuBackDoor | colorTexto | src/backdoor.cpp:L170 |
+| subMenuBackDoor | colorTexto | src/backdoor.cpp:L200 |
+| subMenuBackDoor | colorTexto | src/backdoor.cpp:L204 |
+| subMenuBackDoor | colorTexto | src/backdoor.cpp:L207 |
+| subMenuBackDoor | colorTexto | src/backdoor.cpp:L250 |
+| subMenuBackDoor | colorTexto | src/backdoor.cpp:L264 |
+| subMenuBackDoor | colorTexto | src/backdoor.cpp:L275 |
+| subMenuBackDoor | colorTexto | src/backdoor.cpp:L314 |
+| subMenuBackDoor | colorTexto | src/backdoor.cpp:L373 |
+| subMenuBackDoor | colorTexto | src/backdoor.cpp:L377 |
+| subMenuBackDoor | colorTexto | src/backdoor.cpp:L402 |
+| subMenuBackDoor | colorTexto | src/backdoor.cpp:L411 |
+| subMenuBackDoor | colorTexto | src/backdoor.cpp:L434 |
+| subMenuBackDoor | colorTexto | src/backdoor.cpp:L508 |
+| subMenuBackDoor | colorTexto | src/backdoor.cpp:L523 |
+| subMenuBackDoor | colorTexto | src/backdoor.cpp:L577 |
+| subMenuBackDoor | colorTexto | src/backdoor.cpp:L580 |
+| subMenuBackDoor | colorTexto | src/backdoor.cpp:L595 |
+| subMenuBackDoor | colorTexto | src/backdoor.cpp:L636 |
+| subMenuBackDoor | colorTexto | src/backdoor.cpp:L639 |
+| subMenuBackDoor | colorTexto | src/backdoor.cpp:L658 |
+| subMenuBackDoor | colorTexto | src/backdoor.cpp:L694 |
+| subMenuBackDoor | colorTexto | src/backdoor.cpp:L697 |
+| subMenuBackDoor | colorTexto | src/backdoor.cpp:L775 |
+| subMenuBackDoor | colorTexto | src/backdoor.cpp:L780 |
+| subMenuBackDoor | colorTexto | src/backdoor.cpp:L783 |
+| subMenuBackDoor | colorTexto | src/backdoor.cpp:L785 |
+| subMenuBackDoor | colorTexto | src/backdoor.cpp:L788 |
+| subMenuBackDoor | colorTexto | src/backdoor.cpp:L831 |
+| subMenuBackDoor | exportarMatrizACSV | src/backdoor.cpp:L759 |
+| subMenuBackDoor | fijarCeldasActuales | src/backdoor.cpp:L894 |
+| subMenuBackDoor | guardarPartidaEnArchivo | src/backdoor.cpp:L423 |
+| subMenuBackDoor | leerConfirmacionBackDoor | src/backdoor.cpp:L280 |
+| subMenuBackDoor | leerConfirmacionBackDoor | src/backdoor.cpp:L718 |
+| subMenuBackDoor | leerEntero | src/backdoor.cpp:L130 |
+| subMenuBackDoor | leerEntero | src/backdoor.cpp:L326 |
+| subMenuBackDoor | leerEntero | src/backdoor.cpp:L345 |
+| subMenuBackDoor | leerEntero | src/backdoor.cpp:L383 |
+| subMenuBackDoor | leerEntero | src/backdoor.cpp:L441 |
+| subMenuBackDoor | leerEntero | src/backdoor.cpp:L460 |
+| subMenuBackDoor | leerEntero | src/backdoor.cpp:L479 |
+| subMenuBackDoor | leerEntero | src/backdoor.cpp:L532 |
+| subMenuBackDoor | leerEntero | src/backdoor.cpp:L551 |
+| subMenuBackDoor | leerEntero | src/backdoor.cpp:L609 |
+| subMenuBackDoor | leerEntero | src/backdoor.cpp:L668 |
+| subMenuBackDoor | leerEntero | src/backdoor.cpp:L794 |
+| subMenuBackDoor | leerEntero | src/backdoor.cpp:L842 |
+| subMenuBackDoor | limpiarPantalla | src/backdoor.cpp:L76 |
+| subMenuBackDoor | limpiarPantalla | src/backdoor.cpp:L313 |
+| subMenuBackDoor | limpiarPantalla | src/backdoor.cpp:L433 |
+| subMenuBackDoor | limpiarPantalla | src/backdoor.cpp:L522 |
+| subMenuBackDoor | limpiarPantalla | src/backdoor.cpp:L594 |
+| subMenuBackDoor | limpiarPantalla | src/backdoor.cpp:L657 |
+| subMenuBackDoor | limpiarPantalla | src/backdoor.cpp:L774 |
+| subMenuBackDoor | limpiarTablero | src/backdoor.cpp:L242 |
+| subMenuBackDoor | limpiarTablero | src/backdoor.cpp:L692 |
+| subMenuBackDoor | mostrarCeldasFijas | src/backdoor.cpp:L165 |
+| subMenuBackDoor | mostrarCeldasFijas | src/backdoor.cpp:L277 |
+| subMenuBackDoor | mostrarCeldasFijas | src/backdoor.cpp:L323 |
+| subMenuBackDoor | mostrarCeldasFijas | src/backdoor.cpp:L530 |
+| subMenuBackDoor | mostrarCeldasFijas | src/backdoor.cpp:L604 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L82 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L87 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L123 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L135 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L151 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L255 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L269 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L285 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L294 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L306 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L331 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L340 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L350 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L359 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L368 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L388 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L397 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L418 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L425 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L446 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L455 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L465 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L474 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L484 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L493 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L502 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L515 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L537 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L546 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L556 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L565 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L572 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L587 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L614 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L623 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L642 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L651 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L673 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L682 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L687 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L704 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L724 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L733 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L739 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L745 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L747 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L755 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L767 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L799 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L808 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L813 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L847 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L856 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L861 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L886 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L898 |
+| subMenuBackDoor | mostrarError | src/backdoor.cpp:L902 |
+| subMenuBackDoor | mostrarMatriz | src/backdoor.cpp:L159 |
+| subMenuBackDoor | mostrarMatriz | src/backdoor.cpp:L274 |
+| subMenuBackDoor | mostrarMatriz | src/backdoor.cpp:L302 |
+| subMenuBackDoor | mostrarMatriz | src/backdoor.cpp:L319 |
+| subMenuBackDoor | mostrarMatriz | src/backdoor.cpp:L438 |
+| subMenuBackDoor | mostrarMatriz | src/backdoor.cpp:L527 |
+| subMenuBackDoor | mostrarMatriz | src/backdoor.cpp:L600 |
+| subMenuBackDoor | mostrarMatriz | src/backdoor.cpp:L662 |
+| subMenuBackDoor | mostrarMatriz | src/backdoor.cpp:L764 |
+| subMenuBackDoor | msgPausa | src/backdoor.cpp:L160 |
+| subMenuBackDoor | msgPausa | src/backdoor.cpp:L167 |
+| subMenuBackDoor | msgPausa | src/backdoor.cpp:L195 |
+| subMenuBackDoor | msgPausa | src/backdoor.cpp:L211 |
+| subMenuBackDoor | msgPausa | src/backdoor.cpp:L253 |
+| subMenuBackDoor | msgPausa | src/backdoor.cpp:L267 |
+| subMenuBackDoor | msgPausa | src/backdoor.cpp:L304 |
+| subMenuBackDoor | msgPausa | src/backdoor.cpp:L405 |
+| subMenuBackDoor | msgPausa | src/backdoor.cpp:L415 |
+| subMenuBackDoor | msgPausa | src/backdoor.cpp:L511 |
+| subMenuBackDoor | msgPausa | src/backdoor.cpp:L584 |
+| subMenuBackDoor | msgPausa | src/backdoor.cpp:L647 |
+| subMenuBackDoor | msgPausa | src/backdoor.cpp:L702 |
+| subMenuBackDoor | msgPausa | src/backdoor.cpp:L765 |
+| subMenuBackDoor | msgPausa | src/backdoor.cpp:L881 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L132 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L141 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L148 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L166 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L194 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L210 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L252 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L266 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L278 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L282 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L290 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L317 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L328 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L336 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L347 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L355 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L385 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L393 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L404 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L414 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L437 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L443 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L451 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L462 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L470 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L481 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L489 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L510 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L526 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L534 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L542 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L553 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L561 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L583 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L598 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L611 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L619 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L646 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L660 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L670 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L678 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L701 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L720 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L729 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L750 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L782 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L787 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L796 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L804 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L817 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L825 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L839 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L844 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L852 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L880 |
+| subMenuBackDoor | resetColor | src/backdoor.cpp:L906 |
+| subMenuBackDoor | resetScores | src/backdoor.cpp:L744 |
+| subMenuBackDoor | sudokuValido | src/backdoor.cpp:L203 |
+| autor | colorTexto | src/varios.cpp:L65 |
+| autor | resetColor | src/varios.cpp:L78 |
+| resolverSudoku | esSeguro | src/varios.cpp:L279 |
+| resolverSudoku | resolverSudoku | src/varios.cpp:L281 |
+| resolverSudoku | sudokuValido | src/varios.cpp:L290 |
+
+## D10 — normalizacion de15identificadores, 15/12/2026
+
+El mapa actual P4 + D10 ya muestra las firmas/prototipos y sitios con nombres nuevos; Fnn historicos se conservan.
+
+[Tabla completa de15renombrados autorizados y alcance](../CONVENCIONES.md#d10-normalizacion-autorizada).
+
+La global CARACTERPAUSA se conserva; solo su parametro homonimo y declaracion
+usan caracterPausa. ANCHO es local al menu. scores.txt mantiene nombre y contenido.
+Las21modificaciones P4 previas se preservan; pantalla.cpp y varios.h se suman
+por referencias necesarias:23archivos modificados, sin stage/commit/publicacion.
+La normalizacion no modifica tipos, valores, funciones disponibles, algoritmos,
+formatos, mensajes, colores o version. Las fichas historicas conservan nombres
+originales; los rotulos actuales usan la equivalencia, sin renumerar Lnnn/Fnn.
+Balance15cerradas/5pendientes; Windows real y aceptacion manual pendientes.
+Informe unico externo: INFORME_NORMALIZACION_D10_PAQUETE_4_20261215.txt.
+El informe P4 anterior se conserva integro; no se agregan enlaces a un TXT externo
+aun no incorporado al repositorio.

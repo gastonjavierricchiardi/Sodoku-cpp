@@ -5,7 +5,7 @@
 using namespace std;
 #pragma once
 #include <random>
-extern std::mt19937 rng;
+extern std::mt19937 RNG;
 // Fin RANDOM
 #ifdef _WIN32
 // Evitar macro y tipos innecesarios
@@ -24,7 +24,7 @@ extern std::mt19937 rng;
 
 // Funciones generales de utilidad
 void autor();
-void MSGPAUSA();
+void msgPausa();
 bool leerEntero(int& destino, bool permitirMasCampos = false);
 void limpiarPantalla();
 void colorTexto(const std::string& color);

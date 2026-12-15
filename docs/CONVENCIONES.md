@@ -1,5 +1,7 @@
 ---
 
+> **P4 + D10 — normalizacion autorizada aplicada el 15/12/2026.** Se conservan P4, v0.9.4, DIRECTIVAS v1.4 y el balance15cerradas/5pendientes. Validacion manual y Windows real pendientes; sin cierre o publicacion.
+
 > **CIERRE DEFINITIVO DEL PAQUETE 3 — registro del 14/12/2026 UTC.** El autor aprueba la validación manual en DELL/Zorin OS y autoriza cerrar **ARQ-05, ARQ-06, ARQ-07 y ARQ-16** sobre la implementación publicada en 0dfe0c97a1973d3dfa97653b3e6b98d52ed7d6b5. **20 registros originales = 15 cerradas y 5 pendientes**. **Windows real PENDIENTE para la validación integral**, sin bloquear este cierre ni agregar una incidencia. Programa v0.9.4 y DIRECTIVAS v1.4 conservados. Código, estética, datos y 35 cuerpos Mermaid intactos; no se repiten compilaciones o pruebas. Publicación documental autorizada solo en integration/backdoor-17-18; sin PR, merge a main ni paquete 4. La fecha exacta de las pruebas manuales no fue informada; las secciones fechadas y los TXT anteriores mantienen su contexto histórico. [Informe de cierre definitivo](informes/INFORME_CIERRE_DEFINITIVO_PAQUETE_3_20261214.txt).
 
 > **CIERRE DEFINITIVO DEL PAQUETE 2 — 11/12/2026.** El autor confirma validación manual satisfactoria en DELL/Zorin OS sobre 30deece7282a63bf86ca13e9435a358402bc6b62. **ARQ-14, ARQ-15 e INC-EOF-01 CERRADAS; salida administrativa [100] APROBADA**, con nivel >=2 y excluyendo MSGPAUSA. **20 registros originales = 11 cerradas + 9 pendientes**. La compilación real en Windows de esta revisión queda **PENDIENTE de validación multiplataforma**, como seguimiento separado, sin nueva incidencia ni reapertura del cierre. Se conservan el paquete 1, las 45 validaciones aprobadas, los 35 cuerpos Mermaid, O12 histórico 14/17 más tres parciales, BD-02.2.A 15/18 y reserva D11. Programa v0.9.4 y DIRECTIVAS v1.4. Esta revisión es exclusivamente documental, sin compilar, ejecutar, commit, push, PR, merge ni inicio del paquete 3. Los apartados fechados anteriores y los TXT conservan sus estados históricos; este cierre prevalece como estado vigente. [Registro y alcance del cierre](incidencias/REGISTRO_FINALIZACION_V14.md); [implementación y evidencias previas](informes/INFORME_IMPLEMENTACION_PAQUETE_2_20261210.txt). [Informe de cierre definitivo incorporado](informes/INFORME_CIERRE_DEFINITIVO_PAQUETE_2_20261211.txt).
@@ -9,14 +11,14 @@
 # 📘 CONVENCIONES INTERNAS DE DESARROLLO – PROYECTO "Sodoku C++"
 
 👤 **Autor:** Gastón Ricchiardi
-🗓 **Última revisión:** 6 de agosto de 2025
+🗓 **Última revisión:** 15 de diciembre de 2026 (antecedente: 6 de agosto de 2025)
 📌 **Versión mínima aplicable:** v:0.8.4
 
 ---
 
 ## 🧹 ESTRUCTURA GENERAL DEL PROYECTO
 
-El código fuente está dividido en cuatro archivos `.cpp` y sus respectivos `.h`:
+El código fuente está dividido en cinco archivos `.cpp` y sus respectivos `.h`:
 
 | Archivo        | Contenido principal                                   |
 | -------------- | ----------------------------------------------------- |
@@ -24,6 +26,7 @@ El código fuente está dividido en cuatro archivos `.cpp` y sus respectivos `.h
 | `pantalla.cpp` | Funciones visuales de máscara e intersecciones        |
 | `archivos.cpp` | Guardado/carga de partidas, validaciones y ranking    |
 | `varios.cpp`   | Funciones auxiliares: autor, colores, pausa, limpieza |
+| `backdoor.cpp` | Autenticacion y herramientas administrativas |
 
 ---
 
@@ -257,7 +260,7 @@ Solo la generación exitosa de un nuevo tablero pone `CELDAFIJA=false` durante l
 ## 🔐 CONVENCIÓN AMPLIADA – MENÚ BACKDOOR CENTRALIZADO (v:0.8.8)
 
 * `subMenuBackDoor()` movido a `backdoor.cpp`/`backdoor.h`.
-* `validarNivelDeAcceso()` retorna 0/1/2/–1.
+* `validarNivelDeAcceso()` retorna exclusivamente 2 o -1; 0/1 estan reservados y no son autenticables.
 * `mostrarMatriz(int matriz[9][9], std::string titulo)` con firma unificada.
 
 ---
@@ -269,16 +272,17 @@ Solo la generación exitosa de un nuevo tablero pone `CELDAFIJA=false` durante l
 ```cpp
 void cargarScores();
 void actualizarScores(const ScoreEntry&);
-void guardarScores();
+bool guardarScores();
 void mostrarScores(int nivel);
-void resetScores();
+bool resetScores();
 ```
 
 * En `archivos.cpp`:
 
-  * `static constexpr const char* nombreArchivoScores = "scores.txt";`
-  * `static ScoreEntry scores[3][5];`
-  * Implementación de `cargarScores()`, `actualizarScores()`, `guardarScores()`, `mostrarScores()`, `resetScores()`.
+  * `ARCHIVO_SCORES` se define en `constantes.h` y conserva `"scores.txt"`.
+  * `ScoreEntry SCORES[3][5]` tiene linkage externo y se declara extern en archivos.h.
+  * cargarScores/actualizarScores/guardarScores/resetScores se implementan aqui; los dos ultimos retornan bool.
+  * mostrarScores(int nivel) se implementa en pantalla.cpp y se declara en pantalla.h; no se mueve la funcion.
 * Integración en flujo:
 
   * Opción 4 en `menuPrincipal()`: muestra top 5.
@@ -470,3 +474,73 @@ referencias completas válidas.
 No se altera ninguna regla al registrar este cierre. Balance: 15 cerradas y 5 pendientes de 20 originales;
 Windows real sigue PENDIENTE para validación integral. O12 histórico 14/17 más 3 parciales,
 BD-02.2.A 15/18 y otros seguimientos conservan su alcance, sin cierres por inferencia.
+
+## Paquete 4 — implementacion tecnica 15/12/2026; aceptacion pendiente
+
+Base 9ea43f3c7402c50f35170601057fcec8d42dac2f, rama integration/backdoor-17-18.
+Prevalecen las decisiones definitivas del autor: D02 solo terminal, D04 publico
+en ambos modos, D06 reservas [14]/[19] conservadas. Programa v0.9.4 / DIRECTIVAS v1.4;
+v0.9.5 se establecera solo tras validacion integral/publicacion autorizada.
+Registro P4 previo a D10 (el cierre de incidencias sigue pendiente):20 originales = 15 cerradas
+y 5 pendientes (ARQ-08/12/13/17/18). Windows real PENDIENTE; O12 historico 14/17
+mas 3 parciales y BD-02.2.A 15/18 se conservan, sin certificar pruebas adicionales.
+Informe unico externo: INFORME_IMPLEMENTACION_PAQUETE_4_20261215.txt en /workspace/;
+no se agrega un enlace ficticio a un TXT aun no incorporado al repositorio.
+TXT historicos y sus etiquetas Lnnn intactos; la nueva trazabilidad los complementa.
+
+VERSION/FECHA_VERSION/HORA_VERSION se definen una sola vez en constantes.h.
+Se conservan 0.9.4, Jun 17 2025 y 00:00:00. El rotulo Build historico muestra esa
+fecha fija, no certifica fecha de compilacion. EXTENSION_PARTIDA describe .txt;
+no se cambian nombres, formato, listado o consumidores para reutilizarla.
+D10 inventaria funciones/locales camelCase; clases/estructuras PascalCase;
+constantes/macros SCREAMING_SNAKE_CASE; globales UPPERCASE. Registro previo a la autorizacion D10:
+los nombres existentes se conservan hasta autorizacion especifica. Miembros se
+inventarian en camelCase como propuesta, sin ampliar la politica aprobada.
+Macros de plataforma/main conservan contrato externo; ningun renombrado aplicado.
+
+<a id="d10-normalizacion-autorizada"></a>
+
+## D10 — normalizacion de15identificadores, 15/12/2026
+
+El autor autorizo expresamente las15propuestas del informe de implementacion P4
+(L484-L514). Esta normalizacion se limita a esos identificadores y sus referencias.
+Se normalizan nombres; no cambian tipos, valores, algoritmos, formatos, mensajes,
+colores, permisos, navegacion o version. Las21modificaciones P4 se preservan;
+pantalla.cpp y varios.h tambien cambian porque contienen referencias obligatorias.
+Son23archivos modificados en total, sin stage/commit/publicacion.
+
+Correspondencias anteriores -> actuales (solo el parametro donde se indica):
+- ancho -> ANCHO (constante).
+- DibujarPantalla -> dibujarPantalla (funcion).
+- MSGPAUSA -> msgPausa (funcion).
+- duracionAcumulada -> DURACION_ACUMULADA (global).
+- endGame -> END_GAME (global).
+- intentosFallidos -> INTENTOS_FALLIDOS (global).
+- modoCompetitivo -> MODO_COMPETITIVO (global).
+- modoPruebasHabilitado -> MODO_PRUEBAS_HABILITADO (global).
+- nivelCargado -> NIVEL_CARGADO (global).
+- partidaEnCurso -> PARTIDA_EN_CURSO (global).
+- resolucionAutomaticaHabilitada -> RESOLUCION_AUTOMATICA_HABILITADA (global).
+- rng -> RNG (global).
+- scores -> SCORES (global).
+- tsSesionInicio -> TS_SESION_INICIO (global).
+- CARACTERPAUSA -> caracterPausa (parametro).
+
+La variable global CARACTERPAUSA conserva su nombre y valor; solo el parametro
+de generarMascaraCompletaPausa y su declaracion pasan a caracterPausa.
+ancho se normaliza solo como constante local de menuPrincipal. scores.txt sigue
+siendo el nombre de archivo, sin cambio de mayusculas ni modificaciones de datos.
+Las firmas publicas mantienen tipos/referencias/constancias y su numero51;
+los dos cambios de nombre de funcion exigen referencias/enlace coherentes.
+
+Los rotulos Mermaid representan ahora nombres actuales; sus35bloques y las
+etiquetas Lnnn/IDs Fnn permanecen trazables al informe historico, cuyos nombres
+originales se recuperan mediante esta tabla. Los TXT previos quedan intactos.
+La tabla P4 de funciones/call sites actual usa nombres D10; las fichas anteriores
+que citan H son evidencia de sus revisiones, no declaraciones del codigo actual.
+No se cierran ARQ-08/12/13/17/18, O12 ni BD-02.2.A; balance15/5 y version0.9.4.
+
+Informe consolidado externo de esta intervencion:
+INFORME_NORMALIZACION_D10_PAQUETE_4_20261215.txt en /workspace/.
+Se conserva integro INFORME_IMPLEMENTACION_PAQUETE_4_20261215.txt como antecedente.
+No se agregan enlaces ficticios a informes aun no incorporados al repositorio.

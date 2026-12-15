@@ -20,7 +20,7 @@ using namespace std;
 #include "varios.h"     // usa mostrarError() o colorTexto()
 // ─── Sistema de Score Retro v0.9 ───
 // Nombre del archivo de puntuaciones ESTA EN CONSTANTES.H
-ScoreEntry scores[3][5];
+ScoreEntry SCORES[3][5];
 
 #ifdef _WIN32
 #include <cstdlib>
@@ -31,7 +31,7 @@ void mostrarError(string mensaje) {
     colorTexto("rojo");
     cout << mensaje << endl;
     resetColor();
-    MSGPAUSA();
+    msgPausa();
 }
 // Generación de nombre de archivo basado en fecha y hora actual con segundos:
 string generarNombreArchivo() {
@@ -83,7 +83,7 @@ vector<string> listarArchivosGuardados() {
 
 // Guardar partida en archivo
 void guardarPartidaEnArchivo() {
-    if (modoCompetitivo && (nivelCargado < 0 || nivelCargado > 2)) {
+    if (MODO_COMPETITIVO && (NIVEL_CARGADO < 0 || NIVEL_CARGADO > 2)) {
         mostrarError("No se puede guardar: el tablero competitivo no tiene un nivel valido.");
         return;
     }
@@ -98,9 +98,9 @@ void guardarPartidaEnArchivo() {
         mostrarError("No se pudo formatear la fecha del guardado.");
         return;
     }
-    long duracionGuardada = (std::max)(0L, (std::min)(duracionAcumulada, static_cast<long>(INT_MAX)));
-    if (tsSesionInicio > 0) {
-        double segundosSesion = difftime(t, tsSesionInicio);
+    long duracionGuardada = (std::max)(0L, (std::min)(DURACION_ACUMULADA, static_cast<long>(INT_MAX)));
+    if (TS_SESION_INICIO > 0) {
+        double segundosSesion = difftime(t, TS_SESION_INICIO);
         if (segundosSesion > 0) {
             if (segundosSesion >= INT_MAX - duracionGuardada)
                 duracionGuardada = INT_MAX;
@@ -127,7 +127,7 @@ void guardarPartidaEnArchivo() {
         mostrarError("No se pudo crear el archivo para guardar la partida.");
         return;
     }
-    archivo << "Nivel:" << (modoCompetitivo ? nivelCargado + 1 : 0) << '\n';
+    archivo << "Nivel:" << (MODO_COMPETITIVO ? NIVEL_CARGADO + 1 : 0) << '\n';
     for (int i = 0; i < TAM; ++i) {
         for (int j = 0; j < TAM; ++j)
             archivo << MATRIZ[i][j] << ' ';
@@ -144,7 +144,7 @@ void guardarPartidaEnArchivo() {
             archivo << SOLUCION[i][j] << ' ';
         archivo << '\n';
     }
-    archivo << "INTENTOS: " << intentosFallidos << '\n';
+    archivo << "INTENTOS: " << INTENTOS_FALLIDOS << '\n';
     archivo << "VICTORIA: " << (SODOKU_RESUELTO ? 1 : 0) << '\n';
     archivo << "INICIO: " << buf << '\n';
     archivo << "DURACION_S: " << duracionGuardada << '\n';
@@ -166,7 +166,7 @@ void guardarPartidaEnArchivo() {
     colorTexto("verde");
     cout << "💾 Partida guardada correctamente en: " << nombreArchivo << endl;
     resetColor();
-    MSGPAUSA();
+    msgPausa();
 }
 
 // Carga de partida desde archivo (con soporte para reanudar nivel guardado)
@@ -451,9 +451,9 @@ void cargarPartidaDesdeArchivo() {
             for (int f = 0; f < TAM; ++f)
                 for (int c = 0; c < TAM; ++c)
                     solucionTemporal[f][c] = matrizTemporal[f][c];
-            std::mt19937 rngAnterior = rng;
+            std::mt19937 rngAnterior = RNG;
             bool resuelta = resolverSudoku(solucionTemporal);
-            rng = rngAnterior;
+            RNG = rngAnterior;
             if (!resuelta || !sudokuValido(solucionTemporal)) {
                 mostrarError("No se pudo reconstruir SOLUCION para esta partida.");
                 return;
@@ -480,9 +480,9 @@ void cargarPartidaDesdeArchivo() {
         partidaEnCursoTemporal = false;
 
     // Confirmar solo un candidato valido; N/EOF/error conservan el contexto anterior.
-    bool hayDatos = modoCompetitivo || partidaEnCurso || SODOKU_RESUELTO ||
-        modoPruebasHabilitado || resolucionAutomaticaHabilitada || nivelCargado != -1 ||
-        intentosFallidos != 0 || tsSesionInicio != 0 || duracionAcumulada != 0;
+    bool hayDatos = MODO_COMPETITIVO || PARTIDA_EN_CURSO || SODOKU_RESUELTO ||
+        MODO_PRUEBAS_HABILITADO || RESOLUCION_AUTOMATICA_HABILITADA || NIVEL_CARGADO != -1 ||
+        INTENTOS_FALLIDOS != 0 || TS_SESION_INICIO != 0 || DURACION_ACUMULADA != 0;
     for (int f = 0; f < TAM && !hayDatos; ++f)
         for (int c = 0; c < TAM; ++c)
             if (MATRIZ[f][c] != 0 || SOLUCION[f][c] != 0 || CELDAFIJA[f][c])
@@ -509,23 +509,23 @@ void cargarPartidaDesdeArchivo() {
             SOLUCION[f][c] = solucionTemporal[f][c];
         }
     }
-    partidaEnCurso = partidaEnCursoTemporal;
-    nivelCargado = nivelCargadoTemporal;
-    intentosFallidos = intentosFallidosTemporal;
+    PARTIDA_EN_CURSO = partidaEnCursoTemporal;
+    NIVEL_CARGADO = nivelCargadoTemporal;
+    INTENTOS_FALLIDOS = intentosFallidosTemporal;
     SODOKU_RESUELTO = sodokuResueltoTemporal;
-    modoPruebasHabilitado = false;
+    MODO_PRUEBAS_HABILITADO = false;
     // Usar la cabecera original: el indice normalizado confunde libre y facil.
-    modoCompetitivo = (nivelLeido > 0);
-    resolucionAutomaticaHabilitada = false;
-    duracionAcumulada = duracionTemporal;
-    tsSesionInicio = 0;
+    MODO_COMPETITIVO = (nivelLeido > 0);
+    RESOLUCION_AUTOMATICA_HABILITADA = false;
+    DURACION_ACUMULADA = duracionTemporal;
+    TS_SESION_INICIO = 0;
 
     if (SODOKU_RESUELTO) {
         colorTexto("verde");
         std::cout << "🟢 Partida cerrada por resolucion; su contenido puede haber sido editado." << std::endl;
         resetColor();
         mostrarMatriz(MATRIZ, "PARTIDA CERRADA");
-        MSGPAUSA();
+        msgPausa();
         limpiarMascara(MASCARA);
         return;
     }
@@ -535,11 +535,11 @@ void cargarPartidaDesdeArchivo() {
         colorTexto("amarillo");
         std::cout << "📂 Partida reanudada en nivel "
                   << (nivelLeido == 0 ? "LIBRE"
-                                      : (nivelCargado == 0 ? "FACIL" : (nivelCargado == 1 ? "MEDIO" : "DIFICIL")))
+                                      : (NIVEL_CARGADO == 0 ? "FACIL" : (NIVEL_CARGADO == 1 ? "MEDIO" : "DIFICIL")))
                   << " (" << nivelLeido << "). ";
         std::cout << "✅ Estadisticas cargadas." << std::endl;
         resetColor();
-        MSGPAUSA();
+        msgPausa();
     }
 
     limpiarMascara(MASCARA);
@@ -554,6 +554,8 @@ bool sudokuValido(int matriz[TAM][TAM]) {
         bool vistos[10] = {false};
         for (int col = 0; col < TAM; col++) {
             int val = matriz[fila][col];
+            if (val < 0 || val > TAM)
+                return false;
             if (val == 0)
                 continue;
             if (vistos[val])
@@ -626,22 +628,22 @@ void exportarMatrizACSV() {
     colorTexto("verde");
     cout << "\n✅ MATRIZ exportada correctamente a '" << nombreArchivo << "'.\n";
     resetColor();
-    MSGPAUSA();
+    msgPausa();
 }
 
 // ----------------------------------------------------------------
-// Carga los scores desde ARCHIVO_SCORES y los ordena en 'scores'
+// Carga los SCORES desde ARCHIVO_SCORES y los ordena en 'SCORES'
 // ----------------------------------------------------------------
 void cargarScores() {
     // 1) Inicializar con entradas “vacías” (errores y tiempos muy altos)
     for (int lvl = 0; lvl < 3; ++lvl) {
         for (int i = 0; i < 5; ++i) {
-            scores[lvl][i] = ScoreEntry{
+            SCORES[lvl][i] = ScoreEntry{
                 "---",            // iniciales
                 lvl,              // nivel
                 INT_MAX,          // erroresFallidos
                 INT_MAX,          // duracionSegundos
-                endGame,          // erroresPermitidos
+                END_GAME,          // erroresPermitidos
                 "00000000-000000" // timestamp
             };
         }
@@ -691,7 +693,7 @@ void cargarScores() {
 }
 
 // ----------------------------------------------------------------
-// Inserta una nueva entrada en 'scores', manteniendo orden y top 5
+// Inserta una nueva entrada en 'SCORES', manteniendo orden y top 5
 // ----------------------------------------------------------------
 void actualizarScores(const ScoreEntry& entrada) {
     int lvl = entrada.nivel;
@@ -699,22 +701,22 @@ void actualizarScores(const ScoreEntry& entrada) {
         return;
     for (int i = 0; i < 5; ++i) {
         // Encuentra la posición donde entra la nueva entrada
-        if (entrada.erroresFallidos < scores[lvl][i].erroresFallidos ||
-            (entrada.erroresFallidos == scores[lvl][i].erroresFallidos &&
-             entrada.duracionSegundos < scores[lvl][i].duracionSegundos)) {
+        if (entrada.erroresFallidos < SCORES[lvl][i].erroresFallidos ||
+            (entrada.erroresFallidos == SCORES[lvl][i].erroresFallidos &&
+             entrada.duracionSegundos < SCORES[lvl][i].duracionSegundos)) {
             // Desplaza todos los elementos desde el final hasta i
             for (int j = 4; j > i; --j) {
-                scores[lvl][j] = scores[lvl][j - 1];
+                SCORES[lvl][j] = SCORES[lvl][j - 1];
             }
             // Inserta la nueva entrada en la posición i
-            scores[lvl][i] = entrada;
+            SCORES[lvl][i] = entrada;
             break;
         }
     }
 }
 
 // ----------------------------------------------------------------
-// Guarda la matriz 'scores' en ARCHIVO_SCORES
+// Guarda la matriz 'SCORES' en ARCHIVO_SCORES
 // ----------------------------------------------------------------
 bool guardarScores() {
     namespace fs = std::filesystem;
@@ -741,7 +743,7 @@ bool guardarScores() {
 
         // Entradas del ranking
         for (int i = 0; i < 5; ++i) {
-            const ScoreEntry& e = scores[lvl][i];
+            const ScoreEntry& e = SCORES[lvl][i];
             // Línea: iniciales - nivel - erroresFallidos - duracionSegundos - erroresPermitidos - timestamp
             f << e.iniciales << ' '
               << e.nivel << ' '
@@ -769,26 +771,26 @@ bool guardarScores() {
 }
 
 // ----------------------------------------------------------------
-// Resetea los 5 mejores scores por nivel y sobrescribe el archivo
+// Resetea los 5 mejores SCORES por nivel y sobrescribe el archivo
 // ----------------------------------------------------------------
 bool resetScores() {
     ScoreEntry scoresAnteriores[3][5];
-    std::memcpy(scoresAnteriores, scores, sizeof(scores));
+    std::memcpy(scoresAnteriores, SCORES, sizeof(SCORES));
     for (int lvl = 0; lvl < 3; ++lvl) {
         for (int i = 0; i < 5; ++i) {
 
-            scores[lvl][i] = ScoreEntry{
+            SCORES[lvl][i] = ScoreEntry{
                 "---",            // iniciales
                 lvl,              // nivel
                 INT_MAX,          // erroresFallidos
                 INT_MAX,          // duracionSegundos
-                endGame,          // erroresPermitidos   ← ahora lo incluimos
+                END_GAME,          // erroresPermitidos   ← ahora lo incluimos
                 "00000000-000000" // timestamp
             };
         }
     }
     if (!guardarScores()) {
-        std::memcpy(scores, scoresAnteriores, sizeof(scores));
+        std::memcpy(SCORES, scoresAnteriores, sizeof(SCORES));
         return false;
     }
     return true;

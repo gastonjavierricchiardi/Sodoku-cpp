@@ -15,12 +15,12 @@
 #include <vector>  // para std::vector
 using namespace std;
 // Definición y semilla única del generador global
-std::mt19937 rng(std::random_device{}());
+std::mt19937 RNG(std::random_device{}());
 // Headers de tu proyecto
 #include "Sodoku.h"
 #include "archivos.h"
 #include "constantes.h"
-#include "varios.h" // declara rng y VACIOS_*
+#include "varios.h" // declara RNG y VACIOS_*
 #ifdef _WIN32
 #include <windows.h>
 #ifndef CP_UTF8
@@ -63,7 +63,7 @@ void autor() {
     int horas = segundosTranscurridos / 3600;
     int minutos = ((int)segundosTranscurridos % 3600) / 60;
     colorTexto("cyan");
-    cout << "Sodoku C++ v:" << VERSION << endl; // AQUI SE PUEDE CAMBIAR LA VERSION
+    cout << "Sodoku C++ v:" << VERSION << endl; // Version centralizada en constantes.h
     cout << "Desarrollado por: Gaston Ricchiardi" << endl;
     cout << "Colaboración: Desirée Benitez" << endl;
     cout << "Testeo:" << endl;
@@ -104,7 +104,7 @@ void limpiarPantalla() {
 
 ///////////////////////////////////////////////////////////////////////////////////////
 
-void MSGPAUSA() {
+void msgPausa() {
     // Cada lectura completa consume su linea; la pausa espera un nuevo Enter.
     if (std::cin.eof() || std::cin.bad() || std::cin.fail())
         return;
@@ -231,7 +231,7 @@ void vaciarCeldas(int nivel) {
             posiciones.emplace_back(i, j);
 
     // 2) Mezclar con mt19937
-    std::shuffle(posiciones.begin(), posiciones.end(), rng);
+    std::shuffle(posiciones.begin(), posiciones.end(), RNG);
 
     // 3) Vaciar las primeras 'celdasAVaciar'
     for (int k = 0; k < celdasAVaciar && k < (int)posiciones.size(); ++k) {
@@ -274,7 +274,7 @@ bool resolverSudoku(int matriz[TAM][TAM]) {
             if (matriz[fila][columna] == 0) {
                 std::vector<int> numeros = {1, 2, 3, 4, 5, 6, 7, 8, 9};
                 // Nuevo shuffle con mt19937
-                std::shuffle(numeros.begin(), numeros.end(), rng);
+                std::shuffle(numeros.begin(), numeros.end(), RNG);
                 for (int num : numeros) {
                     if (esSeguro(matriz, fila, columna, num)) {
                         matriz[fila][columna] = num;
@@ -287,7 +287,7 @@ bool resolverSudoku(int matriz[TAM][TAM]) {
             }
         }
     }
-    return true;
+    return sudokuValido(matriz);
 }
 
 // configuramos la consola

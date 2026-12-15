@@ -15,7 +15,7 @@ using namespace std;
 #include "archivos.h"   // usa guardar/cargar/mostrarError
 #include "constantes.h" // para FECHA_VERSION, HORA_VERSION, VERSION
 #include "pantalla.h"
-#include "varios.h" // usa colorTexto, MSGPAUSA, etc.
+#include "varios.h" // usa colorTexto, msgPausa, etc.
 
 #ifdef _WIN32
 #include <cstdlib>
@@ -44,7 +44,7 @@ void marcarInterseccion(int fila, int columna) {
 }
 
 // ----------------------------------------------------------------
-// Muestra en pantalla los top 5 scores del nivel indicado
+// Muestra en pantalla los top 5 SCORES del nivel indicado
 // ----------------------------------------------------------------
 void mostrarScores(int nivel) {
     cout << "Ingreso al sistema de scores" << endl;
@@ -65,7 +65,7 @@ void mostrarScores(int nivel) {
     cout << "-------------------------------------------\n";
 
     for (int i = 0; i < 5; ++i) {
-        const ScoreEntry& e = scores[nivel][i];
+        const ScoreEntry& e = SCORES[nivel][i];
         if (e.erroresFallidos == INT_MAX) {
             break;
         }
