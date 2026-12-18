@@ -575,7 +575,7 @@ void subMenuBackDoor(int nivelAcceso) {
                     if (CELDAFIJA[fila - 1][columna - 1]) {
                         CELDAFIJA[fila - 1][columna - 1] = false;
                         colorTexto("verde");
-                        cout << "\n✅ Celda fija [" << fila << "," << columna << "] fue desmarcada.\n";
+                        cout << "\n✅ La celda [" << fila << "," << columna << "] ha sido desfijada.\n";
                     } else {
                         colorTexto("amarillo");
                         cout << "\n⚠️  La celda [" << fila << "," << columna << "] no estaba marcada como fija.\n";
@@ -661,6 +661,7 @@ void subMenuBackDoor(int nivelAcceso) {
 
                 mostrarMatriz(MATRIZ, "MATRIZ EN JUEGO");
 
+                colorTexto("rojo");
                 cout << "\n⚠️  Se reiniciará el contexto de la partida en memoria: tablero, solución, celdas fijas, permisos, dificultad, intentos y tiempos. No se borrarán partidas guardadas ni rankings.\n";
                 cout << "¿Desea continuar?\n";
                 cout << "[0 = Sí / 1 = No]: ";
@@ -891,6 +892,27 @@ void subMenuBackDoor(int nivelAcceso) {
         case 20: // [ 20  ] Fijar celdas actuales como fijas
             if (nivelAcceso >= 2)
             {
+                if (hayCeldasFijas()) {
+                    cout << "\nCELDAS FIJAS (F = fija; . = libre)\n";
+                    mostrarCeldasFijas('F');
+                    cout << "Ya existen celdas fijas. Se conservarán y se fijarán las restantes que contengan números.\n";
+                    cout << "¿Desea continuar con la fijación? (S/N): " << flush;
+                    if (!leerConfirmacionBackDoor(opcion)) {
+                        if (cin.eof() || cin.bad()) {
+                            resetColor();
+                            return;
+                        }
+                        mostrarError("Respuesta inválida. Ingrese S o N.");
+                        break;
+                    }
+                    if (opcion == CODIGO_SALIDA_TOTAL) {
+                        resetColor();
+                        cout << "Saliendo del BackDoor y del programa..." << endl;
+                        std::exit(0);
+                    }
+                    if (opcion == 'N')
+                        break;
+                }
                 fijarCeldasActuales();
             }
             else

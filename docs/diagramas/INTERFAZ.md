@@ -342,6 +342,19 @@ flowchart LR
     permisos -->|"EOF antes de línea completa; contexto de esta vista"| menu
     manual -->|"Retorno normal o EOF/bad en cualquier campo"| menu
     juego -->|"Retorno normal o EOF/bad en cualquier campo"| menu
+    juego -->|"Victoria con ranking mostrado y pausa"| hayPV{"P o R activo"}
+    hayPV -->|"No"| menu
+    hayPV -->|"Si"| snPV{"Desactivar permisos S/N completo"}
+    snPV -->|"S: solo P/R=false"| menu
+    snPV -->|"N o EOF/bad: conservar"| menu
+    snPV -->|"Invalida"| pausaPV["Error y una pausa; repetir pregunta"]
+    pausaPV --> snPV
+    menu -->|"[10] fijacion masiva"| fijasPV{"Existen fijas"}
+    fijasPV -->|"No"| fijarPV["Fijar ocupadas sin borrar marcas"]
+    fijasPV -->|"Si"| advertirPV["Mostrar marcas; advertir; confirmar S/N"]
+    advertirPV -->|"S"| fijarPV
+    advertirPV -->|"N, invalida o EOF: sin fijar"| menu
+    fijarPV --> menu
     ranking --> menu
     carga -->|"P3: validar candidato y confirmar S/N si existe contexto"| menu
     guarda --> menu
@@ -742,3 +755,43 @@ Balance15cerradas/5pendientes; Windows real y aceptacion manual pendientes.
 Informe unico externo: INFORME_NORMALIZACION_D10_PAQUETE_4_20261215.txt.
 El informe P4 anterior se conserva integro; no se agregan enlaces a un TXT externo
 aun no incorporado al repositorio.
+
+## OBS-P4-02 — convención visible conservada, 17/12/2026
+
+**RESUELTA POR DECISIÓN DE DISEÑO, sin modificación funcional** en `e09b59c3b2437baef771ce8d4e83410f4082cbff` (v0.9.4; revisión documental DIRECTIVAS v1.5). UI-07, UI-08 y UI-NAV mantienen pantallas, textos, colores, pausas y navegación actuales; el cuerpo Mermaid permanece idéntico.
+
+- `0`: navegación pública/administrativa simple según contexto, sin sustituir confirmaciones específicas.
+- BackDoor [8]/[11]: la leyenda `0 0` conserva salida al BackDoor; dos campos, juntos o separados por Enter.
+- BackDoor [10]: `0 0 0` conserva salida al BackDoor; tres campos, agrupados, separados o mixtos. `VALOR=0` con coordenadas válidas sigue vaciando una celda.
+- `100`: salida total reservada a SuperUsuario, nivel >=2; sin interpretación en el acuse de pausa. `99` conserva sus contratos propios.
+
+No se cuenta la solicitud de COLUMNA/VALOR pendiente como una pausa adicional. La salida completa no agrega pausa; las confirmaciones y operaciones conservan las existentes. La cantidad de ceros es una convención consciente, no una medida de seguridad: la simplicidad de la jugabilidad pública es inamovible y la complejidad administrativa debe ser proporcional a naturaleza, importancia, impacto y responsabilidad.
+
+[Inventario funcional aprobado por impacto](../CONVENCIONES.md#obs-p4-02-convencion-de-salida-e-inventario), independiente de niveles y numeración; [análisis OBS-P4-02](../informes/INFORME_ANALISIS_OBS_P4_02_20261217.txt); [antecedentes P2-T13/T14](../informes/INFORME_IMPLEMENTACION_PAQUETE_2_20261210.txt#L909-L911); [registro de resolución](../incidencias/REGISTRO_FINALIZACION_V14.md#obs-p4-02-resuelta-por-diseno). No se certifica una validación visual/manual nueva ni Windows real.
+
+## OBS-P4-01 a OBS-P4-06 — presentación y navegación, 17/12/2026
+
+UI-NAV incorpora fijación pública condicional y la pregunta posterior al ranking de victoria. No modifica los retornos existentes ni los 35 IDs/bloques; hay un único Mermaid en este documento.
+
+UI-07: BackDoor [20] muestra el mapa F/punto antes de confirmar si ya hay marcas. Principal [10] reutiliza el tablero existente, con números blancos fijos, verdes libres y F para fija vacía. Ambas vistas advierten:
+
+```text
+Ya existen celdas fijas. Se conservarán y se fijarán las restantes que contengan números.
+¿Desea continuar con la fijación? (S/N):
+```
+
+S fija las ocupadas conservando marcas anteriores; N/EOF cancela sin cambios. La inválida vuelve al selector con un error y su pausa. Sin fijas previas permanece la ejecución directa anterior. 100 conserva salida total únicamente en el prompt administrativo autorizado.
+
+UI-08, solo después del ranking/pausa de victoria y con alguno de P/R activo:
+
+```text
+¿Desea desactivar todos los permisos administrativos? (S/N)
+```
+
+S desactiva solo P/R; N/EOF conserva; inválida repregunta tras el error y una pausa. Sin permisos no aparece; consulta pública [4] no dispara la pregunta. No hay nueva pausa tras una respuesta válida, ni nueva partida/reset.
+
+BackDoor [11] muestra `✅ La celda [fila,columna] ha sido desfijada.` con coma y coordenadas dinámicas existentes, verde y la misma pausa. [13] conserva el tablero y sus colores propios; la advertencia y el prompt quedan rojos tras la vista, con color normal para la pausa y al retornar. Confirmaciones y reinicio no cambian.
+
+OBS-P4-02 sigue resuelta por diseño y se preserva íntegra; OBS-P4-04 conserva continuidad/permiso según decisión expresa. Los resultados automáticos ANSI/pipe no equivalen a aceptación visual en Zorin/Windows. Windows real pendiente. [Registro de decisiones](../incidencias/REGISTRO_FINALIZACION_V14.md#obs-p4-01-a-obs-p4-06--aplicación-autorizada-17122026). v0.9.4; DIRECTIVAS v1.5;15 cerradas/5 pendientes intactos.
+
+[Informe consolidado incorporado íntegramente](../informes/INFORME_IMPLEMENTACION_OBS_P4_01_A_06_20261217.txt), con diff completo, resultados y guía manual. La publicación autorizada no cierra P4 ni certifica validación manual o Windows real; se conservan v0.9.4, DIRECTIVAS v1.5 y el balance 15 cerradas/5 pendientes.

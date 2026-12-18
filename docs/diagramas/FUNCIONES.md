@@ -128,6 +128,8 @@ flowchart LR
     F18 -.->|L302| F49
     F18 -->|L303| F03
     F18 -->|L304| F13
+    OBS_F05["F05 dibujarPantalla"]:::auxiliar
+    F18 -->|"OBS-P4-01: vista de fijas existentes"| OBS_F05
     F18 -->|L305| F20
     F18 -.->|L306| F34
     F18 -.->|L307| F33
@@ -684,6 +686,8 @@ flowchart LR
     F33 -.->|L440| F32
     F33 -.->|L441| F28
     F33 -.->|L442| F13
+    OBS_F14["F14 hayCeldasFijas<br/>Sodoku.cpp"]:::externa
+    F33 -.->|"OBS-P4-01: antes de fijacion masiva"| OBS_F14
     F34 -.->|L448| F41
     F34 -.->|L449| F43
     F34 -.->|L450| F42
@@ -698,7 +702,7 @@ P2_LEER["leerEntero<br/>varios.cpp"]:::externa
     P2_EXIT["std::exit: 100 completo y nivel mayor o igual a 2"]:::externa
     F33 -.->|"P2: selectores y coordenadas"| P2_LEER
     F34 -.->|"P2: credencial; no comando 100"| P2_LEER
-    F33 -->|"P2: confirmaciones 7 y 15"| BD_AUX_03
+    F33 -->|"P2 y OBS-P4-01: confirmaciones 7, 15 y 20"| BD_AUX_03
     BD_AUX_02 -->|"P2: S/N con nivel real del llamador"| BD_AUX_03
     F33 -.->|"P2: guardia antes de efectos"| P2_EXIT
     BD_AUX_02 -.->|"P2: guardia en confirmacion anidada"| P2_EXIT
@@ -2002,3 +2006,40 @@ Balance15cerradas/5pendientes; Windows real y aceptacion manual pendientes.
 Informe unico externo: INFORME_NORMALIZACION_D10_PAQUETE_4_20261215.txt.
 El informe P4 anterior se conserva integro; no se agregan enlaces a un TXT externo
 aun no incorporado al repositorio.
+
+## OBS-P4-01 a OBS-P4-06 — firmas y mapa local del 17/12/2026
+
+Sin nuevas funciones/globales/tipos/constantes. Todas las firmas y headers son idénticos al estado previo; las variables nuevas son locales (`respuesta` en fijación pública y en postvictoria). Se reutilizan `hayCeldasFijas`, `dibujarPantalla`, `mostrarCeldasFijas`, `fijarCeldasActuales`, `leerConfirmacionBackDoor`, `mostrarError` y los lectores/colores existentes. `mostrarCeldasFijas`/`leerConfirmacionBackDoor` conservan linkage interno. Las lecturas públicas S/N siguen el patrón estricto ya existente, sin extenderles 100.
+
+Se actualizan S1 y B1 para los pares nuevos `menuPrincipal → dibujarPantalla` y `subMenuBackDoor → hayCeldasFijas`; los pares a los otros auxiliares ya existían y suman sitios, no nuevas API. Las etiquetas Lnnn y Fnn históricas no se renumeran. Los conteos de nodos/pares fechados anteriores pertenecen a sus revisiones; este mapa local prevalece para ubicaciones desplazadas.
+
+| Firma conservada | Antes (HEAD) | Después (árbol local) |
+| --- | --- | --- |
+| `void limpiarTablero()` | `src/Sodoku.cpp:L67–L84` | `src/Sodoku.cpp:L67–L84` |
+| `void generarMascara(int fila, int columna, char mascara[TAM][TAM])` | `src/Sodoku.cpp:L86–L93` | `src/Sodoku.cpp:L86–L93` |
+| `void mostrarMatriz(int matriz[TAM][TAM], std::string titulo)` | `src/Sodoku.cpp:L95–L118` | `src/Sodoku.cpp:L95–L118` |
+| `void generarMascaraCompletaPausa(char caracterPausa)` | `src/Sodoku.cpp:L120–L124` | `src/Sodoku.cpp:L120–L124` |
+| `void dibujarPantalla()` | `src/Sodoku.cpp:L126–L157` | `src/Sodoku.cpp:L126–L157` |
+| `void modoIngresoManual()` | `src/Sodoku.cpp:L161–L204` | `src/Sodoku.cpp:L161–L204` |
+| `int seleccionarDificultad()` | `src/Sodoku.cpp:L206–L244` | `src/Sodoku.cpp:L206–L244` |
+| `void iniciarJuego()` | `src/Sodoku.cpp:L247–L276` | `src/Sodoku.cpp:L247–L276` |
+| `void jugarPartida(int nivel)` | `src/Sodoku.cpp:L280–L553` | `src/Sodoku.cpp:L280–L578` |
+| `bool validaHorizontal(int matriz[TAM][TAM], int fila, int valor)` | `src/Sodoku.cpp:L565–L571` | `src/Sodoku.cpp:L590–L596` |
+| `bool validaVertical(int matriz[TAM][TAM], int columna, int valor)` | `src/Sodoku.cpp:L573–L579` | `src/Sodoku.cpp:L598–L604` |
+| `bool validaRecuadro(int matriz[TAM][TAM], int fila, int columna, int valor)` | `src/Sodoku.cpp:L581–L591` | `src/Sodoku.cpp:L606–L616` |
+| `void fijarCeldasActuales()` | `src/Sodoku.cpp:L593–L600` | `src/Sodoku.cpp:L618–L625` |
+| `bool hayCeldasFijas()` | `src/Sodoku.cpp:L602–L608` | `src/Sodoku.cpp:L627–L633` |
+| `bool numeroAgotadoGlobal(int numero)` | `src/Sodoku.cpp:L610–L622` | `src/Sodoku.cpp:L635–L647` |
+| `bool numeroPresenteEnCuadro(int fila, int columna, int numero)` | `src/Sodoku.cpp:L624–L636` | `src/Sodoku.cpp:L649–L661` |
+| `int cantidadRestante(int numero)` | `src/Sodoku.cpp:L638–L649` | `src/Sodoku.cpp:L663–L674` |
+| `void menuPrincipal()` | `src/Sodoku.cpp:L652–L1003` | `src/Sodoku.cpp:L677–L1055` |
+| `IngresoStatus procesarIngresoUsuario(int& fila, int& columna, int& valor)` | `src/Sodoku.cpp:L1005–L1177` | `src/Sodoku.cpp:L1057–L1229` |
+| `void configurarGameOver()` | `src/Sodoku.cpp:L1181–L1252` | `src/Sodoku.cpp:L1233–L1304` |
+| `int main()` | `src/Sodoku.cpp:L1257–L1263` | `src/Sodoku.cpp:L1309–L1315` |
+| `static void mostrarCeldasFijas(char simboloFija)` | `src/backdoor.cpp:L50–L67` | `src/backdoor.cpp:L50–L67` |
+| `void subMenuBackDoor(int nivelAcceso)` | `src/backdoor.cpp:L72–L907` | `src/backdoor.cpp:L72–L929` |
+| `int validarNivelDeAcceso()` | `src/backdoor.cpp:L909–L945` | `src/backdoor.cpp:L931–L967` |
+| `static bool administrarPermisoAdministrativo(bool& permiso, int& respuesta, int nivelAcceso)` | `src/backdoor.cpp:L947–L981` | `src/backdoor.cpp:L969–L1003` |
+| `static bool leerConfirmacionBackDoor(int& respuesta)` | `src/backdoor.cpp:L985–L1012` | `src/backdoor.cpp:L1007–L1034` |
+
+Las fuentes archivos.cpp, varios.cpp y pantalla.cpp y sus mapas no se desplazan. Firmas/declaraciones compatibles por comparación de inventarios y compilación con advertencias activadas. El estado previo ya incluye la normalización D10: no se revierten nombres actuales. OBS-P4-02 documental y sus informes íntegros se preservan; solo S1/B1 cambian entre los 14 bloques de funciones. [Informe consolidado incorporado íntegramente](../informes/INFORME_IMPLEMENTACION_OBS_P4_01_A_06_20261217.txt), con resultados y diff de la implementación aprobada. La publicación autorizada no cierra las cinco incidencias generales ni certifica validación manual o Windows real.

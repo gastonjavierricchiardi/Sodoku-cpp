@@ -421,3 +421,36 @@ Balance15cerradas/5pendientes; Windows real y aceptacion manual pendientes.
 Informe unico externo: INFORME_NORMALIZACION_D10_PAQUETE_4_20261215.txt.
 El informe P4 anterior se conserva integro; no se agregan enlaces a un TXT externo
 aun no incorporado al repositorio.
+
+## OBS-P4-02: resuelta por diseño
+
+<a id="obs-p4-02-resuelta-por-diseno"></a>
+
+**Estado: RESUELTA POR DECISIÓN DE DISEÑO. Fecha y autorización del autor: 17/12/2026.** Base `e09b59c3b2437baef771ce8d4e83410f4082cbff`, rama `integration/backdoor-17-18`, programa v0.9.4. Registro documental alineado con DIRECTIVAS v1.5, sin cambio funcional.
+
+Se conservan `0` para navegación simple contextual, `0 0` en BackDoor [8]/[11], `0 0 0` en [10] y `100` para salida total de SuperUsuario con nivel >=2. Entradas agrupadas, separadas y mixtas, confirmaciones, `VALOR=0` del editor, contratos de `99` y guardias intactos. No se interpreta la cantidad de ceros como seguridad.
+
+Fundamento permanente: **la simplicidad de la jugabilidad pública es inamovible; la complejidad administrativa debe ser proporcional a la naturaleza, importancia, impacto y responsabilidad de cada operación**. Se adopta una convención consciente, sin atribuir retrospectivamente una intención original no demostrada. [Inventario funcional aprobado y fundamento](../CONVENCIONES.md#obs-p4-02-convencion-de-salida-e-inventario); [DIRECTIVAS §7.12](../DIRECTIVAS.md#712-obs-p4-02--convención-consciente-de-salida-17122026).
+
+Evidencias: [análisis OBS-P4-02](../informes/INFORME_ANALISIS_OBS_P4_02_20261217.txt), §§3/5–11; [implementación de P2, L909–L911 y L1124–L1146](../informes/INFORME_IMPLEMENTACION_PAQUETE_2_20261210.txt#L909-L911); [cierre de P2](../informes/INFORME_CIERRE_DEFINITIVO_PAQUETE_2_20261211.txt). El análisis contiene 12 resultados recuperados T13/T14, no pruebas nuevas ni una aprobación manual adicional.
+
+OBS-P4-02 se registra **separadamente**, no se suma a los 20 originales ni cierra otra incidencia: **15 cerradas y 5 pendientes** (ARQ-08/12/13/17/18). No se cierra P4 ni se certifican sus recorridos manuales pendientes. Windows real sigue pendiente; O12 histórico 14/17 más tres parciales y BD-02.2.A 15/18 permanecen. No se modifica código, datos, versión, permisos ni los 35 cuerpos Mermaid. Sin commit, push, PR o merge.
+
+## OBS-P4-01 a OBS-P4-06 — aplicación autorizada, 17/12/2026
+
+Base `e09b59c3b2437baef771ce8d4e83410f4082cbff`, con la documentación OBS-P4-02 pendiente preservada. Programa v0.9.4 y DIRECTIVAS v1.5 sin cambio de normativa/metodología; este apartado registra la autorización aplicada, no crea una nueva regla general ni cierra P4.
+
+| Observación | Decisión y resultado técnico |
+| --- | --- |
+| OBS-P4-01 | Principal [10] y BackDoor [20] consultan `hayCeldasFijas()`. Si hay marcas, muestran su representación, advierten que se conservarán y que solo se fijarán las restantes con números, y piden S/N completo. S fija; N/entrada inválida/EOF no fijan. Sin marcas previas se conserva la ejecución anterior. Las fijas vacías deliberadas se preservan. |
+| OBS-P4-02 | RESUELTA POR DECISIÓN DE DISEÑO en su registro anterior. Código y fundamento íntegros: 0 contextual, pares en [8]/[11], triple en [10], 100 exclusivo con nivel >=2, agrupación/separación/mezcla y confirmaciones particulares. |
+| OBS-P4-03 | BackDoor [11] muestra `La celda [fila,columna] ha sido desfijada.` con coordenadas dinámicas; mismo emoji, color, pausa y operación. |
+| OBS-P4-04 | Se conserva continuidad y relación con P/R: suspender, reanudar o volver del BackDoor no revoca permisos ni genera tableros. P acompaña al tablero; R se consume al iniciar el solver competitivo confirmado y prevalidado. Reemplazos/reset aceptados conservan sus revocaciones. La autorización de pruebas se separa de la autenticación y no otorga escritura pública sobre fijas. |
+| OBS-P4-05 | Después de mostrar el ranking de victoria y su pausa, solo si P o R sigue activo se pregunta `¿Desea desactivar todos los permisos administrativos? (S/N)`. S cambia exclusivamente P/R a false; N/EOF conserva. Inválida: error con una pausa y reintento. No se pregunta en consulta pública de ranking, Game Over, iniciales/guardado fallidos o sin permisos. No se cambia victoria, tiempo congelado, datos ni archivo de ranking. |
+| OBS-P4-06 | BackDoor [13] restituye rojo después de mostrar la matriz para la advertencia y el prompt. Se mantienen atributos propios del tablero y el reset existente de color en resultados, EOF y salida. Confirmaciones 0/1/100 y lógica intactas. |
+
+Fundamento OBS-P4-04: separar continuidad del contexto y autorización excepcional evita perder una partida o un permiso solo por navegar; las revocaciones siguen vinculadas al tablero reemplazado, al uso autorizado o a una decisión expresa, no a una navegación accidental. Esto conserva la finalidad de AUD-10 y las pruebas con ranking normal, sin cambiar autenticación/guardias. Salir del programa con el 0 del principal conserva la revocación existente de R; no equivale a suspender la partida. La pregunta de OBS-P4-05 es una decisión explícita posterior a la victoria, no un Hard Reset ni una nueva partida.
+
+Balance general intacto: **15 cerradas y 5 pendientes** de 20 originales (ARQ-08/12/13/17/18). No se cierra una incidencia general ni se certifica validación manual adicional. OBS-P4-01/03/05/06: implementadas y verificadas automáticamente; aceptación visual/manual del autor pendiente. OBS-P4-04 ratificada por decisión; OBS-P4-02 conserva su resolución anterior. Windows real pendiente, O12 histórico 14/17 más tres parciales y BD-02.2.A 15/18 intactos.
+
+[Informe único consolidado incorporado íntegramente](../informes/INFORME_IMPLEMENTACION_OBS_P4_01_A_06_20261217.txt), con diff completo, resultados y guía manual. Evidencia previa portable: [análisis OBS-P4-02](../informes/INFORME_ANALISIS_OBS_P4_02_20261217.txt) y [antecedentes P2-T13/T14](../informes/INFORME_IMPLEMENTACION_PAQUETE_2_20261210.txt#L909-L911). Publicación documental y de código autorizada exclusivamente en `integration/backdoor-17-18`; sin PR, merge ni inicio de v0.9.5. El informe conserva su estado histórico anterior a la publicación; no certifica aceptación manual o Windows real.

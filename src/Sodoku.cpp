@@ -547,6 +547,31 @@ void jugarPartida(int nivel) {
             mostrarScores(nivel);
 
             msgPausa();
+            if (MODO_PRUEBAS_HABILITADO || RESOLUCION_AUTOMATICA_HABILITADA) {
+                std::string respuesta;
+                while (!cin.eof() && !cin.bad()) {
+                    cout << "¿Desea desactivar todos los permisos administrativos? (S/N)" << flush;
+                    if (!(cin >> respuesta) || cin.eof() || cin.bad())
+                        return;
+                    while (cin.peek() == ' ' || cin.peek() == '\t' || cin.peek() == '\r')
+                        cin.get();
+                    if (cin.eof() || cin.bad())
+                        return;
+                    if (cin.peek() != '\n' || (respuesta != "S" && respuesta != "s" && respuesta != "N" && respuesta != "n")) {
+                        cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
+                        if (cin.eof() || cin.bad())
+                            return;
+                        mostrarError("Respuesta invalida. Ingrese S o N.");
+                        continue;
+                    }
+                    cin.get();
+                    if (respuesta == "S" || respuesta == "s") {
+                        MODO_PRUEBAS_HABILITADO = false;
+                        RESOLUCION_AUTOMATICA_HABILITADA = false;
+                    }
+                    break;
+                }
+            }
             break;
         }
     }
@@ -973,7 +998,33 @@ void menuPrincipal() {
             autor();
             msgPausa();
             break;
-        case 10: // "[ 10 ] Fijar celdas actuales como fijas"
+        case 10: { // "[ 10 ] Fijar celdas actuales como fijas"
+            if (hayCeldasFijas()) {
+                dibujarPantalla();
+                cout << "Celdas fijas: números blancos y F para las vacías.\n";
+                cout << "Ya existen celdas fijas. Se conservarán y se fijarán las restantes que contengan números.\n";
+                cout << "¿Desea continuar con la fijación? (S/N): " << flush;
+                std::string respuesta;
+                if (!(cin >> respuesta) || cin.eof() || cin.bad()) {
+                    resetColor();
+                    break;
+                }
+                while (cin.peek() == ' ' || cin.peek() == '\t' || cin.peek() == '\r')
+                    cin.get();
+                if (cin.eof() || cin.bad()) {
+                    resetColor();
+                    break;
+                }
+                if (cin.peek() != '\n' || (respuesta != "S" && respuesta != "s" && respuesta != "N" && respuesta != "n")) {
+                    cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
+                    if (!cin.eof() && !cin.bad())
+                        mostrarError("Respuesta invalida. Ingrese S o N.");
+                    break;
+                }
+                cin.get();
+                if (respuesta == "N" || respuesta == "n")
+                    break;
+            }
             colorTexto("verde");
             cout << "✅ Se procede a fijar las Celdas." << endl;
             // Fijar celdas actuales
@@ -981,6 +1032,7 @@ void menuPrincipal() {
             cout << "✅ Celdas fijadas correctamente." << endl;
             resetColor();
             break;
+        }
         case 11: // "[ 12 ] Configurar Game Over (intentos máximos)"
             configurarGameOver();
             break;

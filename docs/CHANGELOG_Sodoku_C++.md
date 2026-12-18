@@ -773,3 +773,31 @@ Balance15cerradas/5pendientes; Windows real y aceptacion manual pendientes.
 Informe unico externo: INFORME_NORMALIZACION_D10_PAQUETE_4_20261215.txt.
 El informe P4 anterior se conserva integro; no se agregan enlaces a un TXT externo
 aun no incorporado al repositorio.
+
+## 17/12/2026 — OBS-P4-02 resuelta por decisión de diseño (v0.9.4)
+
+- Se ratifican los mecanismos vigentes: `0` contextual, `0 0` en BackDoor [8]/[11], `0 0 0` en [10], `100` administrativo exclusivo con nivel >=2. Confirmaciones particulares, VALOR=0 del editor y entradas agrupadas/separadas/mixtas intactas.
+- Fundamento permanente: simplicidad inamovible de la jugabilidad pública y complejidad administrativa proporcional a naturaleza, importancia, impacto y responsabilidad. La cantidad de ceros es convención de interacción consciente, no seguridad.
+- Se registra el inventario por impacto: bajo [0]/[1]/[2]/[3]/[4]; medio [8]/[9]/[11]/[16]; alto [5]/[6]/[7]/[10]/[12]/[13]/[15]/[17]/[18]/[20]/[100]; reservas [14]/[19]. No se alteran niveles, guardias ni numeración.
+- DIRECTIVAS pasa documentalmente de v1.4 a **v1.5 — 17/12/2026**, preservando el enfoque v1.4, la metodología simplificada v1.3 y el protocolo de finalización. Se fecha la revisión correspondiente de CONVENCIONES; el programa sigue **v0.9.4**.
+- Se incorpora íntegro el [análisis OBS-P4-02](informes/INFORME_ANALISIS_OBS_P4_02_20261217.txt) para enlazarlo de forma portable con los [antecedentes P2-T13/T14](informes/INFORME_IMPLEMENTACION_PAQUETE_2_20261210.txt#L909-L911). Los TXT históricos no se reescriben.
+- [OBS-P4-02 resuelta por diseño](incidencias/REGISTRO_FINALIZACION_V14.md#obs-p4-02-resuelta-por-diseno), fuera del balance original de 15 cerradas/5 pendientes. Sin cierre de P4, nuevas pruebas funcionales ni validación Windows. Los 35 cuerpos Mermaid se conservan; cambios exclusivamente documentales, sin commit/push/PR/merge.
+
+## OBS-P4-01 a OBS-P4-06 — aplicación autorizada, 17/12/2026
+
+Base `e09b59c3b2437baef771ce8d4e83410f4082cbff`, con la documentación OBS-P4-02 pendiente preservada. Programa v0.9.4 y DIRECTIVAS v1.5 sin cambio de normativa/metodología; este apartado registra la autorización aplicada, no crea una nueva regla general ni cierra P4.
+
+| Observación | Decisión y resultado técnico |
+| --- | --- |
+| OBS-P4-01 | Principal [10] y BackDoor [20] consultan `hayCeldasFijas()`. Si hay marcas, muestran su representación, advierten que se conservarán y que solo se fijarán las restantes con números, y piden S/N completo. S fija; N/entrada inválida/EOF no fijan. Sin marcas previas se conserva la ejecución anterior. Las fijas vacías deliberadas se preservan. |
+| OBS-P4-02 | RESUELTA POR DECISIÓN DE DISEÑO en su registro anterior. Código y fundamento íntegros: 0 contextual, pares en [8]/[11], triple en [10], 100 exclusivo con nivel >=2, agrupación/separación/mezcla y confirmaciones particulares. |
+| OBS-P4-03 | BackDoor [11] muestra `La celda [fila,columna] ha sido desfijada.` con coordenadas dinámicas; mismo emoji, color, pausa y operación. |
+| OBS-P4-04 | Se conserva continuidad y relación con P/R: suspender, reanudar o volver del BackDoor no revoca permisos ni genera tableros. P acompaña al tablero; R se consume al iniciar el solver competitivo confirmado y prevalidado. Reemplazos/reset aceptados conservan sus revocaciones. La autorización de pruebas se separa de la autenticación y no otorga escritura pública sobre fijas. |
+| OBS-P4-05 | Después de mostrar el ranking de victoria y su pausa, solo si P o R sigue activo se pregunta `¿Desea desactivar todos los permisos administrativos? (S/N)`. S cambia exclusivamente P/R a false; N/EOF conserva. Inválida: error con una pausa y reintento. No se pregunta en consulta pública de ranking, Game Over, iniciales/guardado fallidos o sin permisos. No se cambia victoria, tiempo congelado, datos ni archivo de ranking. |
+| OBS-P4-06 | BackDoor [13] restituye rojo después de mostrar la matriz para la advertencia y el prompt. Se mantienen atributos propios del tablero y el reset existente de color en resultados, EOF y salida. Confirmaciones 0/1/100 y lógica intactas. |
+
+Fundamento OBS-P4-04: separar continuidad del contexto y autorización excepcional evita perder una partida o un permiso solo por navegar; las revocaciones siguen vinculadas al tablero reemplazado, al uso autorizado o a una decisión expresa, no a una navegación accidental. Esto conserva la finalidad de AUD-10 y las pruebas con ranking normal, sin cambiar autenticación/guardias. Salir del programa con el 0 del principal conserva la revocación existente de R; no equivale a suspender la partida. La pregunta de OBS-P4-05 es una decisión explícita posterior a la victoria, no un Hard Reset ni una nueva partida.
+
+Balance general intacto: **15 cerradas y 5 pendientes** de 20 originales (ARQ-08/12/13/17/18). No se cierra una incidencia general ni se certifica validación manual adicional. OBS-P4-01/03/05/06: implementadas y verificadas automáticamente; aceptación visual/manual del autor pendiente. OBS-P4-04 ratificada por decisión; OBS-P4-02 conserva su resolución anterior. Windows real pendiente, O12 histórico 14/17 más tres parciales y BD-02.2.A 15/18 intactos.
+
+[Informe único consolidado incorporado íntegramente](informes/INFORME_IMPLEMENTACION_OBS_P4_01_A_06_20261217.txt), con diff completo, resultados y guía manual. Evidencia previa portable: [análisis OBS-P4-02](informes/INFORME_ANALISIS_OBS_P4_02_20261217.txt) y [antecedentes P2-T13/T14](informes/INFORME_IMPLEMENTACION_PAQUETE_2_20261210.txt#L909-L911). Publicación documental y de código autorizada exclusivamente en `integration/backdoor-17-18`; sin PR, merge ni inicio de v0.9.5. El informe conserva su estado histórico anterior a la publicación; no certifica aceptación manual o Windows real.

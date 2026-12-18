@@ -118,7 +118,7 @@ stateDiagram-v2
     Juego --> TiempoFijo: OK y coincidencia; capturar fin, acumular una vez, ts=0
     TiempoFijo --> Victoria: aviso y pausa conservados; resumen; aplicar C/S
     Juego --> Perdida: umbral previo a jugada; congelar total y ts=0
-    Victoria --> Menu: iniciales o EOF; duracion congelada antes de ambos Enter
+    Victoria --> Menu: ranking y pausa; S/N P/R segun ED04; retorno previo por EOF o error conserva permisos
     Perdida --> Menu: resumen de ultima sesion y total; pausa
 ```
 
@@ -196,6 +196,13 @@ flowchart TD
     usar --> solo["R=false; P conservado aunque no se sobreescriba"]
     evento --> libre["[8] libre o N antes de solver"]
     libre --> conservar
+    evento --> postVictoria{"Tras ranking y pausa de victoria: P o R activo"}
+    postVictoria -->|"No"| conservar
+    postVictoria -->|"Si"| snVictoria{"Desactivar ambos S/N completo"}
+    snVictoria -->|"S"| ninguno
+    snVictoria -->|"N o EOF/bad"| conservar
+    snVictoria -->|"Invalida"| errorVictoria["Un error y pausa; reintentar sin cambiar permisos"]
+    errorVictoria --> snVictoria
 evento -->|"100 completo en [18] o su S/N; nivel mayor o igual a 2"| fin100["Terminar proceso sin conceder, revocar ni cambiar partida"]
 ```
 
@@ -532,3 +539,13 @@ Balance15cerradas/5pendientes; Windows real y aceptacion manual pendientes.
 Informe unico externo: INFORME_NORMALIZACION_D10_PAQUETE_4_20261215.txt.
 El informe P4 anterior se conserva integro; no se agregan enlaces a un TXT externo
 aun no incorporado al repositorio.
+
+## OBS-P4-01 a OBS-P4-06 — límites de estado, 17/12/2026
+
+ED-04 incorpora el evento explícito postvictoria, después del ranking y su pausa: si P/R está activo, S pone ambos false; N/EOF conserva y una inválida solo da error/pausa/reintento. No altera S=true/C=false, modo, nivel, matrices, intentos, duración o SCORES. Si el circuito de ranking no finaliza, no se alcanza la pregunta. ED-01B remite a esa decisión sin inventar un nuevo estado de partida.
+
+OBS-P4-01 permite nuevas marcas solo tras S cuando ya hay fijas; cancelar conserva CELDAFIJA íntegra, incluidas las vacías. No se crean banderas de autorización ni se cambia la semántica acumulativa de `fijarCeldasActuales`. OBS-P4-04 ratifica suspensión/reanudación y permisos: contexto y autorizaciones no se revocan por mero retorno; el uso o reemplazo aceptado conserva las revocaciones existentes. La decisión postvictoria es explícita y separada.
+
+ED-01/ED-02/ED-03/ED-05 permanecen idénticos; los literales de [11], colores de [13] y convención OBS-P4-02 no crean transiciones. Se mantienen seis bloques Mermaid, referencias históricas y los cinco pendientes generales. [Registro de autorización y límites](../incidencias/REGISTRO_FINALIZACION_V14.md#obs-p4-01-a-obs-p4-06--aplicación-autorizada-17122026). No se certifica una aceptación manual nueva ni Windows real.
+
+[Informe consolidado incorporado íntegramente](../informes/INFORME_IMPLEMENTACION_OBS_P4_01_A_06_20261217.txt), con diff completo, resultados y guía manual. La publicación autorizada no cierra P4 ni certifica validación manual o Windows real; se conservan v0.9.4, DIRECTIVAS v1.5 y el balance 15 cerradas/5 pendientes.

@@ -55,7 +55,13 @@ flowchart LR
     completo -->|"Si"| valido["Completo valido; una pausa; sin victoria o score"]
     menu -->|"[9]"| creditos["autor y una pausa"]
     menu -->|"[8]"| resolver["Resolver: comprobar permiso y confirmar"]
-    menu -->|"[10]"| fijar["Fijar ocupadas: publico libre y competitivo"]
+    menu -->|"[10]"| fijasPrevias{"hayCeldasFijas"}
+    fijasPrevias -->|"No"| fijar["Fijar ocupadas conservando marcas previas"]
+    fijasPrevias -->|"Si"| vistaFijas["Mostrar fijas y advertir conservacion"]
+    vistaFijas --> confirmarFijas{"S/N completo"}
+    confirmarFijas -->|"S"| fijar
+    confirmarFijas -->|"N o EOF/bad"| conservarFijas["Sin cambios; volver al menu"]
+    confirmarFijas -->|"Invalida"| errorFijas["Un error y su pausa; volver al menu"]
     menu --> configuracion["Configurar Game Over: función existente"]
     menu --> admin["Autenticar y entrar a BackDoor"]
     menu --> salida["Opción de salida: revocar permiso de resolución"]
@@ -164,7 +170,15 @@ flowchart TD
     iniciales -->|"EOF/bad"| sinScore["Victoria conservada; no fabricar score ni acumular otra vez"]
     iniciales -->|"Si"| score["Score usa total y fecha congelados antes del Enter"]
     score --> guardar{"guardarScores devuelve true"}
-    guardar -->|"Si"| mostrar["mostrarScores; misma pausa final; retorno"]
+    guardar -->|"Si"| mostrar["mostrarScores y misma pausa final"]
+    mostrar --> hayPermisos{"P o R activo"}
+    hayPermisos -->|"No"| retornoVictoria["Retorno con victoria y ranking conservados"]
+    hayPermisos -->|"Si"| confirmarPermisos{"Desactivar todos los permisos S/N"}
+    confirmarPermisos -->|"S"| revocarPermisos["Solo P=false y R=false"]
+    confirmarPermisos -->|"N o EOF/bad"| retornoVictoria
+    confirmarPermisos -->|"Invalida"| errorPermisos["mostrarError y una pausa; reintentar"]
+    errorPermisos --> confirmarPermisos
+    revocarPermisos --> retornoVictoria
     guardar -->|"No"| anterior["Restaurar ranking RAM; error con pausa; retorno"]
     final --> pausa["Resumen de ultima sesion y total; pausa; retorno"]
 ```
@@ -319,7 +333,15 @@ flowchart TD
     iniciales -->|"Si"| candidato["Cargar ranking; respaldar RAM; insertar por errores y tiempo"]
     candidato --> escribir["Temporal nuevo; una apertura; flush y close"]
     escribir --> persistido{"Publicacion por rename correcta"}
-    persistido -->|"Si"| mostrar
+    persistido -->|"Si"| rankingVictoria["Mostrar score y pausa del circuito de victoria"]
+    rankingVictoria --> permisosVictoria{"P o R activo"}
+    permisosVictoria -->|"No"| volverVictoria["Volver sin modificar partida ni ranking"]
+    permisosVictoria -->|"Si"| snVictoria{"Desactivar P/R S/N completo"}
+    snVictoria -->|"S"| desactivar["P=false; R=false; otros datos intactos"]
+    snVictoria -->|"N o EOF/bad"| volverVictoria
+    snVictoria -->|"Invalida"| errorVictoria["Un error y pausa; reintentar"]
+    errorVictoria --> snVictoria
+    desactivar --> volverVictoria
     persistido -->|"No"| rollback["Archivo anterior intacto; restaurar RAM; error y retorno"]
     reset["BackDoor 15, nivel mayor o igual a 2 y S"] --> vaciar["Respaldar RAM y preparar entradas vacias"]
     vaciar --> guardado{"guardarScores devuelve true"}
@@ -384,7 +406,16 @@ flowchart TD
     confirmar -->|"N"| cancelar["Mensaje de cancelación; retorno al llamador"]
     fijar["[20]"] --> nivel20{"Nivel ≥ 2"}
     nivel20 -->|"No"| error20["Denegar; mostrarError incluye pausa"]
-    nivel20 -->|"Sí"| todas["fijarCeldasActuales; break del case"]
+    nivel20 -->|"Sí"| marcas20{"hayCeldasFijas"}
+    marcas20 -->|"No"| todas["fijarCeldasActuales; break del case"]
+    marcas20 -->|"Si"| vista20["Mostrar mapa F y advertir conservacion"]
+    vista20 --> sn20{"S/N completo"}
+    sn20 -->|"S"| todas
+    sn20 -->|"N"| redibujar
+    sn20 -->|"Invalida"| errorSN20["mostrarError incluye pausa; sin cambios"]
+    errorSN20 --> redibujar
+    sn20 -->|"EOF/bad"| retorno20["resetColor y return; sin pausa ni cambios"]
+    sn20 -->|"100 completo y nivel mayor o igual a 2"| total20["Salida total; sin fijacion pendiente"]
     todas --> redibujar["Redibujar BackDoor"]
     error15 --> redibujar
     error20 --> redibujar
@@ -731,3 +762,23 @@ Balance15cerradas/5pendientes; Windows real y aceptacion manual pendientes.
 Informe unico externo: INFORME_NORMALIZACION_D10_PAQUETE_4_20261215.txt.
 El informe P4 anterior se conserva integro; no se agregan enlaces a un TXT externo
 aun no incorporado al repositorio.
+
+## OBS-P4-02 — decisión de diseño de salidas, 17/12/2026
+
+**RESUELTA POR DECISIÓN DE DISEÑO, sin modificación funcional**, sobre `e09b59c3b2437baef771ce8d4e83410f4082cbff` (v0.9.4; revisión documental DIRECTIVAS v1.5). Se conservan FL-11/FL-12 y todos los bloques Mermaid: la decisión ratifica, no cambia, los recorridos.
+
+`0` mantiene la navegación simple contextual; los registros completos `0 0` en BackDoor [8]/[11] y `0 0 0` en [10] salen del bucle de herramienta al selector del BackDoor, sin pausa adicional. Se conservan sus formas agrupadas, separadas y mixtas; un primer `0` no anticipa el retorno. `VALOR=0` con coordenadas válidas en [10] sigue siendo borrado, no salida. EOF, validación de línea y confirmaciones específicas siguen sus caminos actuales.
+
+`100` conserva salida total con nivel >=2 en los puntos administrativos existentes, sin convertirse en comando de `msgPausa()` ni de autenticación. `99` sigue limitado a sus contextos. No cambia la profundidad de retorno de FL-02/FL-05, la protección pública de FL-06 ni las banderas de partida/permisos.
+
+Fundamento: simplicidad pública inamovible y complejidad administrativa proporcional al impacto/responsabilidad; los ceros son una convención, no seguridad. [Convención e inventario aprobados](../CONVENCIONES.md#obs-p4-02-convencion-de-salida-e-inventario); [análisis, §§3/5–11](../informes/INFORME_ANALISIS_OBS_P4_02_20261217.txt); [P2-T13/T14](../informes/INFORME_IMPLEMENTACION_PAQUETE_2_20261210.txt#L909-L911); [registro de resolución](../incidencias/REGISTRO_FINALIZACION_V14.md#obs-p4-02-resuelta-por-diseno). No se modifican referencias históricas Lnnn ni se certifican pruebas nuevas.
+
+## OBS-P4-01 a OBS-P4-06 — flujos autorizados del 17/12/2026
+
+FL-01 distingue fijación pública con/sin marcas previas; FL-12 conserva nivel >=2 de [20] y agrega vista/confirmación solo si hay fijas, con 100 administrativo y EOF sin operación. N e inválida no fijan; sin marcas se usa el recorrido previo.
+
+FL-05 y FL-10 distinguen explícitamente ranking de victoria de consulta pública: tras score persistido, vista y pausa, solo P/R activo permite la nueva pregunta. S revoca únicamente P/R; N/EOF conserva; inválida da una pausa y reintenta. No se pregunta antes de completar ese circuito ni ante fallo de iniciales/guardado. El tiempo ya está congelado antes de cualquier pausa y no se vuelve a acumular.
+
+FL-02/FL-03/FL-04/FL-06/FL-07/FL-08/FL-09/FL-11 se conservan. OBS-P4-04 ratifica continuidad y consumo/revocaciones de permisos por contexto/uso, sin revocación por navegar; OBS-P4-02 sigue resuelta e intacta. El literal de [11] y rojo de [13] no agregan decisiones. Conteo:12 bloques de flujos, mismos IDs; solo FL-01/05/10/12 actualizados. [Registro de decisiones](../incidencias/REGISTRO_FINALIZACION_V14.md#obs-p4-01-a-obs-p4-06--aplicación-autorizada-17122026). v0.9.4, DIRECTIVAS v1.5, balance15/5 y Windows real pendiente.
+
+[Informe consolidado incorporado íntegramente](../informes/INFORME_IMPLEMENTACION_OBS_P4_01_A_06_20261217.txt), con diff completo, resultados y guía manual. La publicación autorizada no cierra P4 ni certifica validación manual o Windows real; se conservan v0.9.4, DIRECTIVAS v1.5 y el balance 15 cerradas/5 pendientes.

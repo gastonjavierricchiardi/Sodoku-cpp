@@ -482,3 +482,32 @@ Balance15cerradas/5pendientes; Windows real y aceptacion manual pendientes.
 Informe unico externo: INFORME_NORMALIZACION_D10_PAQUETE_4_20261215.txt.
 El informe P4 anterior se conserva integro; no se agregan enlaces a un TXT externo
 aun no incorporado al repositorio.
+
+## OBS-P4-02 — navegación conservada por diseño, 17/12/2026
+
+**RESUELTA POR DECISIÓN DE DISEÑO, sin modificación funcional.** La simplicidad de la jugabilidad pública es inamovible; la complejidad administrativa debe ser proporcional a la naturaleza, importancia, impacto y responsabilidad de cada operación. La cantidad de ceros es una convención consciente de interacción, no una barrera de seguridad.
+
+- `0` conserva su navegación pública y administrativa simple según el contexto; no sustituye las confirmaciones específicas.
+- BackDoor [8]/[11] conserva `0 0` para volver al selector; [10] conserva `0 0 0`. En una línea se pulsa un Enter; en líneas separadas, dos o tres; las formas mixtas siguen aceptadas. Los campos que faltan son lecturas de datos, no pausas adicionales. La salida local válida no agrega `msgPausa()`.
+- `VALOR=0` en [10] con fila/columna válidas sigue borrando contenido. Los roles particulares de `0` en confirmaciones y de `99` donde corresponde se mantienen.
+- `100` sigue siendo salida total exclusivamente administrativa con nivel >=2, no un comando del acuse de pausa. Autenticación, controles, mensajes, colores, navegación y jugabilidad no cambian.
+
+[Inventario aprobado de impacto y contratos](CONVENCIONES.md#obs-p4-02-convencion-de-salida-e-inventario); [análisis OBS-P4-02](informes/INFORME_ANALISIS_OBS_P4_02_20261217.txt); [antecedentes P2-T13/T14](informes/INFORME_IMPLEMENTACION_PAQUETE_2_20261210.txt#L909-L911). Las alternativas del análisis quedan como antecedentes, no como cambios pendientes de implementación de esta observación.
+
+## OBS-P4-01 a OBS-P4-06 — navegación y mensajes, 17/12/2026
+
+Principal [10] y BackDoor [20] solo agregan confirmación cuando ya hay marcas fijas: vista de marcas, advertencia de conservación y S/N. La vista pública usa `dibujarPantalla()` (números blancos fijos, verdes libres y F vacía); la administrativa muestra mapa F/punto con el auxiliar existente. S fija las ocupadas sin borrar marcas; N/EOF no cambia datos. Sin marcas previas no hay nueva confirmación. Una inválida retorna al menú correspondiente con el error y su única pausa; 100 se admite solo en la confirmación administrativa y con nivel >=2.
+
+Después del ranking y la pausa de victoria, con P/R activo aparece exactamente:
+
+```text
+¿Desea desactivar todos los permisos administrativos? (S/N)
+```
+
+S revoca solo P/R; N/EOF conserva; respuesta incompleta o sufijos no se aceptan. Inválida produce un error y una pausa antes del reintento. No se agrega pausa tras S/N válida. Sin permisos activos no aparece. Victoria, tablero, SOLUCION, CELDAFIJA, duración congelada, intentos y ranking no se tocan. No es una confirmación del ranking público [4], ni una continuación de Game Over, ni un reemplazo de partida.
+
+BackDoor [11]: `La celda [fila,columna] ha sido desfijada.` conserva coordenadas, emoji, verde y pausa. [13] conserva la matriz amarilla y muestra advertencia/confirmación rojas; resultados y pausas retornan al color normal existente. No cambia la confirmación 0/1/100.
+
+OBS-P4-02 queda íntegra; OBS-P4-04 conserva navegación y vida de P/R por decisión del autor: ni suspensión, ni reanudación ni retorno administrativo justifican revocar implícitamente un permiso. Las revocaciones existentes y la nueva decisión explícita postvictoria se distinguen. [Registro de decisiones y límites](incidencias/REGISTRO_FINALIZACION_V14.md#obs-p4-01-a-obs-p4-06--aplicación-autorizada-17122026). Programa v0.9.4; DIRECTIVAS v1.5; pruebas manuales/Windows real pendientes; 15 cerradas/5 pendientes sin cambio.
+
+[Informe consolidado incorporado íntegramente](informes/INFORME_IMPLEMENTACION_OBS_P4_01_A_06_20261217.txt), con diff completo, resultados y guía manual. La publicación autorizada no cierra P4 ni certifica validación manual o Windows real; se conservan v0.9.4, DIRECTIVAS v1.5 y el balance 15 cerradas/5 pendientes.
