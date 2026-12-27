@@ -1,3 +1,5 @@
+> **Revisión vigente OBS-P4-07 a 11 — 23/12/2026.** Programa v0.9.4; DIRECTIVAS v1.6. Los cambios nuevos se verificaron automáticamente y su aceptación manual sigue pendiente. El autor validó la base `3f0dd77` en Zorin OS y Windows 11 entre el 21 y el 22/12/2026; esa evidencia no certifica los cambios nuevos ni el script para PowerShell 5.1. Se conservan 15 incidencias cerradas y 5 pendientes, sin publicación. Las secciones fechadas anteriores mantienen su carácter histórico.
+
 # Sodoku C++
 
 > **P4 + D10 — normalizacion autorizada aplicada el 15/12/2026.** Se conservan P4, v0.9.4, DIRECTIVAS v1.4 y el balance15cerradas/5pendientes. Validacion manual y Windows real pendientes; sin cierre o publicacion.
@@ -198,3 +200,11 @@ Balance15cerradas/5pendientes; Windows real y aceptacion manual pendientes.
 Informe unico externo: INFORME_NORMALIZACION_D10_PAQUETE_4_20261215.txt.
 El informe P4 anterior se conserva integro; no se agregan enlaces a un TXT externo
 aun no incorporado al repositorio.
+
+## Revisión OBS-P4-07 a 11 — 23/12/2026
+
+Las decisiones Sí/No usan una pregunta estándar y exigen respuestas completas; el contexto se presenta antes de preguntar. La pregunta posterior al ranking conserva su excepción expresa. Cuando no quedan números libres por fijar, se muestra un aviso y una sola pausa, sin pedir confirmación ni volver a fijar las celdas. Las vistas administrativas distinguen números blancos y verdes, `F` y guion. BackDoor [12] conserva `2 = Salir` como vía independiente. No cambian la autenticación, la continuidad, el algoritmo de resolución, los formatos ni la versión v0.9.4.
+
+Compilación nativa con PowerShell 5.1: [contrato y ejemplos en una sola línea](docs/COMPILACION_WINDOWS.md) y [script build_windows.ps1](scripts/build_windows.ps1). Se conservan los scripts `.sh`. La alternativa nativa no sobrescribe ejecutables existentes ni inicia el juego. **El autor validó Windows 11 real sobre la base `3f0dd77`; el estado nuevo y el script para PowerShell 5.1 siguen pendientes de validación en ese entorno.**
+
+[Registro de evidencia manual, pendientes y evaluación para publicar fuentes y documentación](docs/incidencias/REGISTRO_FINALIZACION_V14.md). Esta intervención no cierra las cinco incidencias, no publica cambios ni cambia la versión a v0.9.5. Informe consolidado externo: `/workspace/INFORME_IMPLEMENTACION_OBS_P4_07_A_11_20261223.txt`.

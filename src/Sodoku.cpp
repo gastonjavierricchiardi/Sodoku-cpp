@@ -550,7 +550,7 @@ void jugarPartida(int nivel) {
             if (MODO_PRUEBAS_HABILITADO || RESOLUCION_AUTOMATICA_HABILITADA) {
                 std::string respuesta;
                 while (!cin.eof() && !cin.bad()) {
-                    cout << "¿Desea desactivar todos los permisos administrativos? (S/N)" << flush;
+                    cout << "¿Desea desactivar todos los permisos administrativos? (S/N): " << flush;
                     if (!(cin >> respuesta) || cin.eof() || cin.bad())
                         return;
                     while (cin.peek() == ' ' || cin.peek() == '\t' || cin.peek() == '\r')
@@ -561,7 +561,7 @@ void jugarPartida(int nivel) {
                         cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
                         if (cin.eof() || cin.bad())
                             return;
-                        mostrarError("Respuesta invalida. Ingrese S o N.");
+                        mostrarError("Respuesta inválida. Ingrese S o N.");
                         continue;
                     }
                     cin.get();
@@ -769,10 +769,10 @@ void menuPrincipal() {
                  (MODO_COMPETITIVO || tableroResuelto) &&
                  !(END_GAME > 0 && INTENTOS_FALLIDOS >= END_GAME))) {
                 if (MODO_COMPETITIVO && PARTIDA_EN_CURSO && !SODOKU_RESUELTO && !tableroResuelto) {
-                    cout << "⚠️  Hay una partida cargada. ¿Reanudarla? (s/n): ";
+                    cout << "⚠️  Hay una partida cargada. Reanudarla.\n¿Desea continuar? (S/N): ";
                 } else {
                     cout << "El Sudoku ya está resuelto.\n";
-                    cout << "¿Deseás continuar en modo de pruebas? (S/N): " << flush;
+                    cout << "Continuar en modo de pruebas.\n¿Desea continuar? (S/N): " << flush;
                 }
                 if (!(cin >> respuesta) || cin.eof() || cin.bad())
                     break;
@@ -826,7 +826,7 @@ void menuPrincipal() {
                         hayDatos = true;
             if (hayDatos) {
                 colorTexto("amarillo");
-                cout << "¿Desea borrar el tablero y todo el estado de la partida? (S/N): " << flush;
+                cout << "Borrar el tablero y todo el estado de la partida.\n¿Desea continuar? (S/N): " << flush;
                 resetColor();
                 char confirmacion = 0;
                 if (!(cin >> confirmacion) || cin.eof() || cin.bad())
@@ -835,14 +835,18 @@ void menuPrincipal() {
                     cin.get();
                 if (cin.eof() || cin.bad())
                     break;
-                if (cin.peek() != '\n' || (confirmacion != 'S' && confirmacion != 's')) {
+                if (cin.peek() != '\n' || (confirmacion != 'S' && confirmacion != 's' && confirmacion != 'N' && confirmacion != 'n')) {
                     cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
                     if (cin.eof() || cin.bad())
                         break;
-                    mostrarError("Limpieza cancelada por el usuario.");
+                    mostrarError("Respuesta inválida. Ingrese S o N.");
                     break;
                 }
                 cin.get();
+                if (confirmacion == 'N' || confirmacion == 'n') {
+                    mostrarError("Limpieza cancelada por el usuario.");
+                    break;
+                }
             }
             limpiarTablero();
             cout << "Tablero y estado de la partida limpiados correctamente." << endl;
@@ -890,7 +894,7 @@ void menuPrincipal() {
             }
             // 1) Confirmación
             cout << "\n⚡ Resolver automáticamente el Sudoku.\n";
-            cout << "¿Deseas continuar? (S/N): " << flush;
+            cout << "¿Desea continuar? (S/N): " << flush;
             char confirma = 0;
             if (!(cin >> confirma) || cin.eof() || cin.bad())
                 break;
@@ -967,7 +971,7 @@ void menuPrincipal() {
 
             // 5) Mostrar solución y preguntar si se guarda
             mostrarMatriz(copia, "SOLUCIÓN AUTOMÁTICA");
-            cout << "¿Sobreescribir tablero actual? (S/N): " << flush;
+            cout << "Sobreescribir el tablero actual.\n¿Desea continuar? (S/N): " << flush;
             if (!(cin >> confirma) || cin.eof() || cin.bad())
                 break;
             while (cin.peek() == ' ' || cin.peek() == '\t' || cin.peek() == '\r')
@@ -1001,9 +1005,21 @@ void menuPrincipal() {
         case 10: { // "[ 10 ] Fijar celdas actuales como fijas"
             if (hayCeldasFijas()) {
                 dibujarPantalla();
-                cout << "Celdas fijas: números blancos y F para las vacías.\n";
+                cout << "Número blanco = fijo; número verde = libre; F = vacía fija; - = vacía libre.\n";
+                bool hayPendientes = false;
+                for (int fila = 0; fila < TAM && !hayPendientes; ++fila)
+                    for (int columna = 0; columna < TAM; ++columna)
+                        if (MATRIZ[fila][columna] != 0 && !CELDAFIJA[fila][columna]) {
+                            hayPendientes = true;
+                            break;
+                        }
+                if (!hayPendientes) {
+                    cout << "Todas las celdas con números ya están fijadas.\n";
+                    msgPausa();
+                    break;
+                }
                 cout << "Ya existen celdas fijas. Se conservarán y se fijarán las restantes que contengan números.\n";
-                cout << "¿Desea continuar con la fijación? (S/N): " << flush;
+                cout << "¿Desea continuar? (S/N): " << flush;
                 std::string respuesta;
                 if (!(cin >> respuesta) || cin.eof() || cin.bad()) {
                     resetColor();

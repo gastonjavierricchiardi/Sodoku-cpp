@@ -1,3 +1,5 @@
+> **Revisión vigente OBS-P4-07 a 11 — 23/12/2026.** Programa v0.9.4; DIRECTIVAS v1.6. Los cambios nuevos se verificaron automáticamente y su aceptación manual sigue pendiente. El autor validó la base `3f0dd77` en Zorin OS y Windows 11 entre el 21 y el 22/12/2026; esa evidencia no certifica los cambios nuevos ni el script para PowerShell 5.1. Se conservan 15 incidencias cerradas y 5 pendientes, sin publicación. Las secciones fechadas anteriores mantienen su carácter histórico.
+
 # Interfaz de consola y navegación — Sodoku C++ v0.9.4
 
 > **P4 + D10 — normalizacion autorizada aplicada el 15/12/2026.** Se conservan P4, v0.9.4, DIRECTIVAS v1.4 y el balance15cerradas/5pendientes. Validacion manual y Windows real pendientes; sin cierre o publicacion.
@@ -332,6 +334,17 @@ flowchart LR
     acceso -->|"Rechazo o EOF de autenticación"| menu
     admin -->|"return normal o EOF/bad en campos internos"| menu
     admin -->|"100 completo en selector o confirmacion; nivel mayor o igual a 2"| fin["Proceso terminado"]
+    admin -->|"[20] con marcas previas"| vistaAdmin["Misma vista de valores sin MASCARA; no mapa F/punto"]
+    vistaAdmin --> pendientesAdmin{"Hay celdas ocupadas libres"}
+    pendientesAdmin -->|"No"| noOpAdmin["Aviso único y pausa; BackDoor sin fijación"]
+    noOpAdmin --> admin
+    pendientesAdmin -->|"Sí"| preguntaAdmin{"Pregunta estándar S/N; 100 solo nivel mayor o igual a 2"}
+    preguntaAdmin -->|"S fija; N no cambia; retorno existente"| admin
+    preguntaAdmin -->|"100 completo autorizado"| fin
+    admin -->|"[10] editor"| editorVista["Valores blanco/verde/F/guion; borrar fija conserva F; triple 0 0 0"]
+    editorVista -->|"Salida local"| admin
+    admin -->|"[12]"| sn12{"S/N; vía adicional 2 = Salir"}
+    sn12 -->|"S desfija; N conserva con pausa; 2 sin pausa"| admin
     admin -->|"[18] permitido"| permisos["Permisos administrativos: 0/1/2/3"]
     permisos -->|"0 sin pausa"| admin
     permisos -->|"Individual: operar o N; conservar S; pausa; N2"| permisos
@@ -351,7 +364,11 @@ flowchart LR
     pausaPV --> snPV
     menu -->|"[10] fijacion masiva"| fijasPV{"Existen fijas"}
     fijasPV -->|"No"| fijarPV["Fijar ocupadas sin borrar marcas"]
-    fijasPV -->|"Si"| advertirPV["Mostrar marcas; advertir; confirmar S/N"]
+    fijasPV -->|"Sí"| vistaPV["Mostrar valores: blanco fijo, verde libre, F vacía fija, guion libre"]
+    vistaPV --> pendientesPV{"Hay celdas ocupadas libres"}
+    pendientesPV -->|"No"| avisoPV["Todas las celdas con números ya están fijadas; una pausa; sin cambios"]
+    avisoPV --> menu
+    pendientesPV -->|"Sí"| advertirPV["Advertir conservación; pregunta estándar S/N"]
     advertirPV -->|"S"| fijarPV
     advertirPV -->|"N, invalida o EOF: sin fijar"| menu
     fijarPV --> menu
@@ -795,3 +812,11 @@ BackDoor [11] muestra `✅ La celda [fila,columna] ha sido desfijada.` con coma 
 OBS-P4-02 sigue resuelta por diseño y se preserva íntegra; OBS-P4-04 conserva continuidad/permiso según decisión expresa. Los resultados automáticos ANSI/pipe no equivalen a aceptación visual en Zorin/Windows. Windows real pendiente. [Registro de decisiones](../incidencias/REGISTRO_FINALIZACION_V14.md#obs-p4-01-a-obs-p4-06--aplicación-autorizada-17122026). v0.9.4; DIRECTIVAS v1.5;15 cerradas/5 pendientes intactos.
 
 [Informe consolidado incorporado íntegramente](../informes/INFORME_IMPLEMENTACION_OBS_P4_01_A_06_20261217.txt), con diff completo, resultados y guía manual. La publicación autorizada no cierra P4 ni certifica validación manual o Windows real; se conservan v0.9.4, DIRECTIVAS v1.5 y el balance 15 cerradas/5 pendientes.
+
+## Presentación vigente OBS-P4-07 a 11 — 23/12/2026
+
+UI-NAV conserva un solo bloque e incorpora la fijación sin efecto, las vistas de valores del editor [10] y BackDoor [20], y la salida independiente `2` de [12]. Principal [10], con marcas pero sin números pendientes, muestra la vista y `Todas las celdas con números ya están fijadas.`, una pausa y el retorno, sin pregunta. Si hay pendientes, conserva la advertencia y la pregunta estándar. En BackDoor [20] y el editor, blanco identifica números fijos; verde, números libres; `F`, una fija vacía; y el guion, una libre vacía. BackDoor [2] conserva el mapa F/punto. No se modifica `MASCARA` para dibujar estas vistas.
+
+La pregunta común de las decisiones S/N es `¿Desea continuar? (S/N): `, con espacio final y la advertencia contextual antes. La excepción posterior al ranking es `¿Desea desactivar todos los permisos administrativos? (S/N): `, con el error `Respuesta inválida. Ingrese S o N.`. `0` y `1` ya no son respuestas de confirmación. BackDoor [12] conserva `2 = Salir` como vía separada. Hard Reset mantiene el título y la pregunta en rojo, el tablero con sus atributos propios y la restauración de color en los resultados y el retorno; el antiguo `0` no reinicia.
+
+Las maquetas y los comentarios fechados anteriores pertenecen a sus respectivas revisiones. [Aceptación Windows/Zorin sobre la base `3f0dd77` y sus límites](../incidencias/REGISTRO_FINALIZACION_V14.md); [script Windows nuevo](../COMPILACION_WINDOWS.md). La aceptación visual de OBS-P4-07 a 11 y PowerShell 5.1 todavía no se certifica. No cambian la versión ni el balance, y no se publica.

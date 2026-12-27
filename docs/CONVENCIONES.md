@@ -1,3 +1,5 @@
+> **Revisión vigente OBS-P4-07 a 11 — 23/12/2026.** Programa v0.9.4; DIRECTIVAS v1.6. Los cambios nuevos se verificaron automáticamente y su aceptación manual sigue pendiente. El autor validó la base `3f0dd77` en Zorin OS y Windows 11 entre el 21 y el 22/12/2026; esa evidencia no certifica los cambios nuevos ni el script para PowerShell 5.1. Se conservan 15 incidencias cerradas y 5 pendientes, sin publicación. Las secciones fechadas anteriores mantienen su carácter histórico.
+
 ---
 
 > **Revisión de convenciones — 17/12/2026, alineada con DIRECTIVAS v1.5.** OBS-P4-02 resuelta por decisión de diseño; programa v0.9.4 y permisos intactos. Las referencias anteriores a DIRECTIVAS v1.4 conservan su contexto histórico. [Convención e inventario vigentes](#obs-p4-02-convencion-de-salida-e-inventario).
@@ -13,7 +15,7 @@
 # 📘 CONVENCIONES INTERNAS DE DESARROLLO – PROYECTO "Sodoku C++"
 
 👤 **Autor:** Gastón Ricchiardi
-🗓 **Última revisión:** 17 de diciembre de 2026 — alineada con DIRECTIVAS v1.5 (antecedentes: 15 de diciembre de 2026 y 6 de agosto de 2025)
+🗓 **Última revisión:** 23 de diciembre de 2026 — alineada con DIRECTIVAS v1.6 (antecedentes: 17 y 15 de diciembre de 2026; 6 de agosto de 2025)
 📌 **Versión mínima aplicable:** v:0.8.4
 
 ---
@@ -619,3 +621,13 @@ Fundamento OBS-P4-04: separar continuidad del contexto y autorización excepcion
 Balance general intacto: **15 cerradas y 5 pendientes** de 20 originales (ARQ-08/12/13/17/18). No se cierra una incidencia general ni se certifica validación manual adicional. OBS-P4-01/03/05/06: implementadas y verificadas automáticamente; aceptación visual/manual del autor pendiente. OBS-P4-04 ratificada por decisión; OBS-P4-02 conserva su resolución anterior. Windows real pendiente, O12 histórico 14/17 más tres parciales y BD-02.2.A 15/18 intactos.
 
 [Informe único consolidado incorporado íntegramente](informes/INFORME_IMPLEMENTACION_OBS_P4_01_A_06_20261217.txt), con diff completo, resultados y guía manual. Evidencia previa portable: [análisis OBS-P4-02](informes/INFORME_ANALISIS_OBS_P4_02_20261217.txt) y [antecedentes P2-T13/T14](informes/INFORME_IMPLEMENTACION_PAQUETE_2_20261210.txt#L909-L911). Publicación documental y de código autorizada exclusivamente en `integration/backdoor-17-18`; sin PR, merge ni inicio de v0.9.5. El informe conserva su estado histórico anterior a la publicación; no certifica aceptación manual o Windows real.
+
+## Convención vigente OBS-P4-09 y compilación nativa — 23/12/2026
+
+DIRECTIVAS v1.6 normaliza las decisiones Sí/No mediante `¿Desea continuar? (S/N): `, incluido el espacio final. El contexto y la advertencia se muestran antes de la pregunta. OBS-P4-11 conserva la excepción autorizada: `¿Desea desactivar todos los permisos administrativos? (S/N): `, con el error `Respuesta inválida. Ingrese S o N.`. Se aceptan S/s y N/n completos, sin alias `0` o `1`, sufijos ni campos adicionales. Un error de lectura, EOF o una línea incompleta no confirman la operación. Se conservan las pausas, los retornos y la alternativa N que conduce a dificultad. Las confirmaciones numéricas de los antecedentes del 17/12 fueron sustituidas; esos TXT conservan su valor histórico.
+
+En BackDoor [12], el auxiliar interno acepta `2` únicamente cuando su parámetro `permitirSalida` lo habilita; las demás confirmaciones no lo admiten. Los selectores de [18] y de administración conjunta siguen siendo numéricos. `100` requiere una entrada completa y nivel >=2; no se interpreta en preguntas públicas ni en `msgPausa()`. Los pares, el triple, el `0` contextual, `98` y `99` conservan los contratos de OBS-P4-02. `VALOR=0` permite borrar una celda en el editor sin desfijarla. La cantidad de ceros sigue siendo una convención de interacción, no una medida de seguridad; se conserva el fundamento de simplicidad pública y responsabilidad administrativa.
+
+`mostrarCeldasFijas()` sigue siendo un auxiliar con enlace interno (`static`), ampliado con el modo `mostrarValores`. Los mapas anteriores se conservan; el editor [10] y la opción [20] muestran valores, `F` y guion sin modificar `MASCARA`. La representación se reutiliza dentro del auxiliar existente para evitar cambiar `dibujarPantalla()` o incorporar otra función de representación fuera de la autorización. Los números pendientes de fijación son los que ocupan celdas libres; si no quedan pendientes, no se llama a `fijarCeldasActuales()`. No cambian esa función compartida, las firmas públicas ni los formatos.
+
+[Compilación Windows](COMPILACION_WINDOWS.md) y [registro manual y evaluación](incidencias/REGISTRO_FINALIZACION_V14.md). Revisión del 23/12/2026; la del 17/12 mantiene su carácter histórico. Balance: 15 incidencias cerradas y 5 pendientes. Se entrega un único informe externo, sin cierre ni publicación.

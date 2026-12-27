@@ -1,3 +1,5 @@
+> **Revisión vigente OBS-P4-07 a 11 — 23/12/2026.** Programa v0.9.4; DIRECTIVAS v1.6. Los cambios nuevos se verificaron automáticamente y su aceptación manual sigue pendiente. El autor validó la base `3f0dd77` en Zorin OS y Windows 11 entre el 21 y el 22/12/2026; esa evidencia no certifica los cambios nuevos ni el script para PowerShell 5.1. Se conservan 15 incidencias cerradas y 5 pendientes, sin publicación. Las secciones fechadas anteriores mantienen su carácter histórico.
+
 # Documentación gráfica de Sodoku C++
 
 > **P4 + D10 — normalizacion autorizada aplicada el 15/12/2026.** Se conservan P4, v0.9.4, DIRECTIVAS v1.4 y el balance15cerradas/5pendientes. Validacion manual y Windows real pendientes; sin cierre o publicacion.
@@ -292,3 +294,9 @@ Balance15cerradas/5pendientes; Windows real y aceptacion manual pendientes.
 Informe unico externo: INFORME_NORMALIZACION_D10_PAQUETE_4_20261215.txt.
 El informe P4 anterior se conserva integro; no se agregan enlaces a un TXT externo
 aun no incorporado al repositorio.
+
+## Revisión OBS-P4-07 a 11 — 23/12/2026
+
+DIRECTIVAS v1.6 y programa v0.9.4. Se conservan los 35 bloques Mermaid: 2 de arquitectura, 14 de funciones, 12 de flujos, 6 de estados y 1 de interfaz, sin agregar fases ni documentos de diagramas. Solo se actualizan los contratos, las vistas y las llamadas afectados; se preservan los identificadores y las referencias históricas. `ARQUITECTURA.md` no cambia: se mantienen los cinco módulos, el estado global, la persistencia y las dependencias. El script PowerShell es una herramienta de compilación, no un módulo del juego.
+
+[Compilación Windows](../COMPILACION_WINDOWS.md); [registro de evidencia manual, pendientes y evaluación para fuentes y documentación](../incidencias/REGISTRO_FINALIZACION_V14.md). La evidencia real de Windows sobre la base `3f0dd77` no sustituye la del estado nuevo. Se conservan 15 incidencias cerradas y 5 pendientes; la aceptación manual nueva sigue pendiente y no se publica. Informe consolidado externo: `/workspace/INFORME_IMPLEMENTACION_OBS_P4_07_A_11_20261223.txt`.

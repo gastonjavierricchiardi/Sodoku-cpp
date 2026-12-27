@@ -1,3 +1,5 @@
+> **Revisión vigente OBS-P4-07 a 11 — 23/12/2026.** Programa v0.9.4; DIRECTIVAS v1.6. Los cambios nuevos se verificaron automáticamente y su aceptación manual sigue pendiente. El autor validó la base `3f0dd77` en Zorin OS y Windows 11 entre el 21 y el 22/12/2026; esa evidencia no certifica los cambios nuevos ni el script para PowerShell 5.1. Se conservan 15 incidencias cerradas y 5 pendientes, sin publicación. Las secciones fechadas anteriores mantienen su carácter histórico.
+
 ## 🗂️ CHANGELOG – PROYECTO "Sodoku C++"
 
 > **P4 + D10 — normalizacion autorizada aplicada el 15/12/2026.** Se conservan P4, v0.9.4, DIRECTIVAS v1.4 y el balance15cerradas/5pendientes. Validacion manual y Windows real pendientes; sin cierre o publicacion.
@@ -801,3 +803,13 @@ Fundamento OBS-P4-04: separar continuidad del contexto y autorización excepcion
 Balance general intacto: **15 cerradas y 5 pendientes** de 20 originales (ARQ-08/12/13/17/18). No se cierra una incidencia general ni se certifica validación manual adicional. OBS-P4-01/03/05/06: implementadas y verificadas automáticamente; aceptación visual/manual del autor pendiente. OBS-P4-04 ratificada por decisión; OBS-P4-02 conserva su resolución anterior. Windows real pendiente, O12 histórico 14/17 más tres parciales y BD-02.2.A 15/18 intactos.
 
 [Informe único consolidado incorporado íntegramente](informes/INFORME_IMPLEMENTACION_OBS_P4_01_A_06_20261217.txt), con diff completo, resultados y guía manual. Evidencia previa portable: [análisis OBS-P4-02](informes/INFORME_ANALISIS_OBS_P4_02_20261217.txt) y [antecedentes P2-T13/T14](informes/INFORME_IMPLEMENTACION_PAQUETE_2_20261210.txt#L909-L911). Publicación documental y de código autorizada exclusivamente en `integration/backdoor-17-18`; sin PR, merge ni inicio de v0.9.5. El informe conserva su estado histórico anterior a la publicación; no certifica aceptación manual o Windows real.
+
+## OBS-P4-07 a 11 y compilación PowerShell — 23/12/2026 (v0.9.4 conservada)
+
+- OBS-P4-07: se distinguen las marcas previas y los números pendientes de fijación. Si no quedan pendientes, se muestra un aviso y una pausa, sin confirmación ni fijación adicional. Se conservan las celdas fijas vacías.
+- OBS-P4-08 y OBS-P4-10: BackDoor [20] y el editor muestran valores con blanco, verde, `F` y guion mediante el auxiliar interno existente, sin modificar `MASCARA`. BackDoor [2] conserva su representación.
+- OBS-P4-09: pregunta estándar y respuestas S/N completas; `0` y `1` dejan de ser alias. BackDoor [12] conserva la salida independiente `2`. Se mantienen los selectores, retornos, pausas, comandos y permisos existentes. No se agregan funciones ni cambia la API pública.
+- OBS-P4-11: se agregan dos puntos y un espacio al final de la pregunta posterior al ranking y se corrige la tilde del mensaje de error. No cambian las condiciones ni los efectos sobre P/R.
+- `scripts/build_windows.ps1`: alternativa nativa para PowerShell 5.1, con rutas con espacios, búsqueda del compilador en la ubicación conocida o en `PATH`, destino nuevo, comprobación del resultado y del archivo generado, y restauración de `PATH`. No sobrescribe ejecutables ni inicia el juego. [Contrato y uso](COMPILACION_WINDOWS.md).
+- DIRECTIVAS v1.6, revisión del 23/12/2026: se conservan la metodología y el protocolo de finalización. La evidencia manual del 21 y 22/12 sobre la base `3f0dd77` se distingue de las pruebas automáticas y de la aceptación pendiente del estado nuevo. [Evaluación de las cinco incidencias abiertas](incidencias/REGISTRO_FINALIZACION_V14.md).
+- Balance: 15 incidencias cerradas y 5 pendientes. El paquete 4 permanece abierto; esta intervención no incluye publicación, cambio a v0.9.5 ni distribución de artefactos. Informe consolidado externo: `/workspace/INFORME_IMPLEMENTACION_OBS_P4_07_A_11_20261223.txt`.

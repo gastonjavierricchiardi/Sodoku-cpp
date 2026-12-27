@@ -1,6 +1,8 @@
+> **Revisión vigente OBS-P4-07 a 11 — 23/12/2026.** Programa v0.9.4; DIRECTIVAS v1.6. Los cambios nuevos se verificaron automáticamente y su aceptación manual sigue pendiente. El autor validó la base `3f0dd77` en Zorin OS y Windows 11 entre el 21 y el 22/12/2026; esa evidencia no certifica los cambios nuevos ni el script para PowerShell 5.1. Se conservan 15 incidencias cerradas y 5 pendientes, sin publicación. Las secciones fechadas anteriores mantienen su carácter histórico.
+
 ---
 
-> **Revisión vigente: DIRECTIVAS v1.5 — 17/12/2026.** OBS-P4-02 resuelta por decisión de diseño, sin cambio funcional. Se conservan programa v0.9.4, enfoque v1.4, metodología v1.3 y protocolo §8. Las revisiones fechadas siguientes son antecedentes. [Decisión vigente](#712-obs-p4-02--convención-consciente-de-salida-17122026).
+> **Antecedente: DIRECTIVAS v1.5 — 17/12/2026.** OBS-P4-02 resuelta por decisión de diseño, sin cambio funcional. Se conservan programa v0.9.4, enfoque v1.4, metodología v1.3 y protocolo §8. Las revisiones fechadas siguientes son antecedentes. [Decisión vigente](#712-obs-p4-02--convención-consciente-de-salida-17122026).
 
 > **P4 + D10 — normalizacion autorizada aplicada el 15/12/2026.** Se conservan P4, v0.9.4, DIRECTIVAS v1.4 y el balance15cerradas/5pendientes. Validacion manual y Windows real pendientes; sin cierre o publicacion.
 
@@ -128,7 +130,7 @@ Además de la prueba de modificación/borrado de celdas, conviene cubrir al meno
 
 ## 7. Control de impacto documental y mantenimiento de diagramas
 
-**Actualizacion de la directiva:** v1.5 — 17/12/2026 (versiones anteriores: v1.4 — 05/12/2026; v1.3 — 04/12/2026; v1.2 — 03/12/2026; v1.1 — 25/11/2026; v1.0 — 17/07/2025). Se registra OBS-P4-02 sin cambios funcionales; se conservan el enfoque de integración y finalización v1.4 y la metodología simplificada v1.3. La versión del programa sigue v0.9.4.
+**Actualización de la directiva:** v1.6 — 23/12/2026 (antecedentes: v1.5 — 17/12/2026; v1.4 — 05/12/2026; v1.3 — 04/12/2026; v1.2 — 03/12/2026; v1.1 — 25/11/2026; v1.0 — 17/07/2025). Se normalizan las confirmaciones y los requisitos de compilación nativa por autorización de OBS-P4-07 a 11. Se conservan la metodología v1.3, el enfoque v1.4 y el programa v0.9.4.
 **Linea base de documentacion:** commit `7e46428eeaae248b0536fcb173c3604f77c3646a` de `main`, con 35 diagramas Mermaid aprobados.
 **Alcance:** toda modificacion autorizada de jugabilidad, funciones, llamadas, variables globales, permisos, estados, persistencia o interfaz del programa.
 
@@ -263,9 +265,17 @@ Conservar la metodología §7.10: un único TXT consolidado por intervención; e
 5. Trazabilidad: [análisis OBS-P4-02](informes/INFORME_ANALISIS_OBS_P4_02_20261217.txt), §§3/5–11; [implementación P2, P2-T13/T14 L909–L911 y detalle L1124–L1146](informes/INFORME_IMPLEMENTACION_PAQUETE_2_20261210.txt#L909-L911); [cierre de P2](informes/INFORME_CIERRE_DEFINITIVO_PAQUETE_2_20261211.txt). La decisión consciente se registra ahora; no se atribuye retrospectivamente al código inicial una intención que el análisis no pudo demostrar.
 6. OBS-P4-02 se sigue separadamente de los 20 registros originales: **15 cerradas y 5 pendientes**, sin cerrar otra observación ni alterar O12 histórico 14/17 más tres parciales, BD-02.2.A 15/18 o Windows real pendiente. Verificar coherencia y conservación de los 35 Mermaid sin cambios funcionales, de permisos o datos.
 
+### 7.13. Confirmaciones y compilación nativa v1.6 — 23/12/2026
+
+1. Toda decisión Sí/No usa `¿Desea continuar? (S/N): `, con espacio final. El contexto y la advertencia se presentan antes de la pregunta. Excepción expresa de OBS-P4-11: `¿Desea desactivar todos los permisos administrativos? (S/N): ` y error `Respuesta inválida. Ingrese S o N.`. Se aceptan S/s y N/n completos, sin prefijos ni campos sobrantes. `0` y `1` no son alias. Un error de lectura, EOF o una línea incompleta no confirman la operación ni provocan efectos parciales o bloqueos.
+2. Conservar las ramas N, las pausas y los retornos de cada llamador. BackDoor [12] conserva la vía independiente `2 = Salir`, que no es una respuesta Sí/No. Los selectores de [18] siguen siendo numéricos. No extender `98`, `99` o `100` a preguntas públicas o acuses de pausa; `100` solo se admite como entrada completa en los puntos administrativos autorizados, con nivel >=2. Conservar el `0` contextual, los pares `0 0` de [8]/[11], el triple `0 0 0` de [10] y sus variantes agrupadas, separadas y mixtas. `VALOR=0` en el editor borra sin desfijar; `99` conserva sus contextos originales. El fundamento permanente de OBS-P4-02 sigue vigente; solo se sustituyen las confirmaciones numéricas anteriores por la decisión de OBS-P4-09.
+3. La fijación masiva distingue marcas previas y números pendientes. Con marcas y sin pendientes, se muestran la vista y el aviso exacto `Todas las celdas con números ya están fijadas.`, una pausa y el retorno, sin confirmación ni llamada al auxiliar de fijación o nuevo mensaje de éxito. Preservar las fijas vacías y el flujo anterior cuando no hay marcas. El editor [10] y la vista de [20] usan blanco para números fijos, verde para libres, `F` para una fija vacía y guion para una libre vacía, sin alterar `MASCARA`. BackDoor [2] conserva el mapa F/punto. No modificar globalmente `fijarCeldasActuales()`.
+4. Compilación con PowerShell 5.1: resolver la raíz desde `PSScriptRoot`, admitir rutas con espacios y conservar el directorio del usuario, sin requerir administrador ni cambios de políticas. Comprobar inmediatamente el resultado del compilador y la existencia de un archivo nuevo no vacío; no inferir éxito de Git ni de un ejecutable anterior. No sobrescribir binarios. Si se ajusta `PATH`, restaurarlo incluso ante un error. No ejecutar el juego ni distribuir artefactos. [Contrato y uso](COMPILACION_WINDOWS.md).
+5. Separar la evidencia manual de la base `3f0dd77` (Zorin OS y Windows 11, 21–22/12/2026) de las pruebas automáticas y de la aceptación de OBS-P4-07 a 11 y del script nuevo. La evidencia real de Windows sobre la base no acredita PowerShell 5.1 ni el estado nuevo. Balance: 15 incidencias cerradas y 5 pendientes; sin cierres automáticos, publicación, cambio a v0.9.5 ni distribución de ejecutables. Conservar los informes históricos y el protocolo de la sección 8.
+
 ## 8. Protocolo obligatorio de finalización de tareas de Codex
 
-Revisión documental v1.5 — 17/12/2026; se conserva íntegro el protocolo vigente. Al concluir una tarea, Codex debe informar expresamente uno de los siguientes estados:
+Revisión documental v1.6 — 23/12/2026; se conserva íntegro el protocolo vigente. Al concluir una tarea, Codex debe informar expresamente uno de los siguientes estados:
 
 - **TAREA FINALIZADA:** todos los objetivos fueron cumplidos.
 - **TAREA PARCIALMENTE FINALIZADA:** indicar qué falta completar.

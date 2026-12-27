@@ -1,3 +1,5 @@
+> **Revisión vigente OBS-P4-07 a 11 — 23/12/2026.** Programa v0.9.4; DIRECTIVAS v1.6. Los cambios nuevos se verificaron automáticamente y su aceptación manual sigue pendiente. El autor validó la base `3f0dd77` en Zorin OS y Windows 11 entre el 21 y el 22/12/2026; esa evidencia no certifica los cambios nuevos ni el script para PowerShell 5.1. Se conservan 15 incidencias cerradas y 5 pendientes, sin publicación. Las secciones fechadas anteriores mantienen su carácter histórico.
+
 # Flujos del programa — Sodoku C++ v0.9.4
 
 > **P4 + D10 — normalizacion autorizada aplicada el 15/12/2026.** Se conservan P4, v0.9.4, DIRECTIVAS v1.4 y el balance15cerradas/5pendientes. Validacion manual y Windows real pendientes; sin cierre o publicacion.
@@ -57,8 +59,11 @@ flowchart LR
     menu -->|"[8]"| resolver["Resolver: comprobar permiso y confirmar"]
     menu -->|"[10]"| fijasPrevias{"hayCeldasFijas"}
     fijasPrevias -->|"No"| fijar["Fijar ocupadas conservando marcas previas"]
-    fijasPrevias -->|"Si"| vistaFijas["Mostrar fijas y advertir conservacion"]
-    vistaFijas --> confirmarFijas{"S/N completo"}
+    fijasPrevias -->|"Sí"| vistaFijas["Mostrar tablero: blanco fijo, verde libre, F vacía fija y guion libre"]
+    vistaFijas --> pendientesFijas{"Hay números en celdas libres"}
+    pendientesFijas -->|"No"| avisoFijas["Todas las celdas con números ya están fijadas; una pausa; sin helper ni cambios"]
+    avisoFijas --> conservarFijas
+    pendientesFijas -->|"Sí"| confirmarFijas{"Desea continuar S/N completo; sin alias 0/1"}
     confirmarFijas -->|"S"| fijar
     confirmarFijas -->|"N o EOF/bad"| conservarFijas["Sin cambios; volver al menu"]
     confirmarFijas -->|"Invalida"| errorFijas["Un error y su pausa; volver al menu"]
@@ -101,13 +106,13 @@ COMPROBADO ESTÁTICAMENTE; alcance: [H §7.3, L1071–L1083](../informes/INFORME
 ```mermaid
 flowchart TD
     entrada["[2]: comprobar tablero y contexto actuales"] --> curso{"Competitiva abierta parcial"}
-    curso -->|"Si"| reanudar{"Pregunta original: Reanudarla S/N"}
+    curso -->|"Sí"| reanudar{"Contexto reanudar; pregunta estándar S/N"}
     reanudar -->|"S"| jugar["jugarPartida sin generar ni revocar permisos"]
     reanudar -->|"N"| nueva["Aviso original de nueva partida; iniciarJuego y dificultad"]
     reanudar -->|"Invalida o EOF"| conservar["Conservar estado y volver al principal; error solo si corresponde"]
     curso -->|"No"| permiso{"Prueba elegible con P; sin eludir Game Over; libre exige completo"}
     permiso -->|"No"| nueva
-    permiso -->|"Si"| pruebas{"Pregunta original: Continuar en modo de pruebas S/N"}
+    permiso -->|"Sí"| pruebas{"Contexto de pruebas; pregunta estándar S/N"}
     pruebas -->|"N"| nueva
     pruebas -->|"Invalida o EOF"| conservar
     pruebas -->|"S"| nivel["Elegir dificultad si corresponde; cancelar conserva todo"]
@@ -408,8 +413,11 @@ flowchart TD
     nivel20 -->|"No"| error20["Denegar; mostrarError incluye pausa"]
     nivel20 -->|"Sí"| marcas20{"hayCeldasFijas"}
     marcas20 -->|"No"| todas["fijarCeldasActuales; break del case"]
-    marcas20 -->|"Si"| vista20["Mostrar mapa F y advertir conservacion"]
-    vista20 --> sn20{"S/N completo"}
+    marcas20 -->|"Sí"| vista20["Mostrar valores blanco/verde/F/guion; no tocar MASCARA"]
+    vista20 --> pendientes20{"Hay números en celdas libres"}
+    pendientes20 -->|"No"| aviso20["Todas las celdas con números ya están fijadas; una pausa; sin helper"]
+    aviso20 --> redibujar
+    pendientes20 -->|"Sí"| sn20{"Desea continuar S/N completo; sin alias 0/1"}
     sn20 -->|"S"| todas
     sn20 -->|"N"| redibujar
     sn20 -->|"Invalida"| errorSN20["mostrarError incluye pausa; sin cambios"]
@@ -453,6 +461,25 @@ confirmar -->|"100 completo y nivel mayor o igual a 2"| fin100["Restaurar color;
     conjunto -->|"100 completo y nivel mayor o igual a 2"| fin100
     sn -->|"100 completo y nivel mayor o igual a 2"| fin100
     confirmar -->|"EOF/bad"| eof18
+    fijarVacia["BD [8]: coordenada vacía libre"] --> sn8{"Pregunta estándar S/N"}
+    sn8 -->|"S"| marca8["Fijar vacía; misma pausa; volver a coordenadas"]
+    sn8 -->|"N"| nada8["Conservar; misma pausa; volver a coordenadas"]
+    sn8 -->|"Inválida, incluido 0/1"| err8["Un error y pausa; volver a coordenadas"]
+    sn8 -->|"EOF/bad"| eof18
+    sn8 -->|"100 completo y nivel mayor o igual a 2"| fin100
+    quitar12["BD [12]: nivel mayor o igual a 2"] --> sn12{"Pregunta estándar S/N; 2 = Salir independiente"}
+    sn12 -->|"S"| quitar["Quitar marcas; una pausa; BackDoor"]
+    sn12 -->|"N"| noQuitar["Conservar; una pausa; BackDoor"]
+    sn12 -->|"2"| redibujar
+    sn12 -->|"Inválida, incluido 0/1"| error12["Un error y pausa; BackDoor"]
+    sn12 -->|"EOF/bad"| eof18
+    sn12 -->|"100 completo y nivel mayor o igual a 2"| fin100
+    hard13["BD [13]: nivel mayor o igual a 2"] --> sn13{"Pregunta estándar S/N roja"}
+    sn13 -->|"S"| reset13["limpiarTablero; resultado; resetColor; pausa; BackDoor"]
+    sn13 -->|"N"| conservar13["Conservar; resetColor; pausa; BackDoor"]
+    sn13 -->|"Inválida, incluido antiguo 0/1"| error13["No reiniciar; un error y pausa; BackDoor"]
+    sn13 -->|"EOF/bad"| eof18
+    sn13 -->|"100 completo y nivel mayor o igual a 2"| fin100
 ```
 
 `[15]` solo llama a `resetScores()` con confirmación `S`; el TXT no certifica aquí todas las respuestas malformadas. `[20]` regresa al submenú mediante `break`. Se conserva la retirada de las tres pausas redundantes en `[15]/[20]`, sin retiradas adicionales ni un número de Enter garantizado. `[16]` exporta sin guardia local y `[14]/[19]` no tienen implementación; son límites documentados, no correcciones propuestas ([H §10, L1340–L1368](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1340-L1368); [H §11, L1423–L1446](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1423-L1446)). El permiso nivel ≥1 de `[17]`, aunque solo se anunciaba en nivel 2, es un **antecedente histórico de H** ([H L1347](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1347)); la guardia integrada de AUD-12 exige **nivel ≥2**, con denegación a 0/1 ([N §2, L32–L57](../informes/INFORME_INCREMENTAL_AUD12_BACKDOOR_17.txt#L32-L57)).
@@ -782,3 +809,9 @@ FL-05 y FL-10 distinguen explícitamente ranking de victoria de consulta públic
 FL-02/FL-03/FL-04/FL-06/FL-07/FL-08/FL-09/FL-11 se conservan. OBS-P4-04 ratifica continuidad y consumo/revocaciones de permisos por contexto/uso, sin revocación por navegar; OBS-P4-02 sigue resuelta e intacta. El literal de [11] y rojo de [13] no agregan decisiones. Conteo:12 bloques de flujos, mismos IDs; solo FL-01/05/10/12 actualizados. [Registro de decisiones](../incidencias/REGISTRO_FINALIZACION_V14.md#obs-p4-01-a-obs-p4-06--aplicación-autorizada-17122026). v0.9.4, DIRECTIVAS v1.5, balance15/5 y Windows real pendiente.
 
 [Informe consolidado incorporado íntegramente](../informes/INFORME_IMPLEMENTACION_OBS_P4_01_A_06_20261217.txt), con diff completo, resultados y guía manual. La publicación autorizada no cierra P4 ni certifica validación manual o Windows real; se conservan v0.9.4, DIRECTIVAS v1.5 y el balance 15 cerradas/5 pendientes.
+
+## Contratos vigentes OBS-P4-07 a 11 — 23/12/2026
+
+FL-01 y FL-12 distinguen la fijación pendiente de la operación sin efecto: en este último caso se muestran la vista, el aviso y una sola pausa, sin llamar al auxiliar de fijación. FL-03 conserva los destinos de S y N con la pregunta estándar. FL-12 detalla las confirmaciones de BackDoor [8], [12] y [13] migradas a S/N: los antiguos `0`/`1` no confirman; `2` se mantiene solo en [12]. Se conservan `100` con su guardia y EOF sin ejecutar la operación. BackDoor [15] mantiene el retorno al llamador; no se sustituye por un redibujado. FL-05 y FL-10 conservan el circuito posterior al ranking con el literal de OBS-P4-11 corregido, sin cambiar el reloj ni el ranking.
+
+Los demás bloques mantienen sus condiciones y transiciones. Las descripciones numéricas de secciones fechadas anteriores son antecedentes. Los pares, el triple y `99` en ingreso público o en el editor conservan sus contratos de OBS-P4-02 y del paquete 2; no son preguntas S/N. [Normativa v1.6](../DIRECTIVAS.md); [registro de evidencia](../incidencias/REGISTRO_FINALIZACION_V14.md). Los mapas nuevos se basan en el código local sobre `3f0dd77` y se documentan en el TXT consolidado externo; no se crea un enlace a un informe que todavía no está incorporado. No se cierra ninguna de las cinco incidencias.

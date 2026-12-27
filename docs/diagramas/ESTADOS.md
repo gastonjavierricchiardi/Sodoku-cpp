@@ -1,3 +1,5 @@
+> **Revisión vigente OBS-P4-07 a 11 — 23/12/2026.** Programa v0.9.4; DIRECTIVAS v1.6. Los cambios nuevos se verificaron automáticamente y su aceptación manual sigue pendiente. El autor validó la base `3f0dd77` en Zorin OS y Windows 11 entre el 21 y el 22/12/2026; esa evidencia no certifica los cambios nuevos ni el script para PowerShell 5.1. Se conservan 15 incidencias cerradas y 5 pendientes, sin publicación. Las secciones fechadas anteriores mantienen su carácter histórico.
+
 # Estados de las partidas — Sodoku C++ v0.9.4
 
 > **P4 + D10 — normalizacion autorizada aplicada el 15/12/2026.** Se conservan P4, v0.9.4, DIRECTIVAS v1.4 y el balance15cerradas/5pendientes. Validacion manual y Windows real pendientes; sin cierre o publicacion.
@@ -181,7 +183,9 @@ flowchart TD
     evento["Evento de permisos P/R"] --> individuales["[18] individual: operar solo permiso elegido"]
     individuales -->|"Inactivo"| habilitar["Elegido=true; otro y S sin cambios"]
     individuales -->|"Activo; S confirmado"| deshabilitar["Elegido=false; otro y S sin cambios"]
-    individuales -->|"N o 0; EOF incompleto"| conservar["Estado anterior"]
+    individuales -->|"N; EOF o línea incompleta"| conservar["Estado anterior"]
+    individuales -->|"S/N inválida; 0/1 no son respuestas"| errorIndividual["Un error y pausa; reintentar; sin revocación"]
+    errorIndividual --> individuales
     evento --> conjunta["[18] conjunta"]
     conjunta -->|"1"| ambos["P/R=true; S/C/M/datos conservados"]
     conjunta -->|"2"| ninguno["P/R=false; S/C/M/datos conservados"]
@@ -230,9 +234,9 @@ COMPROBADO ESTÁTICAMENTE; alcance: [H §3, L149–L153](../informes/INFORME_ARQ
 ```mermaid
 flowchart TD
     opcion["Operacion de limpieza"] --> total["Principal [3] o BackDoor [13]"]
-    total --> confirmar{"Confirmacion completa valida"}
-    confirmar -->|"No o EOF/bad"| conservar["Conservar contexto"]
-    confirmar -->|"Si"| reset["limpiarTablero: MATRIZ/SOLUCION=0; F=false; mascara limpia; Modo/C/S/P/R=false; nivel=-1; intentos/tiempos=0"]
+    total --> confirmar{"Pregunta estándar S/N completa; sin alias 0/1"}
+    confirmar -->|"N, inválida o EOF/bad"| conservar["Conservar contexto; antiguo 0 no reinicia"]
+    confirmar -->|"S"| reset["limpiarTablero: MATRIZ/SOLUCION=0; F=false; máscara limpia; Modo/C/S/P/R=false; nivel=-1; intentos/tiempos=0"]
     opcion --> fixture["BD [5]: reset total y copiar fixture libre"]
     fixture --> nuevo["Sin referencia ni estados de la partida anterior"]
     opcion --> parcial{"BD [7]: nivel mayor o igual a 1"}
@@ -549,3 +553,9 @@ OBS-P4-01 permite nuevas marcas solo tras S cuando ya hay fijas; cancelar conser
 ED-01/ED-02/ED-03/ED-05 permanecen idénticos; los literales de [11], colores de [13] y convención OBS-P4-02 no crean transiciones. Se mantienen seis bloques Mermaid, referencias históricas y los cinco pendientes generales. [Registro de autorización y límites](../incidencias/REGISTRO_FINALIZACION_V14.md#obs-p4-01-a-obs-p4-06--aplicación-autorizada-17122026). No se certifica una aceptación manual nueva ni Windows real.
 
 [Informe consolidado incorporado íntegramente](../informes/INFORME_IMPLEMENTACION_OBS_P4_01_A_06_20261217.txt), con diff completo, resultados y guía manual. La publicación autorizada no cierra P4 ni certifica validación manual o Windows real; se conservan v0.9.4, DIRECTIVAS v1.5 y el balance 15 cerradas/5 pendientes.
+
+## Ajuste documental OBS-P4-09 — 23/12/2026
+
+ED-04 distingue N válida de `0`/`1` inválidos en la confirmación individual; los valores numéricos `0`/`1`/`2` del selector conjunto no cambian. ED-05 explicita S/N para la limpieza: el antiguo `0` es inválido y no ejecuta el reinicio. No se modifica ninguna bandera ni la continuidad por cancelar dificultad con `0`; los seis controles recuperados conservan P/R. El caso real del autor sigue PENDIENTE DE VERIFICACIÓN, sin atribuir su causa a `0`.
+
+Los otros cuatro bloques conservan sus cuerpos. La vista nueva y la fijación sin efecto no agregan estados; `CELDAFIJA` se conserva cuando no quedan pendientes o se recibe N/EOF. La decisión posterior a la victoria solo puede modificar P/R y conserva el reloj ya congelado. [Registro de evidencia manual, controles y evaluación](../incidencias/REGISTRO_FINALIZACION_V14.md). Balance: 15 incidencias cerradas y 5 pendientes; programa v0.9.4 y DIRECTIVAS v1.6. La aceptación del estado nuevo, incluida su ejecución en Windows, sigue pendiente.

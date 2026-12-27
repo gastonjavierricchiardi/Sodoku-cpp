@@ -47,8 +47,42 @@ int CLAVE_NIVEL_2 = 1111;
 */
 // Consultar rankings: opcion [4] del menu principal, disponible desde nivel 0.
 
-static void mostrarCeldasFijas(char simboloFija)
+static void mostrarCeldasFijas(char simboloFija, bool mostrarValores = false)
 {
+    if (mostrarValores) {
+        resetColor();
+        cout << "     1 2 3   4 5 6   7 8 9" << endl;
+        cout << "   +-------+-------+-------+" << endl;
+        for (int i = 0; i < TAM; i++) {
+            cout << " " << i + 1 << " |";
+            for (int j = 0; j < TAM; j++) {
+                char celda = MATRIZ[i][j] ? '0' + MATRIZ[i][j] : (CELDAFIJA[i][j] ? 'F' : '-');
+                if (MATRIZ[i][j] != 0 && CELDAFIJA[i][j])
+                    colorTexto("blanco");
+                else if (MATRIZ[i][j] != 0)
+                    colorTexto("verde");
+                cout << " " << celda;
+                resetColor();
+                if ((j + 1) % 3 == 0)
+                    cout << " |";
+            }
+            cout << " " << i + 1 << endl;
+            if ((i + 1) % 3 == 0)
+                cout << "   +-------+-------+-------+" << endl;
+        }
+        cout << "     1 2 3   4 5 6   7 8 9" << endl;
+        cout << endl;
+        cout << "Números agotados: ";
+        for (int i = 1; i <= TAM; i++) {
+            if (numeroAgotadoGlobal(i)) {
+                colorTexto("rojo");
+                cout << i << " ";
+                resetColor();
+            }
+        }
+        cout << endl;
+        return;
+    }
     cout << "     ";
 
     for (int col = 0; col < TAM; col++)
@@ -67,7 +101,7 @@ static void mostrarCeldasFijas(char simboloFija)
 }
 
 static bool administrarPermisoAdministrativo(bool& permiso, int& respuesta, int nivelAcceso);
-static bool leerConfirmacionBackDoor(int& respuesta);
+static bool leerConfirmacionBackDoor(int& respuesta, bool permitirSalida = false);
 
 void subMenuBackDoor(int nivelAcceso) {
     colorTexto("verde");
@@ -276,7 +310,7 @@ void subMenuBackDoor(int nivelAcceso) {
                 cout << "\n🔒 CELDAS FIJAS (F = fija, . = libre):\n\n";
                 mostrarCeldasFijas('F');
                 resetColor();
-                cout << "¿Deseás borrar el contenido de las celdas libres? (S/N): " << std::flush;
+                cout << "Borrar el contenido de las celdas libres.\n¿Desea continuar? (S/N): " << std::flush;
                 if (!leerConfirmacionBackDoor(opcion)) {
                     if (cin.eof() || cin.bad()) {
                         resetColor();
@@ -379,13 +413,13 @@ void subMenuBackDoor(int nivelAcceso) {
                             cout << "😎 Bueno, sos el admin... así que adelante si querés.\n";
 
                             int confirmacion;
-                            cout << "\n¿Deseás fijarla igual?\n[0 = Sí / 1 = No]: ";
-                            if (!leerEntero(confirmacion)) {
+                            cout << "\nFijar la celda vacía.\n¿Desea continuar? (S/N): " << flush;
+                            if (!leerConfirmacionBackDoor(confirmacion)) {
                                 if (cin.eof() || cin.bad()) {
                                     resetColor();
                                     return;
                                 }
-                                mostrarError("Confirmacion invalida. Use 0 o 1.");
+                                mostrarError("Respuesta inválida. Ingrese S o N.");
                                 continue;
                             }
                             if (confirmacion == CODIGO_SALIDA_TOTAL) {
@@ -398,7 +432,7 @@ void subMenuBackDoor(int nivelAcceso) {
                                     continue;
                                 }
                             }
-                            if (confirmacion != 0) {
+                            if (confirmacion == 'N') {
                                 colorTexto("rojo");
                                 cout << "\n❌ Operación cancelada. La celda no fue fijada.\n";
                                 resetColor();
@@ -435,7 +469,8 @@ void subMenuBackDoor(int nivelAcceso) {
                     cout << "✏️  EDICIÓN MANUAL DE MATRIZ\n";
                     cout << "(Ingrese 0 0 0 para salir)\n\n";
                     resetColor();
-                    mostrarMatriz(MATRIZ, "MATRIZ EN JUEGO");
+                    mostrarCeldasFijas('F', true);
+                    cout << "Número blanco = fijo; número verde = libre; F = vacía fija; - = vacía libre.\n";
                     // Mostrar estado actual de la fila editada opcionalmente
                     cout << "Ingrese Fila (1–9): ";
                     if (!leerEntero(fila, true)) {
@@ -594,7 +629,7 @@ void subMenuBackDoor(int nivelAcceso) {
                     limpiarPantalla();
                     colorTexto("cyan");
                     cout << "🧹 QUITAR TODAS LAS CELDAS FIJAS\n";
-                    cout << "(Ingrese 0 = SÍ / 1 = NO / 2 = SALIR)\n\n";
+                    cout << "(S = SÍ / N = NO / 2 = SALIR)\n\n";
                     resetColor();
 
                     mostrarMatriz(MATRIZ, "MATRIZ EN JUEGO");
@@ -603,15 +638,15 @@ void subMenuBackDoor(int nivelAcceso) {
                     cout << "\n🔒 Estado de CELDAFIJA (celdas fijas = 1):\n\n";
                     mostrarCeldasFijas('1');
 
-                    cout << "\n¿Desea DESFIJAR todas las celdas del tablero?\n";
-                    cout << "[0 = Sí / 1 = No / 2 = Salir]: ";
+                    cout << "\nDesfijar todas las celdas del tablero.\n[2 = Salir]\n";
+                    cout << "¿Desea continuar? (S/N): " << flush;
                     /////////// VER ESTA VARIABLE SI LA CAMBIAMOS O SI SE PISA CON LA DEL MENÚ
-                    if (!leerEntero(opcion)) {
+                    if (!leerConfirmacionBackDoor(opcion, true)) {
                         if (cin.eof() || cin.bad()) {
                             resetColor();
                             return;
                         }
-                        mostrarError("Opción inválida. Use 0, 1 o 2.");
+                        mostrarError("Respuesta inválida. Ingrese S o N, o 2 para salir.");
                         break;
                     }
                     if (opcion == CODIGO_SALIDA_TOTAL) {
@@ -628,18 +663,18 @@ void subMenuBackDoor(int nivelAcceso) {
                     if (opcion == 2)
                         break;
 
-                    if (opcion == CODIGO_SALIR_MENU) {
+                    if (opcion == 'S') {
                         for (int f = CODIGO_SALIR_MENU; f < TAM; f++)
                             for (int c = CODIGO_SALIR_MENU; c < TAM; c++)
                                 CELDAFIJA[f][c] = false;
 
                         colorTexto("verde");
                         cout << "\n✅ Todas las celdas fijas fueron desmarcadas exitosamente.\n";
-                    } else if (opcion == 1) {
+                    } else if (opcion == 'N') {
                         colorTexto("amarillo");
                         cout << "\n⚠️  Operación cancelada por el usuario.\n";
                     } else {
-                        mostrarError("Opción inválida. Use 0, 1 o 2.");
+                        mostrarError("Respuesta inválida. Ingrese S o N, o 2 para salir.");
                         continue;
                     }
 
@@ -663,15 +698,14 @@ void subMenuBackDoor(int nivelAcceso) {
 
                 colorTexto("rojo");
                 cout << "\n⚠️  Se reiniciará el contexto de la partida en memoria: tablero, solución, celdas fijas, permisos, dificultad, intentos y tiempos. No se borrarán partidas guardadas ni rankings.\n";
-                cout << "¿Desea continuar?\n";
-                cout << "[0 = Sí / 1 = No]: ";
+                cout << "¿Desea continuar? (S/N): " << flush;
                 ////////// VER SI ESTAS VARIABLES SE PISAN CON LAS DEL MENÚ
-                if (!leerEntero(opcion)) {
+                if (!leerConfirmacionBackDoor(opcion)) {
                     if (cin.eof() || cin.bad()) {
                         resetColor();
                         return;
                     }
-                    mostrarError("Confirmacion invalida. Use 0 o 1.");
+                    mostrarError("Respuesta inválida. Ingrese S o N.");
                     break;
                 }
                 if (opcion == CODIGO_SALIDA_TOTAL) {
@@ -684,12 +718,7 @@ void subMenuBackDoor(int nivelAcceso) {
                         break;
                     }
                 }
-                if (opcion != 0 && opcion != 1) {
-                    mostrarError("Confirmacion invalida. Use 0 o 1.");
-                    break;
-                }
-
-                if (opcion == CODIGO_SALIR_MENU) {
+                if (opcion == 'S') {
                     limpiarTablero();
 
                     colorTexto("verde");
@@ -715,7 +744,7 @@ void subMenuBackDoor(int nivelAcceso) {
                     // desde aquí: confirmar y resetear mejores tiempos
                     int opcion = 0;
                     do {
-                        cout << "\n¿Desea borrar los mejores tiempos? (s/n): ";
+                        cout << "\nBorrar los mejores tiempos.\n¿Desea continuar? (S/N): ";
                         if (!leerConfirmacionBackDoor(opcion)) {
                             if (cin.eof() || cin.bad()) {
                                 resetColor();
@@ -893,10 +922,22 @@ void subMenuBackDoor(int nivelAcceso) {
             if (nivelAcceso >= 2)
             {
                 if (hayCeldasFijas()) {
-                    cout << "\nCELDAS FIJAS (F = fija; . = libre)\n";
-                    mostrarCeldasFijas('F');
+                    mostrarCeldasFijas('F', true);
+                    cout << "Número blanco = fijo; número verde = libre; F = vacía fija; - = vacía libre.\n";
+                    bool hayPendientes = false;
+                    for (int fila = 0; fila < TAM && !hayPendientes; ++fila)
+                        for (int columna = 0; columna < TAM; ++columna)
+                            if (MATRIZ[fila][columna] != 0 && !CELDAFIJA[fila][columna]) {
+                                hayPendientes = true;
+                                break;
+                            }
+                    if (!hayPendientes) {
+                        cout << "Todas las celdas con números ya están fijadas.\n";
+                        msgPausa();
+                        break;
+                    }
                     cout << "Ya existen celdas fijas. Se conservarán y se fijarán las restantes que contengan números.\n";
-                    cout << "¿Desea continuar con la fijación? (S/N): " << flush;
+                    cout << "¿Desea continuar? (S/N): " << flush;
                     if (!leerConfirmacionBackDoor(opcion)) {
                         if (cin.eof() || cin.bad()) {
                             resetColor();
@@ -977,7 +1018,7 @@ static bool administrarPermisoAdministrativo(bool& permiso, int& respuesta, int 
     }
     while (!cin.eof() && !cin.bad()) {
         cout << "El permiso ya se encuentra habilitado.\n";
-        cout << "¿Desea deshabilitarlo? (S/N): " << std::flush;
+        cout << "Deshabilitar el permiso seleccionado.\n¿Desea continuar? (S/N): " << std::flush;
         if (!leerConfirmacionBackDoor(respuesta)) {
             if (cin.eof() || cin.bad())
                 return false;
@@ -1003,8 +1044,8 @@ static bool administrarPermisoAdministrativo(bool& permiso, int& respuesta, int 
 }
 
 
-// Lee S/N o la salida total completa; la autoridad se valida en el llamador.
-static bool leerConfirmacionBackDoor(int& respuesta) {
+// Lee S/N o 100 completo; solo [12] habilita la salida independiente 2.
+static bool leerConfirmacionBackDoor(int& respuesta, bool permitirSalida) {
     if (std::cin.eof() || std::cin.bad())
         return false;
 
@@ -1026,6 +1067,8 @@ static bool leerConfirmacionBackDoor(int& respuesta) {
         respuesta = 'S';
     else if (entrada == "N" || entrada == "n")
         respuesta = 'N';
+    else if (permitirSalida && entrada == "2")
+        respuesta = 2;
     else if (entrada == "100")
         respuesta = CODIGO_SALIDA_TOTAL;
     else

@@ -1,3 +1,5 @@
+> **Revisión vigente OBS-P4-07 a 11 — 23/12/2026.** Programa v0.9.4; DIRECTIVAS v1.6. Los cambios nuevos se verificaron automáticamente y su aceptación manual sigue pendiente. El autor validó la base `3f0dd77` en Zorin OS y Windows 11 entre el 21 y el 22/12/2026; esa evidencia no certifica los cambios nuevos ni el script para PowerShell 5.1. Se conservan 15 incidencias cerradas y 5 pendientes, sin publicación. Las secciones fechadas anteriores mantienen su carácter histórico.
+
 ---
 
 > **P4 + D10 — normalizacion autorizada aplicada el 15/12/2026.** Se conservan P4, v0.9.4, DIRECTIVAS v1.4 y el balance15cerradas/5pendientes. Validacion manual y Windows real pendientes; sin cierre o publicacion.
@@ -511,3 +513,24 @@ BackDoor [11]: `La celda [fila,columna] ha sido desfijada.` conserva coordenadas
 OBS-P4-02 queda íntegra; OBS-P4-04 conserva navegación y vida de P/R por decisión del autor: ni suspensión, ni reanudación ni retorno administrativo justifican revocar implícitamente un permiso. Las revocaciones existentes y la nueva decisión explícita postvictoria se distinguen. [Registro de decisiones y límites](incidencias/REGISTRO_FINALIZACION_V14.md#obs-p4-01-a-obs-p4-06--aplicación-autorizada-17122026). Programa v0.9.4; DIRECTIVAS v1.5; pruebas manuales/Windows real pendientes; 15 cerradas/5 pendientes sin cambio.
 
 [Informe consolidado incorporado íntegramente](informes/INFORME_IMPLEMENTACION_OBS_P4_01_A_06_20261217.txt), con diff completo, resultados y guía manual. La publicación autorizada no cierra P4 ni certifica validación manual o Windows real; se conservan v0.9.4, DIRECTIVAS v1.5 y el balance 15 cerradas/5 pendientes.
+
+## Flujos vigentes OBS-P4-07 a 11 — 23/12/2026
+
+Toda decisión Sí/No presenta su contexto seguido de `¿Desea continuar? (S/N): `, con espacio final. Solo la pregunta posterior al ranking usa el literal específico de OBS-P4-11, terminado en `: `. Su mensaje de error es `Respuesta inválida. Ingrese S o N.`. N conserva su efecto anterior, incluida la selección de dificultad para una nueva partida; no se convierte automáticamente en un retorno al menú.
+
+Fijación en Principal [10] y BackDoor [20]: sin marcas, se conserva el flujo anterior, incluido el tablero vacío. Con marcas y números pendientes se muestran la vista, la advertencia y S/N. Con marcas, pero sin pendientes, se muestran la vista y `Todas las celdas con números ya están fijadas.`, una pausa y el retorno, sin llamar al auxiliar de fijación ni anunciar otro éxito. Se preservan las fijas vacías. En BackDoor [20] y en el editor [10], blanco indica número fijo, verde indica número libre, `F` identifica una fija vacía y el guion una libre vacía. La leyenda acompaña la vista y no se modifica `MASCARA`. BackDoor [2] conserva el mapa F/punto.
+
+BackDoor [8] confirma la fijación de una celda vacía con S/N, no con `0` o `1`. BackDoor [12] usa S/N y conserva `2 = Salir` sin pausa. BackDoor [13] usa S/N en rojo; el antiguo `0` es inválido y no reinicia. Las opciones [7], [15], [18] y [20] usan la pregunta común; [15] conserva el retorno al llamador después del resultado y su pausa. No se extienden el `0` contextual, los pares, el triple ni `98`/`99`/`100` a otras preguntas. EOF no produce efectos parciales, pausas duplicadas ni confirmaciones. Después de la victoria, solo S revoca P/R, sin alterar los demás datos.
+
+[Resultados manuales de la base y caso posterior a N](incidencias/REGISTRO_FINALIZACION_V14.md); [Windows nativo](COMPILACION_WINDOWS.md). La aceptación visual nueva y PowerShell 5.1 siguen pendientes. Se conservan las 15 incidencias cerradas y 5 pendientes, sin cambio a v0.9.5.
+
+## Aceptación manual focalizada en Zorin — pendiente
+
+Estimación: 15–18 minutos con datos ficticios preparados, sin repetir la batería histórica completa.
+
+1. Prioridad alta, 5 min: Principal [10] y BackDoor [20], con los números 5 y 6 fijos, el 7 libre y una fija vacía. Comprobar valores, colores, N/S, preservación de marcas y aviso único sin pregunta al repetir la fijación.
+2. Prioridad alta, 4 min: BackDoor [8]/[12]/[13], S/N completo, rechazo de `0`/`1`, X y sufijos. `2` debe salir solo de [12], sin pausa; Hard Reset con N no modifica datos. Usar únicamente una partida ficticia descartable.
+3. Prioridad alta, 3 min: en el editor [10], borrar una fija mediante `VALOR=0`; comprobar que aparece `F`, que se conserva la marca y que se puede salir con `0 0 0`. Revisar que el mapa [2] siga siendo F/punto.
+4. Prioridad alta, 3–6 min: victoria ficticia con P/R, error X y luego S. Comprobar un error, una pausa y un reintento, la desaparición de indicadores y la conservación del tablero y del ranking. Completar el caso posterior a N indicando exactamente herramienta, celdas y valores usados; cancelar dificultad con `0` y comparar los estados antes y después. Si no se reproduce, mantener la causa pendiente.
+
+Son comprobaciones pendientes del autor, no resultados ejecutados. La guía específica de OMEN está en [compilación Windows](COMPILACION_WINDOWS.md).

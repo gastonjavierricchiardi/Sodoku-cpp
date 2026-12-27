@@ -488,7 +488,7 @@ void cargarPartidaDesdeArchivo() {
             if (MATRIZ[f][c] != 0 || SOLUCION[f][c] != 0 || CELDAFIJA[f][c])
                 hayDatos = true;
     if (hayDatos) {
-        std::cout << "Hay una partida en curso. Si cargás una partida guardada, se reemplazará la actual. ¿Deseás continuar? (S/N): ";
+        std::cout << "Hay una partida en curso. Si cargás una partida guardada, se reemplazará la actual.\n¿Desea continuar? (S/N): ";
         if (!std::getline(std::cin, linea) || std::cin.eof() || std::cin.bad())
             return;
         linea.erase(0, linea.find_first_not_of(" \t\r"));
