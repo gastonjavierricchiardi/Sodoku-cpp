@@ -1,0 +1,1682 @@
+INFORME_AJUSTE_LEYENDAS_NUEVA_PARTIDA_PRUEBAS_20261207.txt
+SODOKU C++ v0.9.4 — Ajustes autorizados sobre 25773421
+Fecha: 07/12/2026, America/Buenos_Aires.
+Estado: TAREA FINALIZADA dentro del alcance autorizado; pendiente de revisión del autor.
+Directivas: v1.4, metodología simplificada y protocolo obligatorio §8.
+Repositorio: /workspace/Sodoku-cpp
+Rama: integration/backdoor-17-18
+HEAD inicial y final: 25773421ab8ae44d97a3edfadd02cce054ffcdd6
+Sin commit, push, PR, merge, cambios de rama o aplicación del stash.
+
+1. RESUMEN DE RESULTADOS
+
+Se implementaron exclusivamente los dos ajustes pedidos:
+A. Las leyendas verdes del principal ahora dicen:
+   [2] [MODO PRUEBAS HABILITADO]
+   [8] [RESOLUCIÓN AUTORIZADA]
+   Conservan condiciones P/R, ubicación, verde, reset y redibujado existentes.
+B. N/n a «¿Deseás continuar en modo de pruebas? (S/N): » abre directamente
+   dificultad para una nueva por iniciarJuego(), sin submenús. El contexto
+   anterior permanece hasta la generación exitosa. Cancelación, EOF y fallo
+   de generación lo conservan íntegro, incluidos sus permisos.
+
+Compilación: GCC/G++ 14.2.0, C++17 -Wall -Wextra -pthread, sin errores ni advertencias.
+Casos instrumentados nuevos: 83/83 aprobados.
+Recorridos de la aplicación completa sin instrumentación: 4/4 aprobados.
+Fallos controlados de generación tras N de pruebas: 6/6 aprobados.
+Mermaid: 35/35 parseados y renderizados; tres ajustados, 32 idénticos.
+git diff --check: correcto, salida vacía.
+
+El CPP cambia exactamente dos literales y elimina un retorno condicional de
+N de pruebas, ajustando únicamente su comentario. Los otros 51 cuerpos de
+función, headers y todos los demás CPP permanecen íntegros. No se incorporan
+funciones, variables, tipos o constantes propias. No cambian otros textos,
+colores, pausas, permisos, autenticación, jugabilidad, ranking o persistencia.
+Solo src/Sodoku.cpp y siete Markdown correspondientes quedaron modificados.
+El informe y todas las evidencias están fuera del árbol versionado.
+
+2. ESTADO INICIAL, BASE Y RESPALDO DE EVIDENCIAS
+
+Se verificó al iniciar:
+- Rama integration/backdoor-17-18; HEAD 25773421ab8ae44d97a3edfadd02cce054ffcdd6.
+- Árbol de trabajo e índice limpios; no había modificaciones previas que mezclar.
+- Acceso a DIRECTIVAS.md v1.4 y a la fuente de las funciones afectadas.
+- Referencias Git y hashes de todos los archivos locales, incluidos datos
+  originales, informes históricos y binario preexistente, registrados antes.
+- Stash preexistente cbebe1af9f28220a3e07c250d527894dcbeb3e11 intacto, sin aplicar.
+
+No se deshizo la corrección de navegación publicada en 25773421 ni se revirtió
+el paquete 1. No se inició el paquete 2 ni otra intervención.
+Las evidencias de sesiones anteriores se conservaron; los resultados siguientes
+fueron obtenidos de esta versión modificada, sin presentar resultados históricos
+como pruebas nuevas. Se reutilizó la infraestructura de prueba externa.
+
+3. IMPLEMENTACIÓN, UBICACIONES Y FIRMAS
+
+Única función con cuerpo modificado: void menuPrincipal().
+- Definición antes: src/Sodoku.cpp:L572–L883.
+- Definición ahora: src/Sodoku.cpp:L572–L881.
+- Prototipo intacto: src/Sodoku.h:L57, void menuPrincipal();
+
+Intervenciones exactas:
+- src/Sodoku.cpp:L584, antes « [ACTIVADO]», ahora « [MODO PRUEBAS HABILITADO]».
+  Guarda existente: modoPruebasHabilitado en L582; colorTexto("verde") L583
+  y resetColor() L585 permanecen intactos.
+- src/Sodoku.cpp:L600, antes « [ACTIVADO]», ahora « [RESOLUCIÓN AUTORIZADA]».
+  Guarda existente: resolucionAutomaticaHabilitada en L598; verde L599 y
+  resetColor() L601 permanecen intactos.
+- Antes L690–L692: comentario y condición que hacían volver al principal
+  al recibir N en pruebas. Ahora L690: comentario de preparación de nueva;
+  se retiraron el if y break. El flujo cae en el bloque existente de nueva.
+- Ahora L692–L695: color verde, aviso de nueva existente, reset e iniciarJuego().
+  No se agregó una lectura, selector, confirmación, mensaje o pausa.
+
+La pregunta literal de pruebas en L658 sigue siendo la misma. La validación
+S/N completa en L660–L669 y todas las condiciones de elegibilidad permanecen.
+La rama S, incluida selección de nivel si necesario, no se modificó.
+La N de reanudación ordinaria mantiene su comportamiento previo.
+
+Funciones relacionadas SIN modificación:
+- void iniciarJuego(), src/Sodoku.cpp:L250–L279; prototipo Sodoku.h:L47.
+  Selecciona dificultad sin mutar contexto, retorna con 0/EOF, llama al
+  generador bool y compromete nivel/flags/máscara/fijas solo al éxito.
+- int seleccionarDificultad(), src/Sodoku.cpp:L204–L247; Sodoku.h:L46.
+  Mantiene presentación, validación, errores, pausas y contratos 0/EOF.
+- void jugarPartida(int nivel), src/Sodoku.cpp:L283–L473; Sodoku.h:L48.
+  Conserva el contexto ya creado/reanudado, sin generación adicional.
+- bool generarTableroAleatorio(int nivel), src/varios.cpp:L141–L192;
+  Sodoku.h:L43 y varios.h:L33; bool y rollback técnico de SOLUCION sin cambios.
+- void mostrarError(string mensaje), src/archivos.cpp:L30–L35;
+  archivos.h:L12; conserva su pausa.
+- void MSGPAUSA(), src/varios.cpp:L107–L112; varios.h:L27;
+  ignore y get intactos, sin refactor ni ampliación de EOF.
+
+Los rangos posteriores al retiro de dos líneas se desplazan sin cambios de cuerpo:
+procesarIngresoUsuario L885–1038 → L883–1036;
+configurarGameOver L1042–1087 → L1040–1085;
+main L1092–1098 → L1090–1096.
+Inventario: 52 implementaciones = 50 públicas y dos internas, 52 ocurrencias
+compatibles de prototipos públicos para 50 firmas únicas. Ninguna firma cambia.
+Los sitios de llamada siguen siendo 390; se actualizó su mapa documental.
+
+4. VARIABLES, PERMISOS Y ESTADO CONSERVADO
+
+P = modoPruebasHabilitado; R = resolucionAutomaticaHabilitada;
+M = modoCompetitivo; C = partidaEnCurso; S = SODOKU_RESUELTO.
+No se agrega ni modifica una asignación a esas variables en el CPP.
+Las dos sustituciones son presentación. Se eliminó exclusivamente un salto
+que impedía que N de pruebas alcanzase iniciarJuego().
+
+Contexto / entrada | Antes 25773421 | Ahora
+P true al redibujar principal [2] | [ACTIVADO] verde | [MODO PRUEBAS HABILITADO] verde.
+P false al redibujar [2] | Sin leyenda | Sin leyenda.
+R true al redibujar principal [8] | [ACTIVADO] verde | [RESOLUCIÓN AUTORIZADA] verde.
+R false al redibujar [8] | Sin leyenda | Sin leyenda.
+Prueba elegible, S/s | Reabrir contexto autorizado | Idéntico.
+Prueba elegible, N/n | Volver al principal | Ir directamente a dificultad de nueva.
+Después de N de pruebas, dificultad 0 | No existía ese recorrido | Volver conservando contexto completo.
+Después de N de pruebas, dificultad EOF | No existía ese recorrido | Retorno seguro con contexto completo.
+Después de N de pruebas, generación false | No existía ese recorrido | Rollback y contexto anterior conservado.
+Después de N de pruebas, generación correcta | No existía ese recorrido | Nueva con los reinicios ya existentes de P1.
+Reanudación ordinaria, S o N | Reanudar / nueva dificultad | Idéntico.
+S/N inválido o EOF en la pregunta | Error o retorno seguro | Idéntico.
+Sin prueba/reanudación elegible | Nueva/dificultad directamente | Idéntico.
+
+No se equipara la leyenda de [8] a su disponibilidad normal en libre: sigue
+mostrando R, exactamente como antes. P tampoco elimina otras guardias del
+tablero. Se mantienen Game Over, AUD-10 y la referencia SOLUCION específica.
+No se toca BackDoor [18], su selector, autenticación, guardias o colores.
+
+iniciarJuego conserva el compromiso tardío. Mientras solo se selecciona o
+cancela se preservan MATRIZ, SOLUCION, CELDAFIJA, MASCARA, nivel, intentos,
+endGame, tiempos y P/R/S/M/C. Tras generar correctamente se sustituyen los
+datos con el contrato ya aprobado: nivel elegido, intentos/tiempos iniciales,
+M/C true, S/P/R false y fijas de la nueva partida. No se cambia esa política.
+Reanudar sigue sin generar, y no consume ni revoca permisos por navegación.
+
+5. COMPILACIÓN Y AISLAMIENTO
+
+Compilador: g++ (Debian 14.2.0-19) 14.2.0.
+C++17, -Wall -Wextra -pthread en todas las compilaciones.
+Ejecutable de aplicación completa construido de los cinco CPP reales,
+sin edición ni instrumentación de la fuente. Objetos de prueba y arnés externo
+se compilaron aparte; el renombrado de main y contadores se hacen por opciones
+de compilación/enlace, sin símbolos nuevos dentro del código del proyecto.
+Comando de aplicación:
+
+g++ -std=c++17 -Wall -Wextra -pthread -I/workspace/Sodoku-cpp/src /workspace/Sodoku-cpp/src/Sodoku.cpp /workspace/Sodoku-cpp/src/archivos.cpp /workspace/Sodoku-cpp/src/backdoor.cpp /workspace/Sodoku-cpp/src/pantalla.cpp /workspace/Sodoku-cpp/src/varios.cpp -o /workspace/AJUSTE_LEYENDAS_NUEVA_PARTIDA_PRUEBAS_20261207/build/sodoku
+
+Etapa production: retorno=0; stderr vacío=True; stdout vacío=True.
+
+Etapa Sodoku.cpp: retorno=0; stderr vacío=True; stdout vacío=True.
+
+Etapa archivos.cpp: retorno=0; stderr vacío=True; stdout vacío=True.
+
+Etapa backdoor.cpp: retorno=0; stderr vacío=True; stdout vacío=True.
+
+Etapa pantalla.cpp: retorno=0; stderr vacío=True; stdout vacío=True.
+
+Etapa varios.cpp: retorno=0; stderr vacío=True; stdout vacío=True.
+
+Etapa harness: retorno=0; stderr vacío=True; stdout vacío=True.
+
+Compilación aislada de fallo 1: retorno=0; stderr vacío=True.
+
+Compilación aislada de fallo 2: retorno=0; stderr vacío=True.
+
+No se sobrescribió el binario preexistente del repositorio. Todos los procesos
+se ejecutaron con directorio de trabajo externo y partidas/scores ficticios.
+No se modificaron las partidas ni rankings originales; hashes antes/después
+confirmaron su integridad y la de todos los archivos ajenos al alcance.
+
+6. BATERÍA INSTRUMENTADA — 83/83 APROBADAS
+
+Comprobación con entradas controladas y prompts esperados, límites de tiempo,
+contadores reales de generación/resolución y snapshots de variables globales.
+No se considera aprobado un caso solo por salida 0: se contrastaron mensajes,
+recuentos, campos esperados, igualdad de snapshots y hashes de datos ficticios.
+
+Cada redibujado principal alcanzado compara las dos leyendas con P/R reales:
+presencia/ausencia, texto exacto y secuencia verde + etiqueta + reset.
+Se rechaza explícitamente [ACTIVADO] y cualquier texto del submenú numérico
+anterior. Los cuatro estados P/R se cubren en las tres dificultades.
+
+Campos de snapshot:
+mat=MATRIZ; sol=SOLUCION; fixed=CELDAFIJA; mask_hex=MASCARA;
+P/R/S/M/C; level=nivelCargado; attempts=intentosFallidos; endGame;
+duration=duracionAcumulada; session=tsSesionInicio; scores_hex=ranking.
+Se comparan todos al cancelar/EOF/fallar. Los recorridos que juegan comparan
+los datos/permisos pertinentes sin exigir que un reloj de sesión no avance.
+No se corrige ni se da por resuelta la acumulación o persistencia del tiempo.
+
+R01/R02: reanudar S y N→dificultad→0 en tres niveles × cuatro estados P/R.
+R03/R04: entrada directa, restricciones existentes y nueva exitosa por dificultad.
+R05: minúsculas, validación completa S/N, entradas inválidas y EOF.
+R06: S de pruebas intacta y N adaptada a dificultad→0; cancelación de nivel.
+R07: cinco suspensiones/reanudaciones por dificultad, generación inicial única.
+R08: carga ficticia por dificultad y legado sin referencia, reserva D11 intacta.
+R09: cancelar [8] antes de intentar conserva R, y S de reanudación no lo gasta.
+R10: N/n de pruebas→dificultad→0 en todos los niveles y ambos valores R.
+R11: N de pruebas→nueva exitosa, tres dificultades × ambos valores R.
+R12: N de pruebas en contexto libre completo→0 preserva la referencia ausente.
+R13: EOF en dificultad después de N de pruebas, ambos valores R.
+R14: dificultad 10 o abc, recuperación y 0 preservan el contexto completo.
+
+Detalle completo de casos. Bits iniciales: P=1, R=2, S=4, M=8, C=16.
+
+R01-resume-0-00 | APROBADA
+  Inicial: tablero=partial, nivel=0, bits=24, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'S\n' ; suspend: '0\n' ; after: '0\n'
+
+  Estados esperados observados: {"after": {"generations": 0, "solgens": 0}}
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,P,R,M,C,level,attempts,endGame,scores_hex
+
+  Pasos=4; datos ficticios íntegros=True; errores=[].
+
+R02-cancel-new-0-00 | APROBADA
+  Inicial: tablero=partial, nivel=0, bits=24, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'N\n' ; cancel: '0\n' ; after: '0\n'
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,mask_hex,P,R,S,M,C,level,attempts,endGame,duration,session,scores_hex
+
+  Recuentos exactos verificados: {"Presione Enter para continuar...": 0}
+
+  Pasos=4; datos ficticios íntegros=True; errores=[].
+
+R01-resume-0-01 | APROBADA
+  Inicial: tablero=partial, nivel=0, bits=26, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'S\n' ; suspend: '0\n' ; after: '0\n'
+
+  Estados esperados observados: {"after": {"generations": 0, "solgens": 0}}
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,P,R,M,C,level,attempts,endGame,scores_hex
+
+  Pasos=4; datos ficticios íntegros=True; errores=[].
+
+R02-cancel-new-0-01 | APROBADA
+  Inicial: tablero=partial, nivel=0, bits=26, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'N\n' ; cancel: '0\n' ; after: '0\n'
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,mask_hex,P,R,S,M,C,level,attempts,endGame,duration,session,scores_hex
+
+  Recuentos exactos verificados: {"Presione Enter para continuar...": 0}
+
+  Pasos=4; datos ficticios íntegros=True; errores=[].
+
+R01-resume-0-10 | APROBADA
+  Inicial: tablero=partial, nivel=0, bits=25, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'S\n' ; suspend: '0\n' ; after: '0\n'
+
+  Estados esperados observados: {"after": {"generations": 0, "solgens": 0}}
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,P,R,M,C,level,attempts,endGame,scores_hex
+
+  Pasos=4; datos ficticios íntegros=True; errores=[].
+
+R02-cancel-new-0-10 | APROBADA
+  Inicial: tablero=partial, nivel=0, bits=25, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'N\n' ; cancel: '0\n' ; after: '0\n'
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,mask_hex,P,R,S,M,C,level,attempts,endGame,duration,session,scores_hex
+
+  Recuentos exactos verificados: {"Presione Enter para continuar...": 0}
+
+  Pasos=4; datos ficticios íntegros=True; errores=[].
+
+R01-resume-0-11 | APROBADA
+  Inicial: tablero=partial, nivel=0, bits=27, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'S\n' ; suspend: '0\n' ; after: '0\n'
+
+  Estados esperados observados: {"after": {"generations": 0, "solgens": 0}}
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,P,R,M,C,level,attempts,endGame,scores_hex
+
+  Pasos=4; datos ficticios íntegros=True; errores=[].
+
+R02-cancel-new-0-11 | APROBADA
+  Inicial: tablero=partial, nivel=0, bits=27, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'N\n' ; cancel: '0\n' ; after: '0\n'
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,mask_hex,P,R,S,M,C,level,attempts,endGame,duration,session,scores_hex
+
+  Recuentos exactos verificados: {"Presione Enter para continuar...": 0}
+
+  Pasos=4; datos ficticios íntegros=True; errores=[].
+
+R01-resume-1-00 | APROBADA
+  Inicial: tablero=partial, nivel=1, bits=24, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'S\n' ; suspend: '0\n' ; after: '0\n'
+
+  Estados esperados observados: {"after": {"generations": 0, "solgens": 0}}
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,P,R,M,C,level,attempts,endGame,scores_hex
+
+  Pasos=4; datos ficticios íntegros=True; errores=[].
+
+R02-cancel-new-1-00 | APROBADA
+  Inicial: tablero=partial, nivel=1, bits=24, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'N\n' ; cancel: '0\n' ; after: '0\n'
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,mask_hex,P,R,S,M,C,level,attempts,endGame,duration,session,scores_hex
+
+  Recuentos exactos verificados: {"Presione Enter para continuar...": 0}
+
+  Pasos=4; datos ficticios íntegros=True; errores=[].
+
+R01-resume-1-01 | APROBADA
+  Inicial: tablero=partial, nivel=1, bits=26, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'S\n' ; suspend: '0\n' ; after: '0\n'
+
+  Estados esperados observados: {"after": {"generations": 0, "solgens": 0}}
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,P,R,M,C,level,attempts,endGame,scores_hex
+
+  Pasos=4; datos ficticios íntegros=True; errores=[].
+
+R02-cancel-new-1-01 | APROBADA
+  Inicial: tablero=partial, nivel=1, bits=26, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'N\n' ; cancel: '0\n' ; after: '0\n'
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,mask_hex,P,R,S,M,C,level,attempts,endGame,duration,session,scores_hex
+
+  Recuentos exactos verificados: {"Presione Enter para continuar...": 0}
+
+  Pasos=4; datos ficticios íntegros=True; errores=[].
+
+R01-resume-1-10 | APROBADA
+  Inicial: tablero=partial, nivel=1, bits=25, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'S\n' ; suspend: '0\n' ; after: '0\n'
+
+  Estados esperados observados: {"after": {"generations": 0, "solgens": 0}}
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,P,R,M,C,level,attempts,endGame,scores_hex
+
+  Pasos=4; datos ficticios íntegros=True; errores=[].
+
+R02-cancel-new-1-10 | APROBADA
+  Inicial: tablero=partial, nivel=1, bits=25, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'N\n' ; cancel: '0\n' ; after: '0\n'
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,mask_hex,P,R,S,M,C,level,attempts,endGame,duration,session,scores_hex
+
+  Recuentos exactos verificados: {"Presione Enter para continuar...": 0}
+
+  Pasos=4; datos ficticios íntegros=True; errores=[].
+
+R01-resume-1-11 | APROBADA
+  Inicial: tablero=partial, nivel=1, bits=27, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'S\n' ; suspend: '0\n' ; after: '0\n'
+
+  Estados esperados observados: {"after": {"generations": 0, "solgens": 0}}
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,P,R,M,C,level,attempts,endGame,scores_hex
+
+  Pasos=4; datos ficticios íntegros=True; errores=[].
+
+R02-cancel-new-1-11 | APROBADA
+  Inicial: tablero=partial, nivel=1, bits=27, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'N\n' ; cancel: '0\n' ; after: '0\n'
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,mask_hex,P,R,S,M,C,level,attempts,endGame,duration,session,scores_hex
+
+  Recuentos exactos verificados: {"Presione Enter para continuar...": 0}
+
+  Pasos=4; datos ficticios íntegros=True; errores=[].
+
+R01-resume-2-00 | APROBADA
+  Inicial: tablero=partial, nivel=2, bits=24, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'S\n' ; suspend: '0\n' ; after: '0\n'
+
+  Estados esperados observados: {"after": {"generations": 0, "solgens": 0}}
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,P,R,M,C,level,attempts,endGame,scores_hex
+
+  Pasos=4; datos ficticios íntegros=True; errores=[].
+
+R02-cancel-new-2-00 | APROBADA
+  Inicial: tablero=partial, nivel=2, bits=24, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'N\n' ; cancel: '0\n' ; after: '0\n'
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,mask_hex,P,R,S,M,C,level,attempts,endGame,duration,session,scores_hex
+
+  Recuentos exactos verificados: {"Presione Enter para continuar...": 0}
+
+  Pasos=4; datos ficticios íntegros=True; errores=[].
+
+R01-resume-2-01 | APROBADA
+  Inicial: tablero=partial, nivel=2, bits=26, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'S\n' ; suspend: '0\n' ; after: '0\n'
+
+  Estados esperados observados: {"after": {"generations": 0, "solgens": 0}}
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,P,R,M,C,level,attempts,endGame,scores_hex
+
+  Pasos=4; datos ficticios íntegros=True; errores=[].
+
+R02-cancel-new-2-01 | APROBADA
+  Inicial: tablero=partial, nivel=2, bits=26, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'N\n' ; cancel: '0\n' ; after: '0\n'
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,mask_hex,P,R,S,M,C,level,attempts,endGame,duration,session,scores_hex
+
+  Recuentos exactos verificados: {"Presione Enter para continuar...": 0}
+
+  Pasos=4; datos ficticios íntegros=True; errores=[].
+
+R01-resume-2-10 | APROBADA
+  Inicial: tablero=partial, nivel=2, bits=25, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'S\n' ; suspend: '0\n' ; after: '0\n'
+
+  Estados esperados observados: {"after": {"generations": 0, "solgens": 0}}
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,P,R,M,C,level,attempts,endGame,scores_hex
+
+  Pasos=4; datos ficticios íntegros=True; errores=[].
+
+R02-cancel-new-2-10 | APROBADA
+  Inicial: tablero=partial, nivel=2, bits=25, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'N\n' ; cancel: '0\n' ; after: '0\n'
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,mask_hex,P,R,S,M,C,level,attempts,endGame,duration,session,scores_hex
+
+  Recuentos exactos verificados: {"Presione Enter para continuar...": 0}
+
+  Pasos=4; datos ficticios íntegros=True; errores=[].
+
+R01-resume-2-11 | APROBADA
+  Inicial: tablero=partial, nivel=2, bits=27, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'S\n' ; suspend: '0\n' ; after: '0\n'
+
+  Estados esperados observados: {"after": {"generations": 0, "solgens": 0}}
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,P,R,M,C,level,attempts,endGame,scores_hex
+
+  Pasos=4; datos ficticios íntegros=True; errores=[].
+
+R02-cancel-new-2-11 | APROBADA
+  Inicial: tablero=partial, nivel=2, bits=27, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'N\n' ; cancel: '0\n' ; after: '0\n'
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,mask_hex,P,R,S,M,C,level,attempts,endGame,duration,session,scores_hex
+
+  Recuentos exactos verificados: {"Presione Enter para continuar...": 0}
+
+  Pasos=4; datos ficticios íntegros=True; errores=[].
+
+R03-direct-empty | APROBADA
+  Inicial: tablero=empty, nivel=-1, bits=0, intentos=0.
+  Entradas: enter: '2\n' ; cancel: '0\n' ; after: '0\n'
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,mask_hex,P,R,S,M,C,level,attempts,endGame,duration,session,scores_hex
+
+  Recuentos exactos verificados: {"⚠️  Hay una partida cargada. ¿Reanudarla? (s/n): ": 0, "¿Deseás continuar en modo de pruebas? (S/N): ": 0, "Presione Enter para continuar...": 0}
+
+  Pasos=3; datos ficticios íntegros=True; errores=[].
+
+R03-direct-closed-no-P | APROBADA
+  Inicial: tablero=complete, nivel=0, bits=12, intentos=1.
+  Entradas: enter: '2\n' ; cancel: '0\n' ; after: '0\n'
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,mask_hex,P,R,S,M,C,level,attempts,endGame,duration,session,scores_hex
+
+  Recuentos exactos verificados: {"⚠️  Hay una partida cargada. ¿Reanudarla? (s/n): ": 0, "¿Deseás continuar en modo de pruebas? (S/N): ": 0, "Presione Enter para continuar...": 0}
+
+  Pasos=3; datos ficticios íntegros=True; errores=[].
+
+R03-direct-free-partial-P | APROBADA
+  Inicial: tablero=partial, nivel=-1, bits=3, intentos=1.
+  Entradas: enter: '2\n' ; cancel: '0\n' ; after: '0\n'
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,mask_hex,P,R,S,M,C,level,attempts,endGame,duration,session,scores_hex
+
+  Recuentos exactos verificados: {"⚠️  Hay una partida cargada. ¿Reanudarla? (s/n): ": 0, "¿Deseás continuar en modo de pruebas? (S/N): ": 0, "Presione Enter para continuar...": 0}
+
+  Pasos=3; datos ficticios íntegros=True; errores=[].
+
+R03-direct-game-over | APROBADA
+  Inicial: tablero=partial, nivel=0, bits=11, intentos=3.
+  Entradas: enter: '2\n' ; cancel: '0\n' ; after: '0\n'
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,mask_hex,P,R,S,M,C,level,attempts,endGame,duration,session,scores_hex
+
+  Recuentos exactos verificados: {"⚠️  Hay una partida cargada. ¿Reanudarla? (s/n): ": 0, "¿Deseás continuar en modo de pruebas? (S/N): ": 0, "Presione Enter para continuar...": 0}
+
+  Pasos=3; datos ficticios íntegros=True; errores=[].
+
+R03-direct-free-closed-partial | APROBADA
+  Inicial: tablero=partial, nivel=-1, bits=7, intentos=1.
+  Entradas: enter: '2\n' ; cancel: '0\n' ; after: '0\n'
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,mask_hex,P,R,S,M,C,level,attempts,endGame,duration,session,scores_hex
+
+  Recuentos exactos verificados: {"⚠️  Hay una partida cargada. ¿Reanudarla? (s/n): ": 0, "¿Deseás continuar en modo de pruebas? (S/N): ": 0, "Presione Enter para continuar...": 0}
+
+  Pasos=3; datos ficticios íntegros=True; errores=[].
+
+R04-new-0 | APROBADA
+  Inicial: tablero=empty, nivel=-1, bits=0, intentos=0.
+  Entradas: enter: '2\n' ; difficulty: '1\n' ; created: '\n' ; suspend: '0\n' ; after: '0\n'
+
+  Estados esperados observados: {"created": {"C": 1, "M": 1, "P": 0, "R": 0, "S": 0, "attempts": 0, "duration": 0, "generations": 1, "level": 0, "session": 0, "solgens": 1}}
+
+  Mensajes esperados observados: ["Dificultad seleccionada: FACIL"]
+
+  Recuentos exactos verificados: {"⚠️  Hay una partida cargada. ¿Reanudarla? (s/n): ": 0, "¿Deseás continuar en modo de pruebas? (S/N): ": 0}
+
+  Pasos=5; datos ficticios íntegros=True; errores=[].
+
+R04-new-1 | APROBADA
+  Inicial: tablero=empty, nivel=-1, bits=0, intentos=0.
+  Entradas: enter: '2\n' ; difficulty: '2\n' ; created: '\n' ; suspend: '0\n' ; after: '0\n'
+
+  Estados esperados observados: {"created": {"C": 1, "M": 1, "P": 0, "R": 0, "S": 0, "attempts": 0, "duration": 0, "generations": 1, "level": 1, "session": 0, "solgens": 1}}
+
+  Mensajes esperados observados: ["Dificultad seleccionada: MEDIA"]
+
+  Recuentos exactos verificados: {"⚠️  Hay una partida cargada. ¿Reanudarla? (s/n): ": 0, "¿Deseás continuar en modo de pruebas? (S/N): ": 0}
+
+  Pasos=5; datos ficticios íntegros=True; errores=[].
+
+R04-new-2 | APROBADA
+  Inicial: tablero=empty, nivel=-1, bits=0, intentos=0.
+  Entradas: enter: '2\n' ; difficulty: '3\n' ; created: '\n' ; suspend: '0\n' ; after: '0\n'
+
+  Estados esperados observados: {"created": {"C": 1, "M": 1, "P": 0, "R": 0, "S": 0, "attempts": 0, "duration": 0, "generations": 1, "level": 2, "session": 0, "solgens": 1}}
+
+  Mensajes esperados observados: ["Dificultad seleccionada: DIFICIL"]
+
+  Recuentos exactos verificados: {"⚠️  Hay una partida cargada. ¿Reanudarla? (s/n): ": 0, "¿Deseás continuar en modo de pruebas? (S/N): ": 0}
+
+  Pasos=5; datos ficticios íntegros=True; errores=[].
+
+R04-new-after-N | APROBADA
+  Inicial: tablero=partial, nivel=0, bits=27, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'N\n' ; difficulty: '2\n' ; created: '\n' ; suspend: '0\n' ; after: '0\n'
+
+  Estados esperados observados: {"created": {"C": 1, "M": 1, "P": 0, "R": 0, "S": 0, "attempts": 0, "generations": 1, "level": 1}}
+
+  Mensajes esperados observados: ["Dificultad seleccionada: MEDIA"]
+
+  Pasos=6; datos ficticios íntegros=True; errores=[].
+
+R05-answer-s | APROBADA
+  Inicial: tablero=partial, nivel=0, bits=27, intentos=1.
+  Entradas: enter: '2\n' ; answer: 's\n' ; suspend: '0\n' ; after: '0\n'
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,P,R,M,C,level,attempts,endGame,scores_hex
+
+  Pasos=4; datos ficticios íntegros=True; errores=[].
+
+R05-answer-n | APROBADA
+  Inicial: tablero=partial, nivel=0, bits=27, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'n\n' ; cancel: '0\n' ; after: '0\n'
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,mask_hex,P,R,S,M,C,level,attempts,endGame,duration,session,scores_hex
+
+  Pasos=4; datos ficticios íntegros=True; errores=[].
+
+R05-answer-Si | APROBADA
+  Inicial: tablero=partial, nivel=0, bits=27, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'Si\n' ; invalid: '\n' ; after: '0\n'
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,mask_hex,P,R,S,M,C,level,attempts,endGame,duration,session,scores_hex
+
+  Mensajes esperados observados: ["Respuesta invalida. Ingrese S o N."]
+
+  Pasos=4; datos ficticios íntegros=True; errores=[].
+
+R05-answer-S_N | APROBADA
+  Inicial: tablero=partial, nivel=0, bits=27, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'S N\n' ; invalid: '\n' ; after: '0\n'
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,mask_hex,P,R,S,M,C,level,attempts,endGame,duration,session,scores_hex
+
+  Mensajes esperados observados: ["Respuesta invalida. Ingrese S o N."]
+
+  Pasos=4; datos ficticios íntegros=True; errores=[].
+
+R05-answer-1 | APROBADA
+  Inicial: tablero=partial, nivel=0, bits=27, intentos=1.
+  Entradas: enter: '2\n' ; answer: '1\n' ; invalid: '\n' ; after: '0\n'
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,mask_hex,P,R,S,M,C,level,attempts,endGame,duration,session,scores_hex
+
+  Mensajes esperados observados: ["Respuesta invalida. Ingrese S o N."]
+
+  Pasos=4; datos ficticios íntegros=True; errores=[].
+
+R05-answer-0 | APROBADA
+  Inicial: tablero=partial, nivel=0, bits=27, intentos=1.
+  Entradas: enter: '2\n' ; answer: '0\n' ; invalid: '\n' ; after: '0\n'
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,mask_hex,P,R,S,M,C,level,attempts,endGame,duration,session,scores_hex
+
+  Mensajes esperados observados: ["Respuesta invalida. Ingrese S o N."]
+
+  Pasos=4; datos ficticios íntegros=True; errores=[].
+
+R05-answer-abc | APROBADA
+  Inicial: tablero=partial, nivel=0, bits=27, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'abc\n' ; invalid: '\n' ; after: '0\n'
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,mask_hex,P,R,S,M,C,level,attempts,endGame,duration,session,scores_hex
+
+  Mensajes esperados observados: ["Respuesta invalida. Ingrese S o N."]
+
+  Pasos=4; datos ficticios íntegros=True; errores=[].
+
+R05-eof-resume | APROBADA
+  Inicial: tablero=partial, nivel=0, bits=27, intentos=1.
+  Entradas: enter: '2\n' ; answer: EOF
+
+  Igualdades verificadas: initial → final: mat,sol,fixed,mask_hex,P,R,S,M,C,level,attempts,endGame,duration,session,scores_hex
+
+  Recuentos exactos verificados: {"Presione Enter para continuar...": 0}
+
+  Pasos=2; datos ficticios íntegros=True; errores=[].
+
+R05-eof-new | APROBADA
+  Inicial: tablero=partial, nivel=0, bits=27, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'N\n' ; eof: EOF
+
+  Igualdades verificadas: initial → final: mat,sol,fixed,mask_hex,P,R,S,M,C,level,attempts,endGame,duration,session,scores_hex
+
+  Recuentos exactos verificados: {"Presione Enter para continuar...": 0}
+
+  Pasos=3; datos ficticios íntegros=True; errores=[].
+
+R05-no-newline-resume | APROBADA
+  Inicial: tablero=partial, nivel=0, bits=27, intentos=1.
+  Entradas: enter: '2\n' ; char: 'S' ; eof: EOF
+
+  Igualdades verificadas: initial → final: mat,sol,fixed,mask_hex,P,R,S,M,C,level,attempts,endGame,duration,session,scores_hex
+
+  Recuentos exactos verificados: {"Presione Enter para continuar...": 0}
+
+  Pasos=3; datos ficticios íntegros=True; errores=[].
+
+R05-eof-direct | APROBADA
+  Inicial: tablero=empty, nivel=-1, bits=0, intentos=1.
+  Entradas: enter: '2\n' ; eof: EOF
+
+  Igualdades verificadas: initial → final: mat,sol,fixed,mask_hex,P,R,S,M,C,level,attempts,endGame,duration,session,scores_hex
+
+  Recuentos exactos verificados: {"Presione Enter para continuar...": 0}
+
+  Pasos=2; datos ficticios íntegros=True; errores=[].
+
+R06-test-N-0 | APROBADA
+  Inicial: tablero=complete, nivel=0, bits=13, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'N\n' ; cancel: '0\n' ; after: '0\n'
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,mask_hex,P,R,S,M,C,level,attempts,endGame,duration,session,scores_hex
+
+  Mensajes esperados observados: ["El Sudoku ya está resuelto."]
+
+  Recuentos exactos verificados: {">> ": 1, "Presione Enter para continuar...": 0}
+
+  Pasos=4; datos ficticios íntegros=True; errores=[].
+
+R06-test-S-0 | APROBADA
+  Inicial: tablero=complete, nivel=0, bits=13, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'S\n' ; suspend: '0\n' ; after: '0\n'
+
+  Estados esperados observados: {"suspend": {"C": 1, "P": 1, "R": 0, "S": 0, "generations": 0}}
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,level,attempts,P,R,scores_hex
+
+  Pasos=4; datos ficticios íntegros=True; errores=[].
+
+R06-test-N-1 | APROBADA
+  Inicial: tablero=complete, nivel=0, bits=15, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'N\n' ; cancel: '0\n' ; after: '0\n'
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,mask_hex,P,R,S,M,C,level,attempts,endGame,duration,session,scores_hex
+
+  Mensajes esperados observados: ["El Sudoku ya está resuelto."]
+
+  Recuentos exactos verificados: {">> ": 1, "Presione Enter para continuar...": 0}
+
+  Pasos=4; datos ficticios íntegros=True; errores=[].
+
+R06-test-S-1 | APROBADA
+  Inicial: tablero=complete, nivel=0, bits=15, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'S\n' ; suspend: '0\n' ; after: '0\n'
+
+  Estados esperados observados: {"suspend": {"C": 1, "P": 1, "R": 1, "S": 0, "generations": 0}}
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,level,attempts,P,R,scores_hex
+
+  Pasos=4; datos ficticios íntegros=True; errores=[].
+
+R06-test-partial-closed | APROBADA
+  Inicial: tablero=partial, nivel=0, bits=15, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'S\n' ; suspend: '0\n' ; after: '0\n'
+
+  Estados esperados observados: {"suspend": {"C": 1, "P": 1, "R": 1, "S": 0, "generations": 0}}
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,level,attempts,P,R
+
+  Pasos=4; datos ficticios íntegros=True; errores=[].
+
+R06-test-eof | APROBADA
+  Inicial: tablero=complete, nivel=0, bits=15, intentos=1.
+  Entradas: enter: '2\n' ; answer: EOF
+
+  Igualdades verificadas: initial → final: mat,sol,fixed,mask_hex,P,R,S,M,C,level,attempts,endGame,duration,session,scores_hex
+
+  Recuentos exactos verificados: {"Presione Enter para continuar...": 0}
+
+  Pasos=2; datos ficticios íntegros=True; errores=[].
+
+R06-test-invalid | APROBADA
+  Inicial: tablero=complete, nivel=0, bits=15, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'Si\n' ; invalid: '\n' ; after: '0\n'
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,mask_hex,P,R,S,M,C,level,attempts,endGame,duration,session,scores_hex
+
+  Pasos=4; datos ficticios íntegros=True; errores=[].
+
+R06-test-level-cancel | APROBADA
+  Inicial: tablero=noreference, nivel=-1, bits=3, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'S\n' ; cancel: '0\n' ; after: '0\n'
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,mask_hex,P,R,S,M,C,level,attempts,endGame,duration,session,scores_hex
+
+  Recuentos exactos verificados: {"Presione Enter para continuar...": 0}
+
+  Pasos=4; datos ficticios íntegros=True; errores=[].
+
+R06-promote-free | APROBADA
+  Inicial: tablero=noreference, nivel=-1, bits=3, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'S\n' ; difficulty: '3\n' ; suspend: '0\n' ; after: '0\n'
+
+  Estados esperados observados: {"suspend": {"C": 1, "M": 1, "P": 1, "R": 1, "S": 0, "generations": 0, "level": 2}}
+
+  Pasos=5; datos ficticios íntegros=True; errores=[].
+
+R07-five-resume-0 | APROBADA
+  Inicial: tablero=empty, nivel=-1, bits=0, intentos=0.
+  Entradas: enter: '2\n' ; difficulty: '1\n' ; created: '\n' ; suspend0: '0\n' ; enter0: '2\n' ; resume0: 'S\n' ; suspend1: '0\n' ; enter1: '2\n' ; resume1: 'S\n' ; suspend2: '0\n' ; enter2: '2\n' ; resume2: 'S\n' ; suspend3: '0\n' ; enter3: '2\n' ; resume3: 'S\n' ; suspend4: '0\n' ; enter4: '2\n' ; resume4: 'S\n' ; suspend5: '0\n' ; after: '0\n'
+
+  Estados esperados observados: {"after": {"C": 1, "generations": 1, "level": 0, "solgens": 1}}
+
+  Igualdades verificadas: suspend0 → after: mat,sol,fixed,P,R,M,C,level,attempts,endGame,scores_hex
+
+  Pasos=20; datos ficticios íntegros=True; errores=[].
+
+R07-five-resume-1 | APROBADA
+  Inicial: tablero=empty, nivel=-1, bits=0, intentos=0.
+  Entradas: enter: '2\n' ; difficulty: '2\n' ; created: '\n' ; suspend0: '0\n' ; enter0: '2\n' ; resume0: 'S\n' ; suspend1: '0\n' ; enter1: '2\n' ; resume1: 'S\n' ; suspend2: '0\n' ; enter2: '2\n' ; resume2: 'S\n' ; suspend3: '0\n' ; enter3: '2\n' ; resume3: 'S\n' ; suspend4: '0\n' ; enter4: '2\n' ; resume4: 'S\n' ; suspend5: '0\n' ; after: '0\n'
+
+  Estados esperados observados: {"after": {"C": 1, "generations": 1, "level": 1, "solgens": 1}}
+
+  Igualdades verificadas: suspend0 → after: mat,sol,fixed,P,R,M,C,level,attempts,endGame,scores_hex
+
+  Pasos=20; datos ficticios íntegros=True; errores=[].
+
+R07-five-resume-2 | APROBADA
+  Inicial: tablero=empty, nivel=-1, bits=0, intentos=0.
+  Entradas: enter: '2\n' ; difficulty: '3\n' ; created: '\n' ; suspend0: '0\n' ; enter0: '2\n' ; resume0: 'S\n' ; suspend1: '0\n' ; enter1: '2\n' ; resume1: 'S\n' ; suspend2: '0\n' ; enter2: '2\n' ; resume2: 'S\n' ; suspend3: '0\n' ; enter3: '2\n' ; resume3: 'S\n' ; suspend4: '0\n' ; enter4: '2\n' ; resume4: 'S\n' ; suspend5: '0\n' ; after: '0\n'
+
+  Estados esperados observados: {"after": {"C": 1, "generations": 1, "level": 2, "solgens": 1}}
+
+  Igualdades verificadas: suspend0 → after: mat,sol,fixed,P,R,M,C,level,attempts,endGame,scores_hex
+
+  Pasos=20; datos ficticios íntegros=True; errores=[].
+
+R08-load-0 | APROBADA
+  Inicial: tablero=partial, nivel=0, bits=27, intentos=1.
+  Entradas: load: '5\n' ; select: '1\n' ; loaded: '\n' ; after_load: '2\n' ; answer: 'S\n' ; suspend: '0\n' ; after: '0\n'
+
+  Estados esperados observados: {"after": {"C": 1, "M": 1, "P": 0, "R": 0, "S": 0, "attempts": 1, "generations": 0, "level": 0}}
+
+  Igualdades verificadas: after_load → after: mat,sol,fixed,P,R,M,C,level,attempts,endGame,scores_hex
+
+  Pasos=7; datos ficticios íntegros=True; errores=[].
+
+R08-load-1 | APROBADA
+  Inicial: tablero=partial, nivel=1, bits=27, intentos=1.
+  Entradas: load: '5\n' ; select: '1\n' ; loaded: '\n' ; after_load: '2\n' ; answer: 'S\n' ; suspend: '0\n' ; after: '0\n'
+
+  Estados esperados observados: {"after": {"C": 1, "M": 1, "P": 0, "R": 0, "S": 0, "attempts": 1, "generations": 0, "level": 1}}
+
+  Igualdades verificadas: after_load → after: mat,sol,fixed,P,R,M,C,level,attempts,endGame,scores_hex
+
+  Pasos=7; datos ficticios íntegros=True; errores=[].
+
+R08-load-2 | APROBADA
+  Inicial: tablero=partial, nivel=2, bits=27, intentos=1.
+  Entradas: load: '5\n' ; select: '1\n' ; loaded: '\n' ; after_load: '2\n' ; answer: 'S\n' ; suspend: '0\n' ; after: '0\n'
+
+  Estados esperados observados: {"after": {"C": 1, "M": 1, "P": 0, "R": 0, "S": 0, "attempts": 1, "generations": 0, "level": 2}}
+
+  Igualdades verificadas: after_load → after: mat,sol,fixed,P,R,M,C,level,attempts,endGame,scores_hex
+
+  Pasos=7; datos ficticios íntegros=True; errores=[].
+
+R08-legacy-reserve | APROBADA
+  Inicial: tablero=partial, nivel=0, bits=27, intentos=1.
+  Entradas: load: '5\n' ; select: '1\n' ; after_load: '2\n' ; answer: 'S\n' ; suspend: '0\n' ; after: '0\n'
+
+  Estados esperados observados: {"after": {"C": 1, "P": 0, "R": 0, "attempts": 0, "generations": 0}}
+
+  Igualdades verificadas: after_load → after: mat,sol,fixed,P,R,M,C,level,attempts,endGame,scores_hex
+
+  Pasos=6; datos ficticios íntegros=True; errores=[].
+
+R09-R-cancel-and-resume | APROBADA
+  Inicial: tablero=partial, nivel=0, bits=27, intentos=1.
+  Entradas: auto: '8\n' ; cancelauto: 'N\n' ; after_cancel: '2\n' ; answer: 'S\n' ; suspend: '0\n' ; after: '0\n'
+
+  Estados esperados observados: {"after": {"P": 1, "R": 1, "generations": 0}, "after_cancel": {"P": 1, "R": 1, "solvers": 0}}
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,P,R,M,C,level,attempts,endGame,scores_hex
+
+  Pasos=6; datos ficticios íntegros=True; errores=[].
+
+R10-test-new-cancel-0-0-n | APROBADA
+  Inicial: tablero=complete, nivel=0, bits=13, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'n\n' ; cancel: '0\n' ; after: '0\n'
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,mask_hex,P,R,S,M,C,level,attempts,endGame,duration,session,scores_hex
+
+  Recuentos exactos verificados: {">> ": 1, "Presione Enter para continuar...": 0}
+
+  Pasos=4; datos ficticios íntegros=True; errores=[].
+
+R10-test-new-cancel-0-1-n | APROBADA
+  Inicial: tablero=complete, nivel=0, bits=15, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'n\n' ; cancel: '0\n' ; after: '0\n'
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,mask_hex,P,R,S,M,C,level,attempts,endGame,duration,session,scores_hex
+
+  Recuentos exactos verificados: {">> ": 1, "Presione Enter para continuar...": 0}
+
+  Pasos=4; datos ficticios íntegros=True; errores=[].
+
+R10-test-new-cancel-1-0-N | APROBADA
+  Inicial: tablero=complete, nivel=1, bits=13, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'N\n' ; cancel: '0\n' ; after: '0\n'
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,mask_hex,P,R,S,M,C,level,attempts,endGame,duration,session,scores_hex
+
+  Recuentos exactos verificados: {">> ": 1, "Presione Enter para continuar...": 0}
+
+  Pasos=4; datos ficticios íntegros=True; errores=[].
+
+R10-test-new-cancel-1-0-n | APROBADA
+  Inicial: tablero=complete, nivel=1, bits=13, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'n\n' ; cancel: '0\n' ; after: '0\n'
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,mask_hex,P,R,S,M,C,level,attempts,endGame,duration,session,scores_hex
+
+  Recuentos exactos verificados: {">> ": 1, "Presione Enter para continuar...": 0}
+
+  Pasos=4; datos ficticios íntegros=True; errores=[].
+
+R10-test-new-cancel-1-1-N | APROBADA
+  Inicial: tablero=complete, nivel=1, bits=15, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'N\n' ; cancel: '0\n' ; after: '0\n'
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,mask_hex,P,R,S,M,C,level,attempts,endGame,duration,session,scores_hex
+
+  Recuentos exactos verificados: {">> ": 1, "Presione Enter para continuar...": 0}
+
+  Pasos=4; datos ficticios íntegros=True; errores=[].
+
+R10-test-new-cancel-1-1-n | APROBADA
+  Inicial: tablero=complete, nivel=1, bits=15, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'n\n' ; cancel: '0\n' ; after: '0\n'
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,mask_hex,P,R,S,M,C,level,attempts,endGame,duration,session,scores_hex
+
+  Recuentos exactos verificados: {">> ": 1, "Presione Enter para continuar...": 0}
+
+  Pasos=4; datos ficticios íntegros=True; errores=[].
+
+R10-test-new-cancel-2-0-N | APROBADA
+  Inicial: tablero=complete, nivel=2, bits=13, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'N\n' ; cancel: '0\n' ; after: '0\n'
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,mask_hex,P,R,S,M,C,level,attempts,endGame,duration,session,scores_hex
+
+  Recuentos exactos verificados: {">> ": 1, "Presione Enter para continuar...": 0}
+
+  Pasos=4; datos ficticios íntegros=True; errores=[].
+
+R10-test-new-cancel-2-0-n | APROBADA
+  Inicial: tablero=complete, nivel=2, bits=13, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'n\n' ; cancel: '0\n' ; after: '0\n'
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,mask_hex,P,R,S,M,C,level,attempts,endGame,duration,session,scores_hex
+
+  Recuentos exactos verificados: {">> ": 1, "Presione Enter para continuar...": 0}
+
+  Pasos=4; datos ficticios íntegros=True; errores=[].
+
+R10-test-new-cancel-2-1-N | APROBADA
+  Inicial: tablero=complete, nivel=2, bits=15, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'N\n' ; cancel: '0\n' ; after: '0\n'
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,mask_hex,P,R,S,M,C,level,attempts,endGame,duration,session,scores_hex
+
+  Recuentos exactos verificados: {">> ": 1, "Presione Enter para continuar...": 0}
+
+  Pasos=4; datos ficticios íntegros=True; errores=[].
+
+R10-test-new-cancel-2-1-n | APROBADA
+  Inicial: tablero=complete, nivel=2, bits=15, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'n\n' ; cancel: '0\n' ; after: '0\n'
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,mask_hex,P,R,S,M,C,level,attempts,endGame,duration,session,scores_hex
+
+  Recuentos exactos verificados: {">> ": 1, "Presione Enter para continuar...": 0}
+
+  Pasos=4; datos ficticios íntegros=True; errores=[].
+
+R11-test-new-create-0-0 | APROBADA
+  Inicial: tablero=complete, nivel=0, bits=13, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'N\n' ; difficulty: '1\n' ; created: '\n' ; suspend: '0\n' ; after: '0\n'
+
+  Estados esperados observados: {"created": {"C": 1, "M": 1, "P": 0, "R": 0, "S": 0, "attempts": 0, "duration": 0, "generations": 1, "level": 0, "session": 0, "solgens": 1}}
+
+  Mensajes esperados observados: ["Dificultad seleccionada: FACIL"]
+
+  Recuentos exactos verificados: {"¿Deseás continuar en modo de pruebas? (S/N): ": 1}
+
+  Pasos=6; datos ficticios íntegros=True; errores=[].
+
+R11-test-new-create-0-1 | APROBADA
+  Inicial: tablero=complete, nivel=0, bits=15, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'N\n' ; difficulty: '1\n' ; created: '\n' ; suspend: '0\n' ; after: '0\n'
+
+  Estados esperados observados: {"created": {"C": 1, "M": 1, "P": 0, "R": 0, "S": 0, "attempts": 0, "duration": 0, "generations": 1, "level": 0, "session": 0, "solgens": 1}}
+
+  Mensajes esperados observados: ["Dificultad seleccionada: FACIL"]
+
+  Recuentos exactos verificados: {"¿Deseás continuar en modo de pruebas? (S/N): ": 1}
+
+  Pasos=6; datos ficticios íntegros=True; errores=[].
+
+R11-test-new-create-1-0 | APROBADA
+  Inicial: tablero=complete, nivel=0, bits=13, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'N\n' ; difficulty: '2\n' ; created: '\n' ; suspend: '0\n' ; after: '0\n'
+
+  Estados esperados observados: {"created": {"C": 1, "M": 1, "P": 0, "R": 0, "S": 0, "attempts": 0, "duration": 0, "generations": 1, "level": 1, "session": 0, "solgens": 1}}
+
+  Mensajes esperados observados: ["Dificultad seleccionada: MEDIA"]
+
+  Recuentos exactos verificados: {"¿Deseás continuar en modo de pruebas? (S/N): ": 1}
+
+  Pasos=6; datos ficticios íntegros=True; errores=[].
+
+R11-test-new-create-1-1 | APROBADA
+  Inicial: tablero=complete, nivel=0, bits=15, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'N\n' ; difficulty: '2\n' ; created: '\n' ; suspend: '0\n' ; after: '0\n'
+
+  Estados esperados observados: {"created": {"C": 1, "M": 1, "P": 0, "R": 0, "S": 0, "attempts": 0, "duration": 0, "generations": 1, "level": 1, "session": 0, "solgens": 1}}
+
+  Mensajes esperados observados: ["Dificultad seleccionada: MEDIA"]
+
+  Recuentos exactos verificados: {"¿Deseás continuar en modo de pruebas? (S/N): ": 1}
+
+  Pasos=6; datos ficticios íntegros=True; errores=[].
+
+R11-test-new-create-2-0 | APROBADA
+  Inicial: tablero=complete, nivel=0, bits=13, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'N\n' ; difficulty: '3\n' ; created: '\n' ; suspend: '0\n' ; after: '0\n'
+
+  Estados esperados observados: {"created": {"C": 1, "M": 1, "P": 0, "R": 0, "S": 0, "attempts": 0, "duration": 0, "generations": 1, "level": 2, "session": 0, "solgens": 1}}
+
+  Mensajes esperados observados: ["Dificultad seleccionada: DIFICIL"]
+
+  Recuentos exactos verificados: {"¿Deseás continuar en modo de pruebas? (S/N): ": 1}
+
+  Pasos=6; datos ficticios íntegros=True; errores=[].
+
+R11-test-new-create-2-1 | APROBADA
+  Inicial: tablero=complete, nivel=0, bits=15, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'N\n' ; difficulty: '3\n' ; created: '\n' ; suspend: '0\n' ; after: '0\n'
+
+  Estados esperados observados: {"created": {"C": 1, "M": 1, "P": 0, "R": 0, "S": 0, "attempts": 0, "duration": 0, "generations": 1, "level": 2, "session": 0, "solgens": 1}}
+
+  Mensajes esperados observados: ["Dificultad seleccionada: DIFICIL"]
+
+  Recuentos exactos verificados: {"¿Deseás continuar en modo de pruebas? (S/N): ": 1}
+
+  Pasos=6; datos ficticios íntegros=True; errores=[].
+
+R12-free-test-new-cancel-0 | APROBADA
+  Inicial: tablero=noreference, nivel=-1, bits=1, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'N\n' ; cancel: '0\n' ; after: '0\n'
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,mask_hex,P,R,S,M,C,level,attempts,endGame,duration,session,scores_hex
+
+  Recuentos exactos verificados: {">> ": 1, "Presione Enter para continuar...": 0}
+
+  Pasos=4; datos ficticios íntegros=True; errores=[].
+
+R13-test-new-eof-0 | APROBADA
+  Inicial: tablero=complete, nivel=0, bits=13, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'N\n' ; eof: EOF
+
+  Igualdades verificadas: initial → final: mat,sol,fixed,mask_hex,P,R,S,M,C,level,attempts,endGame,duration,session,scores_hex
+
+  Recuentos exactos verificados: {"Presione Enter para continuar...": 0}
+
+  Pasos=3; datos ficticios íntegros=True; errores=[].
+
+R12-free-test-new-cancel-1 | APROBADA
+  Inicial: tablero=noreference, nivel=-1, bits=3, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'N\n' ; cancel: '0\n' ; after: '0\n'
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,mask_hex,P,R,S,M,C,level,attempts,endGame,duration,session,scores_hex
+
+  Recuentos exactos verificados: {">> ": 1, "Presione Enter para continuar...": 0}
+
+  Pasos=4; datos ficticios íntegros=True; errores=[].
+
+R13-test-new-eof-1 | APROBADA
+  Inicial: tablero=complete, nivel=0, bits=15, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'N\n' ; eof: EOF
+
+  Igualdades verificadas: initial → final: mat,sol,fixed,mask_hex,P,R,S,M,C,level,attempts,endGame,duration,session,scores_hex
+
+  Recuentos exactos verificados: {"Presione Enter para continuar...": 0}
+
+  Pasos=3; datos ficticios íntegros=True; errores=[].
+
+R14-test-new-invalid-difficulty-10 | APROBADA
+  Inicial: tablero=complete, nivel=0, bits=15, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'N\n' ; invalid_difficulty: '10\n' ; error: '\n' ; cancel: '0\n' ; after: '0\n'
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,mask_hex,P,R,S,M,C,level,attempts,endGame,duration,session,scores_hex
+
+  Recuentos exactos verificados: {">> ": 2, "Presione Enter para continuar...": 1}
+
+  Pasos=6; datos ficticios íntegros=True; errores=[].
+
+R14-test-new-invalid-difficulty-abc | APROBADA
+  Inicial: tablero=complete, nivel=0, bits=15, intentos=1.
+  Entradas: enter: '2\n' ; answer: 'N\n' ; invalid_difficulty: 'abc\n' ; error: '\n\n' ; cancel: '0\n' ; after: '0\n'
+
+  Igualdades verificadas: initial → after: mat,sol,fixed,mask_hex,P,R,S,M,C,level,attempts,endGame,duration,session,scores_hex
+
+  Recuentos exactos verificados: {">> ": 2, "Presione Enter para continuar...": 1}
+
+  Pasos=6; datos ficticios íntegros=True; errores=[].
+
+7. CUATRO RECORRIDOS DE APLICACIÓN COMPLETA
+
+Binario de producción sin instrumentación, interacción automática mediante PTY.
+Todos terminaron con retorno 0, sin modificar los archivos ficticios de entrada.
+El eco de credenciales se deshabilitó y los logs no las exponen.
+
+N1 | APROBADA. Nueva media con avisos vigentes, suspensión, N al reanudar,
+dificultad 0 y cinco S de reanudación. Una única generación visible.
+
+N2 | APROBADA. Carga parcial, rechazo de Si, S de reanudación, acceso 98
+con autenticación, concesión conjunta existente desde la jugabilidad,
+regreso y suspensión; N→dificultad→0 conserva P/R. Leyendas nuevas presentes.
+
+N3 | APROBADA. Carga completa y concesión de P; N de pruebas abre dificultad,
+0 vuelve y conserva P; S posterior permite ingresar y suspender el mismo
+contexto. Verifica que el nuevo camino N no causa descarte prematuro.
+
+N4 | APROBADA. Carga completa, concesión conjunta de P/R y verificación de
+ambas leyendas; N de pruebas→dificultad media→nueva generación correcta;
+suspensión y redibujado sin leyendas, según el reinicio ya vigente de P1.
+
+Son verificaciones automatizadas en Cloud Linux; no pruebas manuales del autor
+en Zorin OS o Windows. Se mantienen pendientes esas comprobaciones visuales.
+
+8. SEIS FALLOS CONTROLADOS — CONTEXTO ANTERIOR CONSERVADO
+
+Se creó una copia de varios.cpp fuera del repositorio, sustituyendo solo la
+dependencia generarSodokuResuelto por un stub que ensucia SOLUCION[0][0] con
+un valor ficticio inválido y retorna false. El generador bool y su rollback,
+iniciarJuego y menuPrincipal reales permanecieron sin cambios adicionales.
+Los originales y los cinco CPP del proyecto no se editaron para esta prueba.
+
+Se ejecutó N de pruebas→dificultad→fallo→retorno al principal en cada nivel
+inicial 0/1/2, con R false/true y P true. La pausa de error existente se consumió
+sin agregar otra en la solución. Una tentativa de generación por caso,
+sin iniciar nueva jugabilidad ni descartar la anterior.
+
+G0-0 | APROBADA | nivel inicial=0; R inicial=0; generación intentada=1; datos ficticios íntegros=True.
+
+G0-1 | APROBADA | nivel inicial=0; R inicial=1; generación intentada=1; datos ficticios íntegros=True.
+
+G1-0 | APROBADA | nivel inicial=1; R inicial=0; generación intentada=1; datos ficticios íntegros=True.
+
+G1-1 | APROBADA | nivel inicial=1; R inicial=1; generación intentada=1; datos ficticios íntegros=True.
+
+G2-0 | APROBADA | nivel inicial=2; R inicial=0; generación intentada=1; datos ficticios íntegros=True.
+
+G2-1 | APROBADA | nivel inicial=2; R inicial=1; generación intentada=1; datos ficticios íntegros=True.
+
+Campos comparados idénticos antes/después en los seis: mat, sol, fixed, mask_hex, P, R, S, M, C, level, attempts, endGame, duration, session, scores_hex.
+
+9. AJUSTE DEL ARNÉS Y LÍMITES DE LAS VERIFICACIONES
+
+La primera ejecución instrumentada completó correctamente 82 casos. En R14
+con abc, el plan externo había enviado una sola nueva línea al helper de pausa
+después de que seleccionarDificultad ya descartara el texto inválido. El helper
+existente realiza ignore y get, por lo que el plan necesitaba dos nuevas líneas.
+La ausencia del prompt siguiente interrumpió el comprobador; no se considera
+un aprobado ese intento inicial. Se conservaron sus logs en
+harness_pause_first_attempt/ y se ajustó solo la entrada externa del caso.
+
+Se mantuvieron los 82 resultados válidos y se completó únicamente el caso
+restante con la secuencia correcta. Resultado final: 83/83. No se modificó
+MSGPAUSA ni el selector, no se atribuye una nueva causa o cierre a ARQ-14 y
+no se amplía INC-EOF-01. El comportamiento previo se identifica expresamente
+para distinguir lecturas de pausa y lecturas de dificultad.
+
+No hubo fallos de producto en la batería final. El control estático de cambios
+confirma que todos los helpers y sus pausas son idénticos a 25773421.
+No se ejecutó una nueva campaña con ASan/UBSan ni se reutilizan sus recuentos
+históricos como resultado de esta intervención acotada.
+
+10. DOCUMENTACIÓN Y DIAGRAMAS
+
+Se actualizaron únicamente siete Markdown correspondientes:
+- CHANGELOG_Sodoku_C++.md: nueva entrada fechada; conserva entrada histórica
+  de 25773421 con su comportamiento anterior.
+- DIRECTIVAS.md: rótulos actuales en la comprobación de filas 2/8 y registro
+  del ajuste autorizado; conserva versión v1.4 y protocolo §8.
+- UX.md: etiquetas explícitas y N de pruebas→dificultad, cancelación segura.
+- FUNCIONES.md: rangos/sitios desplazados dos líneas y firma intacta; ninguna
+  relación nueva entre funciones ni cambio en sus 14 diagramas.
+- FLUJOS.md: FL-03 separa N→nueva de inválida/EOF→retorno seguro; las otras
+  once vistas de flujo son idénticas.
+- ESTADOS.md: ED-01 precisa N de reanudación o pruebas→selección; conserva
+  estados, las demás transiciones y sus otras cinco vistas.
+- INTERFAZ.md: nuevas maquetas de leyendas, condiciones/verde, N de pruebas;
+  UI-NAV ajusta la etiqueta de navegación. No se altera otro menú.
+
+Las notas superiores identifican base 25773421 y prevalencia vigente, sin
+reescribir los TXT históricos. Las menciones [ACTIVADO] en antecedentes D/O12
+conservan su carácter histórico. La política P/R sigue siendo la aprobada.
+ARQUITECTURA.md, CONVENCIONES.md, README.md de diagramas, registros de incidencias
+e informes previos: SIN CAMBIOS. No se agrega API, estado, módulo o formato.
+Se preservan las etiquetas Lnnn y la compatibilidad de las 52 declaraciones.
+
+Validación Mermaid: 35/35 parseados y renderizados en Chromium con el bundle
+local de Mermaid. 35 SVG y tres PNG de vistas cambiadas conservados fuera del
+repositorio. Los otros 32 bloques son idénticos a la base.
+
+diagram-01 | docs/diagramas/ARQUITECTURA.md bloque 1 | APROBADO | IDÉNTICO | render=683.84375×424.
+
+diagram-02 | docs/diagramas/ARQUITECTURA.md bloque 2 | APROBADO | IDÉNTICO | render=489.140625×907.75.
+
+diagram-03 | docs/diagramas/ESTADOS.md bloque 1 | APROBADO | AJUSTADO | render=1489.9375×344.75.
+
+diagram-04 | docs/diagramas/ESTADOS.md bloque 2 | APROBADO | IDÉNTICO | render=1114.40625×339.5.
+
+diagram-05 | docs/diagramas/ESTADOS.md bloque 3 | APROBADO | IDÉNTICO | render=1584×265.296875.
+
+diagram-06 | docs/diagramas/ESTADOS.md bloque 4 | APROBADO | IDÉNTICO | render=864.46875×1208.71875.
+
+diagram-07 | docs/diagramas/ESTADOS.md bloque 5 | APROBADO | IDÉNTICO | render=1584×148.578125.
+
+diagram-08 | docs/diagramas/ESTADOS.md bloque 6 | APROBADO | IDÉNTICO | render=1584×497.796875.
+
+diagram-09 | docs/diagramas/FLUJOS.md bloque 1 | APROBADO | IDÉNTICO | render=1201.75×1015.
+
+diagram-10 | docs/diagramas/FLUJOS.md bloque 2 | APROBADO | IDÉNTICO | render=1173.390625×766.5625.
+
+diagram-11 | docs/diagramas/FLUJOS.md bloque 3 | APROBADO | AJUSTADO | render=1584×1650.3125.
+
+diagram-12 | docs/diagramas/FLUJOS.md bloque 4 | APROBADO | IDÉNTICO | render=1242.40625×940.578125.
+
+diagram-13 | docs/diagramas/FLUJOS.md bloque 5 | APROBADO | IDÉNTICO | render=1497.90625×1642.96875.
+
+diagram-14 | docs/diagramas/FLUJOS.md bloque 6 | APROBADO | IDÉNTICO | render=1584×3087.25.
+
+diagram-15 | docs/diagramas/FLUJOS.md bloque 7 | APROBADO | IDÉNTICO | render=631.1875×786.921875.
+
+diagram-16 | docs/diagramas/FLUJOS.md bloque 8 | APROBADO | IDÉNTICO | render=1168.046875×1775.78125.
+
+diagram-17 | docs/diagramas/FLUJOS.md bloque 9 | APROBADO | IDÉNTICO | render=1501.8125×1771.328125.
+
+diagram-18 | docs/diagramas/FLUJOS.md bloque 10 | APROBADO | IDÉNTICO | render=1362.9375×665.984375.
+
+diagram-19 | docs/diagramas/FLUJOS.md bloque 11 | APROBADO | IDÉNTICO | render=1584×991.34375.
+
+diagram-20 | docs/diagramas/FLUJOS.md bloque 12 | APROBADO | IDÉNTICO | render=1584×493.421875.
+
+diagram-21 | docs/diagramas/FUNCIONES.md bloque 1 | APROBADO | IDÉNTICO | render=1542.671875×1277.
+
+diagram-22 | docs/diagramas/FUNCIONES.md bloque 2 | APROBADO | IDÉNTICO | render=1003.6875×913.
+
+diagram-23 | docs/diagramas/FUNCIONES.md bloque 3 | APROBADO | IDÉNTICO | render=1049.03125×713.
+
+diagram-24 | docs/diagramas/FUNCIONES.md bloque 4 | APROBADO | IDÉNTICO | render=506.0625×497.
+
+diagram-25 | docs/diagramas/FUNCIONES.md bloque 5 | APROBADO | IDÉNTICO | render=516.4375×413.5.
+
+diagram-26 | docs/diagramas/FUNCIONES.md bloque 6 | APROBADO | IDÉNTICO | render=456.84375×497.
+
+diagram-27 | docs/diagramas/FUNCIONES.md bloque 7 | APROBADO | IDÉNTICO | render=502.140625×361.5.
+
+diagram-28 | docs/diagramas/FUNCIONES.md bloque 8 | APROBADO | IDÉNTICO | render=541.3125×509.5.
+
+diagram-29 | docs/diagramas/FUNCIONES.md bloque 9 | APROBADO | IDÉNTICO | render=933.34375×524.
+
+diagram-30 | docs/diagramas/FUNCIONES.md bloque 10 | APROBADO | IDÉNTICO | render=533.890625×264.
+
+diagram-31 | docs/diagramas/FUNCIONES.md bloque 11 | APROBADO | IDÉNTICO | render=550.78125×264.
+
+diagram-32 | docs/diagramas/FUNCIONES.md bloque 12 | APROBADO | IDÉNTICO | render=1452.59375×1149.5.
+
+diagram-33 | docs/diagramas/FUNCIONES.md bloque 13 | APROBADO | IDÉNTICO | render=510.140625×262.
+
+diagram-34 | docs/diagramas/FUNCIONES.md bloque 14 | APROBADO | IDÉNTICO | render=1283.6875×542.5.
+
+diagram-35 | docs/diagramas/INTERFAZ.md bloque 1 | APROBADO | AJUSTADO | render=1584×422.328125.
+
+11. ESTATUS DE CUMPLIMIENTO Y PENDIENTES
+
+138/138 controles finales de alcance/integridad/documentación conformes.
+Se conservaron por hash 56 archivos preexistentes ajenos a los ocho modificados,
+incluidos informes históricos, todos los otros CPP/H, partidas, scores y binario.
+El CPP nuevo equivale exactamente a las dos sustituciones de texto y la supresión
+del retorno N autorizado. Secuencia completa de colorTexto/resetColor idéntica;
+todos los literales restantes y las otras 51 funciones permanecen idénticos.
+No se agrega ninguna lectura ni nuevo selector o símbolo propio.
+
+Se mantienen expresamente:
+- Programa v0.9.4 y DIRECTIVAS v1.4.
+- 15 incidencias pendientes; no se declara ningún cierre adicional.
+- ARQ-02/03/04 técnicamente corregidas, pendientes de validación/cierre del autor.
+- O12 histórico 14/17 más tres parcialmente verificadas; no se declara fallo.
+- BD-02.2.A en 15/18, sin cierre anticipado.
+- Reserva D11: no reconstruir SOLUCION ausente en archivos antiguos; su
+  terminación competitiva normal sigue limitada hasta el paquete 3.
+- AUD-10, ranking normal, política de múltiples soluciones y guardias existentes.
+- Fijaciones administrativas deliberadas, protección ordinaria de fijas,
+  autenticación, persistencia y ciclos de vida de P/R.
+- ARQ-14 P3/PENDIENTE e INC-EOF-01 ALTA/PENDIENTE, sin ampliación de alcance.
+- Problemas históricos de tiempos sin corregir ni cerrar.
+
+Pruebas manuales propuestas, NO ejecutadas por el autor en esta intervención:
+M01. Con P/R activos, observar texto exacto de ambas leyendas y su verde;
+     revocar cada permiso para comprobar ausencia de su etiqueta.
+M02. Con tablero resuelto y P, responder N, cancelar dificultad con 0 y volver
+     a solicitar pruebas; el tablero y los permisos deben seguir intactos.
+M03. Repetir N de pruebas y elegir una dificultad: la nueva sustituye la previa
+     solo al generar correctamente; se conservan los reinicios ya vigentes.
+M04. Comprobar que S de reanudación/pruebas, BackDoor [18] y otras pantallas
+     mantengan su presentación y comportamiento aprobados.
+
+Las pruebas automatizadas observan estados y ANSI en Cloud Linux. No certifican
+colores específicos de otra terminal o una campaña manual realizada en Zorin.
+La revisión del autor permanece pendiente; no se inicia una nueva fase.
+
+12. BALANCE, EVIDENCIAS Y ESTADO GIT
+
+ docs/CHANGELOG_Sodoku_C++.md |  8 +++++
+ docs/DIRECTIVAS.md           |  6 +++-
+ docs/UX.md                   |  8 ++++-
+ docs/diagramas/ESTADOS.md    | 10 ++++--
+ docs/diagramas/FLUJOS.md     | 11 ++++--
+ docs/diagramas/FUNCIONES.md  | 80 ++++++++++++++++++++++++--------------------
+ docs/diagramas/INTERFAZ.md   | 25 +++++++++++---
+ src/Sodoku.cpp               |  8 ++---
+ 8 files changed, 103 insertions(+), 53 deletions(-)
+
+Añadidas / eliminadas por archivo:
+8	0	docs/CHANGELOG_Sodoku_C++.md
+5	1	docs/DIRECTIVAS.md
+7	1	docs/UX.md
+8	2	docs/diagramas/ESTADOS.md
+9	2	docs/diagramas/FLUJOS.md
+43	37	docs/diagramas/FUNCIONES.md
+20	5	docs/diagramas/INTERFAZ.md
+3	5	src/Sodoku.cpp
+
+Total: +103 / -53 = +50 líneas netas de proyecto.
+CPP: +3 / -5 = -2 líneas netas.
+Documentación: +100 / -48 = +52 líneas netas.
+El informe consolidado es externo y no cuenta como archivo nuevo del repo.
+
+Estado final: ocho archivos modificados, índice vacío, ningún archivo nuevo
+sin seguimiento. HEAD y rama siguen siendo los iniciales, todas las refs
+permanecen intactas y no se efectuó ninguna operación Git de publicación.
+main y stash anterior intactos; no se aplicó stash ni se fusionaron ramas.
+
+git status --short:
+ M docs/CHANGELOG_Sodoku_C++.md
+ M docs/DIRECTIVAS.md
+ M docs/UX.md
+ M docs/diagramas/ESTADOS.md
+ M docs/diagramas/FLUJOS.md
+ M docs/diagramas/FUNCIONES.md
+ M docs/diagramas/INTERFAZ.md
+ M src/Sodoku.cpp
+
+Evidencias externas: /workspace/AJUSTE_LEYENDAS_NUEVA_PARTIDA_PRUEBAS_20261207
+
+baseline.json | SHA-256 2159ea82253c1cc90242f5bd240852eb341c8a9a52ed539e9af7cee404e234a8
+
+build_results.json | SHA-256 636402f31bf967e81b72936cde4f1082edea5f83aa4d27c5bcc813f9448f13ab
+
+cases.json | SHA-256 c3e3a7bc303a281c41c3e9091ee774e0c30bdb70d60457009b6f744b6d985a75
+
+results.json | SHA-256 21a30adef17563c3c7a572875360cea7de56cb36bbf3acbdfc93361e7dcb1c2b
+
+native_results.json | SHA-256 10c24fa12f11b289354a04441680224ebf2c0b6e269916dc64f5dbd59e0e23c4
+
+failure_results.json | SHA-256 8637f082bbd25c6d8a735823ab79b8e97900d17b3355d0587d15eac22a173e64
+
+static_results.json | SHA-256 911d4ad4d3c4d9916a44cdcbaf68b6243c529ac57c660b5ffb1806d51f16d37c
+
+final_verifications.json | SHA-256 3b5a6b7112e13748bc322327706465f1a0d7c0e105607d12b599939038db93eb
+
+inventario_funciones.json | SHA-256 3e2877dda93a50ac493bc65f06883b49731412ca844d3d93014941fdfbc03a2b
+
+DOCUMENTACION_CAMBIOS.json | SHA-256 128def66212addb65bd6e3bb8ba7100ca2c4c2e498b0cbee22c27e9a4a3a7d7e
+
+mermaid/summary.json | SHA-256 9c9acb50095a1dc423f038bf08d8a9645699f74fa689f5e658930aea720c394b
+
+DIFF_COMPLETO_AJUSTE_LEYENDAS_NUEVA_PARTIDA_PRUEBAS_20261207.diff | SHA-256 6339936552b502f7216d8e701bc2276481aa0992492f3abf8d4bf77f365eb9b0
+
+Los scripts, planes de entrada, logs, snapshots, objetos, binarios de prueba,
+SVG y PNG se conservan allí como evidencias complementarias. No se incorporan
+al repositorio ni se exige entrega adicional de esos artefactos.
+
+13. DIFF COMPLETO CONTRA 25773421
+
+A continuación, contenido íntegro de git diff --no-ext-diff --unified=3 para
+los ocho archivos modificados. No se omite ningún hunk ni se resumen cambios.
+BEGIN_DIFF_COMPLETO
+
+diff --git a/docs/CHANGELOG_Sodoku_C++.md b/docs/CHANGELOG_Sodoku_C++.md
+index 1861502..60ef19d 100644
+--- a/docs/CHANGELOG_Sodoku_C++.md
++++ b/docs/CHANGELOG_Sodoku_C++.md
+@@ -7,6 +7,14 @@
+ ---
+ 
+ 
++### Ajuste de leyendas y N de ingreso de pruebas — 07/12/2026 (v0.9.4)
++
++- Sobre 25773421: [2] usa `[MODO PRUEBAS HABILITADO]` y [8] `[RESOLUCIÓN AUTORIZADA]`; se mantienen verde, condiciones P/R, posición y redibujado.
++- N en la pregunta de ingreso de pruebas abre directamente dificultad para una nueva, conservando el contexto hasta generar correctamente. No agrega submenús ni altera la S, validaciones, permisos, otros textos o colores.
++- Se conserva la cancelación segura del paquete 1. Compilación y pruebas aisladas se registran en el TXT consolidado externo de esta intervención; validación visual manual pendiente. No cambia versión ni se cierran incidencias; sin commit/push.
++
++---
++
+ ### Corrección de navegación y presentación de [2] — 07/12/2026 (v0.9.4)
+ 
+ - Sobre 2dc9bf8, retirar el selector numerico nuevo de [2]; recuperar S/N original para reanudar/pruebas e ingreso directo a dificultad cuando corresponda. N al reanudar inicia seleccion de nueva, N de pruebas retorna al principal; se conserva la cancelacion segura de P1 sin pausa adicional.
+diff --git a/docs/DIRECTIVAS.md b/docs/DIRECTIVAS.md
+index d4dfeae..18cdd7b 100644
+--- a/docs/DIRECTIVAS.md
++++ b/docs/DIRECTIVAS.md
+@@ -63,7 +63,7 @@ Además de la prueba de modificación/borrado de celdas, conviene cubrir al meno
+    * BD-01: debe aceptar exclusivamente SuperUsuario (2); rechazar las claves retiradas y `0000`, sin mostrar credenciales. Conservar las guardias internas de permisos.
+ 2. En BackDoor, ejecutar [18] y comprobar ACTIVO/INACTIVO en verde/rojo. [1]/[2] habilitan solo su permiso si estaba inactivo; si estaba activo, confirmar S/N completo para revocar o conservar. El otro permiso y S no cambian. [3] abre administración conjunta: 1 habilita ambos y S=false, 2 revoca ambos conservando S, 0 vuelve a permisos. El 0 de permisos vuelve al BackDoor sin cambiar banderas ni agregar pausa.
+ 
+-   * Validar la línea completa, sufijos, rango y EOF. mostrarError incluye su pausa; tras cada resultado válido/N hay una pausa compartida y se permanece en permisos (N2). No extender 98/99/100 a estos selectores. Las filas principales 2/8 muestran [ACTIVADO] verde solo con P/R=true; el refresco ocurre al redibujar, sin limpieza adicional.
++   * Validar la línea completa, sufijos, rango y EOF. mostrarError incluye su pausa; tras cada resultado válido/N hay una pausa compartida y se permanece en permisos (N2). No extender 98/99/100 a estos selectores. Las filas principales 2/8 muestran [MODO PRUEBAS HABILITADO] / [RESOLUCIÓN AUTORIZADA] en verde solo con P/R=true; el refresco ocurre al redibujar, sin limpieza adicional.
+ 3. BD-02.1: verificar mediante una invocación interna aislada de `subMenuBackDoor(0)` y `subMenuBackDoor(1)` que se muestre la identificación del nivel, “Nivel de acceso deshabilitado.” y se retorne antes del selector de herramientas. Esos perfiles ya no son autenticables mediante BD-01. La guardia interna de “salida total” se conserva, pero no se alcanza desde esos niveles.
+ 
+    * No debe leerse una opción, ejecutarse una herramienta ni salir del programa. `mostrarError()` conserva su pausa compartida; no se garantiza un único Enter ni cobertura EOF adicional. Propuesta histórica: [informe incremental BD-02.1](informes/INFORME_INCREMENTAL_BD_02_01_20261201.txt). Cierre aprobado el **01/12/2026** sobre `43ffc871e12138d63b7c61d11643f07340ed976e`: P01/P02/P03 suman 28/28 casos aislados aprobados, y P08 conserva estados y datos en las mismas 28/28 invocaciones ([validación, L19–L26](informes/INFORME_VALIDACION_FUNCIONAL_BD_02_01_20261201.txt#L19-L26)). P04–P07 no se ejecutaron en esa batería; las 5/5 comprobaciones manuales en Zorin fueron confirmadas por el autor y no se les asignan esos identificadores. BD-02.1 queda aprobada al 100 % dentro de su alcance; compilación sin errores ni advertencias, firmas compatibles al 100 %, 35/35 Mermaid y reducción de 31 líneas. INC-EOF-01 permanece ALTA/PENDIENTE y se conservan las otras 19 observaciones.
+@@ -283,3 +283,7 @@ ARQ-02/03/04: implementación y verificación automática efectuadas, **PENDIENT
+ ## Corrección acotada autorizada — 07/12/2026 (v1.4 conservada)
+ 
+ Base 2dc9bf8. Restaurar S/N en [2] y entrada directa a dificultad cuando corresponda; retirar selector 1/2/0. Recuperar exclusivamente los dos avisos originales de inicio/dificultad y sus colores/presentacion. No reintroducir nombres locales eliminados: usar nivelIndex existente para imprimir la dificultad. Mantener respuestas completas, EOF seguro, cancelacion sin perdida de contexto ni pausa adicional, una generacion por nueva y ninguna por reanudacion. No restaurar revocaciones por navegacion ni el desbloqueo S2; otras opciones y helpers intactos. Verificar casos con datos ficticios aislados y recorridos de la aplicacion completa; no trasladar resultados historicos como pruebas nuevas. Conservar 35 Mermaid, reserva D11, 15 pendientes, O12 historico14/17 con tres parciales y BD-02.2.A15/18. Sin commit/push. La metodologia v1.4 y el protocolo §8 no cambian.
++
++## Ajuste de leyendas y N de pruebas — 07/12/2026, v1.4 conservada
++
++Autorización acotada sobre 25773421: cambiar solo las dos leyendas principales y enviar N de ingreso de pruebas a dificultad para nueva. Conservar las condiciones P/R y el color verde; otros textos, colores, opciones y permisos intactos. No introducir símbolos propios ni selectores nuevos. El contexto anterior debe conservarse al cancelar, ante EOF o fallo de generación; solo una nueva generación correcta compromete su reemplazo. La S de pruebas y reanudación no cambia. Verificar con datos ficticios aislados y actualizar las vistas de navegación/estados y los sitios desplazados de llamadas. Mantener v0.9.4, DIRECTIVAS v1.4, 35 Mermaid, reserva D11, 15 pendientes, O12 14/17 más tres parciales y BD-02.2.A 15/18. No iniciar paquete 2 ni publicar sin autorización.
+diff --git a/docs/UX.md b/docs/UX.md
+index 4d1cc52..559af67 100644
+--- a/docs/UX.md
++++ b/docs/UX.md
+@@ -280,4 +280,10 @@ No se requiere recordar un código nuevo para cancelar ni se cambia 98/0/99 en j
+ 
+ ## Corrección autorizada de navegación/presentación — 07/12/2026
+ 
+-Se retira solo el nuevo selector numerico de [2]. Se recuperan las preguntas originales de reanudacion/pruebas y los avisos originales «MODO COMPETITIVO – NUEVA PARTIDA» y «Dificultad seleccionada: …», con colores y saltos originales. N al reanudar prepara una nueva; N en pruebas vuelve al principal. Respuestas completas S/N; entrada invalida o EOF no descartan la partida. La nueva solo sustituye datos tras generacion exitosa; cancelar dificultad sigue sin pausa adicional. No cambian los permisos, otros menus, ranking, carga, fijas o tiempo del paquete 1. Reserva D11 y pendientes conservados; no se inicia paquete 2.
++Se retira solo el nuevo selector numerico de [2]. Se recuperan las preguntas originales de reanudacion/pruebas y los avisos originales «MODO COMPETITIVO – NUEVA PARTIDA» y «Dificultad seleccionada: …», con colores y saltos originales. N al reanudar prepara una nueva; N en pruebas pasa directamente a dificultad para una nueva conservando la anterior hasta generación correcta. Respuestas completas S/N; entrada invalida o EOF no descartan la partida. La nueva solo sustituye datos tras generacion exitosa; cancelar dificultad sigue sin pausa adicional. No cambian los permisos, otros menus, ranking, carga, fijas o tiempo del paquete 1. Reserva D11 y pendientes conservados; no se inicia paquete 2.
++
++## Ajuste autorizado sobre 25773421 — 07/12/2026
++
++En el principal, P muestra `[MODO PRUEBAS HABILITADO]` junto a [2] y R muestra `[RESOLUCIÓN AUTORIZADA]` junto a [8]. Se conserva el verde y cada condición; las menciones a `[ACTIVADO]` en D/O12 son antecedentes. No cambian disponibilidad, consumo o revocación de permisos.
++
++N de ingreso de pruebas abre dificultad para una nueva partida. 0/EOF o fallo de generación conservan el contexto anterior y los permisos; solo la generación correcta lo reemplaza con el reinicio ya aprobado. No se agrega otro selector ni cambia la S de reanudación/pruebas, la protección de fijas, el ranking o las pausas. D11, 15 pendientes, O12 histórico 14/17 y BD-02.2.A 15/18 permanecen.
+diff --git a/docs/diagramas/ESTADOS.md b/docs/diagramas/ESTADOS.md
+index 701c336..c7d2108 100644
+--- a/docs/diagramas/ESTADOS.md
++++ b/docs/diagramas/ESTADOS.md
+@@ -1,5 +1,7 @@
+ # Estados de las partidas — Sodoku C++ v0.9.4
+ 
++> **Ajuste autorizado sobre `25773421ab8ae44d97a3edfadd02cce054ffcdd6` — 07/12/2026.** Las leyendas verdes vigentes son `[MODO PRUEBAS HABILITADO]` en [2] y `[RESOLUCIÓN AUTORIZADA]` en [8], condicionadas a los mismos permisos P/R. N de ingreso en pruebas pasa a dificultad para una nueva partida, conservando la anterior hasta generar correctamente. Esta actualización prevalece sobre las menciones anteriores a N de pruebas como retorno al principal y a `[ACTIVADO]` como texto vigente. No cambia otros mensajes, colores ni contratos técnicos. Revisión local sin commit/push.
++
+ > **Corrección autorizada del 07/12/2026, base `2dc9bf89de84e008ba2738518f5b24f1cf78142a`.** Se retira solo el selector numerico de [2], se recuperan sus preguntas S/N y el ingreso directo a dificultad cuando corresponde, junto con los dos avisos originales de inicio/dificultad. Se mantienen los contratos tecnicos del paquete 1, las validaciones completas y la cancelacion segura sin pausas adicionales. Revision local sin commit/push; la descripcion siguiente prevalece sobre la navegacion numerica documentada en la intervencion anterior.
+ 
+ > **Actualización vigente — paquete 1, 05/12/2026.** Base `3099d8d9cd445f8ec50c6245eeaacdfa27ec98e9`, cambios locales sin publicar; programa v0.9.4, DIRECTIVAS v1.4. Implementación y validación automatizada dentro del alcance aprobado; revisión/validación manual pendiente. Los apartados fechados H/I/AUD/C/D conservan sus antecedentes, no prevalecen sobre el contrato de paquete 1 descrito al final. Los Mermaid ajustados representan el código local actual; las etiquetas `Lnnn` siguen identificando líneas del TXT histórico, nunca líneas nuevas de fuente. Informe consolidado: [INFORME_IMPLEMENTACION_PAQUETE_1_20261205.txt](../informes/INFORME_IMPLEMENTACION_PAQUETE_1_20261205.txt).
+@@ -78,7 +80,7 @@ stateDiagram-v2
+     E00 --> Menu: main
+     Menu --> E01: [1] solo si contexto libre
+     E01 --> Menu: ERROR_SALIR por 0 o EOF en fila
+-    Menu --> Seleccion: Nueva directa o N al reanudar
++    Menu --> Seleccion: Nueva directa o N al reanudar o en pruebas
+     Seleccion --> E02: dificultad y generacion exitosas
+     Seleccion --> Menu: cancelar o fallar, estado intacto
+     Menu --> E03: S al reanudar o S de prueba autorizada
+@@ -326,4 +328,8 @@ ARQ-02/03/04 quedan corregidas y comprobadas automáticamente dentro de paquete
+ 
+ ## Corrección de [2] — estados conservados
+ 
+-El selector numerico se sustituye por las preguntas S/N originales. S al reanudar conserva el contexto abierto; N prepara nueva dificultad sin mutar datos hasta generar correctamente. N de pruebas conserva el estado y vuelve al principal. Cancelar dificultad o encontrar EOF conserva matrices, fijas, nivel, fallos, permisos y banderas. ED-01 solo precisa las etiquetas de navegacion; sus estados y las otras cinco vistas no cambian. Ni la restauracion de mensajes ni el recorrido S/N reintroducen esPartidaNueva, revocaciones por navegacion o regeneracion al reanudar. No se cierran incidencias ni se amplian permisos.
++El selector numerico se sustituye por las preguntas S/N originales. S al reanudar conserva el contexto abierto; N prepara nueva dificultad sin mutar datos hasta generar correctamente. N de pruebas pasa a dificultad para nueva conservando el estado hasta generar correctamente. Cancelar dificultad o encontrar EOF conserva matrices, fijas, nivel, fallos, permisos y banderas. ED-01 solo precisa las etiquetas de navegacion; sus estados y las otras cinco vistas no cambian. Ni la restauracion de mensajes ni el recorrido S/N reintroducen esPartidaNueva, revocaciones por navegacion o regeneracion al reanudar. No se cierran incidencias ni se amplian permisos.
++
++## Ajuste acotado sobre 25773421
++
++ED-01 precisa que N al reanudar y N al solicitar pruebas preparan una nueva: no cierran, reabren ni descartan por sí mismas la partida actual. Cancelación, EOF y fallo de generación preservan el estado previo; solo el éxito compromete una nueva partida con el contrato ya vigente. P/R siguen siendo los mismos ejes y sus leyendas solo cambian de texto. No se agregan estados ni se modifican los otros cinco diagramas; D11 y los 15 pendientes se conservan.
+diff --git a/docs/diagramas/FLUJOS.md b/docs/diagramas/FLUJOS.md
+index 8e125df..599699e 100644
+--- a/docs/diagramas/FLUJOS.md
++++ b/docs/diagramas/FLUJOS.md
+@@ -1,5 +1,7 @@
+ # Flujos del programa — Sodoku C++ v0.9.4
+ 
++> **Ajuste autorizado sobre `25773421ab8ae44d97a3edfadd02cce054ffcdd6` — 07/12/2026.** Las leyendas verdes vigentes son `[MODO PRUEBAS HABILITADO]` en [2] y `[RESOLUCIÓN AUTORIZADA]` en [8], condicionadas a los mismos permisos P/R. N de ingreso en pruebas pasa a dificultad para una nueva partida, conservando la anterior hasta generar correctamente. Esta actualización prevalece sobre las menciones anteriores a N de pruebas como retorno al principal y a `[ACTIVADO]` como texto vigente. No cambia otros mensajes, colores ni contratos técnicos. Revisión local sin commit/push.
++
+ > **Corrección autorizada del 07/12/2026, base `2dc9bf89de84e008ba2738518f5b24f1cf78142a`.** Se retira solo el selector numerico de [2], se recuperan sus preguntas S/N y el ingreso directo a dificultad cuando corresponde, junto con los dos avisos originales de inicio/dificultad. Se mantienen los contratos tecnicos del paquete 1, las validaciones completas y la cancelacion segura sin pausas adicionales. Revision local sin commit/push; la descripcion siguiente prevalece sobre la navegacion numerica documentada en la intervencion anterior.
+ 
+ > **Actualización vigente — paquete 1, 05/12/2026.** Base `3099d8d9cd445f8ec50c6245eeaacdfa27ec98e9`, cambios locales sin publicar; programa v0.9.4, DIRECTIVAS v1.4. Implementación y validación automatizada dentro del alcance aprobado; revisión/validación manual pendiente. Los apartados fechados H/I/AUD/C/D conservan sus antecedentes, no prevalecen sobre el contrato de paquete 1 descrito al final. Los Mermaid ajustados representan el código local actual; las etiquetas `Lnnn` siguen identificando líneas del TXT histórico, nunca líneas nuevas de fuente. Informe consolidado: [INFORME_IMPLEMENTACION_PAQUETE_1_20261205.txt](../informes/INFORME_IMPLEMENTACION_PAQUETE_1_20261205.txt).
+@@ -83,7 +85,8 @@ flowchart TD
+     curso -->|"No"| permiso{"Prueba elegible con P; sin eludir Game Over; libre exige completo"}
+     permiso -->|"No"| nueva
+     permiso -->|"Si"| pruebas{"Pregunta original: Continuar en modo de pruebas S/N"}
+-    pruebas -->|"N, invalida o EOF"| conservar
++    pruebas -->|"N"| nueva
++    pruebas -->|"Invalida o EOF"| conservar
+     pruebas -->|"S"| nivel["Elegir dificultad si corresponde; cancelar conserva todo"]
+     nivel -->|"Cancelacion o EOF"| conservar
+     nivel -->|"Aceptado"| abrir["Reabrir contexto sin generar; conservar datos, fijas y permisos"]
+@@ -481,6 +484,10 @@ D11: la carga antigua sin SOLUCION mantiene referencia cero. Se preservan sus da
+ 
+ ## Corrección de navegación original — 07/12/2026
+ 
+-Se elimina el selector 1/2/0 de [2]. Una competitiva abierta parcial pregunta literalmente `⚠️  Hay una partida cargada. ¿Reanudarla? (s/n): `: S reanuda y N pasa a nueva dificultad, sin descartar aun la anterior. Una prueba elegible con P muestra `El Sudoku ya está resuelto.` y `¿Deseás continuar en modo de pruebas? (S/N): `: S continua y N vuelve al principal. Sin una de esas situaciones se pasa directamente a nueva/dificultad; se conserva la capacidad de crear una ordinaria sobre tablero cerrado sin P. No se reintroduce el bloqueo total historico.
++Se elimina el selector 1/2/0 de [2]. Una competitiva abierta parcial pregunta literalmente `⚠️  Hay una partida cargada. ¿Reanudarla? (s/n): `: S reanuda y N pasa a nueva dificultad, sin descartar aun la anterior. Una prueba elegible con P muestra `El Sudoku ya está resuelto.` y `¿Deseás continuar en modo de pruebas? (S/N): `: S continua y N pasa directamente a dificultad de una nueva, conservando el contexto anterior hasta generación exitosa. Sin una de esas situaciones se pasa directamente a nueva/dificultad; se conserva la capacidad de crear una ordinaria sobre tablero cerrado sin P. No se reintroduce el bloqueo total historico.
+ 
+ La validacion completa S/N, las condiciones tecnicas de reapertura, la generacion unica, los permisos y la cancelacion segura se conservan. El 0 de dificultad y EOF retornan sin pausa adicional ni mutacion del contexto anterior. FL-04 no cambia de transiciones; FL-02/05/06/08/09/11/12 tampoco cambian en esta correccion. Solo FL-03 cambia de navegacion. Los mensajes de presentacion recuperados no crean nuevos caminos de juego ni una victoria al entrar.
++
++## Ajuste N de pruebas — 07/12/2026, base 25773421
++
++FL-03 distingue N de una respuesta inválida/EOF: N sigue el flujo existente de nueva dificultad, igual que N al reanudar; inválida/EOF conservan el retorno seguro anterior. 0/EOF en dificultad o generación fallida conservan íntegramente contexto y permisos; el éxito sustituye el contexto con los reinicios ya existentes de P1. No hay selector adicional, ni cambios en la S de pruebas o reanudación, ni consumo de R por esta navegación. Las dos leyendas nuevas solo presentan P/R, sin alterar condiciones o guardias. El resto de los 11 diagramas de flujo no cambia.
+diff --git a/docs/diagramas/FUNCIONES.md b/docs/diagramas/FUNCIONES.md
+index 49569f4..45a0e42 100644
+--- a/docs/diagramas/FUNCIONES.md
++++ b/docs/diagramas/FUNCIONES.md
+@@ -1,5 +1,7 @@
+ # Funciones y llamadas de Sodoku C++
+ 
++> **Ajuste autorizado sobre `25773421ab8ae44d97a3edfadd02cce054ffcdd6` — 07/12/2026.** Las leyendas verdes vigentes son `[MODO PRUEBAS HABILITADO]` en [2] y `[RESOLUCIÓN AUTORIZADA]` en [8], condicionadas a los mismos permisos P/R. N de ingreso en pruebas pasa a dificultad para una nueva partida, conservando la anterior hasta generar correctamente. Esta actualización prevalece sobre las menciones anteriores a N de pruebas como retorno al principal y a `[ACTIVADO]` como texto vigente. No cambia otros mensajes, colores ni contratos técnicos. Revisión local sin commit/push.
++
+ > **Corrección autorizada del 07/12/2026, base `2dc9bf89de84e008ba2738518f5b24f1cf78142a`.** Se retira solo el selector numerico de [2], se recuperan sus preguntas S/N y el ingreso directo a dificultad cuando corresponde, junto con los dos avisos originales de inicio/dificultad. Se mantienen los contratos tecnicos del paquete 1, las validaciones completas y la cancelacion segura sin pausas adicionales. Revision local sin commit/push; la descripcion siguiente prevalece sobre la navegacion numerica documentada en la intervencion anterior.
+ 
+ > **Actualización vigente — paquete 1, 05/12/2026.** Base `3099d8d9cd445f8ec50c6245eeaacdfa27ec98e9`, cambios locales sin publicar; programa v0.9.4, DIRECTIVAS v1.4. Implementación y validación automatizada dentro del alcance aprobado; revisión/validación manual pendiente. Los apartados fechados H/I/AUD/C/D conservan sus antecedentes, no prevalecen sobre el contrato de paquete 1 descrito al final. Los Mermaid ajustados representan el código local actual; las etiquetas `Lnnn` siguen identificando líneas del TXT histórico, nunca líneas nuevas de fuente. Informe consolidado: [INFORME_IMPLEMENTACION_PAQUETE_1_20261205.txt](../informes/INFORME_IMPLEMENTACION_PAQUETE_1_20261205.txt).
+@@ -976,10 +978,10 @@ Paquete 1: análisis/diseño integral de estados y de ambos permisos, más ajust
+ | numeroAgotadoGlobal · publica | `bool numeroAgotadoGlobal(int numero)` | `src/Sodoku.cpp:530–542` | `src/Sodoku.h:54` |
+ | numeroPresenteEnCuadro · publica | `bool numeroPresenteEnCuadro(int fila, int columna, int numero)` | `src/Sodoku.cpp:544–556` | `src/Sodoku.h:55` |
+ | cantidadRestante · publica | `int cantidadRestante(int numero)` | `src/Sodoku.cpp:558–569` | `src/Sodoku.h:56` |
+-| menuPrincipal · publica | `void menuPrincipal()` | `src/Sodoku.cpp:572–883` | `src/Sodoku.h:57` |
+-| procesarIngresoUsuario · publica | `IngresoStatus procesarIngresoUsuario(int& fila, int& columna, int& valor)` | `src/Sodoku.cpp:885–1038` | `src/Sodoku.h:62` |
+-| configurarGameOver · publica | `void configurarGameOver()` | `src/Sodoku.cpp:1042–1087` | `src/Sodoku.h:68` |
+-| main · publica | `int main()` | `src/Sodoku.cpp:1092–1098` | `src/Sodoku.h:59` |
++| menuPrincipal · publica | `void menuPrincipal()` | `src/Sodoku.cpp:572–881` | `src/Sodoku.h:57` |
++| procesarIngresoUsuario · publica | `IngresoStatus procesarIngresoUsuario(int& fila, int& columna, int& valor)` | `src/Sodoku.cpp:883–1036` | `src/Sodoku.h:62` |
++| configurarGameOver · publica | `void configurarGameOver()` | `src/Sodoku.cpp:1040–1085` | `src/Sodoku.h:68` |
++| main · publica | `int main()` | `src/Sodoku.cpp:1090–1096` | `src/Sodoku.h:59` |
+ | mostrarError · publica | `void mostrarError(string mensaje)` | `src/archivos.cpp:30–35` | `src/archivos.h:12` |
+ | generarNombreArchivo · publica | `string generarNombreArchivo()` | `src/archivos.cpp:37–52` | `src/archivos.h:10` |
+ | listarArchivosGuardados · publica | `vector<string> listarArchivosGuardados()` | `src/archivos.cpp:55–73` | `src/archivos.h:11` |
+@@ -1057,27 +1059,27 @@ Las etiquetas H permanecen como evidencia histórica. Las tres llamadas de gener
+ | jugarPartida | subMenuBackDoor | `src/Sodoku.cpp`: 390 |
+ | jugarPartida | validarNivelDeAcceso | `src/Sodoku.cpp`: 388 |
+ | limpiarTablero | limpiarMascara | `src/Sodoku.cpp`: 72 |
+-| menuPrincipal | MSGPAUSA | `src/Sodoku.cpp`: 726, 738, 748, 851, 855 |
+-| menuPrincipal | autor | `src/Sodoku.cpp`: 578, 733 |
+-| menuPrincipal | cargarPartidaDesdeArchivo | `src/Sodoku.cpp`: 741 |
+-| menuPrincipal | colorTexto | `src/Sodoku.cpp`: 583, 599, 694, 709, 858 |
+-| menuPrincipal | configurarGameOver | `src/Sodoku.cpp`: 866 |
+-| menuPrincipal | fijarCeldasActuales | `src/Sodoku.cpp`: 861 |
+-| menuPrincipal | guardarPartidaEnArchivo | `src/Sodoku.cpp`: 744 |
+-| menuPrincipal | iniciarJuego | `src/Sodoku.cpp`: 697 |
++| menuPrincipal | MSGPAUSA | `src/Sodoku.cpp`: 724, 736, 746, 849, 853 |
++| menuPrincipal | autor | `src/Sodoku.cpp`: 578, 731 |
++| menuPrincipal | cargarPartidaDesdeArchivo | `src/Sodoku.cpp`: 739 |
++| menuPrincipal | colorTexto | `src/Sodoku.cpp`: 583, 599, 692, 707, 856 |
++| menuPrincipal | configurarGameOver | `src/Sodoku.cpp`: 864 |
++| menuPrincipal | fijarCeldasActuales | `src/Sodoku.cpp`: 859 |
++| menuPrincipal | guardarPartidaEnArchivo | `src/Sodoku.cpp`: 742 |
++| menuPrincipal | iniciarJuego | `src/Sodoku.cpp`: 695 |
+ | menuPrincipal | jugarPartida | `src/Sodoku.cpp`: 672, 687 |
+-| menuPrincipal | limpiarPantalla | `src/Sodoku.cpp`: 577, 636, 732 |
+-| menuPrincipal | limpiarTablero | `src/Sodoku.cpp`: 724 |
++| menuPrincipal | limpiarPantalla | `src/Sodoku.cpp`: 577, 636, 730 |
++| menuPrincipal | limpiarTablero | `src/Sodoku.cpp`: 722 |
+ | menuPrincipal | modoIngresoManual | `src/Sodoku.cpp`: 633 |
+-| menuPrincipal | mostrarError | `src/Sodoku.cpp`: 619, 630, 667, 720, 752, 766, 781, 793, 838, 880 |
+-| menuPrincipal | mostrarMatriz | `src/Sodoku.cpp`: 829 |
+-| menuPrincipal | mostrarScores | `src/Sodoku.cpp`: 735, 736, 737 |
+-| menuPrincipal | resetColor | `src/Sodoku.cpp`: 585, 601, 696, 711, 863, 875 |
+-| menuPrincipal | resolverSudoku | `src/Sodoku.cpp`: 792 |
++| menuPrincipal | mostrarError | `src/Sodoku.cpp`: 619, 630, 667, 718, 750, 764, 779, 791, 836, 878 |
++| menuPrincipal | mostrarMatriz | `src/Sodoku.cpp`: 827 |
++| menuPrincipal | mostrarScores | `src/Sodoku.cpp`: 733, 734, 735 |
++| menuPrincipal | resetColor | `src/Sodoku.cpp`: 585, 601, 694, 709, 861, 873 |
++| menuPrincipal | resolverSudoku | `src/Sodoku.cpp`: 790 |
+ | menuPrincipal | seleccionarDificultad | `src/Sodoku.cpp`: 676 |
+-| menuPrincipal | subMenuBackDoor | `src/Sodoku.cpp`: 872 |
+-| menuPrincipal | sudokuValido | `src/Sodoku.cpp`: 645, 780 |
+-| menuPrincipal | validarNivelDeAcceso | `src/Sodoku.cpp`: 870 |
++| menuPrincipal | subMenuBackDoor | `src/Sodoku.cpp`: 870 |
++| menuPrincipal | sudokuValido | `src/Sodoku.cpp`: 645, 778 |
++| menuPrincipal | validarNivelDeAcceso | `src/Sodoku.cpp`: 868 |
+ | modoIngresoManual | DibujarPantalla | `src/Sodoku.cpp`: 165 |
+ | modoIngresoManual | MSGPAUSA | `src/Sodoku.cpp`: 181 |
+ | modoIngresoManual | autor | `src/Sodoku.cpp`: 164 |
+@@ -1089,21 +1091,21 @@ Las etiquetas H permanecen como evidencia histórica. Las tres llamadas de gener
+ | modoIngresoManual | resetColor | `src/Sodoku.cpp`: 180 |
+ | modoIngresoManual | subMenuBackDoor | `src/Sodoku.cpp`: 188 |
+ | modoIngresoManual | validarNivelDeAcceso | `src/Sodoku.cpp`: 186 |
+-| procesarIngresoUsuario | DibujarPantalla | `src/Sodoku.cpp`: 907, 929 |
+-| procesarIngresoUsuario | autor | `src/Sodoku.cpp`: 906, 928 |
+-| procesarIngresoUsuario | colorTexto | `src/Sodoku.cpp`: 940 |
+-| procesarIngresoUsuario | limpiarMascara | `src/Sodoku.cpp`: 898, 919, 934, 951, 955, 962, 976, 989, 999, 1008, 1014, 1033 |
+-| procesarIngresoUsuario | limpiarPantalla | `src/Sodoku.cpp`: 905, 927 |
+-| procesarIngresoUsuario | marcarColumna | `src/Sodoku.cpp`: 925 |
+-| procesarIngresoUsuario | marcarFila | `src/Sodoku.cpp`: 904 |
+-| procesarIngresoUsuario | marcarInterseccion | `src/Sodoku.cpp`: 926 |
+-| procesarIngresoUsuario | mostrarError | `src/Sodoku.cpp`: 897, 918, 933, 950, 975, 988, 997, 1006, 1012, 1020, 1024, 1028 |
+-| procesarIngresoUsuario | numeroAgotadoGlobal | `src/Sodoku.cpp`: 1005 |
+-| procesarIngresoUsuario | numeroPresenteEnCuadro | `src/Sodoku.cpp`: 1011 |
+-| procesarIngresoUsuario | resetColor | `src/Sodoku.cpp`: 943 |
+-| procesarIngresoUsuario | validaHorizontal | `src/Sodoku.cpp`: 1019 |
+-| procesarIngresoUsuario | validaRecuadro | `src/Sodoku.cpp`: 1027 |
+-| procesarIngresoUsuario | validaVertical | `src/Sodoku.cpp`: 1023 |
++| procesarIngresoUsuario | DibujarPantalla | `src/Sodoku.cpp`: 905, 927 |
++| procesarIngresoUsuario | autor | `src/Sodoku.cpp`: 904, 926 |
++| procesarIngresoUsuario | colorTexto | `src/Sodoku.cpp`: 938 |
++| procesarIngresoUsuario | limpiarMascara | `src/Sodoku.cpp`: 896, 917, 932, 949, 953, 960, 974, 987, 997, 1006, 1012, 1031 |
++| procesarIngresoUsuario | limpiarPantalla | `src/Sodoku.cpp`: 903, 925 |
++| procesarIngresoUsuario | marcarColumna | `src/Sodoku.cpp`: 923 |
++| procesarIngresoUsuario | marcarFila | `src/Sodoku.cpp`: 902 |
++| procesarIngresoUsuario | marcarInterseccion | `src/Sodoku.cpp`: 924 |
++| procesarIngresoUsuario | mostrarError | `src/Sodoku.cpp`: 895, 916, 931, 948, 973, 986, 995, 1004, 1010, 1018, 1022, 1026 |
++| procesarIngresoUsuario | numeroAgotadoGlobal | `src/Sodoku.cpp`: 1003 |
++| procesarIngresoUsuario | numeroPresenteEnCuadro | `src/Sodoku.cpp`: 1009 |
++| procesarIngresoUsuario | resetColor | `src/Sodoku.cpp`: 941 |
++| procesarIngresoUsuario | validaHorizontal | `src/Sodoku.cpp`: 1017 |
++| procesarIngresoUsuario | validaRecuadro | `src/Sodoku.cpp`: 1025 |
++| procesarIngresoUsuario | validaVertical | `src/Sodoku.cpp`: 1021 |
+ | seleccionarDificultad | colorTexto | `src/Sodoku.cpp`: 208, 212 |
+ | seleccionarDificultad | mostrarError | `src/Sodoku.cpp`: 228, 239 |
+ | seleccionarDificultad | resetColor | `src/Sodoku.cpp`: 210, 217 |
+@@ -1127,3 +1129,7 @@ S1/S2/S5/V1 cambian sus relaciones/contratos; S3/S4/S6/S7/S8/A1/A2/A3/B1/P1 cons
+ ## Corrección acotada de [2] — firmas y llamadas
+ 
+ Solo cambian cuerpos de `void iniciarJuego()` (presentacion) y `void menuPrincipal()` (case 2). No hay funciones, variables, constantes o tipos nuevos; firmas y prototipos permanecen compatibles. El nombre de dificultad se imprime con nivelIndex existente, sin reintroducir nombreDificultad local. El ingreso exitoso conserva la generacion unica, el commit tardio del contexto y jugarPartida sin regeneracion. Los 14 bloques de funciones conservan sus pares y sus etiquetas historicas; se actualiza el mapa de sitios anterior por desplazamientos de fuente. No se restituye MSGPAUSA al cancelar dificultad ni se altera ningun otro menu/helper.
++
++## Leyendas y N de pruebas — ajuste sobre 25773421
++
++Solo cambia el cuerpo de `void menuPrincipal()`: dos literales y la salida N de pruebas hacia el flujo existente de iniciarJuego. La firma de `src/Sodoku.h:57` y las otras 51 implementaciones permanecen intactas. Se actualizan los rangos/sitios vigentes por la reducción de dos líneas; los 14 Mermaid de funciones y todas las etiquetas Lnnn históricas permanecen idénticos. La selección y la generación siguen delegadas en los mismos auxiliares, sin símbolos nuevos ni cambios de permisos.
+diff --git a/docs/diagramas/INTERFAZ.md b/docs/diagramas/INTERFAZ.md
+index 8128fb2..1415d25 100644
+--- a/docs/diagramas/INTERFAZ.md
++++ b/docs/diagramas/INTERFAZ.md
+@@ -1,5 +1,7 @@
+ # Interfaz de consola y navegación — Sodoku C++ v0.9.4
+ 
++> **Ajuste autorizado sobre `25773421ab8ae44d97a3edfadd02cce054ffcdd6` — 07/12/2026.** Las leyendas verdes vigentes son `[MODO PRUEBAS HABILITADO]` en [2] y `[RESOLUCIÓN AUTORIZADA]` en [8], condicionadas a los mismos permisos P/R. N de ingreso en pruebas pasa a dificultad para una nueva partida, conservando la anterior hasta generar correctamente. Esta actualización prevalece sobre las menciones anteriores a N de pruebas como retorno al principal y a `[ACTIVADO]` como texto vigente. No cambia otros mensajes, colores ni contratos técnicos. Revisión local sin commit/push.
++
+ > **Corrección autorizada del 07/12/2026, base `2dc9bf89de84e008ba2738518f5b24f1cf78142a`.** Se retira solo el selector numerico de [2], se recuperan sus preguntas S/N y el ingreso directo a dificultad cuando corresponde, junto con los dos avisos originales de inicio/dificultad. Se mantienen los contratos tecnicos del paquete 1, las validaciones completas y la cancelacion segura sin pausas adicionales. Revision local sin commit/push; la descripcion siguiente prevalece sobre la navegacion numerica documentada en la intervencion anterior.
+ 
+ > **Actualización vigente — paquete 1, 05/12/2026.** Base `3099d8d9cd445f8ec50c6245eeaacdfa27ec98e9`, cambios locales sin publicar; programa v0.9.4, DIRECTIVAS v1.4. Implementación y validación automatizada dentro del alcance aprobado; revisión/validación manual pendiente. Los apartados fechados H/I/AUD/C/D conservan sus antecedentes, no prevalecen sobre el contrato de paquete 1 descrito al final. Los Mermaid ajustados representan el código local actual; las etiquetas `Lnnn` siguen identificando líneas del TXT histórico, nunca líneas nuevas de fuente. Informe consolidado: [INFORME_IMPLEMENTACION_PAQUETE_1_20261205.txt](../informes/INFORME_IMPLEMENTACION_PAQUETE_1_20261205.txt).
+@@ -302,7 +304,7 @@ COMPROBADO ESTÁTICAMENTE; alcance: [H §7.1–7.11, L1057–L1187](../informes/
+ ```mermaid
+ flowchart LR
+     menu["Menú principal"] --> manual["[1] Libre; competitivo requiere [2] o limpiar"]
+-    menu --> juego["[2] S/N original cuando corresponde; si no, dificultad directa"]
++    menu --> juego["[2] S reanuda o ingresa a pruebas; N o nueva va a dificultad"]
+     menu --> ranking["[4] Rankings"]
+     menu --> carga["[5] Carga"]
+     menu --> guarda["[6] Guardado"]
+@@ -406,7 +408,7 @@ Compilación GCC 14.2, C++17 `-Wall -Wextra -pthread`, sin errores ni advertenci
+ Ejemplo con P=true y R=false, no una disponibilidad ordinaria:
+ 
+ ```text
+-[  2 ] Modo competitivo (con niveles) [ACTIVADO]
++[  2 ] Modo competitivo (con niveles) [MODO PRUEBAS HABILITADO]
+ [  8 ] Resolver automáticamente
+ ```
+ 
+@@ -471,7 +473,7 @@ Paquete 1: análisis/diseño integral de estados y de ambos permisos, más ajust
+ 
+ Antecedente de 2dc9bf8: [2] tenia un selector 1/2/0. La correccion autorizada del 07/12/2026 lo retira y recupera S/N y dificultad directa, con los textos y condiciones detallados abajo. Elegir nueva abre dificultad; cancelar conserva la anterior íntegra. La reapertura requiere S/N completo y elegir nivel si corresponde; Game Over no se evita por P. Una partida cerrada sin P puede iniciar una nueva ordinaria. [1] del principal no degrada competitivo a libre: orienta a [2] o [3].
+ 
+-[8]: S/N completo, prevalidación de rango/conflictos, intento sobre copia y S/N de sobreescritura. N antes del intento conserva R; mostrar solución ya utilizó el intento competitivo, aunque luego se responda N. No se altera el tablero durante la animación. La aceptación conserva P y no registra score por sí misma. Los indicadores [ACTIVADO] aprobados conservan ubicación, color y refresco natural, con nueva política de vigencia de permisos.
++[8]: S/N completo, prevalidación de rango/conflictos, intento sobre copia y S/N de sobreescritura. N antes del intento conserva R; mostrar solución ya utilizó el intento competitivo, aunque luego se responda N. No se altera el tablero durante la animación. La aceptación conserva P y no registra score por sí misma. Los indicadores administrativos conservan ubicación, verde y refresco natural; sus textos vigentes se especifican en el ajuste sobre 25773421.
+ 
+ Selector principal BackDoor [18]: encabezados/opciones/separadores/prompt verdes; ACTIVO verde e INACTIVO rojo. Se recupera verde tras ambos estados; la pausa de resultado vuelve a color predeterminado. Textos, alineación y separadores no cambian por estética. La conjunta conserva su diseño visual; sus textos funcionales ahora aclaran que conceder ambos no modifica la partida. No se conserva el aviso de desbloqueo histórico S2, retirado funcionalmente por autorización D07.
+ 
+@@ -490,6 +492,19 @@ El Sudoku ya está resuelto.
+ ¿Deseás continuar en modo de pruebas? (S/N):
+ ```
+ 
+-S continua y N vuelve al principal. No se muestra un selector 1/2/0 intermedio. La nueva partida recupera `\n🎮 MODO COMPETITIVO – NUEVA PARTIDA\n\n` en verde, seguido del inicio existente `\n🎮 INICIO DEL JUEGO – MODO COMPETITIVO\n\n`, tambien verde. Despues de elegir dificultad se recupera `\nDificultad seleccionada: FACIL|MEDIA|DIFICIL\n` en color predeterminado (se imprime un solo nombre, sin las barras). El espaciado, saltos y textos originales se contrastan con 3099d8d. La pantalla de seleccion verde/cyan se conserva intacta.
++S continua y N pasa directamente a dificultad para nueva, conservando la partida anterior hasta generación exitosa. No se muestra un selector 1/2/0 intermedio. La nueva partida recupera `\n🎮 MODO COMPETITIVO – NUEVA PARTIDA\n\n` en verde, seguido del inicio existente `\n🎮 INICIO DEL JUEGO – MODO COMPETITIVO\n\n`, tambien verde. Despues de elegir dificultad se recupera `\nDificultad seleccionada: FACIL|MEDIA|DIFICIL\n` en color predeterminado (se imprime un solo nombre, sin las barras). El espaciado, saltos y textos originales se contrastan con 3099d8d. La pantalla de seleccion verde/cyan se conserva intacta.
++
++Se conservan las validaciones completas de P1 y su retorno seguro al cancelar dificultad, sin recuperar mensajes/pausas adicionales de cancelacion. [18], [1], [3], la lógica de [8], otros mensajes y autenticacion no se modifican; las dos leyendas se actualizan según el ajuste autorizado posterior. La comprobacion ANSI y los recorridos PTY son automaticos en Linux; validacion visual manual en Zorin/Windows queda pendiente.
++
++## Leyendas y N de pruebas — presentación vigente sobre 25773421
++
++Ejemplo con ambos permisos activos:
++
++```text
++[  2 ] Modo competitivo (con niveles) [MODO PRUEBAS HABILITADO]
++[  8 ] Resolver automáticamente [RESOLUCIÓN AUTORIZADA]
++```
++
++Cada leyenda conserva el verde, el reset posterior, la ubicación y su condición original: P para [2], R para [8]. Si el permiso es false no se agrega ninguna leyenda. No se cambian los colores de BackDoor [18], otros mensajes, separadores ni pausas. `[ACTIVADO]` queda como texto histórico en los antecedentes D/O12, no como rótulo actual.
+ 
+-Se conservan las validaciones completas de P1 y su retorno seguro al cancelar dificultad, sin recuperar mensajes/pausas adicionales de cancelacion. [18], [ACTIVADO], [1], [3], [8], otros mensajes y autenticacion no se modifican. La comprobacion ANSI y los recorridos PTY son automaticos en Linux; validacion visual manual en Zorin/Windows queda pendiente.
++La pregunta de pruebas conserva literalmente su texto S/N. S mantiene el ingreso autorizado existente. N abre directamente la pantalla de dificultad por el flujo de nueva ya existente, sin submenús. Cancelar con 0 o encontrar EOF conserva tablero, solución, fijas, nivel, intentos, banderas y permisos; una nueva generación correcta los sustituye conforme a P1. La inspección ANSI y las pruebas PTY son automáticas en Cloud Linux; validación visual manual pendiente.
+diff --git a/src/Sodoku.cpp b/src/Sodoku.cpp
+index 1e3e2ff..911e3a4 100644
+--- a/src/Sodoku.cpp
++++ b/src/Sodoku.cpp
+@@ -581,7 +581,7 @@ void menuPrincipal() {
+         cout << "[  2 ] Modo competitivo (con niveles)";
+         if (modoPruebasHabilitado) {
+             colorTexto("verde");
+-            cout << " [ACTIVADO]";
++            cout << " [MODO PRUEBAS HABILITADO]";
+             resetColor();
+         }
+         cout << endl;
+@@ -597,7 +597,7 @@ void menuPrincipal() {
+         cout << "[  8 ] Resolver automáticamente";
+         if (resolucionAutomaticaHabilitada) {
+             colorTexto("verde");
+-            cout << " [ACTIVADO]";
++            cout << " [RESOLUCIÓN AUTORIZADA]";
+             resetColor();
+         }
+         cout << endl;
+@@ -687,9 +687,7 @@ void menuPrincipal() {
+                     jugarPartida(nivelPruebas);
+                     break;
+                 }
+-                // N en pruebas vuelve al menu; N al reanudar prepara una nueva sin descartar aun la anterior.
+-                if (!(modoCompetitivo && partidaEnCurso && !SODOKU_RESUELTO && !tableroResuelto))
+-                    break;
++                // N prepara una nueva sin descartar aun la partida anterior.
+             }
+             colorTexto("verde");
+             cout << "\n🎮 MODO COMPETITIVO – NUEVA PARTIDA\n\n";
+
+END_DIFF_COMPLETO
+
+14. FINALIZACIÓN
+
+TAREA FINALIZADA: los dos ajustes autorizados fueron implementados,
+compilados, verificados y documentados. Informe TXT consolidado completo.
+Pendiente: revisión del autor y validación visual/manual donde corresponda.
+Limitaciones históricas expresamente conservadas; no se cierran otras incidencias.
+No se realizó commit ni push, no se abrió PR ni se hizo merge.
+No quedan compilaciones, juegos, pruebas o renderizados en ejecución.
+
+FIN DE LA TAREA — NO QUEDAN OPERACIONES EN EJECUCIÓN. ESPERO AUTORIZACIÓN DEL AUTOR.

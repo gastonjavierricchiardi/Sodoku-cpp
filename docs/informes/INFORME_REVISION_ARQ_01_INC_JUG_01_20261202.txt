@@ -1,0 +1,428 @@
+INFORME_REVISION_ARQ_01_INC_JUG_01_20261202.txt
+SODOKU C++ v0.9.4 — Diagnóstico estático y pruebas aisladas
+Fecha: 02/12/2026 (America/Buenos_Aires).
+Rama: integration/backdoor-17-18.
+Commit examinado: 2a69a16a51a24868323cdd3bfd9589104399dffc.
+Estado: diagnóstico terminado; propuestas NO APLICADAS.
+No se modifica código, documentación, datos originales ni referencias Git.
+
+1. CONCLUSIONES PRINCIPALES
+
+ARQ-01: DEFECTO CONFIRMADO estáticamente y mediante el menú real.
+Después de reanudar y suspender, partidaEnCurso queda false. El siguiente [2]
+no ofrece reanudación y genera otro tablero. La salida por 0 no borra directamente
+los datos: la sustitución ocurre al tomar el camino de nueva partida después.
+
+INC-JUG-01: CONFIRMADA la supervivencia de marcas anteriores de CELDAFIJA
+al generar un tablero nuevo. El generador y vaciarCeldas modifican MATRIZ,
+pero no limpian CELDAFIJA; fijarCeldasActuales solo agrega true para los valores
+no vacíos. Los ceros pueden conservar true heredados de posiciones anteriores.
+
+Se reprodujo sin intervención administrativa: tras regeneraciones no deseadas,
+se midieron 21 y luego 32 celdas vacías fijas, entre 40 vacías.
+También se construyó una reproducción controlada de 40 vacías/25 fijas:
+24 marcas heredadas más una fijación vacía autorizada mediante BackDoor [8].
+Esto demuestra el mecanismo, no la procedencia exacta de las 25 marcas de Zorin.
+No se dispone de la partida, máscara previa, semilla ni secuencia completa del
+ensayo manual. La fijación deliberada conocida puede explicar una marca;
+si forma parte de esas 25, quedan 24 cuya procedencia concreta sigue pendiente.
+No se atribuyen automáticamente todas las marcas al BackDoor ni al refactor visual.
+
+Las dos propuestas se mantienen separadas: conservar continuidad y limpiar
+solo la máscara de una generación nueva exitosa. Ninguna elimina la facultad
+administrativa de fijar una celda vacía; no se cambian guardias ni permisos.
+
+2. EVIDENCIA Y TRAZABILIDAD
+
+H: docs/informes/INFORME_ARQUITECTURA_SODOKU.txt, commit
+   d9cc5c6904db2f79930b9d5757a04766cd67502d.
+   L204–L239: iniciarJuego/jugarPartida y llamadas.
+   L255–L260: fijarCeldasActuales.
+   L506–L529: generarTableroAleatorio/generarSodokuResuelto/vaciarCeldas.
+   L1071–L1095: reanudación y generación.
+   L1263–L1271 y L1308–L1323: estados y retornos.
+   L1372–L1376: ARQ-01, antes comprobada estáticamente.
+Antecedente externo preservado: INFORME_INCREMENTAL_INC_JUG_01_20261130.txt,
+commit ad8f06c13ae40d2659453a6a36cda9e79acff549. Sus conclusiones estáticas
+sobre la bandera y la fijación vacía se contrastan ahora con pruebas aisladas.
+La secuencia concreta de Zorin de aquel informe no se da por reconstruida.
+
+Las líneas de fuente de este informe corresponden exclusivamente a 2a69a16.
+Correspondencia solicitada con el histórico:
+- Sodoku.cpp:L311–L312: mismas líneas actuales, copia de bandera y false.
+- L338–L342: mismas líneas actuales, regeneración y true solo en esa rama.
+- L430–L433: mismas líneas actuales, acumular tiempo y retornar sin restaurarla.
+- if (partidaEnCurso), histórica L691: actual L693.
+  La actual L691 es el break de la rama previa de tablero resuelto.
+  No debe editarse L691 actual suponiendo que continúa siendo la condición.
+El cuerpo completo de jugarPartida L303–L503 es idéntico al de H.
+Los cambios visuales BD-02.2.A no modificaron jugarPartida ni el generador.
+
+3. FUNCIONES, FIRMAS Y REFERENCIAS ACTUALES
+
+void menuPrincipal()
+    src/Sodoku.cpp:L602–L877; declaración src/Sodoku.h:L57.
+void jugarPartida(int nivel)
+    src/Sodoku.cpp:L303–L503; declaración src/Sodoku.h:L48.
+void iniciarJuego()
+    src/Sodoku.cpp:L235–L299; declaración src/Sodoku.h:L47.
+void fijarCeldasActuales()
+    src/Sodoku.cpp:L543–L550; declaración src/Sodoku.h:L52.
+void generarTableroAleatorio(int nivel)
+    src/varios.cpp:L140–L181; declaraciones src/varios.h:L33 y Sodoku.h:L43.
+bool generarSodokuResuelto()
+    src/varios.cpp:L185–L193; declaración src/varios.h:L34.
+void vaciarCeldas(int nivel)
+    src/varios.cpp:L197–L235; declaración src/varios.h:L37.
+void cargarPartidaDesdeArchivo()
+    src/archivos.cpp:L184–L453; declaración src/archivos.h:L14.
+void subMenuBackDoor(int nivelAcceso)
+    src/backdoor.cpp:L67–L582; declaraciones backdoor.h:L7 y Sodoku.h:L58.
+IngresoStatus procesarIngresoUsuario(int& fila, int& columna, int& valor)
+    src/Sodoku.cpp:L879–L1025; declaración src/Sodoku.h:L62–L65.
+Firmas y declaraciones no se modifican. No se reproducen credenciales.
+
+4. ETAPA A — MECANISMO ARQ-01
+
+Entrada competitiva, src/Sodoku.cpp:L308–L312:
+    bool nuevaPartida = esPartidaNueva;
+    esPartidaNueva = false;
+
+    bool esReanudar = partidaEnCurso;
+    partidaEnCurso = false;
+
+Solo si !esReanudar, L338–L342:
+    if (!esReanudar) {
+        generarSodokuResuelto();
+        generarTableroAleatorio(nivel);
+        fijarCeldasActuales();
+        partidaEnCurso = true;
+    }
+
+Salida ordinaria, L430–L433:
+    case IngresoStatus::ERROR_SALIR:
+        duracionAcumulada += static_cast<long>(difftime(time(nullptr), tsSesionInicio));
+        seguir = false;
+        return;
+
+Primera sesión nueva: la rama de generación deja la bandera true.
+Primera reanudación: se copia true a esReanudar y se baja el global a false;
+no se genera, no se restaura true y la suspensión conserva false.
+El siguiente menú [2] omite L693–L707 y pasa a L709–L717:
+revoca permisos, baja nivelCargado a -1 y llama iniciarJuego.
+El selector pide dificultad de nuevo y jugarPartida genera otro tablero.
+Esto también puede ocurrir sin haber entrado al BackDoor.
+
+Un valor incorrecto introducido en la primera sesión elevó intentosFallidos a 1.
+La primera reanudación conservó ese 1; la regeneración no solicitada lo reinició
+al consumir esPartidaNueva y ejecutar L334–L336. MATRIZ/SOLUCION cambian entonces,
+y CELDAFIJA acumula las marcas anteriores por el problema de la Etapa B.
+
+5. PRUEBAS DE CINCO INTENTOS DE REANUDACIÓN
+
+Se usó el menú real: nueva competitiva fácil, suspensión por fila 0, [2],
+respuesta S cuando el programa la solicita y cinco intentos de retomar.
+Se realizaron tres series: sin BackDoor; consulta [2] del BackDoor en cada
+sesión; fijación vacía [8] en la primera sesión y consultas en las restantes.
+Cada serie abarca seis sesiones y cinco intentos de reanudación.
+No se forzó partidaEnCurso para ocultar la falla. Cuando no hubo oferta de
+reanudación, el controlador respondió al selector que el programa presentó.
+
+BackDoor se autenticó realmente con SuperUsuario, nivel 2 vigente.
+En el juego, el código 98 se introdujo en el campo VALOR de una celda vacía
+libre: fila/columna válidas -> valor 98 -> autenticación -> herramienta -> [0]
+-> retorno al juego -> fila 0 para suspender. Fila 98 no abre el BackDoor:
+procesarIngresoUsuario la rechaza por rango (L885–L890).
+
+Serie | Intento de retomar | Camino observado | Diferencias al entrar | bandera al suspender | fallos | vacías fijas/total | tiempo acumulado simulado
+cycle-plain | 1 | REANUDA | ninguna | 0 | 1 | 0/40 | 7
+cycle-plain | 2 | GENERA OTRA | MATRIZ,SOLUCION,CELDAFIJA,intentosFallidos | 1 | 0 | 21/40 | 9
+cycle-plain | 3 | REANUDA | ninguna | 0 | 0 | 21/40 | 11
+cycle-plain | 4 | GENERA OTRA | MATRIZ,SOLUCION,CELDAFIJA | 1 | 0 | 32/40 | 13
+cycle-plain | 5 | REANUDA | ninguna | 0 | 0 | 32/40 | 15
+cycle-consult | 1 | REANUDA | ninguna | 0 | 1 | 0/40 | 13
+cycle-consult | 2 | GENERA OTRA | MATRIZ,SOLUCION,CELDAFIJA,intentosFallidos | 1 | 0 | 21/40 | 18
+cycle-consult | 3 | REANUDA | ninguna | 0 | 0 | 21/40 | 23
+cycle-consult | 4 | GENERA OTRA | MATRIZ,SOLUCION,CELDAFIJA | 1 | 0 | 32/40 | 28
+cycle-consult | 5 | REANUDA | ninguna | 0 | 0 | 32/40 | 33
+cycle-admin | 1 | REANUDA | ninguna | 0 | 1 | 1/40 | 13
+cycle-admin | 2 | GENERA OTRA | MATRIZ,SOLUCION,CELDAFIJA,intentosFallidos | 1 | 0 | 21/40 | 18
+cycle-admin | 3 | REANUDA | ninguna | 0 | 0 | 21/40 | 23
+cycle-admin | 4 | GENERA OTRA | MATRIZ,SOLUCION,CELDAFIJA | 1 | 0 | 32/40 | 28
+cycle-admin | 5 | REANUDA | ninguna | 0 | 0 | 32/40 | 33
+
+En cada serie: 3/5 intentos conservaron los datos; 2/5 iniciaron otra partida.
+Total: 15 intentos, 9 conservados y 6 regeneraciones no solicitadas.
+Las 18 suspensiones conservaron los tableros en el instante del retorno;
+la bandera fue false después de las sesiones reanudadas 2, 4 y 6.
+Las diferencias se midieron directamente, no se dedujeron solo de mensajes.
+La dificultad final se mantuvo en índice 0 porque la prueba volvió a elegir
+fácil cuando se le pidió. Eso no demuestra conservación automática: en las
+regeneraciones se observó nivelCargado=-1 antes de la nueva elección.
+
+6. TIEMPO, FINALES Y ABANDONO DELIBERADO
+
+El reloj se controló externamente al enlazar time(), sin cambiar fuentes.
+Cada consulta de tiempo avanzó un segundo simulado. Se conservaron los usos
+reales de tiempoInicio, tsSesionInicio, difftime y duracionAcumulada.
+En las 18 suspensiones, el incremento observado coincidió exactamente con
+el tiempo simulado de salida menos tsSesionInicio. No se acredita precisión
+ni interacción de reloj real en Zorin por este control determinista.
+
+- Suspensión por 0: retorna de jugarPartida conservando matrices, dificultad
+  e intentos de esa sesión; el defecto está en el flag y su uso posterior.
+- Victoria: se completó la última celda válida. Hubo mensaje de victoria,
+  ranking solo en una copia aislada y partidaEnCurso=false (L445–L500).
+- Game Over: se alcanzó el umbral previo a otra jugada. Se verificaron mensaje,
+  conservación del tablero, contador y partidaEnCurso=false (L358–L388).
+- Abandono deliberado: N a la oferta de reanudación lleva al camino nuevo,
+  solicita dificultad y genera otro tablero. Es una decisión distinta de suspender.
+  Cualquier respuesta no S/s cae hoy en esa ruta; no se endurece esa lectura aquí.
+- Carga: aceptar un archivo y poner partidaEnCurso=true permite su primera
+  entrada en juego; al suspender tras esa entrada se reproduce ARQ-01.
+
+Observación temporal adicional: el nuevo flujo no reinicia duracionAcumulada.
+El control N partió de 120 y terminó en 122 segundos simulados tras otra partida.
+También la regeneración no solicitada conserva el acumulado anterior.
+No se pierde la suma en estas pruebas, pero el tiempo puede abarcar más de un
+tablero. Falta acordar si se reinicia por nueva partida o se acumula por proceso.
+Esta revisión no agrega un cambio temporal ni lo mezcla con la propuesta mínima.
+El tiempo mostrado en resumen/ranking usa además duración de sesión; no se
+considera auditado o corregido todo el sistema temporal por este ensayo.
+
+7. ETAPA B — PROCEDENCIA DE CELDAFIJA
+
+Flujo nuevo actual:
+    menuPrincipal:L709–L717 -> iniciarJuego:L249–L297
+    -> jugarPartida:L338–L342
+    -> generarSodokuResuelto y generarTableroAleatorio
+    -> vaciarCeldas -> fijarCeldasActuales.
+La doble generación existente se registra sin corregirla en estas propuestas.
+
+src/varios.cpp:L140–L159 genera SOLUCION y copia sus valores a MATRIZ;
+L156 llama vaciarCeldas. Ninguna instrucción de ese generador limpia CELDAFIJA.
+vaciarCeldas, L224–L229, escribe ceros solo en MATRIZ.
+
+Código actual completo de fijarCeldasActuales, Sodoku.cpp:L543–L550:
+    void fijarCeldasActuales() {
+        for (int i = 0; i < TAM; i++)
+            for (int j = 0; j < TAM; j++)
+                if (MATRIZ[i][j] != 0)
+                    CELDAFIJA[i][j] = true;
+
+        mostrarError("Celdas actuales fijadas correctamente.");
+    }
+
+Una marca true de una posición anterior que ahora quedó vacía no cambia.
+No es la representación F/1 del auxiliar visual: se midió CELDAFIJA real.
+Un control con máscara inicial limpia produjo 40 vacías, 0 vacías fijas y
+41 pistas fijas. Con máscara inicial toda true produjo 40 vacías fijas;
+la llamada real iniciarJuego también reprodujo ese resultado sin usar BackDoor.
+
+8. LAS CUATRO SITUACIONES QUE DEBEN DISTINGUIRSE
+
+Nueva partida: cambia MATRIZ y SOLUCION; debe construir sus propias pistas,
+sin importar la máscara del tablero anterior. Actualmente no la limpia.
+Reanudación: debe reutilizar MATRIZ, SOLUCION, CELDAFIJA, nivel e intentos;
+una fijación administrativa previa forma parte del estado a conservar.
+Carga: archivos.cpp:L263–L288 valida 81 valores booleanos y L410–L426 aplica
+la máscara candidata completa. No combina la máscara del archivo con la anterior.
+No prohíbe una celda vacía fija, compatible con las herramientas administrativas.
+Fijación BackDoor: backdoor.cpp:L276–L337; guardia >=1 conservada, entrada normal
+mediante SuperUsuario. L309–L325 advierte/confirma si MATRIZ es cero;
+L327 escribe true en una celda. No regenera ni modifica partidaEnCurso.
+
+Prueba de carga: se generó un archivo aislado válido con 40 vacías, de las que
+25 tenían true, nivel fácil e INTENTOS:2. Se importaron exactamente esos datos.
+Entrar y suspender conservó matrices, máscara, dificultad e intentos, aunque
+la bandera acabó false por ARQ-01. El archivo de entrada no se corrigió ni normalizó.
+Por ello una máscara con marcas heredadas ya guardada puede reaparecer por carga;
+sin el archivo del ensayo manual no se determina si ese fue el origen en Zorin.
+
+9. REPRODUCCIÓN CONTROLADA 24 + 1 = 25
+
+Se eligieron 24 posiciones que una generación determinista dejaría vacías y se
+preparó una máscara anterior con true en esas posiciones. Se reinició solo la
+semilla del arnés para repetir el dibujo de vaciados y observar la causalidad.
+Tras generar y fijar pistas con las funciones reales: 40 vacías y 24 vacías fijas.
+Luego se usó BackDoor [8] sobre otra celda vacía libre, confirmando explícitamente 0.
+Resultado: 40 vacías y 25 vacías fijas; cambió una sola marca, sin cambiar MATRIZ,
+SOLUCION, nivel, intentos, duración ni partidaEnCurso.
+
+La configuración inicial de 24 marcas es un dato de ensayo declarado; no prueba
+que el usuario tuviera esas mismas posiciones o esa misma semilla. La causa
+real de cada marca en Zorin requiere el archivo o snapshots anteriores/posteriores.
+Las pruebas sin [8] también reprodujeron marcas heredadas, por lo que una fijación
+deliberada no basta para explicar ni atribuir todas las demás.
+
+10. RESUMEN DE LOS 13 ESCENARIOS AISLADOS
+
+Escenario | Resultado diagnóstico | Observación final
+cycle-plain | DEFECTO REPRODUCIDO: continuidad no satisfecha | vacias=40; vacias_fijas=32
+cycle-consult | DEFECTO REPRODUCIDO: continuidad no satisfecha | vacias=40; vacias_fijas=32
+cycle-admin | DEFECTO REPRODUCIDO: continuidad no satisfecha | vacias=40; vacias_fijas=32
+direct-resume | DEFECTO REPRODUCIDO: bandera de suspensión falsa | vacias=40; vacias_fijas=0
+abandon | CONTROL CONFORME: nueva partida deliberada; revisar política temporal | vacias=40; vacias_fijas=20
+gameover | CONTROL CONFORME: Game Over | vacias=40; vacias_fijas=0
+victory | CONTROL CONFORME: victoria | vacias=0; vacias_fijas=0
+vaciar | CONTROL CAUSAL: vaciarCeldas no modifica CELDAFIJA | vacias=40; vacias_fijas=40
+generator-clear | CONTROL CONFORME: máscara inicial limpia | vacias=40; vacias_fijas=0
+generator-stale | DEFECTO REPRODUCIDO: máscara previa heredada | vacias=40; vacias_fijas=40
+new-stale | DEFECTO REPRODUCIDO: nueva partida con marcas heredadas | vacias=40; vacias_fijas=40
+admin24 | CONTROL CAUSAL: 24 heredadas + 1 administrativa autorizada | vacias=40; vacias_fijas=25
+load | CONTROL CONFORME: carga conserva máscara persistida | vacias=40; vacias_fijas=25
+
+Los 13 procesos finalizaron normalmente, sin timeouts ni errores del arnés.
+Eso no significa 13/13 criterios funcionales aprobados: seis escenarios
+reproducen incumplimientos de continuidad o de inicialización de máscara;
+los otros siete son controles de causalidad, carga o finales.
+Los checks del arnés verifican explícitamente las observaciones del defecto.
+
+11. PROPUESTA A — ARQ-01, NO APLICADA
+
+Archivo y rango actual: src/Sodoku.cpp:L311–L312.
+Cambio mínimo propuesto: eliminar exclusivamente la asignación de L312.
+
+ANTERIOR:
+    bool esReanudar = partidaEnCurso;
+    partidaEnCurso = false;
+
+PROPUESTO:
+    bool esReanudar = partidaEnCurso;
+
+La partida nueva sigue entrando con false, genera y lo pone true en L342.
+La reanudada conserva true; ERROR_SALIR no lo borra. Victoria L467 y
+Game Over L386 continúan poniendo false. El menú no requiere modificar su
+condición de L693, su respuesta S ni el abandono N del flujo actual.
+No se agregan funciones, variables, tipos, constantes ni cambios de permisos.
+
+Riesgos y límites:
+- Cambia el valor visible durante una sesión reanudada; es consistente con la
+  sesión nueva, que ya lo mantiene true. Revisar todas las consultas del flag.
+- Mantener las salidas terminales explícitas, no reactivar victoria o Game Over.
+- EOF de fila sigue usando ERROR_SALIR y el estado suspendible; no se pretende
+  cubrir las entradas pendientes de INC-EOF-01 ni modificar sus seis grupos.
+- No reinicia ni modifica duración, intentos o máscara. No repara por sí sola
+  partidas anteriores ya reemplazadas ni la máscara de una nueva generación.
+La propuesta no se aplicó, compiló ni probó como código modificado.
+
+Pruebas mínimas después de autorización:
+- Nueva partida y cinco reanudaciones consecutivas en dificultades 0,1,2:
+  misma MATRIZ/SOLUCION/CELDAFIJA/nivel/intentos; flag true tras cada suspensión.
+- Repetir con consultas BackDoor y una fijación vacía autorizada persistente.
+- Comparar acumulación de tiempo con reloj controlado y luego reloj real.
+- Verificar carga, victoria, Game Over y N de abandono como rutas distintas.
+
+12. PROPUESTA B — INC-JUG-01, NO APLICADA
+
+Archivo y rango actual: src/varios.cpp:L150–L153, tras exito validado en L145–L148.
+Cambio propuesto: inicializar CELDAFIJA en la copia de la solución para la
+nueva generación. Se reutilizan los índices i/j existentes.
+
+ANTERIOR:
+    // Paso 2: Copiar solución a MATRIZ (para trabajar sobre ella)
+    for (int i = 0; i < TAM; i++)
+        for (int j = 0; j < TAM; j++)
+            MATRIZ[i][j] = SOLUCION[i][j];
+
+PROPUESTO:
+    // Paso 2: Copiar solución a MATRIZ (para trabajar sobre ella)
+    for (int i = 0; i < TAM; i++)
+        for (int j = 0; j < TAM; j++) {
+            MATRIZ[i][j] = SOLUCION[i][j];
+            CELDAFIJA[i][j] = false;
+        }
+
+Después, vaciarCeldas deja los ceros y la llamada existente de jugarPartida a
+fijarCeldasActuales marca únicamente las pistas no vacías del tablero nuevo.
+El reinicio queda después de comprobar éxito: no se borra la máscara en el
+camino que retorna por generación fallida. Ese camino tiene otras limitaciones
+preexistentes sobre SOLUCION que no se corrigen aquí.
+
+Mantener fijarCeldasActuales con su semántica actual permite conservar marcas
+administrativas cuando se usa desde menú [10] o BackDoor [20]. Tampoco se
+normalizan celdas fijas al reanudar o cargar, ni se modifica BackDoor [8].
+
+Riesgos y límites:
+- Cada llamada a generarTableroAleatorio descartaría la máscara previa, de
+  acuerdo con su propósito de generar otro tablero. Su llamador activo actual
+  es jugarPartida cuando !esReanudar (L338–L342).
+- ARQ-01 debe tratarse por separado: si se regenera por error, la máscara se
+  reiniciaría también; esta propuesta no evita la sustitución equivocada.
+- No limpia retrospectivamente archivos guardados con marcas heredadas.
+- No garantiza unicidad del Sudoku ni corrige la doble generación.
+- Si hubiera futuros llamadores con otro contrato, revisar ese impacto antes
+  de reutilizar el generador. No se cambia hoy vaciarCeldas como helper genérico.
+La propuesta no se aplicó, compiló ni probó como código modificado.
+
+Pruebas mínimas después de autorización:
+- Máscara previa toda false, toda true y mixta, en tres dificultades: tras
+  iniciar una nueva, vacías fijas=0 y pistas fijas=41/31/21 respectivamente.
+- Reanudar cinco veces sin alterar las marcas, incluidas las administrativas.
+- Fijar un cero con [8], suspender, reanudar, guardar/cargar copias: mantener
+  esa marca; nueva partida deliberada: construir su propia máscara.
+- Cancelar selección de dificultad sin confundirlo con una generación; los
+  problemas de cancelación ARQ-02 se registran fuera de estas dos correcciones.
+
+13. IMPACTO PREVISTO SOBRE LOS 35 MERMAID
+
+No se modifica ahora ningún diagrama. Ambas propuestas conservan funciones,
+firmas y pares de llamadas; solo cambian asignaciones y sus ubicaciones.
+
+Documento | Bloques actuales | Evaluación para una implementación futura
+ARQUITECTURA.md | 2 | SIN IMPACTO gráfico: mismos módulos, relaciones y globales.
+FUNCIONES.md | 14 | ACTUALIZAR mapas de ubicaciones y estado de revisión;
+    los 14 grafos de llamadas mantienen nodos/aristas. No cambia el auxiliar
+    visual de BD-02.2.A ni su linkage. Conservar todas las etiquetas históricas.
+FLUJOS.md | 12 | ACTUALIZAR FL-04: retirar el nodo que baja curso a false,
+    ajustar la rama reanudada y representar la máscara nueva al copiar solución.
+    FL-03/FL-05 requieren revisar notas/invariantes de reanudación y finales;
+    no cambian sus decisiones ni sus llamadas con estas propuestas mínimas.
+ESTADOS.md | 6 | ACTUALIZAR tabla y explicación de E02/E03: curso true en
+    ambas sesiones activas/suspendibles, false en finales; revisar notas ED-01,
+    ED-01B y ED-04. Las transiciones dibujadas no necesitan nuevas aristas.
+INTERFAZ.md | 1 | ACTUALIZAR notas de reanudación repetida y procedencia de
+    marcas. UI-NAV conserva su topología y no se crean mensajes o pantallas.
+
+Mínimo gráfico identificado: FL-04 requiere cambios de nodos/aristas/etiquetas;
+los otros 34 no requieren cambio de topología por las dos propuestas. Cualquier
+ajuste de etiquetas deberá justificarse con el código que finalmente se apruebe.
+Conservar 35 bloques, no generar nuevos módulos y no cambiar referencias Lnnn
+que pertenecen a los TXT históricos. Validar sintaxis/renderizado tras autorización.
+
+Si se aplica A sin otros cambios, las líneas de Sodoku.cpp posteriores a L312
+se desplazarían -1. B añadiría dos líneas a varios.cpp después de L153.
+Preparar mapas contra el commit real aprobado; no reemplazar ahora líneas de
+los informes originales. DIRECTIVAS/UX/CONVENCIONES/CHANGELOG también requerirían
+revisión acotada de criterios de continuidad e inicialización, con aprobación.
+No se cierran observaciones ARQ ni INC-EOF-01 mediante este diagnóstico.
+
+14. ENTORNO, EVIDENCIA Y ESTADO FINAL
+
+Pruebas en Linux con GCC C++17 -Wall -Wextra -pthread, objetos de los cinco
+módulos reales y arnés externo. Compilación final de fuentes y enlace correctos,
+sin advertencias en el enlace final. No se modificó ni parcheó fuente del proyecto.
+El reloj, la semilla y la entrada reactiva solo se controlaron en el arnés.
+No se incorporan funciones/variables al proyecto; los símbolos del arnés y el
+renombre de main existen únicamente en objetos externos de pruebas.
+No se simularon las funciones de juego, generación, carga, autenticación o BackDoor.
+
+Directorio único de artefactos:
+/tmp/sodoku-arq01-incjug01-h08rdbgl
+results.json: trazas completas por escenario; verification.json: criterios,
+comparaciones y tabla de ciclos; runs/<escenario>/output.txt y result.json:
+salida y estados de los puntos observados. No se registran valores de claves.
+
+Los 52 archivos preexistentes del repositorio conservan sus hashes.
+Partidas y scores originales intactos. Solo victoria modificó scores.txt de
+su propia copia aislada, como corresponde a la operación real. El archivo de
+carga fue sintético y se generó en su directorio de pruebas.
+Rama, HEAD, índice y referencias Git permanecen idénticos al inicio.
+git diff --check correcto; no hay cambios versionados pendientes.
+AUDITORIA_SODOKU_094.txt permanece sin seguimiento, intacto y excluido.
+Este TXT es el único entregable nuevo fuera del repositorio.
+No se modificaron documentación, código, permisos, configuración ni originales.
+No se realizaron commits, push, PR, merge ni cambios de rama.
+ARQ-01 y el origen heredado de marcas quedan confirmados, pendientes de
+corrección autorizada. La procedencia exacta del caso manual sigue pendiente.
+Se espera autorización antes de implementar las propuestas.

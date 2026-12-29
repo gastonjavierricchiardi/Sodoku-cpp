@@ -1,0 +1,1015 @@
+INFORME_CONFIRMACION_VISUAL_BACKDOOR_7_20261208.txt
+SODOKU C++ v0.9.4 — Presentación y confirmación de BackDoor [7]
+Fecha: 08/12/2026, America/Buenos_Aires.
+Estado: TAREA FINALIZADA en el alcance autorizado; revisión del autor pendiente.
+Directivas: docs/DIRECTIVAS.md v1.4, metodología consolidada y protocolo §8.
+Repositorio: /workspace/Sodoku-cpp
+Rama: integration/backdoor-17-18
+HEAD inicial y final: 6d2ce11015924aa83eecab0ccd47f00339da68b2
+Sin commit, push, PR, merge, cambio de rama ni aplicación del stash.
+
+1. RESULTADO
+
+Se mejoró exclusivamente el case 7 de subMenuBackDoor:
+- Primero muestra MATRIZ y CELDAFIJA mediante los auxiliares de [1] y [2].
+- Pregunta literalmente «¿Deseás borrar el contenido de las celdas libres? (S/N): ».
+- S/s completa ejecuta el borrado exclusivo de libres ya aprobado y muestra
+  la MATRIZ resultante; N/n completa cancela sin modificar datos.
+- Rechaza sufijos, varias palabras y otros valores; EOF anterior a completar
+  respuesta retorna sin cambios ni pausa. Se reutiliza opcion existente.
+- No hay pausas entre las vistas y la pregunta. Tras S/N hay una sola pausa;
+  en error se usa solo la que ya incluye mostrarError. No se modifican helpers.
+
+Compilación: GCC/G++ 14.2.0, C++17 -Wall -Wextra -pthread, sin errores ni advertencias.
+Verificaciones aisladas: 91/91 casos finales aprobados.
+Aplicación completa: 4/4 recorridos PTY aprobados.
+Mermaid: 35/35 parseados y renderizados; ED-05 actualizado, otros 34 idénticos.
+git diff --check: correcto, sin salida.
+
+Solo se modificaron src/backdoor.cpp y siete Markdown correspondientes.
+No se agregaron funciones, variables, tipos o constantes propias ni submenús.
+No se alteraron otras herramientas, autenticación, guardias, permisos, ranking,
+formatos, tiempos, jugabilidad ni la F de fija vacía del tablero principal.
+El informe consolidado y evidencias permanecen fuera del repositorio.
+
+2. ESTADO INICIAL Y ALCANCE
+
+Se verificó rama integration/backdoor-17-18 y HEAD 6d2ce11015924aa83eecab0ccd47f00339da68b2.
+Árbol de trabajo e índice inicialmente limpios. Se conservaron hashes de todos
+los archivos originales, referencias Git y copia previa de fuentes/documentos.
+Stash cbebe1af9f28220a3e07c250d527894dcbeb3e11 intacto y sin aplicar.
+
+La autorización incorpora presentación y confirmación a un borrado ya aprobado;
+no redefine qué se borra ni cuándo se cierra o reanuda una partida. La guardia
+nivelAcceso>=1 permanece. Los perfiles 0 y 1 siguen reservados y retornan antes
+del selector, sin cambiar los permisos internos o la autenticación de nivel 2.
+No se inicia paquete 2 ni se introduce salida 100 en la nueva confirmación.
+
+3. IMPLEMENTACIÓN Y LÍNEAS EXACTAS
+
+Antes: src/backdoor.cpp:L271–L280, borrado inmediato de libres y pausa común.
+Ahora: src/backdoor.cpp:L271–L310. Cambio neto de fuente: +30 líneas.
+
+- L272: guardia administrativa existente, intacta.
+- L273: mostrarMatriz(MATRIZ, "MATRIZ EN JUEGO"), misma llamada que [1].
+- L274–L277: encabezado amarillo y mostrarCeldasFijas('F'), como [2]; reset.
+- L278: pregunta literal solicitada, con flush.
+- L279–L295: omitir espacio inicial, reutilizar opcion para un carácter,
+  validar cola de línea, consumir sufijos y retornar ante EOF/fallo.
+- L296–L299: respuesta inválida, mostrarError con su pausa y break.
+- L300–L305: solo S/s ejecuta el mismo recorrido aprobado y muestra resultado.
+- L306: una MSGPAUSA tras cualquiera de las respuestas válidas S/N.
+- L307–L309: rama denegada con mostrarError, sin pausa redundante adicional.
+- L310: break al redibujado general del BackDoor.
+
+Bloque actual completo:
+
+L271:         case 7: // Confirmar el borrado de libres; conservar las fijas y el contexto.
+L272:             if (nivelAcceso >= 1) {
+L273:                 mostrarMatriz(MATRIZ, "MATRIZ EN JUEGO");
+L274:                 colorTexto("amarillo");
+L275:                 cout << "🔒 CELDAS FIJAS (F = fija, . = libre):\n\n";
+L276:                 mostrarCeldasFijas('F');
+L277:                 resetColor();
+L278:                 cout << "¿Deseás borrar el contenido de las celdas libres? (S/N): " << std::flush;
+L279:                 cin >> std::ws;
+L280:                 opcion = cin.get();
+L281:                 if (cin.eof() || cin.fail()) {
+L282:                     resetColor();
+L283:                     return;
+L284:                 }
+L285:                 while (cin.peek() == ' ' || cin.peek() == '\t' || cin.peek() == '\r')
+L286:                     cin.get();
+L287:                 if (cin.peek() != '\n')
+L288:                     opcion = 0;
+L289:                 while (cin.peek() != '\n') {
+L290:                     if (cin.eof() || cin.fail()) {
+L291:                         resetColor();
+L292:                         return;
+L293:                     }
+L294:                     cin.get();
+L295:                 }
+L296:                 if (opcion != 'S' && opcion != 's' && opcion != 'N' && opcion != 'n') {
+L297:                     mostrarError("Respuesta inválida. Ingrese S o N.");
+L298:                     break;
+L299:                 }
+L300:                 if (opcion == 'S' || opcion == 's') {
+L301:                     for (opcion = 0; opcion < TAM * TAM; ++opcion)
+L302:                         if (!CELDAFIJA[opcion / TAM][opcion % TAM])
+L303:                             MATRIZ[opcion / TAM][opcion % TAM] = 0;
+L304:                     mostrarMatriz(MATRIZ, "MATRIZ EN JUEGO");
+L305:                 }
+L306:                 MSGPAUSA();
+L307:             } else {
+L308:                 mostrarError("Nivel insuficiente para esta opción.");
+L309:             }
+L310:             break;
+
+El bloque anterior completo, como evidencia de comparación:
+
+        case 7: // Borrar solo celdas libres; conservar las fijas y el contexto.
+            if (nivelAcceso >= 1) {
+                for (opcion = 0; opcion < TAM * TAM; ++opcion)
+                    if (!CELDAFIJA[opcion / TAM][opcion % TAM])
+                        MATRIZ[opcion / TAM][opcion % TAM] = 0;
+            } else {
+                mostrarError("Nivel insuficiente para esta opción.");
+            }
+            MSGPAUSA();
+            break;
+
+4. FIRMA, AUXILIARES, VARIABLES Y LLAMADAS
+
+Firma intacta: void subMenuBackDoor(int nivelAcceso).
+Implementación antes L70–L711; ahora src/backdoor.cpp:L70–L741.
+Declaraciones intactas: src/backdoor.h:L7 y src/Sodoku.h:L58.
+Se conserva int opcion ya existente; no se declara almacenamiento nuevo.
+Primero recibe el carácter/estado de confirmación; luego, solo si se acepta,
+se reutiliza en el recorrido [0,TAM*TAM) aprobado. El selector general relee
+opcion antes de otra comprobación o despacho. No se convierte N/0 inválido
+en una selección del menú externo.
+
+Auxiliares reutilizados, sin modificar:
+- void mostrarMatriz(int matriz[TAM][TAM], std::string titulo),
+  src/Sodoku.cpp:L93–L116, declaración Sodoku.h:L60.
+- static void mostrarCeldasFijas(char simboloFija),
+  src/backdoor.cpp:L49–L66, linkage interno y sin API pública.
+- void colorTexto(const std::string& color) y void resetColor(), existentes.
+- void mostrarError(string mensaje), src/archivos.cpp:L30–L35;
+  declaración archivos.h:L12; incluye MSGPAUSA.
+- void MSGPAUSA(), src/varios.cpp:L107–L112, declaración varios.h:L27;
+  conserva ignore y get. Ningún cambio transversal de pausas o EOF.
+
+Ocho sitios adicionales de llamadas propias, todos pares ya existentes:
+mostrarMatriz L273 y L304; colorTexto L274; mostrarCeldasFijas L276;
+resetColor L277/L282/L291; mostrarError L297.
+MSGPAUSA existente se reubica en L306; error de nivel en L308.
+
+Desplazamientos posteriores: +30 líneas, sin cambios de cuerpo.
+- validarNivelDeAcceso: antes L713–L760, ahora L743–L790.
+- administrarPermisoAdministrativo: antes L762–L794, ahora L792–L824.
+Las demás herramientas son idénticas. Los otros 51 cuerpos de función,
+todos los headers y los otros cuatro CPP permanecen íntegros.
+Inventario: 52 implementaciones (50 públicas, dos internas), 52 ocurrencias de
+prototipos públicos para 50 firmas únicas compatibles. 398 sitios propios
+frente a 390 anteriores, sin pares nuevos ni funciones nuevas.
+
+5. CONTRATO DE CONFIRMACIÓN Y ESTADO
+
+Respuesta / evento | Operación | Pausa y retorno
+S/s completa | Mismos ceros solo en libres; mostrar MATRIZ resultante | Una MSGPAUSA; vuelve a BackDoor.
+N/n completa | Ningún cambio de datos; no hay segunda MATRIZ | Una MSGPAUSA; vuelve a BackDoor.
+Inválida completa | Ningún borrado; mensaje existente de respuesta inválida | Solo pausa del helper; vuelve al selector general.
+EOF antes de completar respuesta | Ningún cambio; resetColor y return | Sin pausa de confirmación.
+EOF durante pausa posterior a S | El borrado confirmado permanece | La lectura general detecta EOF y retorna; no agrega otra pausa.
+EOF durante pausa posterior a N | Datos intactos | Retorno seguro, sin pausa adicional.
+Nivel insuficiente en guardia interna | No se muestran vistas ni se borra | Solo mostrarError y su pausa.
+
+Son válidas exclusivamente S/s/N/n con salto de línea, admitiendo espacios
+horizontales de cola. std::ws omite el espacio inicial, incluidas líneas vacías,
+como el mecanismo existente; una línea vacía sola no concede autorización.
+«Si», «No», «S N», «S123», «N99», «100», «0», «1», letras u otros sufijos se
+rechazan completos, no se toman sus primeros caracteres como confirmación.
+
+El salto de línea se deja para MSGPAUSA. No se agrega una pausa al mostrar las
+dos vistas. En error, el salto permanece disponible para el helper, sin volver
+a pausar luego. Ante EOF anterior a completar línea se retorna sin pasar por
+mostrarError ni MSGPAUSA. No se promete cobertura transversal de EOF ni se
+modifica INC-EOF-01. EOF tras una S completa no es una cancelación retroactiva.
+
+Mostrar las matrices no cambia MATRIZ, SOLUCION, CELDAFIJA, MASCARA, permisos,
+modo, curso, cierre, nivel, intentos, configuración, tiempos o ranking.
+N/inválida/EOF previo conservan esos datos íntegros. S solo cambia MATRIZ en
+posiciones libres, conforme a 6d2ce11. Las fijas conservan sus valores incluso
+si están deliberadamente vacías. No se normaliza ni se reabre una cerrada.
+
+6. PRESENTACIÓN, COLORES Y NAVEGACIÓN
+
+Se reutiliza «📋 MATRIZ EN JUEGO:» en amarillo con su tabla existente y
+«🔒 CELDAS FIJAS (F = fija, . = libre):» en amarillo con su tabla F/punto.
+El prompt y la pausa se presentan tras resetColor. Se verificó ANSI amarillo
+en ambas vistas y color predeterminado antes de la pausa.
+No se cambian encabezados, valores, glifos o colores de los auxiliares.
+
+S muestra nuevamente MATRIZ con el mismo título y formato; N no imprime
+otra matriz ni agrega un mensaje nuevo de cancelación. El error utiliza el
+literal existente «Respuesta inválida. Ingrese S o N.» y su color/pausa.
+No se modifica el tablero principal: fija vacía F, máscara de libres y colores
+siguen exactamente como en el commit base. No se altera mostrarMatriz para
+representar F: mantiene su propio formato auxiliar de ceros con puntos.
+
+No aparece un selector nuevo. Tras una respuesta válida o error se redibuja
+el BackDoor existente; el usuario puede volver a [7], consultar [1]/[2] o
+salir mediante 0 como antes. Invalidar 100 en esta pregunta no afecta la
+salida 100 del selector general; no se amplía ese código a confirmaciones.
+
+7. COMPILACIÓN Y AISLAMIENTO
+
+Entorno: Linux Cloud, g++ (Debian 14.2.0-19) 14.2.0.
+Opciones: -std=c++17 -Wall -Wextra -pthread.
+El binario de aplicación completa se compiló con los cinco CPP reales, sin
+instrumentar ni modificar fuentes para las pruebas. El arnés y sus objetos
+se construyeron aparte, con main renombrado por opción de compilación y
+contadores/reloj de prueba externos al proyecto.
+Comando de producción:
+
+g++ -std=c++17 -Wall -Wextra -pthread -I/workspace/Sodoku-cpp/src /workspace/Sodoku-cpp/src/Sodoku.cpp /workspace/Sodoku-cpp/src/archivos.cpp /workspace/Sodoku-cpp/src/backdoor.cpp /workspace/Sodoku-cpp/src/pantalla.cpp /workspace/Sodoku-cpp/src/varios.cpp -o /workspace/CONFIRMACION_VISUAL_BD_7_20261208/build/sodoku
+
+Etapa production: retorno=0; stderr vacío=True; stdout vacío=True.
+
+Etapa Sodoku.cpp: retorno=0; stderr vacío=True; stdout vacío=True.
+
+Etapa archivos.cpp: retorno=0; stderr vacío=True; stdout vacío=True.
+
+Etapa backdoor.cpp: retorno=0; stderr vacío=True; stdout vacío=True.
+
+Etapa pantalla.cpp: retorno=0; stderr vacío=True; stdout vacío=True.
+
+Etapa varios.cpp: retorno=0; stderr vacío=True; stdout vacío=True.
+
+Etapa harness: retorno=0; stderr vacío=True; stdout vacío=True.
+
+Las siete etapas resultaron correctas, sin advertencias ni errores.
+No se sobrescribió el ejecutable preexistente del repositorio.
+Toda entrada, fixture, log, objeto y binario nuevo está fuera del árbol versionado.
+Los procesos de prueba usan partidas y rankings ficticios, con hashes antes/después.
+Ninguna partida o score original se modificó; no se exponen credenciales.
+
+8. BATERÍA AISLADA NUEVA — 91/91 APROBADAS
+
+No se da por aprobada una prueba solo por retornar 0. El arnés verifica
+prompts reales, secuencia de vistas, recuentos, colores ANSI, snapshots directos
+y hashes de archivos. Límite de tiempo por proceso: 15 segundos.
+
+Campos observados:
+mat=MATRIZ; sol=SOLUCION; fixed=CELDAFIJA; mask_hex=MASCARA;
+P=modoPruebasHabilitado; R=resolucionAutomaticaHabilitada;
+S=SODOKU_RESUELTO; M=modoCompetitivo; C=partidaEnCurso;
+level=nivelCargado; attempts=intentosFallidos; endGame;
+duration=duracionAcumulada; session=tsSesionInicio; scores_hex.
+
+8.1. Respuestas S/s/N/n — 48/48
+
+Seis patrones de tablero × cuatro respuestas × dos modos/contextos.
+Patrones: valores todos libres, todos fijos, mixtos con vacías fijas/libres,
+vacío libre, vacío fijo y vacío con fijaciones alternadas.
+Se varían P/R, dificultades y un cierre crudo en datos administrativos para
+comprobar que la operación no normaliza banderas ni estados.
+
+Se exige igualdad completa inicial→momento de respuesta: las vistas no mutan.
+Tras S, solo se permiten los ceros en libres; tras N, ningún cambio de datos.
+Todos los demás campos deben ser idénticos, incluidas máscara y estadísticas.
+Antes de la pregunta: una MATRIZ y una CELDAFIJA. Tras S: segunda MATRIZ.
+Tras N: ninguna segunda MATRIZ. Una sola pausa en cada caso, sin intermedia.
+
+C-free-S-0 | APROBADA | respuesta=S; patrón=free; bits=0; nivel=-1; datos íntegros=True.
+
+C-free-S-1 | APROBADA | respuesta=S; patrón=free; bits=24; nivel=0; datos íntegros=True.
+
+C-free-s-0 | APROBADA | respuesta=s; patrón=free; bits=1; nivel=-1; datos íntegros=True.
+
+C-free-s-1 | APROBADA | respuesta=s; patrón=free; bits=25; nivel=1; datos íntegros=True.
+
+C-free-N-0 | APROBADA | respuesta=N; patrón=free; bits=2; nivel=-1; datos íntegros=True.
+
+C-free-N-1 | APROBADA | respuesta=N; patrón=free; bits=26; nivel=2; datos íntegros=True.
+
+C-free-n-0 | APROBADA | respuesta=n; patrón=free; bits=3; nivel=-1; datos íntegros=True.
+
+C-free-n-1 | APROBADA | respuesta=n; patrón=free; bits=27; nivel=0; datos íntegros=True.
+
+C-fixed-S-0 | APROBADA | respuesta=S; patrón=fixed; bits=1; nivel=-1; datos íntegros=True.
+
+C-fixed-S-1 | APROBADA | respuesta=S; patrón=fixed; bits=25; nivel=1; datos íntegros=True.
+
+C-fixed-s-0 | APROBADA | respuesta=s; patrón=fixed; bits=2; nivel=-1; datos íntegros=True.
+
+C-fixed-s-1 | APROBADA | respuesta=s; patrón=fixed; bits=26; nivel=2; datos íntegros=True.
+
+C-fixed-N-0 | APROBADA | respuesta=N; patrón=fixed; bits=3; nivel=-1; datos íntegros=True.
+
+C-fixed-N-1 | APROBADA | respuesta=N; patrón=fixed; bits=27; nivel=0; datos íntegros=True.
+
+C-fixed-n-0 | APROBADA | respuesta=n; patrón=fixed; bits=0; nivel=-1; datos íntegros=True.
+
+C-fixed-n-1 | APROBADA | respuesta=n; patrón=fixed; bits=24; nivel=1; datos íntegros=True.
+
+C-mixed-S-0 | APROBADA | respuesta=S; patrón=mixed; bits=2; nivel=-1; datos íntegros=True.
+
+C-mixed-S-1 | APROBADA | respuesta=S; patrón=mixed; bits=26; nivel=2; datos íntegros=True.
+
+C-mixed-s-0 | APROBADA | respuesta=s; patrón=mixed; bits=3; nivel=-1; datos íntegros=True.
+
+C-mixed-s-1 | APROBADA | respuesta=s; patrón=mixed; bits=27; nivel=0; datos íntegros=True.
+
+C-mixed-N-0 | APROBADA | respuesta=N; patrón=mixed; bits=0; nivel=-1; datos íntegros=True.
+
+C-mixed-N-1 | APROBADA | respuesta=N; patrón=mixed; bits=24; nivel=1; datos íntegros=True.
+
+C-mixed-n-0 | APROBADA | respuesta=n; patrón=mixed; bits=1; nivel=-1; datos íntegros=True.
+
+C-mixed-n-1 | APROBADA | respuesta=n; patrón=mixed; bits=25; nivel=2; datos íntegros=True.
+
+C-emptyfree-S-0 | APROBADA | respuesta=S; patrón=emptyfree; bits=3; nivel=-1; datos íntegros=True.
+
+C-emptyfree-S-1 | APROBADA | respuesta=S; patrón=emptyfree; bits=27; nivel=0; datos íntegros=True.
+
+C-emptyfree-s-0 | APROBADA | respuesta=s; patrón=emptyfree; bits=0; nivel=-1; datos íntegros=True.
+
+C-emptyfree-s-1 | APROBADA | respuesta=s; patrón=emptyfree; bits=24; nivel=1; datos íntegros=True.
+
+C-emptyfree-N-0 | APROBADA | respuesta=N; patrón=emptyfree; bits=1; nivel=-1; datos íntegros=True.
+
+C-emptyfree-N-1 | APROBADA | respuesta=N; patrón=emptyfree; bits=25; nivel=2; datos íntegros=True.
+
+C-emptyfree-n-0 | APROBADA | respuesta=n; patrón=emptyfree; bits=2; nivel=-1; datos íntegros=True.
+
+C-emptyfree-n-1 | APROBADA | respuesta=n; patrón=emptyfree; bits=26; nivel=0; datos íntegros=True.
+
+C-emptyfixed-S-0 | APROBADA | respuesta=S; patrón=emptyfixed; bits=4; nivel=-1; datos íntegros=True.
+
+C-emptyfixed-S-1 | APROBADA | respuesta=S; patrón=emptyfixed; bits=28; nivel=1; datos íntegros=True.
+
+C-emptyfixed-s-0 | APROBADA | respuesta=s; patrón=emptyfixed; bits=5; nivel=-1; datos íntegros=True.
+
+C-emptyfixed-s-1 | APROBADA | respuesta=s; patrón=emptyfixed; bits=29; nivel=2; datos íntegros=True.
+
+C-emptyfixed-N-0 | APROBADA | respuesta=N; patrón=emptyfixed; bits=6; nivel=-1; datos íntegros=True.
+
+C-emptyfixed-N-1 | APROBADA | respuesta=N; patrón=emptyfixed; bits=30; nivel=0; datos íntegros=True.
+
+C-emptyfixed-n-0 | APROBADA | respuesta=n; patrón=emptyfixed; bits=7; nivel=-1; datos íntegros=True.
+
+C-emptyfixed-n-1 | APROBADA | respuesta=n; patrón=emptyfixed; bits=31; nivel=1; datos íntegros=True.
+
+C-emptymixed-S-0 | APROBADA | respuesta=S; patrón=emptymixed; bits=1; nivel=-1; datos íntegros=True.
+
+C-emptymixed-S-1 | APROBADA | respuesta=S; patrón=emptymixed; bits=25; nivel=2; datos íntegros=True.
+
+C-emptymixed-s-0 | APROBADA | respuesta=s; patrón=emptymixed; bits=2; nivel=-1; datos íntegros=True.
+
+C-emptymixed-s-1 | APROBADA | respuesta=s; patrón=emptymixed; bits=26; nivel=0; datos íntegros=True.
+
+C-emptymixed-N-0 | APROBADA | respuesta=N; patrón=emptymixed; bits=3; nivel=-1; datos íntegros=True.
+
+C-emptymixed-N-1 | APROBADA | respuesta=N; patrón=emptymixed; bits=27; nivel=1; datos íntegros=True.
+
+C-emptymixed-n-0 | APROBADA | respuesta=n; patrón=emptymixed; bits=0; nivel=-1; datos íntegros=True.
+
+C-emptymixed-n-1 | APROBADA | respuesta=n; patrón=emptymixed; bits=24; nivel=2; datos íntegros=True.
+
+Bits de estado: P=1, R=2, S=4, M=8, C=16.
+
+8.2. Respuestas inválidas y espacios — 15/15
+
+Once respuestas completas inválidas: preservación total, solo vistas previas,
+error observado y una sola pausa del helper, retorno al selector general.
+Cuatro combinaciones de espacios/minúsculas y líneas iniciales vacías:
+respuesta S/N completa reconocida sin perder caracteres o alterar condiciones.
+
+V-Si | APROBADA | grupo=invalida; entrada=Si; datos íntegros=True.
+
+V-No | APROBADA | grupo=invalida; entrada=No; datos íntegros=True.
+
+V-S_N | APROBADA | grupo=invalida; entrada=S N; datos íntegros=True.
+
+V-S123 | APROBADA | grupo=invalida; entrada=S123; datos íntegros=True.
+
+V-N99 | APROBADA | grupo=invalida; entrada=N99; datos íntegros=True.
+
+V-100 | APROBADA | grupo=invalida; entrada=100; datos íntegros=True.
+
+V-0 | APROBADA | grupo=invalida; entrada=0; datos íntegros=True.
+
+V-1 | APROBADA | grupo=invalida; entrada=1; datos íntegros=True.
+
+V-abc | APROBADA | grupo=invalida; entrada=abc; datos íntegros=True.
+
+V-ñ | APROBADA | grupo=invalida; entrada=ñ; datos íntegros=True.
+
+V-sí | APROBADA | grupo=invalida; entrada=sí; datos íntegros=True.
+
+W-1 | APROBADA | grupo=espacios; entrada=' S\n'; datos íntegros=True.
+
+W-2 | APROBADA | grupo=espacios; entrada='\tS  \t\n'; datos íntegros=True.
+
+W-3 | APROBADA | grupo=espacios; entrada=' n \r\n'; datos íntegros=True.
+
+W-4 | APROBADA | grupo=espacios; entrada='\n\nS\n'; datos íntegros=True.
+
+8.3. EOF — 10/10
+
+Seis finales de entrada antes de completar respuesta: sin carácter, S/N sin
+salto final, S más espacios sin salto, sufijo inválido sin salto y líneas vacías
+sin respuesta. Se conserva todo y no aparece una pausa de confirmación.
+Dos EOF durante la pausa después de una respuesta completa S/N: resultado
+correcto, solo una pausa impresa y salida del BackDoor sin bucles repetitivos.
+Dos EOF desde el juego/manual: el retorno al llamador conserva datos, banderas,
+permisos e intentos. La salida de jugabilidad puede actualizar el reloj de
+sesión mediante su lógica previa; no se atribuye esa actualización a [7].
+
+E-1 | APROBADA | grupo=eof_previo; detalle={"prefix": "''"}.
+
+E-2 | APROBADA | grupo=eof_previo; detalle={"prefix": "'S'"}.
+
+E-3 | APROBADA | grupo=eof_previo; detalle={"prefix": "'N'"}.
+
+E-4 | APROBADA | grupo=eof_previo; detalle={"prefix": "'S \\t'"}.
+
+E-5 | APROBADA | grupo=eof_previo; detalle={"prefix": "'Sabc'"}.
+
+E-6 | APROBADA | grupo=eof_previo; detalle={"prefix": "'\\n\\n'"}.
+
+E-pausa-S | APROBADA | grupo=eof_pausa; detalle={"answer": "S"}.
+
+E-pausa-N | APROBADA | grupo=eof_pausa; detalle={"answer": "N"}.
+
+E-retorno-0 | APROBADA | grupo=eof_llamador; detalle={"competitive": 0}.
+
+E-retorno-1 | APROBADA | grupo=eof_llamador; detalle={"competitive": 1}.
+
+8.4. Acceso y recuperación — 6/6
+
+Niveles reservados 0/1: mensaje y pausa existentes, sin alcanzar selector,
+vistas o confirmación; se distinguen las lecturas de pausa de las de opción.
+Cuatro secuencias: S→consulta [1], N→consulta [2], inválida→repetir [7]→S,
+y S→repetir [7]→N. El siguiente despacho funciona, sin pausa extra o lecturas
+desplazadas. Se comprueba idempotencia y conservación de estado donde corresponde.
+
+A-0 | APROBADA | grupo=acceso; datos íntegros=True.
+
+A-1 | APROBADA | grupo=acceso; datos íntegros=True.
+
+R-S-view | APROBADA | grupo=recuperacion; datos íntegros=True.
+
+R-N-view | APROBADA | grupo=recuperacion; datos íntegros=True.
+
+R-invalid-retry | APROBADA | grupo=recuperacion; datos íntegros=True.
+
+R-S-repeat-N | APROBADA | grupo=recuperacion; datos íntegros=True.
+
+8.5. Continuidad y protección — 12/12
+
+Cada dificultad × modo manual/competitivo × S/N. Acceso por 98 y autenticación
+obligatoria; confirmar, volver al mismo ingreso y probar la defensa de fija
+vacía. Se rechaza sin sumar intentos, y luego se acepta un valor válido en libre.
+S conserva valores fijos y borra solo libres; N conserva todos los previos.
+Los intentos, nivel, referencia, permisos y ranking se mantienen. No se genera
+otro tablero. Se distingue la limpieza de máscara del llamador de la operación
+[7], que no cambia la máscara. No se certifica corrección de tiempos históricos.
+
+J-0-0-S | APROBADA | competitivo=0; nivel=0; respuesta=S; fija vacía protegida=True; jugada libre aceptada=True.
+
+J-0-0-N | APROBADA | competitivo=0; nivel=0; respuesta=N; fija vacía protegida=True; jugada libre aceptada=True.
+
+J-0-1-S | APROBADA | competitivo=0; nivel=1; respuesta=S; fija vacía protegida=True; jugada libre aceptada=True.
+
+J-0-1-N | APROBADA | competitivo=0; nivel=1; respuesta=N; fija vacía protegida=True; jugada libre aceptada=True.
+
+J-0-2-S | APROBADA | competitivo=0; nivel=2; respuesta=S; fija vacía protegida=True; jugada libre aceptada=True.
+
+J-0-2-N | APROBADA | competitivo=0; nivel=2; respuesta=N; fija vacía protegida=True; jugada libre aceptada=True.
+
+J-1-0-S | APROBADA | competitivo=1; nivel=0; respuesta=S; fija vacía protegida=True; jugada libre aceptada=True.
+
+J-1-0-N | APROBADA | competitivo=1; nivel=0; respuesta=N; fija vacía protegida=True; jugada libre aceptada=True.
+
+J-1-1-S | APROBADA | competitivo=1; nivel=1; respuesta=S; fija vacía protegida=True; jugada libre aceptada=True.
+
+J-1-1-N | APROBADA | competitivo=1; nivel=1; respuesta=N; fija vacía protegida=True; jugada libre aceptada=True.
+
+J-1-2-S | APROBADA | competitivo=1; nivel=2; respuesta=S; fija vacía protegida=True; jugada libre aceptada=True.
+
+J-1-2-N | APROBADA | competitivo=1; nivel=2; respuesta=N; fija vacía protegida=True; jugada libre aceptada=True.
+
+9. RECORRIDOS DE APLICACIÓN COMPLETA — 4/4
+
+Se usó el binario de producción sin instrumentación mediante PTY, con eco
+inhabilitado para no registrar credenciales y límites de tiempo en las esperas.
+Todos terminaron con retorno 0 y archivos ficticios de entrada intactos.
+
+N1: partida cargada fácil, ingreso a jugabilidad, 98/autenticación/[7], dos
+vistas previas, S y matriz resultante. Retorno, protección de fija vacía,
+jugada válida en libre, suspensión/reanudación sin generación nueva.
+N2: mismo recorrido en media; primero respuesta Si rechazada, error con una
+pausa, reingreso a [7] y S válida. Navegación y entrada no quedan desplazadas.
+N3: mismo recorrido en difícil, con S válida y conservación de fijas/continuidad.
+N4: modo manual; valor libre y fija vacía administrativa creados con herramientas
+existentes. N cancela, y consulta [1] verifica el valor conservado; luego [7]/S
+borra la libre. Al regresar, F vacía protegida y jugada libre funcionan.
+
+N1 | APROBADA | retorno=0; datos ficticios íntegros=True.
+
+N2 | APROBADA | retorno=0; datos ficticios íntegros=True.
+
+N3 | APROBADA | retorno=0; datos ficticios íntegros=True.
+
+N4 | APROBADA | retorno=0; datos ficticios íntegros=True.
+
+Son comprobaciones automáticas en Cloud Linux, no una validación manual del
+autor en Zorin OS o Windows. Se mantiene pendiente la revisión visual manual.
+
+10. AJUSTE DE INFRAESTRUCTURA DE PRUEBA Y LIMITACIONES
+
+En el primer recorrido aislado de modo manual con N, el plan de entrada no
+contemplaba la pausa existente cuando un número alcanza sus nueve apariciones.
+N conserva los valores, y la jugada válida posterior agotaba ese número en el
+fixture. El arnés esperaba FILA antes de esa pausa y detuvo ese caso; no se
+considera aprobado el intento inicial. Esa salida y el plan se conservaron en
+harness_initial_number_exhausted/.
+
+Se corrigió solo el plan externo para consumir esa pausa ya existente tras la
+jugada. Se recuperaron los resultados completos anteriores y se ejecutaron los
+casos restantes; resultado final 91/91. No se modificó producto, agotamiento,
+MSGPAUSA o estadísticas para ajustar el resultado del test. Esa pausa posterior
+a jugar no es una pausa adicional de confirmación de [7].
+
+No se declara una campaña nueva ASan/UBSan ni se reutilizan sus recuentos
+históricos como pruebas de esta intervención. La cobertura general EOF,
+ARQ-14 y otras pausas permanecen fuera del alcance. No se promete un número
+universal de Enter en herramientas distintas o en estados anteriores de entrada.
+
+11. DOCUMENTACIÓN, FIRMAS Y MERMAID
+
+Siete Markdown actualizados:
+- CHANGELOG_Sodoku_C++.md: entrada 08/12/2026 con presentación, confirmación,
+  pausas y alcance; conserva el antecedente de borrado aprobado de 07/12.
+- DIRECTIVAS.md: registro acotado de validación, pausas y EOF; v1.4 conservada.
+- UX.md: recorrido S/N y continuidad, sin símbolos o menús nuevos.
+- FUNCIONES.md: rangos/sitios +30 después del case 7, ocho sitios adicionales;
+  52 implementaciones y firmas compatibles, 14 diagramas de funciones intactos.
+- FLUJOS.md: detalle de confirmación/vistas/EOF; FL-11 genérico conserva su
+  despacho y remite a ED-05. Los 12 Mermaid de flujos permanecen idénticos.
+- ESTADOS.md: ED-05 añade vista previa, decisión S/N, error y EOF. No introduce
+  estado global nuevo ni cambia el ciclo de vida de las partidas.
+- INTERFAZ.md: maqueta de las dos vistas, pregunta, resultado y pausa única;
+  tablero principal y UI-NAV permanecen intactos.
+
+ARQUITECTURA.md: SIN IMPACTO estructural, sin nuevas dependencias o API;
+los auxiliares y pares de llamadas ya existían. Se conserva sin cambios.
+CONVENCIONES.md: SIN CAMBIOS; se reutiliza el mecanismo de carácter/línea
+existente y no se introduce un símbolo o formato nuevo.
+README de diagramas, informes históricos y registros de incidencias intactos.
+No se reescriben evidencias antiguas: el estado vigente se identifica por fecha
+08/12, base 6d2ce11 y nota de prevalencia frente al borrado inmediato anterior.
+Se mantienen todas las etiquetas Lnnn históricas y los prototipos.
+
+Validación: 35/35 Mermaid parseados y renderizados con Chromium y bundle local.
+Solo ED-05, bloque 6 de ESTADOS.md, cambia; los otros 34 son byte por byte iguales.
+Se conservaron 35 SVG y un PNG del diagrama cambiado fuera del repositorio.
+
+diagram-01 | docs/diagramas/ARQUITECTURA.md bloque 1 | APROBADO | IDÉNTICO | render=683.84375×424.
+
+diagram-02 | docs/diagramas/ARQUITECTURA.md bloque 2 | APROBADO | IDÉNTICO | render=489.140625×907.75.
+
+diagram-03 | docs/diagramas/ESTADOS.md bloque 1 | APROBADO | IDÉNTICO | render=1489.9375×344.75.
+
+diagram-04 | docs/diagramas/ESTADOS.md bloque 2 | APROBADO | IDÉNTICO | render=1114.40625×339.5.
+
+diagram-05 | docs/diagramas/ESTADOS.md bloque 3 | APROBADO | IDÉNTICO | render=1584×265.296875.
+
+diagram-06 | docs/diagramas/ESTADOS.md bloque 4 | APROBADO | IDÉNTICO | render=864.46875×1208.71875.
+
+diagram-07 | docs/diagramas/ESTADOS.md bloque 5 | APROBADO | IDÉNTICO | render=1584×148.578125.
+
+diagram-08 | docs/diagramas/ESTADOS.md bloque 6 | APROBADO | AJUSTADO | render=1584×581.25.
+
+diagram-09 | docs/diagramas/FLUJOS.md bloque 1 | APROBADO | IDÉNTICO | render=1201.75×1015.
+
+diagram-10 | docs/diagramas/FLUJOS.md bloque 2 | APROBADO | IDÉNTICO | render=1173.390625×766.5625.
+
+diagram-11 | docs/diagramas/FLUJOS.md bloque 3 | APROBADO | IDÉNTICO | render=1584×1650.3125.
+
+diagram-12 | docs/diagramas/FLUJOS.md bloque 4 | APROBADO | IDÉNTICO | render=1242.40625×940.578125.
+
+diagram-13 | docs/diagramas/FLUJOS.md bloque 5 | APROBADO | IDÉNTICO | render=1497.90625×1642.96875.
+
+diagram-14 | docs/diagramas/FLUJOS.md bloque 6 | APROBADO | IDÉNTICO | render=1584×3087.25.
+
+diagram-15 | docs/diagramas/FLUJOS.md bloque 7 | APROBADO | IDÉNTICO | render=631.1875×786.921875.
+
+diagram-16 | docs/diagramas/FLUJOS.md bloque 8 | APROBADO | IDÉNTICO | render=1168.046875×1775.78125.
+
+diagram-17 | docs/diagramas/FLUJOS.md bloque 9 | APROBADO | IDÉNTICO | render=1501.8125×1771.328125.
+
+diagram-18 | docs/diagramas/FLUJOS.md bloque 10 | APROBADO | IDÉNTICO | render=1362.9375×665.984375.
+
+diagram-19 | docs/diagramas/FLUJOS.md bloque 11 | APROBADO | IDÉNTICO | render=1584×991.34375.
+
+diagram-20 | docs/diagramas/FLUJOS.md bloque 12 | APROBADO | IDÉNTICO | render=1584×493.421875.
+
+diagram-21 | docs/diagramas/FUNCIONES.md bloque 1 | APROBADO | IDÉNTICO | render=1542.671875×1277.
+
+diagram-22 | docs/diagramas/FUNCIONES.md bloque 2 | APROBADO | IDÉNTICO | render=1003.6875×913.
+
+diagram-23 | docs/diagramas/FUNCIONES.md bloque 3 | APROBADO | IDÉNTICO | render=1049.03125×713.
+
+diagram-24 | docs/diagramas/FUNCIONES.md bloque 4 | APROBADO | IDÉNTICO | render=506.0625×497.
+
+diagram-25 | docs/diagramas/FUNCIONES.md bloque 5 | APROBADO | IDÉNTICO | render=516.4375×413.5.
+
+diagram-26 | docs/diagramas/FUNCIONES.md bloque 6 | APROBADO | IDÉNTICO | render=456.84375×497.
+
+diagram-27 | docs/diagramas/FUNCIONES.md bloque 7 | APROBADO | IDÉNTICO | render=502.140625×361.5.
+
+diagram-28 | docs/diagramas/FUNCIONES.md bloque 8 | APROBADO | IDÉNTICO | render=541.3125×509.5.
+
+diagram-29 | docs/diagramas/FUNCIONES.md bloque 9 | APROBADO | IDÉNTICO | render=933.34375×524.
+
+diagram-30 | docs/diagramas/FUNCIONES.md bloque 10 | APROBADO | IDÉNTICO | render=533.890625×264.
+
+diagram-31 | docs/diagramas/FUNCIONES.md bloque 11 | APROBADO | IDÉNTICO | render=550.78125×264.
+
+diagram-32 | docs/diagramas/FUNCIONES.md bloque 12 | APROBADO | IDÉNTICO | render=1452.59375×1149.5.
+
+diagram-33 | docs/diagramas/FUNCIONES.md bloque 13 | APROBADO | IDÉNTICO | render=510.140625×262.
+
+diagram-34 | docs/diagramas/FUNCIONES.md bloque 14 | APROBADO | IDÉNTICO | render=1283.6875×542.5.
+
+diagram-35 | docs/diagramas/INTERFAZ.md bloque 1 | APROBADO | IDÉNTICO | render=1584×422.328125.
+
+12. CUMPLIMIENTO Y PENDIENTES
+
+141/141 controles finales de alcance/integridad/documentación conformes.
+58 archivos preexistentes ajenos a los ocho modificados mantienen hash,
+incluidos otros CPP/H, datos originales, informes históricos y binario previo.
+El CPP coincide exactamente con sustituir case 7 y no tocar otros bloques.
+Las otras 51 funciones permanecen idénticas; guardias y autenticación intactas.
+No hay funciones, variables, tipos, constantes propias, includes o módulos nuevos.
+El borrado de libres conserva su mismo recorrido y asignación, solo tras S.
+
+Se mantienen expresamente:
+- Programa v0.9.4 y DIRECTIVAS v1.4.
+- 15 incidencias pendientes, sin cerrar registros adicionales.
+- ARQ-02/03/04 técnicamente corregidas, pendientes de validación/cierre del autor.
+- D11: no reconstruir SOLUCION ausente de partidas antiguas.
+- O12 histórico 14/17 y tres parcialmente verificadas, no fallidas.
+- BD-02.2.A 15/18; no se inicia otra intervención.
+- ARQ-14 P3/PENDIENTE e INC-EOF-01 ALTA/PENDIENTE, sin ampliar cobertura.
+- AUD-10, política de múltiples soluciones y fijaciones vacías deliberadas.
+- Incidencias temporales sin corregir ni cerrar.
+
+Pruebas manuales recomendadas, NO ejecutadas por el autor en esta intervención:
+M01. Observar MATRIZ y CELDAFIJA antes de preguntar, con amarillo/formato de
+     sus auxiliares y sin pausa entre vistas y pregunta.
+M02. N cancela sin cambios; una pausa y regreso al BackDoor. Consultar [1]
+     permite verificar que permanecen los valores libres y los fijos.
+M03. S borra solo libres, muestra el resultado y permite regresar con una pausa;
+     volver al juego, conservar fijas y realizar una jugada válida normal.
+M04. Si/No/S123/100 deben rechazarse completos; repetir [7] debe funcionar.
+M05. EOF previo a completar confirmación no debe modificar ni pausar. Separar
+     este caso del EOF tras una S ya completada y su pausa de resultado.
+La revisión de estética real en la terminal del autor permanece pendiente.
+
+13. BALANCE, EVIDENCIAS Y GIT FINAL
+
+ docs/CHANGELOG_Sodoku_C++.md |  8 ++++++++
+ docs/DIRECTIVAS.md           |  4 ++++
+ docs/UX.md                   |  4 ++++
+ docs/diagramas/ESTADOS.md    | 18 ++++++++++++++++--
+ docs/diagramas/FLUJOS.md     | 10 ++++++++++
+ docs/diagramas/FUNCIONES.md  | 38 ++++++++++++++++++++++----------------
+ docs/diagramas/INTERFAZ.md   | 18 ++++++++++++++++++
+ src/backdoor.cpp             | 40 +++++++++++++++++++++++++++++++++++-----
+ 8 files changed, 117 insertions(+), 23 deletions(-)
+
+Añadidas / eliminadas:
+8	0	docs/CHANGELOG_Sodoku_C++.md
+4	0	docs/DIRECTIVAS.md
+4	0	docs/UX.md
+16	2	docs/diagramas/ESTADOS.md
+10	0	docs/diagramas/FLUJOS.md
+22	16	docs/diagramas/FUNCIONES.md
+18	0	docs/diagramas/INTERFAZ.md
+35	5	src/backdoor.cpp
+
+Total de proyecto: +117 / -23 = +94 líneas netas.
+Código: +35 / -5 = +30 líneas netas.
+Documentación: +82 / -18 = +64 líneas netas.
+El informe externo no cuenta como archivo nuevo del repo.
+
+git diff --check: retorno 0, sin advertencias ni errores.
+HEAD sigue 6d2ce11015924aa83eecab0ccd47f00339da68b2.
+Rama integration/backdoor-17-18, ocho archivos modificados: un CPP y siete MD.
+Índice vacío, sin nuevos archivos no seguidos o artefactos de pruebas en el repo.
+Todas las refs, main y el stash anterior permanecen intactos. No hubo fetch,
+commit, push, PR, merge o cambios de rama para esta tarea.
+
+git status --short:
+ M docs/CHANGELOG_Sodoku_C++.md
+ M docs/DIRECTIVAS.md
+ M docs/UX.md
+ M docs/diagramas/ESTADOS.md
+ M docs/diagramas/FLUJOS.md
+ M docs/diagramas/FUNCIONES.md
+ M docs/diagramas/INTERFAZ.md
+ M src/backdoor.cpp
+
+Evidencias externas: /workspace/CONFIRMACION_VISUAL_BD_7_20261208
+
+baseline.json | SHA-256 d48819f3cd4990f4a5f8689970949a4d49c619044232b60dbae3e5208635aab3
+
+case7_approved_scope_before.txt | SHA-256 d43f32fb4b1ef5a29c4992af3fc785973c97cbff5e84ad36d9152a8758855ed4
+
+case7_implemented.txt | SHA-256 be5f7ed01bdc8a3f34bc06e37f63fc2ed35f2169e723fd5efaece67f0768c995
+
+build_results.json | SHA-256 7c844f15808b5b2e3bcf1e5eaded1f71fe9683a703c737d0e3a6d860bcb19f2b
+
+results.json | SHA-256 54ab1f87f336985c22cc06cd4180f92d937b18c91e3789debd86825fa672fcc9
+
+native_results.json | SHA-256 f34c779090e229dd5f07e04bdbbf793c38091340494aae67c4c7860bdd492563
+
+static_results.json | SHA-256 cb76a1ae24810daeafa217baebbc1fa6a1a6738be0e514baa17f597f5be336fa
+
+final_verifications.json | SHA-256 20829f84b0559457f9f9d0d8b9b4e4ee63d6136848abcec822e078308c8fcd93
+
+inventario_funciones.json | SHA-256 70503041242a406760bdc556ad2baeb1c923b1403bc284626863d5e5bab685d8
+
+DOCUMENTACION_CAMBIOS.json | SHA-256 ccbb044974093d0e72d3cdc811ca27777786227b025746a04c5d8b071e8345ea
+
+mermaid/summary.json | SHA-256 3af949630123025062645dc08839094f6438808a9af900364e56794db86a7995
+
+DIFF_COMPLETO_CONFIRMACION_VISUAL_BD_7_20261208.diff | SHA-256 be3cdc7d6937ea0fe5a37c5c1462fbcf3453e65472bbb7eda29d20c83ade92b9
+
+Scripts, planes de entrada, fixtures, snapshots, logs, objetos, ejecutables,
+SVG y PNG se conservan en esa carpeta externa como evidencias complementarias;
+no se incorporan al proyecto ni se exige entregarlos por separado.
+
+14. DIFF COMPLETO CONTRA 6d2ce11
+
+Contenido íntegro de git diff --no-ext-diff --unified=3: los ocho archivos,
+sin omitir hunks ni incorporar evidencias externas.
+BEGIN_DIFF_COMPLETO
+
+diff --git a/docs/CHANGELOG_Sodoku_C++.md b/docs/CHANGELOG_Sodoku_C++.md
+index bcdb7c3..d839e69 100644
+--- a/docs/CHANGELOG_Sodoku_C++.md
++++ b/docs/CHANGELOG_Sodoku_C++.md
+@@ -7,6 +7,14 @@
+ ---
+ 
+ 
++### BackDoor [7] — vistas y confirmación S/N — 08/12/2026 (v0.9.4)
++
++- Sobre 6d2ce11, mostrar MATRIZ y CELDAFIJA con los auxiliares de [1]/[2] antes de la pregunta autorizada; sin pausa intermedia.
++- S/s completa borra solo libres y muestra resultado; N/n conserva todo. Validación completa, sufijos y EOF seguros; una pausa final en S/N, solo la del helper en error, ninguna ante EOF anterior a completar línea.
++- Reutilizar opcion sin nuevos símbolos, funciones o submenús; mantener guardias, estética, F vacía, contexto y otras herramientas. Compilación y verificaciones en TXT consolidado externo; revisión visual manual pendiente. Sin cierres nuevos, commit o push.
++
++---
++
+ ### Corrección de BackDoor [7] y fija vacía — 07/12/2026 (v0.9.4)
+ 
+ - Sobre 656d92f: [7] borra únicamente celdas libres de MATRIZ y conserva valores fijos, solución, fijaciones, permisos, estadísticas y continuidad; guardia y pausa intactas, sin variables nuevas.
+diff --git a/docs/DIRECTIVAS.md b/docs/DIRECTIVAS.md
+index 7e572e1..9db3b25 100644
+--- a/docs/DIRECTIVAS.md
++++ b/docs/DIRECTIVAS.md
+@@ -291,3 +291,7 @@ Autorización acotada sobre 25773421: cambiar solo las dos leyendas principales
+ ## Corrección autorizada de [7] y glifo fijo vacío — 07/12/2026, v1.4
+ 
+ Base 656d92f: [7] escribe cero solo donde CELDAFIJA=false. Conservar valores de las fijas, SOLUCION, CELDAFIJA, máscara, permisos, estadísticas y continuidad; guardia, mensajes y pausa intactos. En DibujarPantalla, un cero fijo muestra F y un cero libre conserva MASCARA (`-` por defecto). No cambiar colores o vistas auxiliares. Reutilizar opcion en el recorrido, sin nuevas funciones, variables, tipos o constantes propias. Verificar patrones libres/fijos/mixtos, vacías deliberadas, protección sin penalización y jugada válida posterior en ambos modos, con datos ficticios aislados; comparación visual diferencial contra la base. Conservar 35 Mermaid, 15 pendientes, reserva D11, O12 14/17 más tres parciales y BD-02.2.A 15/18. No iniciar paquete 2 ni publicar sin autorización.
++
++## Confirmación visual autorizada de [7] — 08/12/2026, v1.4 conservada
++
++Base 6d2ce11. Solo case 7: reutilizar mostrarMatriz y mostrarCeldasFijas antes de preguntar S/N; reutilizar opcion y validación por carácter/línea, sin símbolos propios. S/s completa ejecuta el borrado aprobado y muestra resultado; N/n no altera datos. Una pausa en resultado válido, una sola pausa de mostrarError en inválida y ninguna ante EOF previo a completar respuesta. Preservar salto para la pausa y no ampliar INC-EOF-01. EOF durante pausa posterior a S no revierte un borrado ya autorizado. Validar sufijos, espacios, EOF y retorno al llamador con datos ficticios aislados; mantener estética, guardias, otras herramientas, las 35 vistas y pendientes. No cambiar F/guion, autenticación, permisos, ranking, formatos o tiempos; no iniciar paquete 2 ni publicar sin autorización.
+diff --git a/docs/UX.md b/docs/UX.md
+index c0955c1..27e2a06 100644
+--- a/docs/UX.md
++++ b/docs/UX.md
+@@ -291,3 +291,7 @@ N de ingreso de pruebas abre dificultad para una nueva partida. 0/EOF o fallo de
+ ## Corrección puntual de [7] y F vacía — 07/12/2026
+ 
+ BackDoor [7] conserva los valores fijos y vacía solo celdas libres. No reinicia solución, fijaciones, permisos, estadísticas o partida. Puede continuarse en la misma jugabilidad al regresar. La fija vacía administrativa sigue protegida; ahora se ve F en el tablero principal, mientras la libre vacía con máscara limpia se ve `-`. Las máscaras y colores restantes se conservan, sin nuevas opciones ni cambios en otras herramientas. Las vistas auxiliares mostrarMatriz/CELDAFIJA conservan sus formatos propios. No se modifica ni cierra ARQ-14 o INC-EOF-01.
++
++## [7] con confirmación — 08/12/2026
++
++Antes de borrar se ven MATRIZ y CELDAFIJA con sus formatos auxiliares existentes. La pregunta es `¿Deseás borrar el contenido de las celdas libres? (S/N): `. S/s completa borra libres y muestra el resultado; N/n conserva todo. Se mantiene una pausa final, sin pausa intermedia. Respuesta inválida produce el error existente con su única pausa y vuelve al BackDoor; EOF antes de completar línea sale sin cambios ni pausa. No se concede permiso ni se consumen P/R por consultar o confirmar. Las fijaciones vacías siguen protegidas y la jugabilidad puede continuar tras S o N en un contexto abierto. No hay nuevo submenú o símbolos propios.
+diff --git a/docs/diagramas/ESTADOS.md b/docs/diagramas/ESTADOS.md
+index 79aa7f3..cff2a64 100644
+--- a/docs/diagramas/ESTADOS.md
++++ b/docs/diagramas/ESTADOS.md
+@@ -1,5 +1,7 @@
+ # Estados de las partidas — Sodoku C++ v0.9.4
+ 
++> **Confirmación visual autorizada de BackDoor [7] — 08/12/2026, base `6d2ce11015924aa83eecab0ccd47f00339da68b2`.** Antes de decidir se muestran MATRIZ y CELDAFIJA mediante los auxiliares existentes. S/s completa borra solo libres y muestra MATRIZ resultante; N/n completa conserva todos los datos. Se conserva una pausa en resultados válidos, una sola pausa del helper en error y ninguna ante EOF previo a completar respuesta. Guardias, colores, F vacía y otras herramientas intactos; sin símbolos nuevos ni submenús. Esta revisión prevalece sobre la ejecución inmediata de [7] descrita en antecedentes. Sin commit/push.
++
+ > **Corrección autorizada sobre `656d92fefd44c965b6f0a954efcb28c215931394` — 07/12/2026.** BackDoor [7] pone a cero únicamente las celdas libres de MATRIZ, conservando valores fijos, SOLUCION, CELDAFIJA, permisos, estadísticas y continuidad. DibujarPantalla muestra F para una fija vacía; las libres vacías conservan MASCARA (guion por defecto). Otros colores, formatos y herramientas quedan intactos. Esta revisión prevalece sobre los antecedentes que describen memset de toda MATRIZ. Sin commit/push.
+ 
+ > **Ajuste autorizado sobre `25773421ab8ae44d97a3edfadd02cce054ffcdd6` — 07/12/2026.** Las leyendas verdes vigentes son `[MODO PRUEBAS HABILITADO]` en [2] y `[RESOLUCIÓN AUTORIZADA]` en [8], condicionadas a los mismos permisos P/R. N de ingreso en pruebas pasa a dificultad para una nueva partida, conservando la anterior hasta generar correctamente. Esta actualización prevalece sobre las menciones anteriores a N de pruebas como retorno al principal y a `[ACTIVADO]` como texto vigente. No cambia otros mensajes, colores ni contratos técnicos. Revisión local sin commit/push.
+@@ -212,8 +214,16 @@ flowchart TD
+     confirmar -->|"Si"| reset["limpiarTablero: MATRIZ/SOLUCION=0; F=false; mascara limpia; Modo/C/S/P/R=false; nivel=-1; intentos/tiempos=0"]
+     opcion --> fixture["BD [5]: reset total y copiar fixture libre"]
+     fixture --> nuevo["Sin referencia ni estados de la partida anterior"]
+-    opcion --> parcial["BD [7]: poner a cero solo celdas libres de MATRIZ"]
+-    parcial --> pruebas["Conservar valores fijos, SOL/F/permisos, estadisticas y contexto"]
++    opcion --> parcial{"BD [7]: nivel mayor o igual a 1"}
++    parcial -->|"No"| denegar["mostrarError con su pausa; sin vistas ni borrado"]
++    parcial -->|"Si"| vistas["Mostrar MATRIZ y CELDAFIJA; sin pausa intermedia"]
++    vistas --> respuesta{"S/N completa"}
++    respuesta -->|"S o s"| borrar["Borrar solo libres; mostrar MATRIZ resultante"]
++    respuesta -->|"N o n"| cancelar["Conservar todos los datos"]
++    borrar --> pausa["Una MSGPAUSA; volver al BackDoor"]
++    cancelar --> pausa
++    respuesta -->|"Invalida"| error["mostrarError con su unica pausa; volver al BackDoor"]
++    respuesta -->|"EOF antes de completar"| eof["resetColor y return; sin cambios ni pausa"]
+     reset --> retorno["Si se invoco desde juego, comprobar contexto y volver sin score"]
+     nuevo --> retorno
+ ```
+@@ -339,3 +349,7 @@ ED-01 precisa que N al reanudar y N al solicitar pruebas preparan una nueva: no
+ ## Limpieza parcial y continuidad — revisión sobre 656d92f
+ 
+ ED-05 distingue ahora [7] del reset total con precisión: las celdas libres se vacían y los valores de las fijas permanecen. La herramienta no altera SOLUCION, CELDAFIJA, máscara, banderas, permisos, nivel, estadísticas o tiempos. Un contexto abierto sigue abierto; no se normaliza ni reabre uno cerrado. Las fijas vacías administrativas permanecen como tales y protegidas; su F es presentación, no un estado nuevo. Los cinco restantes Mermaid de estados y los contratos de victoria, Game Over, carga y reanudación no cambian. No se cierran incidencias históricas.
++
++## Confirmación de [7] — transiciones vigentes sobre 6d2ce11
++
++Mostrar las vistas o iniciar la confirmación no cambia el contexto. N, inválida o EOF previo al fin de línea preservan todos los datos; S completa compromete solo los ceros de libres, conservando fijas, referencia, máscara, permisos, estadísticas y banderas. Una partida abierta sigue abierta; una cerrada no se reabre. La única pausa tras S/N sirve al resultado; no hay pausa extra tras mostrarError. EOF durante una pausa posterior no revierte una operación ya confirmada. Los otros cinco Mermaid de estados permanecen idénticos; no se modifica el ciclo de vida de la partida ni se registra un estado global nuevo.
+diff --git a/docs/diagramas/FLUJOS.md b/docs/diagramas/FLUJOS.md
+index ddcaeb4..3ddd443 100644
+--- a/docs/diagramas/FLUJOS.md
++++ b/docs/diagramas/FLUJOS.md
+@@ -1,5 +1,7 @@
+ # Flujos del programa — Sodoku C++ v0.9.4
+ 
++> **Confirmación visual autorizada de BackDoor [7] — 08/12/2026, base `6d2ce11015924aa83eecab0ccd47f00339da68b2`.** Antes de decidir se muestran MATRIZ y CELDAFIJA mediante los auxiliares existentes. S/s completa borra solo libres y muestra MATRIZ resultante; N/n completa conserva todos los datos. Se conserva una pausa en resultados válidos, una sola pausa del helper en error y ninguna ante EOF previo a completar respuesta. Guardias, colores, F vacía y otras herramientas intactos; sin símbolos nuevos ni submenús. Esta revisión prevalece sobre la ejecución inmediata de [7] descrita en antecedentes. Sin commit/push.
++
+ > **Corrección autorizada sobre `656d92fefd44c965b6f0a954efcb28c215931394` — 07/12/2026.** BackDoor [7] pone a cero únicamente las celdas libres de MATRIZ, conservando valores fijos, SOLUCION, CELDAFIJA, permisos, estadísticas y continuidad. DibujarPantalla muestra F para una fija vacía; las libres vacías conservan MASCARA (guion por defecto). Otros colores, formatos y herramientas quedan intactos. Esta revisión prevalece sobre los antecedentes que describen memset de toda MATRIZ. Sin commit/push.
+ 
+ > **Ajuste autorizado sobre `25773421ab8ae44d97a3edfadd02cce054ffcdd6` — 07/12/2026.** Las leyendas verdes vigentes son `[MODO PRUEBAS HABILITADO]` en [2] y `[RESOLUCIÓN AUTORIZADA]` en [8], condicionadas a los mismos permisos P/R. N de ingreso en pruebas pasa a dificultad para una nueva partida, conservando la anterior hasta generar correctamente. Esta actualización prevalece sobre las menciones anteriores a N de pruebas como retorno al principal y a `[ACTIVADO]` como texto vigente. No cambia otros mensajes, colores ni contratos técnicos. Revisión local sin commit/push.
+@@ -499,3 +501,11 @@ FL-03 distingue N de una respuesta inválida/EOF: N sigue el flujo existente de
+ En FL-11 permanece la guardia existente nivelAcceso>=1 y el retorno break al redibujado administrativo, con la misma pausa; los niveles reservados 0/1 continúan sin llegar al selector. En el case 7 se recorren las 81 posiciones y se escribe cero solo donde CELDAFIJA es false. Las fijas conservan incluso sus valores cero deliberados. SOLUCION, CELDAFIJA, MASCARA, P/R/S/M/C, nivel, intentos, configuración, tiempos y rankings no se modifican por la herramienta.
+ 
+ Al retornar por 98 a la jugabilidad, los llamadores mantienen su limpieza de máscara y el contexto abierto sigue activo sin regeneración. FL-05/06 conservan la protección existente de fijas: una fija vacía mostrada como F sigue rechazando escrituras sin penalización; una libre borrada permite un valor válido normal. No cambian las decisiones ni los 12 diagramas de flujo. El detalle de la limpieza parcial se actualiza en ED-05 de ESTADOS.md.
++
++## BackDoor [7] — vista previa y confirmación completa, 08/12/2026
++
++FL-11 conserva su despacho protegido y retornos generales; el detalle de [7] se representa en ED-05. Dentro de nivelAcceso>=1: mostrar MATRIZ con el auxiliar de [1], mostrar CELDAFIJA con el de [2], restaurar color y preguntar literalmente `¿Deseás borrar el contenido de las celdas libres? (S/N): `. No hay una pausa entre esas vistas y la pregunta.
++
++Se omite espacio inicial con std::ws y se lee un carácter en opcion; solo S/s/N/n con fin de línea tras espacios horizontales son válidos. Se descarta el sufijo inválido hasta el salto, conservándolo para la pausa existente. Respuesta inválida: mostrarError incluye una pausa y se vuelve al selector BackDoor. EOF antes de completar línea: resetColor y return sin modificar datos ni pausar. Líneas vacías iniciales se tratan como espacio, no como autorización.
++
++S ejecuta el borrado exclusivo de libres aprobado y muestra la MATRIZ resultante; N no borra ni muestra una segunda MATRIZ. Ambas terminan con una única MSGPAUSA y vuelven al BackDoor. Si EOF llega durante esa pausa, no se revierte una S ya completada; la lectura general detecta EOF y retorna. No se amplía INC-EOF-01 ni se cambian helpers. Las doce vistas de flujo permanecen íntegras; ED-05 contiene la decisión nueva.
+diff --git a/docs/diagramas/FUNCIONES.md b/docs/diagramas/FUNCIONES.md
+index b08306b..8492211 100644
+--- a/docs/diagramas/FUNCIONES.md
++++ b/docs/diagramas/FUNCIONES.md
+@@ -1,5 +1,7 @@
+ # Funciones y llamadas de Sodoku C++
+ 
++> **Confirmación visual autorizada de BackDoor [7] — 08/12/2026, base `6d2ce11015924aa83eecab0ccd47f00339da68b2`.** Antes de decidir se muestran MATRIZ y CELDAFIJA mediante los auxiliares existentes. S/s completa borra solo libres y muestra MATRIZ resultante; N/n completa conserva todos los datos. Se conserva una pausa en resultados válidos, una sola pausa del helper en error y ninguna ante EOF previo a completar respuesta. Guardias, colores, F vacía y otras herramientas intactos; sin símbolos nuevos ni submenús. Esta revisión prevalece sobre la ejecución inmediata de [7] descrita en antecedentes. Sin commit/push.
++
+ > **Corrección autorizada sobre `656d92fefd44c965b6f0a954efcb28c215931394` — 07/12/2026.** BackDoor [7] pone a cero únicamente las celdas libres de MATRIZ, conservando valores fijos, SOLUCION, CELDAFIJA, permisos, estadísticas y continuidad. DibujarPantalla muestra F para una fija vacía; las libres vacías conservan MASCARA (guion por defecto). Otros colores, formatos y herramientas quedan intactos. Esta revisión prevalece sobre los antecedentes que describen memset de toda MATRIZ. Sin commit/push.
+ 
+ > **Ajuste autorizado sobre `25773421ab8ae44d97a3edfadd02cce054ffcdd6` — 07/12/2026.** Las leyendas verdes vigentes son `[MODO PRUEBAS HABILITADO]` en [2] y `[RESOLUCIÓN AUTORIZADA]` en [8], condicionadas a los mismos permisos P/R. N de ingreso en pruebas pasa a dificultad para una nueva partida, conservando la anterior hasta generar correctamente. Esta actualización prevalece sobre las menciones anteriores a N de pruebas como retorno al principal y a `[ACTIVADO]` como texto vigente. No cambia otros mensajes, colores ni contratos técnicos. Revisión local sin commit/push.
+@@ -996,9 +998,9 @@ Paquete 1: análisis/diseño integral de estados y de ambos permisos, más ajust
+ | guardarScores · publica | `void guardarScores()` | `src/archivos.cpp:613–642` | `src/archivos.h:33` |
+ | resetScores · publica | `void resetScores()` | `src/archivos.cpp:647–662` | `src/archivos.h:34` |
+ | mostrarCeldasFijas · interna/static | `static void mostrarCeldasFijas(char simboloFija)` | `src/backdoor.cpp:49–66` | Definicion interna; sin API publica |
+-| subMenuBackDoor · publica | `void subMenuBackDoor(int nivelAcceso)` | `src/backdoor.cpp:70–711` | `src/Sodoku.h:58`, `src/backdoor.h:7` |
+-| validarNivelDeAcceso · publica | `int validarNivelDeAcceso()` | `src/backdoor.cpp:713–760` | `src/backdoor.h:8` |
+-| administrarPermisoAdministrativo · interna/static | `static bool administrarPermisoAdministrativo(bool& permiso, int& respuesta)` | `src/backdoor.cpp:762–794` | Definicion interna; sin API publica |
++| subMenuBackDoor · publica | `void subMenuBackDoor(int nivelAcceso)` | `src/backdoor.cpp:70–741` | `src/Sodoku.h:58`, `src/backdoor.h:7` |
++| validarNivelDeAcceso · publica | `int validarNivelDeAcceso()` | `src/backdoor.cpp:743–790` | `src/backdoor.h:8` |
++| administrarPermisoAdministrativo · interna/static | `static bool administrarPermisoAdministrativo(bool& permiso, int& respuesta)` | `src/backdoor.cpp:792–824` | Definicion interna; sin API publica |
+ | limpiarMascara · publica | `void limpiarMascara(char mascara[TAM][TAM])` | `src/pantalla.cpp:24–28` | `src/pantalla.h:7` |
+ | marcarFila · publica | `void marcarFila(int fila)` | `src/pantalla.cpp:30–34` | `src/pantalla.h:8` |
+ | marcarColumna · publica | `void marcarColumna(int columna)` | `src/pantalla.cpp:36–40` | `src/pantalla.h:9` |
+@@ -1111,19 +1113,19 @@ Las etiquetas H permanecen como evidencia histórica. Las tres llamadas de gener
+ | seleccionarDificultad | colorTexto | `src/Sodoku.cpp`: 208, 212 |
+ | seleccionarDificultad | mostrarError | `src/Sodoku.cpp`: 228, 239 |
+ | seleccionarDificultad | resetColor | `src/Sodoku.cpp`: 210, 217 |
+-| subMenuBackDoor | MSGPAUSA | `src/backdoor.cpp`: 159, 166, 194, 210, 255, 269, 279, 327, 337, 382, 421, 467, 519, 564, 686 |
+-| subMenuBackDoor | administrarPermisoAdministrativo | `src/backdoor.cpp`: 627 |
+-| subMenuBackDoor | colorTexto | `src/backdoor.cpp`: 71, 75, 162, 169, 199, 203, 206, 249, 263, 286, 311, 315, 324, 333, 356, 379, 394, 414, 417, 432, 456, 459, 478, 511, 514, 574, 579, 582, 584, 587, 635 |
+-| subMenuBackDoor | exportarMatrizACSV | `src/backdoor.cpp`: 558 |
+-| subMenuBackDoor | fijarCeldasActuales | `src/backdoor.cpp`: 699 |
+-| subMenuBackDoor | guardarPartidaEnArchivo | `src/backdoor.cpp`: 345 |
+-| subMenuBackDoor | limpiarPantalla | `src/backdoor.cpp`: 74, 285, 355, 393, 431, 477, 573 |
+-| subMenuBackDoor | limpiarTablero | `src/backdoor.cpp`: 241, 509 |
+-| subMenuBackDoor | mostrarCeldasFijas | `src/backdoor.cpp`: 164, 295, 401, 441 |
+-| subMenuBackDoor | mostrarError | `src/backdoor.cpp`: 80, 85, 121, 135, 150, 253, 267, 277, 306, 340, 347, 373, 386, 409, 424, 462, 471, 494, 504, 521, 538, 544, 546, 554, 566, 617, 666, 691, 703, 707 |
+-| subMenuBackDoor | mostrarMatriz | `src/backdoor.cpp`: 158, 291, 360, 398, 437, 482, 563 |
+-| subMenuBackDoor | resetColor | `src/backdoor.cpp`: 130, 141, 165, 193, 209, 251, 265, 289, 326, 336, 359, 381, 397, 420, 435, 466, 480, 490, 500, 518, 549, 581, 586, 595, 610, 621, 629, 643, 648, 660, 685 |
+-| subMenuBackDoor | resetScores | `src/backdoor.cpp`: 543 |
++| subMenuBackDoor | MSGPAUSA | `src/backdoor.cpp`: 159, 166, 194, 210, 255, 269, 306, 357, 367, 412, 451, 497, 549, 594, 716 |
++| subMenuBackDoor | administrarPermisoAdministrativo | `src/backdoor.cpp`: 657 |
++| subMenuBackDoor | colorTexto | `src/backdoor.cpp`: 71, 75, 162, 169, 199, 203, 206, 249, 263, 274, 316, 341, 345, 354, 363, 386, 409, 424, 444, 447, 462, 486, 489, 508, 541, 544, 604, 609, 612, 614, 617, 665 |
++| subMenuBackDoor | exportarMatrizACSV | `src/backdoor.cpp`: 588 |
++| subMenuBackDoor | fijarCeldasActuales | `src/backdoor.cpp`: 729 |
++| subMenuBackDoor | guardarPartidaEnArchivo | `src/backdoor.cpp`: 375 |
++| subMenuBackDoor | limpiarPantalla | `src/backdoor.cpp`: 74, 315, 385, 423, 461, 507, 603 |
++| subMenuBackDoor | limpiarTablero | `src/backdoor.cpp`: 241, 539 |
++| subMenuBackDoor | mostrarCeldasFijas | `src/backdoor.cpp`: 164, 276, 325, 431, 471 |
++| subMenuBackDoor | mostrarError | `src/backdoor.cpp`: 80, 85, 121, 135, 150, 253, 267, 297, 308, 336, 370, 377, 403, 416, 439, 454, 492, 501, 524, 534, 551, 568, 574, 576, 584, 596, 647, 696, 721, 733, 737 |
++| subMenuBackDoor | mostrarMatriz | `src/backdoor.cpp`: 158, 273, 304, 321, 390, 428, 467, 512, 593 |
++| subMenuBackDoor | resetColor | `src/backdoor.cpp`: 130, 141, 165, 193, 209, 251, 265, 277, 282, 291, 319, 356, 366, 389, 411, 427, 450, 465, 496, 510, 520, 530, 548, 579, 611, 616, 625, 640, 651, 659, 673, 678, 690, 715 |
++| subMenuBackDoor | resetScores | `src/backdoor.cpp`: 573 |
+ | subMenuBackDoor | sudokuValido | `src/backdoor.cpp`: 202 |
+ 
+ S1/S2/S5/V1 cambian sus relaciones/contratos; S3/S4/S6/S7/S8/A1/A2/A3/B1/P1 conservan pares y reciben el mapa de sitios anterior. Los dos auxiliares siguen con linkage interno. BackDoor [5]/[13] usan reset total; [7] recorre MATRIZ y borra solo las celdas con CELDAFIJA=false; conserva valores fijos y contexto. La reconstrucción de SOLUCION ausente queda diferida, por lo que no se añade cargar→resolver.
+@@ -1139,3 +1141,7 @@ Solo cambia el cuerpo de `void menuPrincipal()`: dos literales y la salida N de
+ ## Borrado libre y fija vacía — base 656d92f
+ 
+ Solo cambian `void subMenuBackDoor(int nivelAcceso)` en su case 7 y `void DibujarPantalla()` en la elección del glifo vacío. Firmas y prototipos intactos; sin símbolos propios nuevos. El recorrido lineal reutiliza opcion entre 0 y TAM*TAM-1; fila/columna se obtienen por división/resto, sin nuevas variables. El while general relee opcion antes del próximo despacho. No cambia la llamada a MSGPAUSA ni los otros cases. Se actualizan sitios de fuente desplazados dos líneas en BackDoor; los 14 Mermaid de funciones son idénticos y no hay aristas nuevas.
++
++## [7] con vista y confirmación — base 6d2ce11
++
++Solo cambia `void subMenuBackDoor(int nivelAcceso)`, dentro del case 7. `mostrarMatriz(MATRIZ, "MATRIZ EN JUEGO")` se reutiliza antes y después de S; `mostrarCeldasFijas('F')` con el encabezado amarillo existente se usa antes de decidir. Se reutiliza opcion para carácter/validación y luego para el recorrido aprobado; no se agregan símbolos propios o firmas. Hay ocho sitios de llamadas propios adicionales, pero los pares de funciones ya existían: 398 sitios y los 14 diagramas de funciones intactos. El mapa vigente refleja +30 líneas después del bloque. Las otras 51 implementaciones, la autenticación y los otros cases son idénticos.
+diff --git a/docs/diagramas/INTERFAZ.md b/docs/diagramas/INTERFAZ.md
+index 3fbde38..03563a0 100644
+--- a/docs/diagramas/INTERFAZ.md
++++ b/docs/diagramas/INTERFAZ.md
+@@ -1,5 +1,7 @@
+ # Interfaz de consola y navegación — Sodoku C++ v0.9.4
+ 
++> **Confirmación visual autorizada de BackDoor [7] — 08/12/2026, base `6d2ce11015924aa83eecab0ccd47f00339da68b2`.** Antes de decidir se muestran MATRIZ y CELDAFIJA mediante los auxiliares existentes. S/s completa borra solo libres y muestra MATRIZ resultante; N/n completa conserva todos los datos. Se conserva una pausa en resultados válidos, una sola pausa del helper en error y ninguna ante EOF previo a completar respuesta. Guardias, colores, F vacía y otras herramientas intactos; sin símbolos nuevos ni submenús. Esta revisión prevalece sobre la ejecución inmediata de [7] descrita en antecedentes. Sin commit/push.
++
+ > **Corrección autorizada sobre `656d92fefd44c965b6f0a954efcb28c215931394` — 07/12/2026.** BackDoor [7] pone a cero únicamente las celdas libres de MATRIZ, conservando valores fijos, SOLUCION, CELDAFIJA, permisos, estadísticas y continuidad. DibujarPantalla muestra F para una fija vacía; las libres vacías conservan MASCARA (guion por defecto). Otros colores, formatos y herramientas quedan intactos. Esta revisión prevalece sobre los antecedentes que describen memset de toda MATRIZ. Sin commit/push.
+ 
+ > **Ajuste autorizado sobre `25773421ab8ae44d97a3edfadd02cce054ffcdd6` — 07/12/2026.** Las leyendas verdes vigentes son `[MODO PRUEBAS HABILITADO]` en [2] y `[RESOLUCIÓN AUTORIZADA]` en [8], condicionadas a los mismos permisos P/R. N de ingreso en pruebas pasa a dificultad para una nueva partida, conservando la anterior hasta generar correctamente. Esta actualización prevalece sobre las menciones anteriores a N de pruebas como retorno al principal y a `[ACTIVADO]` como texto vigente. No cambia otros mensajes, colores ni contratos técnicos. Revisión local sin commit/push.
+@@ -526,3 +528,19 @@ F  = celda fija vacía, protegida
+ ```
+ 
+ BackDoor [7] mantiene su texto, guardia, pausa y navegación. Solo borra las libres; no borra los valores fijos. Tras volver al juego, una fija vacía sigue rechazando entrada sin sumar intentos y una libre permite continuar. Comparación ANSI anterior/posterior y recorridos PTY automatizados en Cloud Linux; revisión visual manual del autor pendiente. UI-NAV permanece idéntico.
++
++## BackDoor [7] — presentación y confirmación, 08/12/2026
++
++Secuencia visible reutilizada, sin nuevo submenú:
++
++```text
++📋 MATRIZ EN JUEGO:
++[tablero mediante mostrarMatriz, como BackDoor 1]
++🔒 CELDAS FIJAS (F = fija, . = libre):
++[tabla mediante mostrarCeldasFijas, como BackDoor 2]
++¿Deseás borrar el contenido de las celdas libres? (S/N):
++```
++
++Las notas entre corchetes son explicaciones de maqueta, no textos nuevos del programa. Ambas tablas conservan el amarillo y formato de sus auxiliares y no agregan pausas. Tras S/s completa se imprime otra `📋 MATRIZ EN JUEGO:` con el resultado y una sola pausa de color predeterminado. N/n completa cancela sin cambios y conserva una sola pausa, sin mostrar otra matriz ni agregar mensaje. Si es inválida, se muestra `Respuesta inválida. Ingrese S o N.` con la pausa del helper; vuelve al selector general. EOF previo a completar la respuesta retorna sin pausa ni borrado.
++
++Solo un carácter S/s/N/n y espacios horizontales de cola hasta el salto constituyen una respuesta válida; Si, No, S N, sufijos y códigos numéricos se rechazan. El espacio inicial, incluidas líneas vacías, se omite como en el mecanismo existente. La representación principal F/guion y sus máscaras/colores no cambian; mostrarMatriz conserva puntos para ceros y CELDAFIJA su mapa F/punto. No se modifican las otras opciones o navegación UI-NAV. Pruebas ANSI y PTY automatizadas en Cloud Linux; validación visual manual pendiente.
+diff --git a/src/backdoor.cpp b/src/backdoor.cpp
+index 1d586fc..37c8ba4 100644
+--- a/src/backdoor.cpp
++++ b/src/backdoor.cpp
+@@ -268,15 +268,45 @@ void subMenuBackDoor(int nivelAcceso) {
+             }
+             MSGPAUSA();
+             break;
+-        case 7: // Borrar solo celdas libres; conservar las fijas y el contexto.
++        case 7: // Confirmar el borrado de libres; conservar las fijas y el contexto.
+             if (nivelAcceso >= 1) {
+-                for (opcion = 0; opcion < TAM * TAM; ++opcion)
+-                    if (!CELDAFIJA[opcion / TAM][opcion % TAM])
+-                        MATRIZ[opcion / TAM][opcion % TAM] = 0;
++                mostrarMatriz(MATRIZ, "MATRIZ EN JUEGO");
++                colorTexto("amarillo");
++                cout << "🔒 CELDAS FIJAS (F = fija, . = libre):\n\n";
++                mostrarCeldasFijas('F');
++                resetColor();
++                cout << "¿Deseás borrar el contenido de las celdas libres? (S/N): " << std::flush;
++                cin >> std::ws;
++                opcion = cin.get();
++                if (cin.eof() || cin.fail()) {
++                    resetColor();
++                    return;
++                }
++                while (cin.peek() == ' ' || cin.peek() == '\t' || cin.peek() == '\r')
++                    cin.get();
++                if (cin.peek() != '\n')
++                    opcion = 0;
++                while (cin.peek() != '\n') {
++                    if (cin.eof() || cin.fail()) {
++                        resetColor();
++                        return;
++                    }
++                    cin.get();
++                }
++                if (opcion != 'S' && opcion != 's' && opcion != 'N' && opcion != 'n') {
++                    mostrarError("Respuesta inválida. Ingrese S o N.");
++                    break;
++                }
++                if (opcion == 'S' || opcion == 's') {
++                    for (opcion = 0; opcion < TAM * TAM; ++opcion)
++                        if (!CELDAFIJA[opcion / TAM][opcion % TAM])
++                            MATRIZ[opcion / TAM][opcion % TAM] = 0;
++                    mostrarMatriz(MATRIZ, "MATRIZ EN JUEGO");
++                }
++                MSGPAUSA();
+             } else {
+                 mostrarError("Nivel insuficiente para esta opción.");
+             }
+-            MSGPAUSA();
+             break;
+         case 8: // [ 8 ] Fijar celda por coordenada
+             if (nivelAcceso >= 1) {
+
+END_DIFF_COMPLETO
+
+15. FINALIZACIÓN
+
+TAREA FINALIZADA: presentación/confirmación implementada, compilada, probada
+y documentada dentro del alcance autorizado. Informe TXT consolidado completo.
+Pendiente: revisión del autor y validación visual/manual donde corresponda.
+Limitaciones y pendientes históricos conservados sin cierres adicionales.
+No se hizo commit ni push, no se creó PR o merge y no se inició paquete 2.
+No quedan compilaciones, pruebas, juegos o renderizados en ejecución.
+
+FIN DE LA TAREA — NO QUEDAN OPERACIONES EN EJECUCIÓN. ESPERO AUTORIZACIÓN DEL AUTOR.

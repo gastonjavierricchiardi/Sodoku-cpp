@@ -1,0 +1,1713 @@
+INFORME_IMPLEMENTACION_BD_02_04_D_20261204.txt
+SODOKU C++ v0.9.4 — BD-02.4.D: permisos administrativos independientes y revocables
+Fecha de entrega: 04/12/2026 — America/Buenos_Aires.
+Repositorio: gastonjavierricchiardi/Sodoku-cpp.
+Rama: integration/backdoor-17-18.
+HEAD base y final: 850ee79f518a7e2ebba56508556761cabbf519a3.
+Modalidad: implementacion, compilacion, pruebas aisladas y actualizacion documental.
+Estado de tarea: TAREA FINALIZADA dentro del alcance autorizado.
+Estado funcional de BD-02.4.D: IMPLEMENTADA; AUTOMATIZACION CONFORME; O12 PENDIENTE.
+Sin commit, push, PR, merge o cambio de rama. No se cierra D hasta O12 del autor.
+
+1. RESUMEN DE IMPLEMENTACION Y RESULTADO
+========================================
+Se implementa la alternativa tecnica B expresamente autorizada. Solo cambian
+backdoor.cpp y Sodoku.cpp como fuente; ningun header. Se agrega exclusivamente
+static bool administrarPermisoAdministrativo(bool& permiso, int& respuesta),
+su declaracion interna y sus dos parametros, con definicion al final del archivo.
+No se agregan globales, tipos propios, constantes propias o almacenamiento local.
+
+[18] muestra P/R en ACTIVO verde o INACTIVO rojo, consultando los bool reales.
+Individual inactivo: habilitar. Individual activo: S/N completo para revocar o
+conservar solo el elegido; otro permiso y S previos. [3] abre administracion
+conjunta 1/2/0: habilitar ambos con S=false, deshabilitar ambos con S previo,
+o volver sin cambios/pausa. Tras resultados validos y N hay una pausa compartida
+y se permanece en permisos (N2). Los tres niveles de 0 conservan sus retornos.
+
+Las filas principales [2]/[8] muestran [ACTIVADO] verde iff P/R=true. Se retira
+EN TESTEO solo de esas dos filas y se refresca al redibujar, sin limpiar pantalla
+adicionalmente. La etiqueta no representa disponibilidad ordinaria de la opcion.
+Autenticacion, guardias, jugabilidad, continuidad, fijas, ranking, persistencia,
+tiempos y revocaciones automaticas conservan sus cuerpos y contratos anteriores.
+
+Balance real de fuente: +104 lineas netas, +92 backdoor.cpp y +12 Sodoku.cpp.
+Se incluyen +6 respecto de las +98 del diseno: cuatro lineas de encabezado/borde
+conjunto y colorTexto/resetColor. El comentario B063 ya indica aprobacion.
+
+Resultados nuevos de esta tarea, no recuperados de C:
+- Compilacion GCC 14.2 C++17 -Wall -Wextra -pthread: sin errores ni advertencias.
+- O01-O10: 207/207 casos instrumentados conformes.
+- Persistencia complementaria: 5/5 recuperaciones en procesos nuevos conformes.
+- Aplicacion completa con terminal PTY: 4/4 recorridos conformes.
+- O11: 18/18 controles estructurales, firmas/censo y enlace interno conformes;
+  35/35 Mermaid parseados/renderizados y 477 enlaces documentales verificados.
+- Censo: 50 funciones publicas; 52 ocurrencias compatibles de prototipos publicos;
+  2 auxiliares internos; 52 implementaciones totales. Sin discrepancias.
+- git diff --check: 0, sin salida. Indice vacio.
+
+No se transforman esos numeros en resultados manuales. O12 queda pendiente en
+Zorin OS del autor. Se conservan BD-02.2.A en 15/18 y los 19 registros pendientes.
+El cierre C aprobado permanece integro, sin inventar resultados M05-M08.
+
+2. AUTORIZACION, EVIDENCIA Y ESTADO INICIAL
+==========================================
+Solicitud adjunta: Implementacion BD-02.4.D, 04/12/2026. Aprueba etiquetas
+D001, B001-B118, H001-H033, M2 y M8 del informe de optimizacion, asi como corregir
+B063 y agregar el encabezado conjunto. La correspondencia se verifico por etiquetas
+ademas de las lineas indicadas, evitando depender de un desplazamiento de prosa.
+
+Informe aprobado: /workspace/INFORME_OPTIMIZACION_BD_02_04_D_20261204.txt,
+1029 lineas, SHA-256 39e5caf9e16256bbd262dacb134bacd379bfa557417063f4076af7016cbefaf6.
+La implementacion reproduce los fragmentos salvo los dos ajustes expresos; el
+encabezado aplica colores mediante helpers existentes, sin nuevos simbolos.
+Informe de implementacion C: docs/informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt,
+1151 lineas, conservado como evidencia historica. No se reescriben TXT anteriores.
+DIRECTIVAS v1.2 §7 y §8; CONVENCIONES sobre auxiliares al final y declaracion previa.
+La version del programa sigue v0.9.4; no se inicia otra etapa o auditoria general.
+
+Estado recibido:
+- Rama/HEAD iguales a la cabecera.
+- Siete Markdown sin stage por cierre C, ya aprobados.
+- AUDITORIA_SODOKU_094.txt preexistente y sin seguimiento, excluido e intacto.
+- 59 archivos iniciales considerados por hash; ningun binario se generara en Git.
+- El estado anterior, sus hashes y diff estan en baseline.json y
+  CIERRE_C_PREEXISTENTE.diff dentro del directorio durable de evidencias.
+
+En esta tarea se usan nuevas ejecuciones del codigo actual. Los scripts y casos
+previos de C sirven como material del arnes, no como resultados de D. Los flujos
+que concedian y regresaban al BackDoor fueron adaptados a N2 y al [3] explicito.
+Los datos comparados son ficticios y aislados del repositorio.
+
+3. ARCHIVOS Y BALANCE FINAL
+===========================
+Cambian diez archivos versionados: dos CPP y ocho Markdown. Los siete Markdown
+previos conservan su cierre; CONVENCIONES se agrega al alcance documental por el
+nuevo auxiliar y el censo. Los entregables nuevos se guardan SOLO en /workspace/,
+no se agregan informes a docs/informes/ durante esta tarea.
+
+Archivo | Lineas HEAD | Recibidas antes de D | Finales | Delta propio D | Git + / -
+docs/CHANGELOG_Sodoku_C++.md | 453 | 454 | 467 | +13 | +16 / -2
+docs/CONVENCIONES.md | 307 | 307 | 317 | +10 | +10 / -0
+docs/DIRECTIVAS.md | 224 | 224 | 236 | +12 | +17 / -5
+docs/UX.md | 224 | 227 | 245 | +18 | +23 / -2
+docs/diagramas/ESTADOS.md | 273 | 276 | 298 | +22 | +33 / -8
+docs/diagramas/FLUJOS.md | 430 | 433 | 463 | +30 | +47 / -14
+docs/diagramas/FUNCIONES.md | 903 | 906 | 938 | +32 | +40 / -5
+docs/diagramas/INTERFAZ.md | 384 | 387 | 456 | +69 | +76 / -4
+src/Sodoku.cpp | 1089 | 1089 | 1101 | +12 | +14 / -2
+src/backdoor.cpp | 685 | 685 | 777 | +92 | +105 / -13
+
+Diff completo frente a HEAD: 381 inserciones, 55 eliminaciones, neto +326.
+Incluye el cierre C recibido: +29/-13, neto +16, preservado sin perder evidencia.
+Esta tarea D agrega neto +310 respecto del estado recibido: +104 fuente y +206
+Markdown. No se atribuyen los cambios previos de C a la nueva implementacion.
+
+Desglose fuente:
+- backdoor.cpp: 685->777 lineas; +105/-13 en diff, +92 netas.
+- Sodoku.cpp: 1089->1101; +14/-2, +12 netas.
+- Case 18: 68->124 lineas, +56; declaracion y separacion previas +2;
+  auxiliar 33 y separacion final +1: +92 backdoor.cpp.
+- Maquetas principales: cada fila pasa de 1 a 7 lineas, +6+6=+12.
+- +104 real vs +98 estimado: encabezado conjunto/borde +4, colores +2.
+- Frente al diseno inicial +129 se ahorran 25 lineas con los ajustes visuales
+  adicionales ya incluidos. No se ocultan las 33 lineas trasladadas al helper.
+
+4. FIRMAS, LLAMADAS, VARIABLES Y UBICACIONES
+============================================
+Firma nueva autorizada, declaracion L67 y definicion L745-L777 de backdoor.cpp:
+static bool administrarPermisoAdministrativo(bool& permiso, int& respuesta);
+Linkage interno verificado en objeto compilado con nm: simbolo local t, no T.
+Su nombre y los parametros son los unicos simbolos propios nuevos del proyecto.
+No se modifica la API ni se publica una declaracion en headers.
+
+Firmas relacionadas conservadas:
+void subMenuBackDoor(int nivelAcceso): backdoor.cpp:L69-L694.
+  void subMenuBackDoor(int nivel); backdoor.h:L7 y Sodoku.h:L58.
+int validarNivelDeAcceso(): backdoor.cpp:L696-L743; backdoor.h:L8.
+void menuPrincipal(): Sodoku.cpp:L601-L888; Sodoku.h:L57.
+void modoIngresoManual(): Sodoku.cpp:L149-L190; Sodoku.h:L45.
+void jugarPartida(int nivel): Sodoku.cpp:L303-L502; Sodoku.h:L48.
+IngresoStatus procesarIngresoUsuario(int& fila, int& columna, int& valor):
+  Sodoku.cpp:L890-L1041; Sodoku.h:L62-L65; cuerpo intacto.
+static void mostrarCeldasFijas(char simboloFija): backdoor.cpp:L48-L65, intacta.
+void mostrarError(string mensaje): archivos.cpp:L30-L35; archivos.h:L12.
+  string es std::string; contiene su propia pausa.
+void MSGPAUSA(): varios.cpp:L106-L111; varios.h:L27.
+void limpiarPantalla(): varios.cpp:L86-L102; varios.h:L28.
+void colorTexto(const std::string& color): varios.cpp:L114-L131; varios.h:L29.
+void resetColor(): varios.cpp:L134-L136; varios.h:L30.
+
+P=modoPruebasHabilitado bool: Sodoku.cpp:L54, extern Sodoku.h:L25.
+R=resolucionAutomaticaHabilitada bool: Sodoku.cpp:L56, extern Sodoku.h:L27.
+S=SODOKU_RESUELTO bool: Sodoku.cpp:L53, extern constantes.h:L22.
+M/C/N: modoCompetitivo L55, partidaEnCurso L51, esPartidaNueva L59, sin cambios.
+MATRIZ/SOLUCION/CELDAFIJA/MASCARA, dificultad, intentos, relojes y scores mantienen
+sus definiciones y escrituras ajenas al permiso. No hay nuevas globals de UI.
+
+opcion: int existente de F33, ahora L71. El primer argumento de L609-L610 liga
+permiso a P o R antes de entrar al auxiliar; respuesta referencia el mismo int.
+Modificar respuesta con cin.get no puede cambiar a que bool esta ligado permiso.
+No se guarda el identificador en una bandera, nivel de acceso o matriz.
+true significa operacion completada (tambien N); false significa EOF/fallo.
+Si estaba inactivo se habilita sin pedir S/N. La revocacion solo ocurre despues
+de una respuesta S/s completa. El otro permiso y S no pasan como argumentos.
+El helper no autentica, no pausa tras exito y solo llama a mostrarError en L769.
+El llamador restaura color y retorna ante false; comparte reset/MSGPAUSA L668-L669.
+
+Mapa de desplazamientos:
+- F33 antes 67-636 -> 69-694. Casos anteriores a 18: +2; cuerpos intactos.
+- Case 18 antes 551-618 -> 553-676; 19 -> 677-678; 20 -> 679-688.
+- F34 antes 638-685 -> 696-743 (+58), cuerpo completo conservado.
+- Auxiliar nuevo 745-777; anterior mostrarCeldasFijas no se mueve.
+- Principal filas 2: 610-616; 8: 626-632; desde antigua620 desplazamiento +12.
+- configurarGameOver pasa a 1045-1090 y main a 1095-1101, cuerpos intactos.
+- Autenticacion desde Sodoku: 174/420/875; llamadas al BackDoor 176/422/877.
+- F34 sitios de consola: limpiarPantalla697; color698/701/728/738;
+  reset706/721/732/740; MSGPAUSA730/741. Solo se desplazan.
+
+Fragmentos completos actuales afectados, sin credenciales:
+src/backdoor.cpp:L67-L67 (codigo actual local):
+L0067: static bool administrarPermisoAdministrativo(bool& permiso, int& respuesta);
+
+src/backdoor.cpp:L553-L676 (codigo actual local):
+L0553:         case 18: // Habilitar permisos administrativos para pruebas ([2] y [8]).
+L0554:             if (nivelAcceso >= 1)
+L0555:             {
+L0556:                 while (true) {
+L0557:                     limpiarPantalla();
+L0558:                     colorTexto("verde");
+L0559:                     cout << "========================================\n";
+L0560:                     cout << "       PERMISOS ADMINISTRATIVOS\n";
+L0561:                     cout << "========================================\n";
+L0562:                     cout << "[ 1 ] Ingreso a tablero resuelto    ";
+L0563:                     colorTexto(modoPruebasHabilitado ? "verde" : "rojo");
+L0564:                     cout << (modoPruebasHabilitado ? "ACTIVO" : "INACTIVO") << "\n";
+L0565:                     resetColor();
+L0566:                     cout << "[ 2 ] Resolución automática         ";
+L0567:                     colorTexto(resolucionAutomaticaHabilitada ? "verde" : "rojo");
+L0568:                     cout << (resolucionAutomaticaHabilitada ? "ACTIVO" : "INACTIVO") << "\n";
+L0569:                     resetColor();
+L0570:                     cout << "[ 3 ] Administrar ambos permisos\n";
+L0571:                     cout << "[ 0 ] Volver al BackDoor\n";
+L0572:                     cout << "========================================\n";
+L0573:                     cout << "Seleccione una opción: " << std::flush;
+L0574:
+L0575:                     if (!(cin >> opcion) || cin.eof()) {
+L0576:                         if (cin.eof() || cin.bad()) {
+L0577:                             resetColor();
+L0578:                             return;
+L0579:                         }
+L0580:                         cin.clear();
+L0581:                         opcion = -1;
+L0582:                     }
+L0583:
+L0584:                     while (cin.peek() == ' ' || cin.peek() == '\t' || cin.peek() == '\r')
+L0585:                         cin.get();
+L0586:                     if (cin.peek() != '\n')
+L0587:                         opcion = -1;
+L0588:
+L0589:                     // Conservar el salto de linea para la pausa existente.
+L0590:                     while (cin.peek() != '\n') {
+L0591:                         if (cin.eof() || cin.fail()) {
+L0592:                             resetColor();
+L0593:                             return;
+L0594:                         }
+L0595:                         cin.get();
+L0596:                     }
+L0597:
+L0598:                     if (opcion < 0 || opcion > 3) {
+L0599:                         mostrarError("Opción inválida. Use 0, 1, 2 o 3.");
+L0600:                         continue;
+L0601:                     }
+L0602:                     if (opcion == CODIGO_SALIR_MENU) {
+L0603:                         resetColor();
+L0604:                         break;
+L0605:                     }
+L0606:
+L0607:                     if (opcion == 1 || opcion == 2) {
+L0608:                         cout << (opcion == 1 ? "Ingreso a tablero resuelto\n" : "Resolución automática\n");
+L0609:                         if (!administrarPermisoAdministrativo(
+L0610:                                 opcion == 1 ? modoPruebasHabilitado : resolucionAutomaticaHabilitada, opcion)) {
+L0611:                             resetColor();
+L0612:                             return;
+L0613:                         }
+L0614:                     }
+L0615:                     else { // Administracion conjunta explicita aprobada.
+L0616:                         while (true) {
+L0617:                             colorTexto("verde");
+L0618:                             cout << "========================================\n";
+L0619:                             cout << "       ADMINISTRACIÓN CONJUNTA\n";
+L0620:                             cout << "========================================\n";
+L0621:                             cout << "[ 1 ] Habilitar ambos permisos\n";
+L0622:                             cout << "[ 2 ] Deshabilitar ambos permisos\n";
+L0623:                             cout << "[ 0 ] Volver a permisos\n";
+L0624:                             cout << "========================================\n";
+L0625:                             resetColor();
+L0626:                             cout << "Habilitar ambos conserva el desbloqueo historico de reanudacion.\n";
+L0627:                             cout << "Seleccione una opción: " << std::flush;
+L0628:                             if (!(cin >> opcion) || cin.eof()) {
+L0629:                                 if (cin.eof() || cin.bad()) {
+L0630:                                     resetColor();
+L0631:                                     return;
+L0632:                                 }
+L0633:                                 cin.clear();
+L0634:                                 opcion = -1;
+L0635:                             }
+L0636:                             while (cin.peek() == ' ' || cin.peek() == '\t' || cin.peek() == '\r')
+L0637:                                 cin.get();
+L0638:                             if (cin.peek() != '\n')
+L0639:                                 opcion = -1;
+L0640:                             while (cin.peek() != '\n') {
+L0641:                                 if (cin.eof() || cin.fail()) {
+L0642:                                     resetColor();
+L0643:                                     return;
+L0644:                                 }
+L0645:                                 cin.get();
+L0646:                             }
+L0647:                             if (opcion < 0 || opcion > 2) {
+L0648:                                 mostrarError("Opción inválida. Use 0, 1 o 2.");
+L0649:                                 continue;
+L0650:                             }
+L0651:                             if (opcion == CODIGO_SALIR_MENU)
+L0652:                                 break;
+L0653:                             if (opcion == 1) {
+L0654:                                 modoPruebasHabilitado = true;
+L0655:                                 resolucionAutomaticaHabilitada = true;
+L0656:                                 SODOKU_RESUELTO = false;
+L0657:                                 cout << "Ambos permisos habilitados; desbloqueo historico conservado.\n";
+L0658:                             } else {
+L0659:                                 modoPruebasHabilitado = false;
+L0660:                                 resolucionAutomaticaHabilitada = false;
+L0661:                                 cout << "Ambos permisos deshabilitados.\n";
+L0662:                             }
+L0663:                             break;
+L0664:                         }
+L0665:                         if (opcion == CODIGO_SALIR_MENU)
+L0666:                             continue;
+L0667:                     }
+L0668:                     resetColor();
+L0669:                     MSGPAUSA();
+L0670:                 }
+L0671:             }
+L0672:             else
+L0673:             {
+L0674:                 mostrarError("Nivel insuficiente para esta opción.");
+L0675:             }
+L0676:             break;
+
+src/backdoor.cpp:L745-L777 (codigo actual local):
+L0745: static bool administrarPermisoAdministrativo(bool& permiso, int& respuesta)
+L0746: {
+L0747:     if (!permiso) {
+L0748:         permiso = true;
+L0749:         cout << "Permiso habilitado.\n";
+L0750:         return true;
+L0751:     }
+L0752:     while (true) {
+L0753:         cout << "El permiso ya se encuentra habilitado.\n";
+L0754:         cout << "¿Desea deshabilitarlo? (S/N): " << std::flush;
+L0755:         cin >> std::ws;
+L0756:         respuesta = cin.get();
+L0757:         if (cin.eof() || cin.fail())
+L0758:             return false;
+L0759:         while (cin.peek() == ' ' || cin.peek() == '\t' || cin.peek() == '\r')
+L0760:             cin.get();
+L0761:         if (cin.peek() != '\n')
+L0762:             respuesta = 0;
+L0763:         while (cin.peek() != '\n') {
+L0764:             if (cin.eof() || cin.fail())
+L0765:                 return false;
+L0766:             cin.get();
+L0767:         }
+L0768:         if (respuesta != 'S' && respuesta != 's' && respuesta != 'N' && respuesta != 'n') {
+L0769:             mostrarError("Respuesta inválida. Ingrese S o N.");
+L0770:             continue;
+L0771:         }
+L0772:         if (respuesta == 'S' || respuesta == 's')
+L0773:             permiso = false;
+L0774:         cout << (permiso ? "El permiso permanece habilitado.\n" : "Permiso deshabilitado.\n");
+L0775:         return true;
+L0776:     }
+L0777: }
+
+src/Sodoku.cpp:L610-L616 (codigo actual local):
+L0610:         cout << "[  2 ] Modo competitivo (con niveles)";
+L0611:         if (modoPruebasHabilitado) {
+L0612:             colorTexto("verde");
+L0613:             cout << " [ACTIVADO]";
+L0614:             resetColor();
+L0615:         }
+L0616:         cout << endl;
+
+src/Sodoku.cpp:L626-L632 (codigo actual local):
+L0626:         cout << "[  8 ] Resolver automáticamente";
+L0627:         if (resolucionAutomaticaHabilitada) {
+L0628:             colorTexto("verde");
+L0629:             cout << " [ACTIVADO]";
+L0630:             resetColor();
+L0631:         }
+L0632:         cout << endl;
+
+5. ESTADOS, VALIDACION, PAUSAS Y SEGURIDAD
+=========================================
+Estado PRS; las columnas N/S son respuestas reales solo si el permiso ya estaba
+activo; en otro caso muestran habilitacion automatica sin pregunta.
+Previo | 1 N/auto | 1 S/auto | 2 N/auto | 2 S/auto | 0 permisos
+000 | 100 | 100 | 010 | 010 | 000
+001 | 101 | 101 | 011 | 011 | 001
+010 | 110 | 110 | 010 | 000 | 010
+011 | 111 | 111 | 011 | 001 | 011
+100 | 100 | 000 | 110 | 110 | 100
+101 | 101 | 001 | 111 | 111 | 101
+110 | 110 | 010 | 110 | 100 | 110
+111 | 111 | 011 | 111 | 101 | 111
+
+Conjunto, para cualquier s previo:
+Previo P/R | 3/1 habilitar | 3/2 deshabilitar | 3/0 volver
+00 | 110 | 00s | 00s
+10 | 110 | 00s | 10s
+01 | 110 | 00s | 01s
+11 | 110 | 00s | 11s
+Las transiciones se observaron en el codigo real: O01 cubre las 24 ramas reales
+individuales y O02 las 24 conjuntas; no se aprobaron solo por calcular esta tabla.
+No se escribe S=true al revocar. 3/1 baja S incluso si ambos permisos ya estaban
+activos, conservando el desbloqueo historico aprobado de S2/AUD-10.
+
+S/N: acepta una letra S/s/N/n y whitespace horizontal final; rechaza sufijos,
+Si, NN, S N, numeros y codigos. std::ws omite lineas vacias previas; no las convierte
+en N. Numeros: linea completa y rango 0..3/0..2; conserva +1/01 y whitespace.
+Desbordamientos, texto, sufijos, 98/99/100 y numeros fuera de rango no conceden.
+
+Los errores recuperables usan mostrarError con su pausa incluida y reintentan
+la misma entrada. Las acciones validas y N comparten una llamada de pausa y
+redibujan [18] (N2). 0 conjunto->permisos; 0 permisos->BackDoor; 0 general->contexto.
+Son selecciones, sin pausas adicionales. No se reinterpreta S/N como herramienta.
+EOF/fail antes de completar la nueva respuesta/seleccion retorna con color
+restaurado, sin nueva mutacion ni pausa. EOF en pausa posterior a accion valida
+conserva lo aceptado. No se amplia la cobertura de INC-EOF-01 ni se altera MSGPAUSA.
+
+Colores/alineacion comprobados automaticamente: estados en verde/rojo, ambos
+en la misma columna de texto (columna 37, indice 36); encabezado conjunto literal
+en verde, con reset antes del aviso/prompt. Badge verde y reset en principal.
+La inspeccion humana del terminal de Zorin queda en O12; no se sustituye por ANSI.
+
+D4: consumir R en Sodoku.cpp:L785 no borra el menu anterior. La etiqueta deja de
+mostrarse al redibujar; no se limpia adicionalmente ni se guarda estado de interfaz.
+En modo libre, [8] puede ser permitido sin R ni etiqueta. P tampoco sustituye las
+otras guardias de [2], particularmente las condiciones parciales de ARQ-03.
+
+6. COMPILACION Y METODO DE PRUEBAS
+===================================
+Entorno: Debian GNU/Linux 13.6, Linux x86_64; GCC (Debian 14.2.0-19) 14.2.0.
+Navegador para Mermaid: Chromium 154.0.8037.57, headless local.
+No se realizaron pruebas manuales en Zorin o Windows durante esta tarea.
+
+Build de produccion: cinco CPP reales, GCC -std=c++17 -Wall -Wextra -pthread.
+Salida SOLO /workspace/BD02_04_D_IMPLEMENTACION_20261204/build/sodoku.
+Se compilan tambien cinco objetos para el arnes; solo su build renombra main y
+usa --wrap del generador para observar llamadas, sin editar codigo del proyecto.
+Los wrappers, clases y variables de prueba estan fuera del arbol versionado y
+no constituyen simbolos agregados al proyecto. El arnes enlaza los cuerpos reales,
+incluido el auxiliar static invocado a traves de F33, no una copia de su logica.
+
+Comandos, salidas y codigos de cada etapa en build_results.json:
+production: rc=0; stdout=0 bytes; stderr=0 bytes
+  g++ -std=c++17 -Wall -Wextra -pthread -I/workspace/Sodoku-cpp/src /workspace/Sodoku-cpp/src/Sodoku.cpp /workspace/Sodoku-cpp/src/archivos.cpp /workspace/Sodoku-cpp/src/backdoor.cpp /workspace/Sodoku-cpp/src/pantalla.cpp /workspace/Sodoku-cpp/src/varios.cpp -o /workspace/BD02_04_D_IMPLEMENTACION_20261204/build/sodoku
+Sodoku.cpp: rc=0; stdout=0 bytes; stderr=0 bytes
+  g++ -std=c++17 -Wall -Wextra -pthread -I/workspace/Sodoku-cpp/src -Dmain=sodoku_project_main -c /workspace/Sodoku-cpp/src/Sodoku.cpp -o /workspace/BD02_04_D_IMPLEMENTACION_20261204/build/Sodoku.o
+archivos.cpp: rc=0; stdout=0 bytes; stderr=0 bytes
+  g++ -std=c++17 -Wall -Wextra -pthread -I/workspace/Sodoku-cpp/src -c /workspace/Sodoku-cpp/src/archivos.cpp -o /workspace/BD02_04_D_IMPLEMENTACION_20261204/build/archivos.o
+backdoor.cpp: rc=0; stdout=0 bytes; stderr=0 bytes
+  g++ -std=c++17 -Wall -Wextra -pthread -I/workspace/Sodoku-cpp/src -c /workspace/Sodoku-cpp/src/backdoor.cpp -o /workspace/BD02_04_D_IMPLEMENTACION_20261204/build/backdoor.o
+pantalla.cpp: rc=0; stdout=0 bytes; stderr=0 bytes
+  g++ -std=c++17 -Wall -Wextra -pthread -I/workspace/Sodoku-cpp/src -c /workspace/Sodoku-cpp/src/pantalla.cpp -o /workspace/BD02_04_D_IMPLEMENTACION_20261204/build/pantalla.o
+varios.cpp: rc=0; stdout=0 bytes; stderr=0 bytes
+  g++ -std=c++17 -Wall -Wextra -pthread -I/workspace/Sodoku-cpp/src -c /workspace/Sodoku-cpp/src/varios.cpp -o /workspace/BD02_04_D_IMPLEMENTACION_20261204/build/varios.o
+harness: rc=0; stdout=0 bytes; stderr=0 bytes
+  g++ -std=c++17 -Wall -Wextra -pthread -I/workspace/Sodoku-cpp/src /workspace/BD02_04_D_IMPLEMENTACION_20261204/harness.cpp /workspace/BD02_04_D_IMPLEMENTACION_20261204/build/Sodoku.o /workspace/BD02_04_D_IMPLEMENTACION_20261204/build/archivos.o /workspace/BD02_04_D_IMPLEMENTACION_20261204/build/backdoor.o /workspace/BD02_04_D_IMPLEMENTACION_20261204/build/pantalla.o /workspace/BD02_04_D_IMPLEMENTACION_20261204/build/varios.o -Wl,--wrap=_Z23generarTableroAleatorioi -o /workspace/BD02_04_D_IMPLEMENTACION_20261204/build/harness
+
+Resultado: 7/7 etapas de build correctas, cero errores y cero advertencias.
+No se declara una ejecucion ASan ni una compilacion Windows no realizada.
+
+El arnes captura MATRIZ, SOLUCION, CELDAFIJA, MASCARA, P/R/S/M/C/N, nivel,
+intentos, limite Game Over, duracion/sesion, generaciones y scores antes/despues
+de entradas reales. Las comprobaciones comparan valores y mensajes esperados,
+no solo el codigo de salida. Planes hexadecimales identifican la autenticacion
+como SU sin escribir su valor. Hay timeout por proceso y por espera PTY.
+
+Cada caso tiene CWD propio, scores vacios ficticios y archivos de partida creados
+para la prueba. Solo las pruebas de guardado/ranking pueden crear/modificar esos
+archivos de su sandbox. Se comparan hashes de entrada y se comprueba ausencia de
+archivos inesperados. Ningun proceso se ejecuta con el repositorio como CWD.
+
+Los procesos PTY ejecutan el binario de produccion, sin el arnes ni streambuf
+reemplazado; el eco se desactiva para no registrar la credencial. Los prompts,
+resultados, retornos, badges y archivos son evidencia observable. Las banderas
+internas se observaron directamente en el arnes, no se atribuyen al PTY.
+
+7. RESULTADOS AUTOMATIZADOS O01-O11
+===================================
+Grupo | Casos instrumentados | Resultado / evidencia
+O01 | 24/24 APROBADAS | 24 ramas individuales sobre los ocho P/R/S; independencia y estado final directo.
+O02 | 24/24 APROBADAS | 24 ramas conjuntas, 3/1,3/2,3/0 sobre ocho P/R/S; S2 y navegacion.
+O03 | 5/5 APROBADAS | Acumulacion, N, revocacion, reactivacion e independencia.
+O04 | 35/35 APROBADAS | S/s/N/n, espacios/CRLF, sufijos, numeros/codigos, texto UTF8 y 10000 caracteres.
+O05 | 30/30 APROBADAS | Rangos 0..3/0..2, linea numerica completa, overflow, errores y recuperacion.
+O06 | 14/14 APROBADAS | EOF inicial, sin newline, whitespace, sufijo, pausa de error y tras accion valida.
+O07 | 1/1 APROBADAS | N2 y tres niveles de cero, pantallas de destino y pausas diferenciadas.
+O08 | 12/12 APROBADAS | P/R/M del principal, estados P/R y colores/etiquetas observados.
+O09 | 53/53 APROBADAS | Contextos, dificultades, autenticacion, consumo, fijas, herramientas y reservas.
+O10 | 9/9 APROBADAS | Guardado/carga, rechazo y AUD-10 con ranking ficticio normal.
+O11 | APROBADO | Build/censo/firmas/linkage, 18 controles estructurales,
+35 Mermaid parseados/renderizados, 477 enlaces y git diff --check.
+
+Total instrumentado principal: 207/207; fallidas finales 0. Comparaciones de
+integridad entre seleccion y resultado: 103. Estados/colores comprobados en 348
+pantallas de permisos y badges en 135 redibujados del principal.
+
+Cobertura contextual de O09: nuevas/reanudadas/cargadas en tres dificultades y
+manual/competitivo; 98 en FILA/COLUMNA/VALOR y autenticacion correcta/incorrecta;
+retorno a FILA y limpieza MASCARA. Se comprueban consumo R al cancelar/fallar,
+rechazo/aceptacion de sobreescritura, modo libre y bloqueo competitivo sin R.
+Los cuerpos de las otras herramientas se conservan completos por reconstruccion
+estatica; hay ademas ejecucion de [2], [8], [11], [12] y [17], ingreso general no
+numerico y reservas 0/1. No se declara una bateria exhaustiva de todas las
+combinaciones de cada herramienta ni se modifican sus permisos.
+
+Registro completo individual (archivo de entrada: runs/ID/input.plan; valores
+y capturas: harness_result.json; consola: stdout.log; todos en el directorio durable):
+ID | Grupo | Resultado | Pasos usados/planificados | Segundos
+O01-000-1-auto | O01 | APROBADA | 5/5 | 0.008
+O01-000-2-auto | O01 | APROBADA | 5/5 | 0.008
+O01-001-1-auto | O01 | APROBADA | 5/5 | 0.008
+O01-001-2-auto | O01 | APROBADA | 5/5 | 0.012
+O01-010-1-auto | O01 | APROBADA | 5/5 | 0.008
+O01-010-2-S | O01 | APROBADA | 6/6 | 0.008
+O01-010-2-N | O01 | APROBADA | 6/6 | 0.009
+O01-011-1-auto | O01 | APROBADA | 5/5 | 0.007
+O01-011-2-S | O01 | APROBADA | 6/6 | 0.007
+O01-011-2-N | O01 | APROBADA | 6/6 | 0.009
+O01-100-1-S | O01 | APROBADA | 6/6 | 0.008
+O01-100-1-N | O01 | APROBADA | 6/6 | 0.008
+O01-100-2-auto | O01 | APROBADA | 5/5 | 0.008
+O01-101-1-S | O01 | APROBADA | 6/6 | 0.01
+O01-101-1-N | O01 | APROBADA | 6/6 | 0.008
+O01-101-2-auto | O01 | APROBADA | 5/5 | 0.007
+O01-110-1-S | O01 | APROBADA | 6/6 | 0.008
+O01-110-1-N | O01 | APROBADA | 6/6 | 0.008
+O01-110-2-S | O01 | APROBADA | 6/6 | 0.009
+O01-110-2-N | O01 | APROBADA | 6/6 | 0.008
+O01-111-1-S | O01 | APROBADA | 6/6 | 0.009
+O01-111-1-N | O01 | APROBADA | 6/6 | 0.009
+O01-111-2-S | O01 | APROBADA | 6/6 | 0.008
+O01-111-2-N | O01 | APROBADA | 6/6 | 0.01
+O02-000-0 | O02 | APROBADA | 5/5 | 0.008
+O02-000-1 | O02 | APROBADA | 6/6 | 0.009
+O02-000-2 | O02 | APROBADA | 6/6 | 0.008
+O02-001-0 | O02 | APROBADA | 5/5 | 0.007
+O02-001-1 | O02 | APROBADA | 6/6 | 0.009
+O02-001-2 | O02 | APROBADA | 6/6 | 0.009
+O02-010-0 | O02 | APROBADA | 5/5 | 0.009
+O02-010-1 | O02 | APROBADA | 6/6 | 0.01
+O02-010-2 | O02 | APROBADA | 6/6 | 0.008
+O02-011-0 | O02 | APROBADA | 5/5 | 0.008
+O02-011-1 | O02 | APROBADA | 6/6 | 0.01
+O02-011-2 | O02 | APROBADA | 6/6 | 0.017
+O02-100-0 | O02 | APROBADA | 5/5 | 0.008
+O02-100-1 | O02 | APROBADA | 6/6 | 0.01
+O02-100-2 | O02 | APROBADA | 6/6 | 0.008
+O02-101-0 | O02 | APROBADA | 5/5 | 0.009
+O02-101-1 | O02 | APROBADA | 6/6 | 0.008
+O02-101-2 | O02 | APROBADA | 6/6 | 0.009
+O02-110-0 | O02 | APROBADA | 5/5 | 0.008
+O02-110-1 | O02 | APROBADA | 6/6 | 0.009
+O02-110-2 | O02 | APROBADA | 6/6 | 0.008
+O02-111-0 | O02 | APROBADA | 5/5 | 0.007
+O02-111-1 | O02 | APROBADA | 6/6 | 0.008
+O02-111-2 | O02 | APROBADA | 6/6 | 0.01
+O03-sequence-12 | O03 | APROBADA | 13/13 | 0.02
+O03-sequence-21 | O03 | APROBADA | 13/13 | 0.018
+O03-enable-disable-enable-1 | O03 | APROBADA | 10/10 | 0.015
+O03-enable-disable-enable-2 | O03 | APROBADA | 10/10 | 0.013
+O03-rearm-both | O03 | APROBADA | 12/12 | 0.016
+O04-valid-1-0 | O04 | APROBADA | 6/6 | 0.009
+O04-valid-1-1 | O04 | APROBADA | 6/6 | 0.008
+O04-valid-1-2 | O04 | APROBADA | 6/6 | 0.009
+O04-valid-1-3 | O04 | APROBADA | 6/6 | 0.008
+O04-valid-1-4 | O04 | APROBADA | 6/6 | 0.008
+O04-valid-1-5 | O04 | APROBADA | 6/6 | 0.009
+O04-valid-1-6 | O04 | APROBADA | 6/6 | 0.008
+O04-invalid-1-0 | O04 | APROBADA | 8/8 | 0.011
+O04-invalid-1-1 | O04 | APROBADA | 8/8 | 0.01
+O04-invalid-1-2 | O04 | APROBADA | 8/8 | 0.01
+O04-invalid-1-3 | O04 | APROBADA | 8/8 | 0.012
+O04-invalid-1-4 | O04 | APROBADA | 8/8 | 0.011
+O04-invalid-1-5 | O04 | APROBADA | 8/8 | 0.011
+O04-invalid-1-6 | O04 | APROBADA | 8/8 | 0.011
+O04-invalid-1-7 | O04 | APROBADA | 8/8 | 0.009
+O04-invalid-1-8 | O04 | APROBADA | 8/8 | 0.009
+O04-invalid-1-9 | O04 | APROBADA | 8/8 | 0.012
+O04-valid-2-0 | O04 | APROBADA | 6/6 | 0.009
+O04-valid-2-1 | O04 | APROBADA | 6/6 | 0.009
+O04-valid-2-2 | O04 | APROBADA | 6/6 | 0.01
+O04-valid-2-3 | O04 | APROBADA | 6/6 | 0.008
+O04-valid-2-4 | O04 | APROBADA | 6/6 | 0.009
+O04-valid-2-5 | O04 | APROBADA | 6/6 | 0.008
+O04-valid-2-6 | O04 | APROBADA | 6/6 | 0.009
+O04-invalid-2-0 | O04 | APROBADA | 8/8 | 0.01
+O04-invalid-2-1 | O04 | APROBADA | 8/8 | 0.01
+O04-invalid-2-2 | O04 | APROBADA | 8/8 | 0.01
+O04-invalid-2-3 | O04 | APROBADA | 8/8 | 0.01
+O04-invalid-2-4 | O04 | APROBADA | 8/8 | 0.01
+O04-invalid-2-5 | O04 | APROBADA | 8/8 | 0.009
+O04-invalid-2-6 | O04 | APROBADA | 8/8 | 0.01
+O04-invalid-2-7 | O04 | APROBADA | 8/8 | 0.009
+O04-invalid-2-8 | O04 | APROBADA | 8/8 | 0.01
+O04-invalid-2-9 | O04 | APROBADA | 8/8 | 0.01
+O04-blank-lines | O04 | APROBADA | 6/6 | 0.009
+O05-outer-invalid-0 | O05 | APROBADA | 5/5 | 0.009
+O05-outer-invalid-1 | O05 | APROBADA | 5/5 | 0.007
+O05-outer-invalid-2 | O05 | APROBADA | 5/5 | 0.008
+O05-outer-invalid-3 | O05 | APROBADA | 5/5 | 0.008
+O05-outer-invalid-4 | O05 | APROBADA | 5/5 | 0.009
+O05-outer-invalid-5 | O05 | APROBADA | 5/5 | 0.007
+O05-outer-invalid-6 | O05 | APROBADA | 5/5 | 0.007
+O05-outer-invalid-7 | O05 | APROBADA | 5/5 | 0.01
+O05-outer-invalid-8 | O05 | APROBADA | 5/5 | 0.01
+O05-outer-invalid-9 | O05 | APROBADA | 5/5 | 0.007
+O05-outer-valid-0 | O05 | APROBADA | 5/5 | 0.008
+O05-outer-valid-1 | O05 | APROBADA | 5/5 | 0.008
+O05-outer-valid-2 | O05 | APROBADA | 5/5 | 0.008
+O05-outer-valid-3 | O05 | APROBADA | 5/5 | 0.012
+O05-outer-valid-4 | O05 | APROBADA | 5/5 | 0.007
+O05-joint-invalid-0 | O05 | APROBADA | 7/7 | 0.011
+O05-joint-invalid-1 | O05 | APROBADA | 7/7 | 0.011
+O05-joint-invalid-2 | O05 | APROBADA | 7/7 | 0.011
+O05-joint-invalid-3 | O05 | APROBADA | 7/7 | 0.011
+O05-joint-invalid-4 | O05 | APROBADA | 7/7 | 0.01
+O05-joint-invalid-5 | O05 | APROBADA | 7/7 | 0.01
+O05-joint-invalid-6 | O05 | APROBADA | 7/7 | 0.009
+O05-joint-invalid-7 | O05 | APROBADA | 7/7 | 0.012
+O05-joint-invalid-8 | O05 | APROBADA | 7/7 | 0.009
+O05-joint-invalid-9 | O05 | APROBADA | 7/7 | 0.009
+O05-joint-valid-0 | O05 | APROBADA | 6/6 | 0.009
+O05-joint-valid-1 | O05 | APROBADA | 6/6 | 0.009
+O05-joint-valid-2 | O05 | APROBADA | 6/6 | 0.008
+O05-joint-valid-3 | O05 | APROBADA | 6/6 | 0.009
+O05-joint-valid-4 | O05 | APROBADA | 6/6 | 0.009
+O06-outer-initial | O06 | APROBADA | 2/2 | 0.005
+O06-outer-number | O06 | APROBADA | 3/3 | 0.005
+O06-joint-initial | O06 | APROBADA | 3/3 | 0.006
+O06-joint-suffix | O06 | APROBADA | 4/4 | 0.007
+O06-sn-initial | O06 | APROBADA | 3/3 | 0.005
+O06-sn-whitespace | O06 | APROBADA | 4/4 | 0.006
+O06-sn-S-no-newline | O06 | APROBADA | 4/4 | 0.006
+O06-sn-N-no-newline | O06 | APROBADA | 4/4 | 0.006
+O06-sn-suffix | O06 | APROBADA | 4/4 | 0.007
+O06-after-disable | O06 | APROBADA | 4/4 | 0.007
+O06-after-enable | O06 | APROBADA | 3/3 | 0.005
+O06-after-joint-enable | O06 | APROBADA | 4/4 | 0.006
+O06-sn-error-pause | O06 | APROBADA | 4/4 | 0.007
+O06-numeric-error-pause | O06 | APROBADA | 3/3 | 0.005
+O07-navigation | O07 | APROBADA | 10/10 | 0.012
+O08-badge-000 | O08 | APROBADA | 1/1 | 0.004
+O08-badge-001 | O08 | APROBADA | 1/1 | 0.004
+O08-badge-010 | O08 | APROBADA | 1/1 | 0.004
+O08-badge-011 | O08 | APROBADA | 1/1 | 0.004
+O08-badge-100 | O08 | APROBADA | 1/1 | 0.005
+O08-badge-101 | O08 | APROBADA | 1/1 | 0.005
+O08-badge-110 | O08 | APROBADA | 1/1 | 0.004
+O08-badge-111 | O08 | APROBADA | 1/1 | 0.005
+O08-status-00 | O08 | APROBADA | 3/3 | 0.006
+O08-status-01 | O08 | APROBADA | 3/3 | 0.005
+O08-status-10 | O08 | APROBADA | 3/3 | 0.007
+O08-status-11 | O08 | APROBADA | 3/3 | 0.006
+O09-T43-partial-one | O09 | APROBADA | 11/11 | 0.016
+O09-T43-partial-both | O09 | APROBADA | 13/13 | 0.019
+O09-T44-block | O09 | APROBADA | 3/3 | 0.006
+O09-T44-cancel | O09 | APROBADA | 13/13 | 0.02
+O09-T44-overwrite-N | O09 | APROBADA | 5/5 | 0.109
+O09-T44-overwrite-S | O09 | APROBADA | 5/5 | 0.109
+O09-T44-solver-fail | O09 | APROBADA | 4/4 | 0.007
+O09-T44-free | O09 | APROBADA | 3/3 | 0.006
+O09-T45-main | O09 | APROBADA | 11/11 | 0.016
+O09-T45-manual | O09 | APROBADA | 13/13 | 0.028
+O09-T45-play | O09 | APROBADA | 14/14 | 0.028
+O09-T46-manual-new-0 | O09 | APROBADA | 11/11 | 0.018
+O09-T46-manual-new-1 | O09 | APROBADA | 11/11 | 0.018
+O09-T46-manual-new-2 | O09 | APROBADA | 11/11 | 0.018
+O09-T46-manual-resumed-0 | O09 | APROBADA | 11/11 | 0.019
+O09-T46-manual-resumed-1 | O09 | APROBADA | 11/11 | 0.021
+O09-T46-manual-resumed-2 | O09 | APROBADA | 11/11 | 0.02
+O09-T46-manual-loaded-0 | O09 | APROBADA | 14/14 | 0.024
+O09-T46-manual-loaded-1 | O09 | APROBADA | 14/14 | 0.025
+O09-T46-manual-loaded-2 | O09 | APROBADA | 14/14 | 0.025
+O09-T46-play-new-0 | O09 | APROBADA | 13/13 | 0.023
+O09-T46-play-new-1 | O09 | APROBADA | 13/13 | 0.023
+O09-T46-play-new-2 | O09 | APROBADA | 13/13 | 0.024
+O09-T46-play-resumed-0 | O09 | APROBADA | 12/12 | 0.021
+O09-T46-play-resumed-1 | O09 | APROBADA | 12/12 | 0.021
+O09-T46-play-resumed-2 | O09 | APROBADA | 12/12 | 0.021
+O09-T46-play-loaded-0 | O09 | APROBADA | 15/15 | 0.027
+O09-T46-play-loaded-1 | O09 | APROBADA | 15/15 | 0.028
+O09-T46-play-loaded-2 | O09 | APROBADA | 15/15 | 0.027
+O09-T47-manual-row-False | O09 | APROBADA | 6/6 | 0.012
+O09-T47-manual-row-True | O09 | APROBADA | 11/11 | 0.021
+O09-T47-manual-col-False | O09 | APROBADA | 7/7 | 0.016
+O09-T47-manual-col-True | O09 | APROBADA | 12/12 | 0.029
+O09-T47-manual-value-False | O09 | APROBADA | 8/8 | 0.02
+O09-T47-manual-value-True | O09 | APROBADA | 13/13 | 0.034
+O09-T47-play-row-False | O09 | APROBADA | 7/7 | 0.012
+O09-T47-play-row-True | O09 | APROBADA | 12/12 | 0.021
+O09-T47-play-col-False | O09 | APROBADA | 8/8 | 0.015
+O09-T47-play-col-True | O09 | APROBADA | 13/13 | 0.027
+O09-T47-play-value-False | O09 | APROBADA | 9/9 | 0.02
+O09-T47-play-value-True | O09 | APROBADA | 14/14 | 0.035
+O10-T48-save-1 | O10 | APROBADA | 11/11 | 0.017
+O10-T48-save-2 | O10 | APROBADA | 11/11 | 0.016
+O10-T48-save-3 | O10 | APROBADA | 12/12 | 0.017
+O10-T49-accepted | O10 | APROBADA | 4/4 | 0.007
+O10-T49-cancelled | O10 | APROBADA | 3/3 | 0.006
+O10-T49-invalid | O10 | APROBADA | 4/4 | 0.007
+O10-T50-ranking | O10 | APROBADA | 32/32 | 0.095
+O09-T51-no-instant-victory | O09 | APROBADA | 4/4 | 0.009
+O09-T51-fixed-manual | O09 | APROBADA | 6/6 | 0.015
+O09-T51-fixed-play | O09 | APROBADA | 7/7 | 0.018
+O09-T51-fix-empty-unfix | O09 | APROBADA | 14/14 | 0.021
+O09-tool2-readonly | O09 | APROBADA | 3/3 | 0.006
+O09-tool17-readonly | O09 | APROBADA | 3/3 | 0.006
+O09-tool12-0 | O09 | APROBADA | 4/4 | 0.008
+O09-tool12-1 | O09 | APROBADA | 4/4 | 0.008
+O09-tool12-2 | O09 | APROBADA | 3/3 | 0.006
+O09-general-nonnumeric | O09 | APROBADA | 3/3 | 0.006
+O09-reserved-0 | O09 | APROBADA | 1/1 | 0.005
+O09-reserved-1 | O09 | APROBADA | 1/1 | 0.004
+O10-save-revoked-1 | O10 | APROBADA | 12/12 | 0.017
+O10-save-revoked-2 | O10 | APROBADA | 12/12 | 0.02
+
+7.1. Ajustes del arnes conservados con transparencia
+----------------------------------------------------
+Dos comprobaciones preliminares fueron ajustadas sin modificar la implementacion:
+1. El verificador de color inicial exigia resetColor en la misma linea del estado.
+   El fragmento aprobado emite newline y despues resetColor; la salida era correcta.
+   Se corrobora la secuencia real y se conserva el intento en intento_oraculo_inicial,
+   resultados_intento_oraculo_inicial.json y NOTA_ORACULO.json.
+2. El plan de llamada directa al nivel reservado 0 aportaba un solo newline sin
+   lectura previa. MSGPAUSA usa ignore/get y ese contexto necesita dos lecturas.
+   El plan se agoto, no el juego; se ajustaron solo entradas 0/1 de esas pruebas.
+   Se conservaron los 203 casos ya aprobados sin repetirlos y se ejecutaron los
+   cuatro restantes. Evidencias: intento_plan_pausa_reservada,
+   resultados_antes_ajuste_pausa_reservada.json y NOTA_PAUSA_RESERVADA.json.
+
+Esos intentos no se cuentan como casos adicionales aprobados ni se ocultan como
+fallas reparadas del codigo. Los 207 casos finales usan los oraculos/planes
+corregidos. La condicion de pausa heredada no resuelve ni determina la causa
+general de ARQ-14; no se altera MSGPAUSA o INC-EOF-01.
+
+8. APLICACION COMPLETA Y PERSISTENCIA ENTRE PROCESOS
+=====================================================
+Recorridos PTY nuevos, binario de produccion real, datos ficticios:
+N1 APROBADA: carga completa, habilitar P, N conserva, volver al principal con
+badge, declinar ingreso; revocar P, badge ausente y [2] bloqueado sin P.
+N2 APROBADA: carga parcial, error numerico y recuperacion, habilitar R, S/N
+invalido/reintento y revocacion; conjunto habilitar/deshabilitar/0; volver con R,
+[8] N consume R y siguiente [8] queda bloqueado. El scores.txt ficticio permanece sin cambios.
+N3 APROBADA: competitiva cargada/reanudada, 98 desde FILA, habilitar R, conjunto0,
+permisos0, BackDoor0 y vuelta a FILA. Suspender conserva juego; al principal R
+esta revocado y [8] bloqueado. No se genera tablero nuevo.
+N4 APROBADA: conceder R, resolver/aceptar, verificar [2] bloqueado sin P;
+conceder P individual, ingresar al completo, borrar/restaurar celda no fija,
+victoria intencional y score TST normal. Solo scores.txt ficticio cambia.
+
+4/4 procesos conformes, salida 0, sin escritura de partidas de entrada. Credencial
+no aparece en las transcripciones. Los archivos N1-N3 no cambian; N4 solo scores.
+El registro TST tiene nivel0, errores0, duracion no negativa, limite3 y timestamp
+normal, en las tres secciones habituales, sin formato o ranking separado.
+
+Persistencia complementaria: cinco procesos NUEVOS cargan copias de partidas
+producidas por 1/2/conjunto y por revocaciones individuales antes de guardar.
+Se comparan MATRIZ/SOLUCION/CELDAFIJA, nivel, intentos y S con la captura guardada.
+P/R se revocan en las cinco cargas, C/M/N siguen contrato de carga, generaciones0,
+copia de archivo y scores ficticios intactos. No se serializan permisos.
+O10-restart-1 | desde O10-T48-save-1 | APROBADA | SHA256 235e65b6746f08102104688e222b83fd71c6a81736fbc342e9872fe50de585c6
+O10-restart-2 | desde O10-T48-save-2 | APROBADA | SHA256 235e65b6746f08102104688e222b83fd71c6a81736fbc342e9872fe50de585c6
+O10-restart-3 | desde O10-T48-save-3 | APROBADA | SHA256 9c51da6579b5c188fdfc87fbfc195ccc23086db6b5dac5936c17211775974163
+O10-restart-4 | desde O10-save-revoked-1 | APROBADA | SHA256 99b65e1720798c2021bcedce75ba2227eecad5ac89195de7b15977a081091d61
+O10-restart-5 | desde O10-save-revoked-2 | APROBADA | SHA256 99b65e1720798c2021bcedce75ba2227eecad5ac89195de7b15977a081091d61
+
+Se distinguen tiempos: no se corrigen ni se certifica restauracion de los tiempos
+persistidos. En los procesos del arnes duracionAcumulada/tsSesionInicio conservan
+su inicializacion controlada; los campos existentes se mantienen. Los pendientes
+temporales continúan. Los cinco reinicios son adicionales a los 207, no doble cuenta.
+
+9. CONTROL DOCUMENTAL Y 35 MERMAID
+===================================
+Se preservaron los siete Markdown del cierre C y sus parrafos de aprobacion:
+CHANGELOG, DIRECTIVAS, UX, FUNCIONES, FLUJOS, ESTADOS e INTERFAZ. D agrega su
+trazabilidad local y diferencia los antecedentes C de las reglas actuales.
+CONVENCIONES incorpora firma interna, parametros por referencia y censo vigente.
+No se modifica ARQUITECTURA: mismos modulos/dependencias/estado compartido.
+Ningun informe historico o documento de incidencia se reescribe.
+
+Actualizaciones:
+- FUNCIONES: mapa F33/F34 y llamadores, censo 50+2, declaracion/definicion interna,
+  retorno bool y referencia al P/R; B1 agrega nodo BD-AUX-02 y dos pares de llamada.
+- FLUJOS: FL-11 N2 y FL-12 estado previo, S/N, conjunto, EOF y ceros; distingue
+  el antecedente A+B de la nueva administracion.
+- ESTADOS: ED-04 agrega revocacion manual, S2 y conjunto; tabla actualizada.
+  ED-01/01B/02/03/05 conservan sus bloques.
+- INTERFAZ: conserva pantalla C como historica; maquetas D, badges, conjunto,
+  confirmacion y pausas; UI-NAV representa N2 y los tres ceros.
+- UX: guia vigente y diferencias con disponibilidad normal, sin inventar operaciones.
+- DIRECTIVAS: §4 vigente, nueva §7.9 y fecha de revision; §7.8 cierre C y §8 intactos.
+  Se conserva version documental v1.2 y version del programa v0.9.4.
+- CHANGELOG: entrada D posterior, sin borrar cierre C y pendientes anteriores.
+- CONVENCIONES: auxiliar al final con declaracion previa; sin header/API nuevos.
+
+Resultado: 35/35 parseados con Mermaid y renderizados a SVG en Chromium headless;
+5 capturas PNG de los modificados. Los 30 restantes y 149 etiquetas historicas
+Lnnn de los bloques se conservan. La cuenta de bloques no aumenta.
+Se inspeccionaron capturas B1/FL-12; SVG vectoriales disponibles para zoom de
+los flujos amplios. No se confunde render de diagramas con prueba visual de Zorin.
+B1 tiene 16 nodos/19 pares frente a 15/17; no se dibuja una llamada directa del
+auxiliar a MSGPAUSA, ya que pertenece a mostrarError.
+
+Evaluacion individual: archivo/indice/ID | estado y resultado render
+docs/diagramas/ARQUITECTURA.md / 1 / ARQ-G1 | SIN CAMBIO DE BLOQUE | PARSE/RENDER APROBADO | diagram-01.svg
+docs/diagramas/ARQUITECTURA.md / 2 / ARQ-G2 | SIN CAMBIO DE BLOQUE | PARSE/RENDER APROBADO | diagram-02.svg
+docs/diagramas/ESTADOS.md / 1 / ED-01 | SIN CAMBIO DE BLOQUE | PARSE/RENDER APROBADO | diagram-03.svg
+docs/diagramas/ESTADOS.md / 2 / ED-01B | SIN CAMBIO DE BLOQUE | PARSE/RENDER APROBADO | diagram-04.svg
+docs/diagramas/ESTADOS.md / 3 / ED-02 | SIN CAMBIO DE BLOQUE | PARSE/RENDER APROBADO | diagram-05.svg
+docs/diagramas/ESTADOS.md / 4 / ED-03 | SIN CAMBIO DE BLOQUE | PARSE/RENDER APROBADO | diagram-06.svg
+docs/diagramas/ESTADOS.md / 5 / ED-04 | ACTUALIZADO | PARSE/RENDER APROBADO | diagram-07.svg
+docs/diagramas/ESTADOS.md / 6 / ED-05 | SIN CAMBIO DE BLOQUE | PARSE/RENDER APROBADO | diagram-08.svg
+docs/diagramas/FLUJOS.md / 1 / FL-01 | SIN CAMBIO DE BLOQUE | PARSE/RENDER APROBADO | diagram-09.svg
+docs/diagramas/FLUJOS.md / 2 / FL-02 | SIN CAMBIO DE BLOQUE | PARSE/RENDER APROBADO | diagram-10.svg
+docs/diagramas/FLUJOS.md / 3 / FL-03 | SIN CAMBIO DE BLOQUE | PARSE/RENDER APROBADO | diagram-11.svg
+docs/diagramas/FLUJOS.md / 4 / FL-04 | SIN CAMBIO DE BLOQUE | PARSE/RENDER APROBADO | diagram-12.svg
+docs/diagramas/FLUJOS.md / 5 / FL-05 | SIN CAMBIO DE BLOQUE | PARSE/RENDER APROBADO | diagram-13.svg
+docs/diagramas/FLUJOS.md / 6 / FL-06 | SIN CAMBIO DE BLOQUE | PARSE/RENDER APROBADO | diagram-14.svg
+docs/diagramas/FLUJOS.md / 7 / FL-07 | SIN CAMBIO DE BLOQUE | PARSE/RENDER APROBADO | diagram-15.svg
+docs/diagramas/FLUJOS.md / 8 / FL-08 | SIN CAMBIO DE BLOQUE | PARSE/RENDER APROBADO | diagram-16.svg
+docs/diagramas/FLUJOS.md / 9 / FL-09 | SIN CAMBIO DE BLOQUE | PARSE/RENDER APROBADO | diagram-17.svg
+docs/diagramas/FLUJOS.md / 10 / FL-10 | SIN CAMBIO DE BLOQUE | PARSE/RENDER APROBADO | diagram-18.svg
+docs/diagramas/FLUJOS.md / 11 / FL-11 | ACTUALIZADO | PARSE/RENDER APROBADO | diagram-19.svg
+docs/diagramas/FLUJOS.md / 12 / FL-12 | ACTUALIZADO | PARSE/RENDER APROBADO | diagram-20.svg
+docs/diagramas/FUNCIONES.md / 1 / S1 | SIN CAMBIO DE BLOQUE | PARSE/RENDER APROBADO | diagram-21.svg
+docs/diagramas/FUNCIONES.md / 2 / S2 | SIN CAMBIO DE BLOQUE | PARSE/RENDER APROBADO | diagram-22.svg
+docs/diagramas/FUNCIONES.md / 3 / S3 | SIN CAMBIO DE BLOQUE | PARSE/RENDER APROBADO | diagram-23.svg
+docs/diagramas/FUNCIONES.md / 4 / S4 | SIN CAMBIO DE BLOQUE | PARSE/RENDER APROBADO | diagram-24.svg
+docs/diagramas/FUNCIONES.md / 5 / S5 | SIN CAMBIO DE BLOQUE | PARSE/RENDER APROBADO | diagram-25.svg
+docs/diagramas/FUNCIONES.md / 6 / S6 | SIN CAMBIO DE BLOQUE | PARSE/RENDER APROBADO | diagram-26.svg
+docs/diagramas/FUNCIONES.md / 7 / S7 | SIN CAMBIO DE BLOQUE | PARSE/RENDER APROBADO | diagram-27.svg
+docs/diagramas/FUNCIONES.md / 8 / S8 | SIN CAMBIO DE BLOQUE | PARSE/RENDER APROBADO | diagram-28.svg
+docs/diagramas/FUNCIONES.md / 9 / A1 | SIN CAMBIO DE BLOQUE | PARSE/RENDER APROBADO | diagram-29.svg
+docs/diagramas/FUNCIONES.md / 10 / A2 | SIN CAMBIO DE BLOQUE | PARSE/RENDER APROBADO | diagram-30.svg
+docs/diagramas/FUNCIONES.md / 11 / A3 | SIN CAMBIO DE BLOQUE | PARSE/RENDER APROBADO | diagram-31.svg
+docs/diagramas/FUNCIONES.md / 12 / B1 | ACTUALIZADO | PARSE/RENDER APROBADO | diagram-32.svg
+docs/diagramas/FUNCIONES.md / 13 / P1 | SIN CAMBIO DE BLOQUE | PARSE/RENDER APROBADO | diagram-33.svg
+docs/diagramas/FUNCIONES.md / 14 / V1 | SIN CAMBIO DE BLOQUE | PARSE/RENDER APROBADO | diagram-34.svg
+docs/diagramas/INTERFAZ.md / 1 / UI-NAV | ACTUALIZADO | PARSE/RENDER APROBADO | diagram-35.svg
+
+Se verifican 477 enlaces locales de esos ocho Markdown, incluidos rangos Lnnn:
+ningun destino faltante o rango fuera de limites. El informe D se declara externo
+por ahora; no se inventa un enlace a un TXT aun no versionado. Los enlaces
+historicos mantienen sus destinos y los numeros de los informes originales.
+
+10. INTEGRIDAD, CUMPLIMIENTO Y LIMITES
+======================================
+Los 49 archivos iniciales fuera del alcance conservan hashes; incluye todos los
+headers, archivos.cpp, varios.cpp, pantalla.cpp, partidas, scores originales,
+informes historicos, binario preexistente, ARQUITECTURA y catalogos de pendientes.
+Los archivos modificados son exactamente los diez de §3. Los binarios/objetos de
+esta tarea estan solo en build/ externo y se excluyen de Git y del ZIP entregado.
+
+La reconstruccion inversa de los cambios autorizados recupera los dos CPP
+originales completos. Se preserva asi todo case distinto de 18, autenticacion,
+credenciales no expuestas, dificultades, guardias, persistencia, puntuacion,
+proteccion de fijas, continuidad y revocaciones. Ninguna otra incidencia corregida.
+No se cierra ARQ-03, ARQ-14, INC-EOF-01 ni pendientes de tiempo.
+
+Controles estructurales O11, resultado individual:
+APROBADO | Rama/HEAD
+APROBADO | backdoor.cpp: resto completo y credenciales identicos
+APROBADO | Sodoku.cpp: solo dos filas de presentacion
+APROBADO | Helper exacto H001-H033
+APROBADO | S2: unica escritura S en case18 es habilitacion conjunta
+APROBADO | Una pausa de resultado compartida y N2 sin break siguiente
+APROBADO | Guardia >=1 conservada
+APROBADO | Sin limpieza adicional en principal
+APROBADO | Solo un nuevo helper y parametros autorizados
+APROBADO | 50 implementaciones publicas
+APROBADO | 2 auxiliares internos
+APROBADO | 52 implementaciones totales
+APROBADO | 52 ocurrencias prototipos publicos
+APROBADO | 50 firmas publicas unicas
+APROBADO | Prototipos/implementaciones por firma coinciden
+APROBADO | Linkage interno compilado del auxiliar
+APROBADO | Headers integramente intactos
+APROBADO | Archivos/rankings originales integramente intactos
+
+Censo canonico de implementaciones verificadas (los parametros se muestran por
+tipo en esta lista; sus nombres completos relevantes figuran en §4):
+src/Sodoku.cpp:67 | PUBLICA | void limpiarTablero()
+src/Sodoku.cpp:74 | PUBLICA | void generarMascara(int,int,char[TAM][TAM])
+src/Sodoku.cpp:83 | PUBLICA | void mostrarMatriz(int[TAM][TAM],std::string)
+src/Sodoku.cpp:108 | PUBLICA | void generarMascaraCompletaPausa(char)
+src/Sodoku.cpp:114 | PUBLICA | void DibujarPantalla()
+src/Sodoku.cpp:149 | PUBLICA | void modoIngresoManual()
+src/Sodoku.cpp:192 | PUBLICA | int seleccionarDificultad()
+src/Sodoku.cpp:235 | PUBLICA | void iniciarJuego()
+src/Sodoku.cpp:303 | PUBLICA | void jugarPartida(int)
+src/Sodoku.cpp:514 | PUBLICA | bool validaHorizontal(int[TAM][TAM],int,int)
+src/Sodoku.cpp:522 | PUBLICA | bool validaVertical(int[TAM][TAM],int,int)
+src/Sodoku.cpp:530 | PUBLICA | bool validaRecuadro(int[TAM][TAM],int,int,int)
+src/Sodoku.cpp:542 | PUBLICA | void fijarCeldasActuales()
+src/Sodoku.cpp:551 | PUBLICA | bool hayCeldasFijas()
+src/Sodoku.cpp:559 | PUBLICA | bool numeroAgotadoGlobal(int)
+src/Sodoku.cpp:573 | PUBLICA | bool numeroPresenteEnCuadro(int,int,int)
+src/Sodoku.cpp:587 | PUBLICA | int cantidadRestante(int)
+src/Sodoku.cpp:601 | PUBLICA | void menuPrincipal()
+src/Sodoku.cpp:890 | PUBLICA | IngresoStatus procesarIngresoUsuario(int&,int&,int&)
+src/Sodoku.cpp:1045 | PUBLICA | void configurarGameOver()
+src/Sodoku.cpp:1095 | PUBLICA | int main()
+src/archivos.cpp:30 | PUBLICA | void mostrarError(std::string)
+src/archivos.cpp:37 | PUBLICA | std::string generarNombreArchivo()
+src/archivos.cpp:55 | PUBLICA | std::vector<std::string> listarArchivosGuardados()
+src/archivos.cpp:76 | PUBLICA | void guardarPartidaEnArchivo()
+src/archivos.cpp:184 | PUBLICA | void cargarPartidaDesdeArchivo()
+src/archivos.cpp:456 | PUBLICA | bool sudokuValido(int[TAM][TAM])
+src/archivos.cpp:504 | PUBLICA | void exportarMatrizACSV()
+src/archivos.cpp:540 | PUBLICA | void cargarScores()
+src/archivos.cpp:601 | PUBLICA | void actualizarScores(constScoreEntry&)
+src/archivos.cpp:624 | PUBLICA | void guardarScores()
+src/archivos.cpp:658 | PUBLICA | void resetScores()
+src/backdoor.cpp:48 | INTERNA | void mostrarCeldasFijas(char)
+src/backdoor.cpp:69 | PUBLICA | void subMenuBackDoor(int)
+src/backdoor.cpp:696 | PUBLICA | int validarNivelDeAcceso()
+src/backdoor.cpp:745 | INTERNA | bool administrarPermisoAdministrativo(bool&,int&)
+src/pantalla.cpp:24 | PUBLICA | void limpiarMascara(char[TAM][TAM])
+src/pantalla.cpp:30 | PUBLICA | void marcarFila(int)
+src/pantalla.cpp:36 | PUBLICA | void marcarColumna(int)
+src/pantalla.cpp:42 | PUBLICA | void marcarInterseccion(int,int)
+src/pantalla.cpp:49 | PUBLICA | void mostrarScores(int)
+src/varios.cpp:35 | PUBLICA | void autor()
+src/varios.cpp:86 | PUBLICA | void limpiarPantalla()
+src/varios.cpp:106 | PUBLICA | void MSGPAUSA()
+src/varios.cpp:114 | PUBLICA | void colorTexto(conststd::string&)
+src/varios.cpp:134 | PUBLICA | void resetColor()
+src/varios.cpp:140 | PUBLICA | void generarTableroAleatorio(int)
+src/varios.cpp:187 | PUBLICA | bool generarSodokuResuelto()
+src/varios.cpp:199 | PUBLICA | void vaciarCeldas(int)
+src/varios.cpp:239 | PUBLICA | bool esSeguro(int[TAM][TAM],int,int,int)
+src/varios.cpp:261 | PUBLICA | bool resolverSudoku(int[TAM][TAM])
+src/varios.cpp:284 | PUBLICA | void configurarConsola()
+
+Cumplimiento de DIRECTIVAS:
+- §7: evidencia incremental, fuente contrastada, firmas y ubicaciones, impacto
+  por documento y diagrama, pruebas aisladas y trazabilidad de estado real.
+- Actualizacion documental ya autorizada por el autor en este alcance, sin nueva
+  implementacion ajena. El cierre C y los informes historicos no se sustituyen.
+- §8: estado final explicito, informe completo, resultados reales/limites y pendientes.
+- Firmas publicas 100% compatibles en los 50/52 pares identificados; no se afirma
+  cumplimiento integral de todas las observaciones historicas del proyecto.
+- Sin commits, push, PR, merge, cambio de rama, version o modificacion de main.
+
+Limites: no se ejecuta O12 manual, no se certifica Windows, EOF transversal,
+solucion de tiempos o causa general del doble Enter. No se modifica el proposito
+AUD-10, ni se excluyen victorias administrativas del ranking competitivo normal.
+Los 19 registros pendientes siguen siendo ARQ-02..ARQ-18 (17), INC-5C48CD4-01
+e INC-EOF-01. D evolutiva/O12 se registra aparte; BD-02.2.A conserva 15/18.
+
+11. PLAN MANUAL O12 — PENDIENTE DEL AUTOR
+=========================================
+PLAN MANUAL O12 — BD-02.4.D — 04/12/2026
+Estado: PENDIENTE DEL AUTOR EN ZORIN OS. Ninguna comprobacion de esta lista
+se declara ejecutada manualmente por Codex. No cerrar D hasta aceptacion del autor.
+
+Entorno previsto: Zorin OS, Dell Latitude 3410. Compilar la copia revisada con
+GCC C++17 -Wall -Wextra -pthread. Trabajar en un directorio aislado con partidas
+y scores ficticios; no usar rankings o partidas originales. Registrar revision,
+compilador y resultado individual. Autenticarse con la credencial conocida del
+autor; no anotarla en capturas, logs o informes.
+
+ID      Recorrido / resultado esperado
+O12.01  Abrir [18] con ambos permisos inactivos. Verificar INACTIVO rojo para
+        ambas filas, alineadas en la misma columna, tildes y separadores visibles.
+O12.02  Elegir [1] inactivo. Se habilita P sin preguntar; mensaje y pausa; volver
+        al mismo selector (N2). ACTIVO verde en P, R inalterado.
+O12.03  Elegir [1] activo y N. Mostrar las dos frases S/N aprobadas, conservar P,
+        una llamada a pausa y redibujar [18]. No conceder otro permiso.
+O12.04  Elegir [1] activo y S. P pasa a INACTIVO rojo; otro permiso y S previos.
+O12.05  Repetir habilitacion/N/S con [2]. Verificar independencia respecto de P.
+O12.06  Con un permiso activo, probar Si, S N y 98: error, pausa y reintento S/N;
+        terminar con N. Probar tambien s/n y espacios finales. Sin cambios parciales.
+O12.07  Elegir [3]. Ver encabezado ADMINISTRACION CONJUNTA, tildes, color verde,
+        opciones 1/2/0, aviso de desbloqueo y prompt legibles. [1] habilita ambos
+        y conserva el desbloqueo S=false; resultado/pausa y retorno a [18].
+O12.08  Desde [3], [2] deshabilita ambos conservando S; N2 vuelve a permisos.
+        No deshace una resolucion ni borra tablero o ranking.
+O12.09  Desde conjunto, 0->permisos, 0->BackDoor, 0->contexto. Registrar las tres
+        selecciones y confirmar que ninguna agrega una pausa.
+O12.10  Volver al principal con P/R habilitados. Ver [ACTIVADO] verde unicamente
+        en las filas con permiso real. Al consumir R con [8] y N, el indicador
+        desaparece en el siguiente dibujo; no se exige borrar la pantalla antes.
+        Solo las filas [2]/[8] pierden EN TESTEO. La etiqueta no es disponibilidad
+        normal: [8] libre sigue permitido aunque no muestre el permiso.
+O12.11  Entrar a BackDoor por 98 desde FILA/COLUMNA/VALOR de manual/competitivo
+        con celdas editables. Administrar, salir por 0 y volver a FILA. Confirmar
+        fijas, tablero y continuidad; R conserva revocacion al retornar al principal.
+O12.12  Registrar cuantos Enter requiere cada pausa en estos recorridos y su
+        contexto. Distinguir selector, confirmacion e ignore/get de MSGPAUSA.
+        No cerrar ARQ-14 ni INC-EOF-01 ni atribuir causalidad general a un caso.
+
+Para cada ID: APROBADA/FALLIDA/NO VERIFICADA; contexto/estado inicial, pasos,
+resultado observado y observaciones. No sumar grupos no realizados. Se pueden
+adjuntar capturas sin credenciales. La validacion automatizada 207+5 y los cuatro
+PTY no equivalen a estas comprobaciones manuales.
+
+12. DIFF COMPLETO CONTRA HEAD 850ee79
+======================================
+Archivo exacto sin prefijos: /workspace/DIFF_IMPLEMENTACION_BD_02_04_D_20261204.diff.
+Git apply --check --cached: correcto contra el indice HEAD; comprobacion sin aplicar.
+Incluye cierre C recibido y D; 697 lineas. A continuacion se reproduce integramente
+para lectura con prefijos Dnnnn; solo se eliminan espacios finales de presentacion
+para evitar advertencias al guardar el TXT. El archivo .diff conserva los bytes
+exactos de git diff y es la referencia para aplicar o revisar el parche.
+D0001: diff --git a/docs/CHANGELOG_Sodoku_C++.md b/docs/CHANGELOG_Sodoku_C++.md
+D0002: index 1e19f67..24ee22a 100644
+D0003: --- a/docs/CHANGELOG_Sodoku_C++.md
+D0004: +++ b/docs/CHANGELOG_Sodoku_C++.md
+D0005: @@ -7,14 +7,28 @@
+D0006:  ---
+D0007:
+D0008:
+D0009: -### BD-02.4.C — 03/12/2026 — submenú de permisos administrativos (v0.9.4)
+D0010: +### BD-02.4.D — 04/12/2026 — administración y revocación de permisos (v0.9.4)
+D0011:
+D0012: -Implementación local sobre `a422500ddf1e0512944c4967221e02dec3faaca2`, rama `integration/backdoor-17-18`; sin commit ni publicación y pendiente de validación visual/manual en Zorin OS. [informe de implementación BD-02.4.C](informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt#L1-L80).
+D0013: +Implementación local autorizada sobre `850ee79f518a7e2ebba56508556761cabbf519a3`, rama `integration/backdoor-17-18`; sin commit/push, pendiente de O12 manual en Zorin OS. Informe externo completo: `INFORME_IMPLEMENTACION_BD_02_04_D_20261204.txt`, conservado en `/workspace/` fuera del repositorio.
+D0014: +
+D0015: +- Permisos individuales independientes con ACTIVO/INACTIVO verde/rojo. Habilitar al estar inactivo; confirmar S/N completo al estar activo para revocar o conservar. Auxiliar interno autorizado `static bool administrarPermisoAdministrativo(bool& permiso, int& respuesta)`, declaración interna y definición al final; ningún header o global nuevos.
+D0016: +- Administración conjunta explícita 1/2/0, con encabezado aprobado. Habilitar ambos conserva S=false; deshabilitar ambos preserva S. N2 permanece en permisos tras resultado/pausa. Los ceros de navegación no agregan pausas.
+D0017: +- Filas principales 2/8 muestran `[ACTIVADO]` verde solo con P/R=true y retiran EN TESTEO exclusivamente de esas filas. Refresco en cada redibujado, sin limpieza adicional.
+D0018: +- Balance real de fuente: backdoor.cpp +92 y Sodoku.cpp +12, **+104 netas**; incluye +6 respecto del diseño +98 para encabezado conjunto y color/reset. 50 públicas, 52 prototipos públicos compatibles, 2 internas, 52 implementaciones.
+D0019: +- GCC 14.2 C++17 `-Wall -Wextra -pthread`: sin errores ni advertencias. 207/207 casos instrumentados, 4/4 recorridos completos PTY y 5/5 recuperaciones en procesos nuevos; ranking normal AUD-10 en archivos ficticios. Se preservan autenticación, guardias, datos originales, formatos y revocaciones.
+D0020: +- Documentación de funciones, flujo, estados, interfaz, UX y directivas actualizada; B1, FL-11, FL-12, ED-04 y UI-NAV revisados, con 35 Mermaid conservados. C permanece cerrada; D no se cierra hasta O12. Se conservan 19 pendientes y BD-02.2.A en 15/18.
+D0021: +
+D0022: +---
+D0023: +
+D0024: +### BD-02.4.C — cierre aprobado el 04/12/2026 (v0.9.4)
+D0025: +
+D0026: +Implementación sobre `a422500ddf1e0512944c4967221e02dec3faaca2`, publicada en `850ee79f518a7e2ebba56508556761cabbf519a3`, rama `integration/backdoor-17-18`. Cierre aprobado por el autor el 04/12/2026 tras pruebas en Zorin OS, Dell Latitude 3410. [informe de implementación BD-02.4.C](informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt#L1-L80).
+D0027:
+D0028:  - Se aplica literalmente P001–P068 del diseño aprobado: [18] muestra el selector 1/2/3/0. 1 concede P, 2 R, ambas conservan el otro permiso y S; 3 conserva ambas concesiones y S=false. 0 vuelve al BackDoor sin cambios ni pausa. Variable `opcion` y auxiliares reutilizados; cero símbolos propios nuevos.
+D0029:  - Línea numérica completa, errores recuperables, EOF, colores, mensajes y pausas según diseño. Solo cambia `src/backdoor.cpp:551–564` por `551–618`, +54 líneas; autenticación, otras herramientas y guardias intactas.
+D0030:  - Compilación GCC C++17 `-Wall -Wextra -pthread`: sin errores ni advertencias. T01–T51: 123/123 casos aislados, incluidas las 32 transiciones observadas sobre código real; cuatro procesos completos PTY conformes. Datos y rankings de prueba aislados; no modificar originales.
+D0031:  - Se conserva AUD-10: victorias intencionales de prueba con puntuación normal, sin victoria inmediata al ingresar. No cambian consumo/revocación, ranking, formato, tiempos o protección de fijas.
+D0032: +- Evidencia manual comunicada por el autor: compilación sin errores ni advertencias; M01 3/3, M03 8/8 y M04 2/2. M02 visual aprobado con observación funcional. M05–M08 aceptados de forma general, sin registros individuales; no se declara 8/8 manuales ni resultados por cada recorrido no registrado. Resolución desde principal e ingreso posterior al completo confirmados. **BD-02.4.C CERRADA dentro de su alcance.** La mejora evolutiva BD-02.4.D queda solo en diseño, sin incorporarse al conteo de pendientes históricos.
+D0033:  - Se actualizan FUNCIONES/FLUJOS/ESTADOS/INTERFAZ, UX y DIRECTIVAS v1.2, con protocolo de finalización. Se conservan 35 diagramas (cuatro bloques actualizados); ARQUITECTURA/CONVENCIONES sin cambios estructurales. No cerrar ARQ-03, ARQ-14 ni INC-EOF-01; se mantienen 19 registros pendientes. BD-02.2.A sigue en 15/18 manuales aprobadas.
+D0034:
+D0035:  ---
+D0036: diff --git a/docs/CONVENCIONES.md b/docs/CONVENCIONES.md
+D0037: index 2869254..b404446 100644
+D0038: --- a/docs/CONVENCIONES.md
+D0039: +++ b/docs/CONVENCIONES.md
+D0040: @@ -305,3 +305,13 @@ void resetScores();
+D0041:  Base `088bc10c88f2d201fe2d788c8fcf3a7377abf1af`. Se conservan el reconocimiento oculto de 98, la salida 0, la cancelación 99 en VALOR y el rechazo por rango sin contar fallos en FILA/COLUMNA. Solo cambian los tres mensajes de presentación; 10 no adquiere un código especial. Autenticación, permisos, errores, pausas, datos y banderas quedan intactos. El menú principal [98] está fuera de este cambio.
+D0042:
+D0043:  [Informe incremental completo: cambios, líneas y equivalencia antes/después](informes/INFORME_INCREMENTAL_BD_02_03_A_20261202.txt). Las 10/10 pruebas manuales comunicadas por el autor cierran BD-02.3/INC-JUG-02 en 088bc10; BD-02.3.A queda **CERRADA el 02/12/2026**, con **3/3 pruebas manuales satisfactorias en Zorin OS** confirmadas por el autor sobre `1b27c5801cdb23c13d3969ea01be962d4dd415d7`: compilación sin advertencias, presentación correcta, cancelación por fuera de rango sin penalización y acceso oculto 98 operativo. Esta evidencia manual complementa las pruebas aisladas anteriores; no fue ejecutada por Codex. La implementación publicada en 1b27c58 actualizó solo tres rótulos de presentación de FL-06; este cierre conserva íntegros los 35 Mermaid, sin nuevos cambios de decisiones, relaciones o etiquetas. Quedan 19 pendientes del conjunto previo al alta de INC-JUG-02; esta incidencia queda cerrada. No se cierran las restantes, incluidos tiempos e INC-EOF-01 ALTA/PENDIENTE. [Informe de cierre y observación ARQ-14](informes/INFORME_CIERRE_BD_02_03_A_20261202.txt).
+D0044: +
+D0045: +## BD-02.4.D — auxiliar interno de permisos, 04/12/2026
+D0046: +
+D0047: +Base `850ee79f518a7e2ebba56508556761cabbf519a3`; implementación local autorizada y pendiente de validación manual O12. Se agrega exclusivamente `static bool administrarPermisoAdministrativo(bool& permiso, int& respuesta)`, declarado en `src/backdoor.cpp:67` y definido al final en `745–777`, conforme a la regla de declaración previa y ubicación de auxiliares. No se añaden headers, globales, constantes propias o almacenamiento local; los dos parámetros están expresamente autorizados.
+D0048: +
+D0049: +`permiso` referencia el P/R seleccionado, y `respuesta` reutiliza `opcion` del llamador. La referencia queda ligada antes de leer S/N; la respuesta no cambia el destino. El retorno true indica operación completada, incluida N, y false indica EOF/fallo; el llamador restaura color y retorna sin nueva pausa. Los errores recuperables usan mostrarError con su pausa incluida. El helper no autentica y solo se invoca dentro de la guardia administrativa de `[18]`.
+D0050: +
+D0051: +El censo vigente pasa a 50 implementaciones públicas y 2 auxiliares internos (52 totales), con 52 ocurrencias de prototipos públicos compatibles y sin cambios de firmas públicas. La declaración static adicional pertenece a la unidad de traducción, no al censo de headers públicos. Se mantiene el auxiliar mostrarCeldasFijas en L48–65 y no se renumeran las funciones históricas. Informe incremental externo: `INFORME_IMPLEMENTACION_BD_02_04_D_20261204.txt` en `/workspace/`.
+D0052: +
+D0053: +Se conservan autenticación, condiciones de nivel, ranking, persistencia, continuidad y revocaciones; 19 pendientes históricos, BD-02.2.A 15/18 y 35 Mermaid. El cierre C aprobado no se reescribe como prueba de D. No hay commit/push ni cierre de D antes de la validación O12.
+D0054: diff --git a/docs/DIRECTIVAS.md b/docs/DIRECTIVAS.md
+D0055: index 50d73ab..8936b3d 100644
+D0056: --- a/docs/DIRECTIVAS.md
+D0057: +++ b/docs/DIRECTIVAS.md
+D0058: @@ -61,9 +61,9 @@ Además de la prueba de modificación/borrado de celdas, conviene cubrir al meno
+D0059:  1. Desde el menú principal, ingresar código 98 (backdoor).
+D0060:
+D0061:     * BD-01: debe aceptar exclusivamente SuperUsuario (2); rechazar las claves retiradas y `0000`, sin mostrar credenciales. Conservar las guardias internas de permisos.
+D0062: -2. En BackDoor, ejecutar [18] y comprobar su selector de permisos: [1] concede solo `modoPruebasHabilitado`; [2] solo `resolucionAutomaticaHabilitada`; [3] ambos y `SODOKU_RESUELTO=false`; [0] vuelve al BackDoor sin modificar banderas ni agregar pausa.
+D0063: +2. En BackDoor, ejecutar [18] y comprobar ACTIVO/INACTIVO en verde/rojo. [1]/[2] habilitan solo su permiso si estaba inactivo; si estaba activo, confirmar S/N completo para revocar o conservar. El otro permiso y S no cambian. [3] abre administración conjunta: 1 habilita ambos y S=false, 2 revoca ambos conservando S, 0 vuelve a permisos. El 0 de permisos vuelve al BackDoor sin cambiar banderas ni agregar pausa.
+D0064:
+D0065: -   * Las concesiones individuales conservan el otro permiso y S. Validar la línea completa; texto/sufijos/desbordamiento/rango inválido no conceden. Tras un error recuperable, mostrarError incluye una pausa; al conceder, un mensaje o ambos y una llamada a pausa, luego BackDoor general. No extender 98/99/100 a este selector.
+D0066: +   * Validar la línea completa, sufijos, rango y EOF. mostrarError incluye su pausa; tras cada resultado válido/N hay una pausa compartida y se permanece en permisos (N2). No extender 98/99/100 a estos selectores. Las filas principales 2/8 muestran [ACTIVADO] verde solo con P/R=true; el refresco ocurre al redibujar, sin limpieza adicional.
+D0067:  3. BD-02.1: verificar mediante una invocación interna aislada de `subMenuBackDoor(0)` y `subMenuBackDoor(1)` que se muestre la identificación del nivel, “Nivel de acceso deshabilitado.” y se retorne antes del selector de herramientas. Esos perfiles ya no son autenticables mediante BD-01. La guardia interna de “salida total” se conserva, pero no se alcanza desde esos niveles.
+D0068:
+D0069:     * No debe leerse una opción, ejecutarse una herramienta ni salir del programa. `mostrarError()` conserva su pausa compartida; no se garantiza un único Enter ni cobertura EOF adicional. Propuesta histórica: [informe incremental BD-02.1](informes/INFORME_INCREMENTAL_BD_02_01_20261201.txt). Cierre aprobado el **01/12/2026** sobre `43ffc871e12138d63b7c61d11643f07340ed976e`: P01/P02/P03 suman 28/28 casos aislados aprobados, y P08 conserva estados y datos en las mismas 28/28 invocaciones ([validación, L19–L26](informes/INFORME_VALIDACION_FUNCIONAL_BD_02_01_20261201.txt#L19-L26)). P04–P07 no se ejecutaron en esa batería; las 5/5 comprobaciones manuales en Zorin fueron confirmadas por el autor y no se les asignan esos identificadores. BD-02.1 queda aprobada al 100 % dentro de su alcance; compilación sin errores ni advertencias, firmas compatibles al 100 %, 35/35 Mermaid y reducción de 31 líneas. INC-EOF-01 permanece ALTA/PENDIENTE y se conservan las otras 19 observaciones.
+D0070: @@ -118,7 +118,7 @@ Además de la prueba de modificación/borrado de celdas, conviene cubrir al meno
+D0071:
+D0072:  ## 7. Control de impacto documental y mantenimiento de diagramas
+D0073:
+D0074: -**Actualizacion de la directiva:** v1.2 — 03/12/2026 (versiones anteriores: v1.1 — 25/11/2026; v1.0 — 17/07/2025). Revision documental por BD-02.4.C y protocolo de finalizacion; la version del programa sigue v0.9.4.
+D0075: +**Actualizacion de la directiva:** v1.2 — revisión 04/12/2026 (versiones anteriores: v1.1 — 25/11/2026; v1.0 — 17/07/2025). Revision documental por BD-02.4.C/D y protocolo de finalizacion; la version del programa sigue v0.9.4.
+D0076:  **Linea base de documentacion:** commit `7e46428eeaae248b0536fcb173c3604f77c3646a` de `main`, con 35 diagramas Mermaid aprobados.
+D0077:  **Alcance:** toda modificacion autorizada de jugabilidad, funciones, llamadas, variables globales, permisos, estados, persistencia o interfaz del programa.
+D0078:
+D0079: @@ -199,7 +199,7 @@ Seguimiento documental del doble Enter: ampliar únicamente ARQ-14, manteniendo
+D0080:
+D0081:  ### 7.8. BD-02.4.C — pruebas de permisos independientes (03/12/2026)
+D0082:
+D0083: -Base `a422500ddf1e0512944c4967221e02dec3faaca2`; implementación local y documentación autorizadas, sin commit/push. [informe de implementación BD-02.4.C](informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt#L1-L80).
+D0084: +Base de implementación `a422500ddf1e0512944c4967221e02dec3faaca2`; publicada en `850ee79f518a7e2ebba56508556761cabbf519a3`. Cierre de BD-02.4.C autorizado el 04/12/2026 por el autor tras validación en Zorin OS, Dell Latitude 3410. [informe de implementación BD-02.4.C](informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt#L1-L80).
+D0085:
+D0086:  - Ejecutar T01–T51 del diseño aprobado: 32 combinaciones P/R/S y opción, concesiones acumulativas, lectura completa/recuperación/EOF y dos ceros de navegación. Comparar estados directamente y separar las lecturas del selector de las del helper de pausa.
+D0087:  - Desde principal, manual y competitivo, verificar utilidad efectiva y las revocaciones existentes. 1/2 conservan S; 3 la baja. Un parcial con S=true continúa bloqueado tras 1; 3 conserva el desbloqueo legado. No resolver ARQ-03.
+D0088: @@ -207,7 +207,19 @@ Base `a422500ddf1e0512944c4967221e02dec3faaca2`; implementación local y documen
+D0089:  - Probar victoria intencional y ranking normal en archivos ficticios: no introducir filtro o ranking separado. Aislar las rutas relativas del proceso; conservar originales por hash.
+D0090:  - EOF antes de completar la nueva selección no concede ni pausa. Si llega durante MSGPAUSA después de conceder, no hay rollback; INC-EOF-01 ALTA/PENDIENTE y ARQ-14 P3/PENDIENTE continúan. No certificar cobertura general ni un número universal de Enter.
+D0091:
+D0092: -Resultados automatizados de esta implementación: 123/123 casos instrumentados cubren T01–T51 y cuatro procesos completos con PTY fueron conformes. Compilación GCC C++17 `-Wall -Wextra -pthread` sin errores ni advertencias. La validación visual/manual en Zorin OS de este cambio sigue pendiente; no sustituye ni cierra las 15/18 comprobaciones manuales de BD-02.2.A. Se conservan los 19 registros pendientes y los 35 diagramas, con actualización de cuatro bloques afectados.
+D0093: +Resultados automatizados de esta implementación: 123/123 casos instrumentados cubren T01–T51 y cuatro procesos completos con PTY fueron conformes. Compilación GCC C++17 `-Wall -Wextra -pthread` sin errores ni advertencias. El autor confirmó compilación sin errores ni advertencias y funcionamiento satisfactorio: M01 3/3, M03 8/8, M04 2/2; M02 visual aprobado con observación funcional y M05–M08 aceptados de forma general, sin registro individual. No se certifica una batería manual M01–M08 de 8/8. Resolución desde principal e ingreso posterior al completo confirmados. BD-02.4.C queda CERRADA dentro de su alcance el 04/12/2026; la evolución BD-02.4.D permanece solo en diseño, independiente de los 19 pendientes. No se sustituyen ni cierran las 15/18 comprobaciones manuales de BD-02.2.A. Se conservan los 19 registros pendientes y los 35 diagramas, con actualización de cuatro bloques afectados.
+D0094: +
+D0095: +### 7.9. BD-02.4.D — administración y revocación manual (04/12/2026)
+D0096: +
+D0097: +Base `850ee79f518a7e2ebba56508556761cabbf519a3`; código local autorizado, sin commit/push y pendiente de O12. Se conserva íntegro el cierre C de §7.8. Las decisiones vigentes son B conjunta explícita, S2, N2 y refresco por redibujado. Informe externo: `INFORME_IMPLEMENTACION_BD_02_04_D_20261204.txt` en `/workspace/`, fuera del repositorio.
+D0098: +
+D0099: +1. O01–O03: observar P/R/S en las ocho combinaciones iniciales; independencia, habilitación directa, S/N individual, conjunto explícito y conservación de matrices, modo, nivel, intentos, curso/nueva y tiempos.
+D0100: +2. O04–O07: validar S/N completo, números completos en rangos 0–3/0–2, errores, recuperación, EOF y N2. Distinguir lectura de selector/confirmación/pausa. El 0 conjunto vuelve a permisos, el 0 de permisos al BackDoor y el 0 general al llamador, sin pausas adicionales. No garantizar un número universal de Enter ni resolver INC-EOF-01.
+D0101: +3. O08–O10: comprobar ACTIVO/INACTIVO y [ACTIVADO] contra P/R reales; consumo/revocación, contextos y autenticación, ranking normal AUD-10 y persistencia con datos ficticios. No persistir permisos, cambiar formatos o corregir tiempos/ARQ-03.
+D0102: +4. O11: GCC C++17 `-Wall -Wextra -pthread`; verificar 50 funciones públicas, 52 ocurrencias compatibles de prototipos públicos, 2 internas y 52 implementaciones. Revisar cada uno de los 35 Mermaid; modificar solo B1/FL-11/FL-12/ED-04/UI-NAV y conservar los restantes.
+D0103: +5. O12 queda pendiente del autor en Zorin OS: colores/alineación, mensajes, S/N, retornos y comportamiento visible de indicadores. La validación manual de C no se cuenta como resultado de D.
+D0104: +
+D0105: +Resultados nuevos: 207/207 casos instrumentados, cuatro recorridos completos PTY y cinco recuperaciones en procesos nuevos conformes; compilación sin errores/advertencias. Los dos ajustes del arnés (posición de resetColor y pausa de niveles reservados sin lectura previa) se documentan en las evidencias sin modificar código aprobado. Los 19 registros pendientes y BD-02.2.A 15/18 se mantienen. D no se cierra hasta O12; el protocolo §8 no cambia.
+D0106:
+D0107:  ## 8. Protocolo obligatorio de finalización de tareas de Codex
+D0108:
+D0109: diff --git a/docs/UX.md b/docs/UX.md
+D0110: index 2557ff8..17e64b5 100644
+D0111: --- a/docs/UX.md
+D0112: +++ b/docs/UX.md
+D0113: @@ -215,10 +215,31 @@ El doble Enter observado por el autor en los recorridos de ingreso y cancelació
+D0114:
+D0115:  ## BD-02.4.C — permisos administrativos acumulativos
+D0116:
+D0117: -Implementación local 03/12/2026 sobre `a422500`, sin publicación; [informe de implementación BD-02.4.C](informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt#L1-L80). Solo se sustituye [18]. Elegir 1/2/3 muestra los mensajes correspondientes y una llamada a pausa, luego vuelve al BackDoor general. El 0 interno no sale al juego; el 0 general retorna a FILA en manual/competitivo, con limpieza de MASCARA por el llamador.
+D0118: +Implementación publicada en `850ee79f518a7e2ebba56508556761cabbf519a3` (base `a422500`, 03/12/2026), cierre aprobado el 04/12/2026; [informe de implementación BD-02.4.C](informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt#L1-L80). Solo se sustituye [18]. Elegir 1/2/3 muestra los mensajes correspondientes y una llamada a pausa, luego vuelve al BackDoor general. El 0 interno no sale al juego; el 0 general retorna a FILA en manual/competitivo, con limpieza de MASCARA por el llamador.
+D0119:
+D0120:  Se valida toda la línea, se rechazan sufijos/texto/desbordamientos y se reintenta tras el error y su pausa. EOF antes de línea completa retorna sin nueva concesión ni pausa. No se arreglan los helpers ni EOF transversal. Conservar 0/99/98 del formulario y la protección de fijas.
+D0121:
+D0122:  P permite pedir ingreso a un tablero completo que coincide con SOLUCION, aun con S=true; no desbloquea por sí solo un parcial con S=true. R permite un intento de [8] competitivo y se consume incluso al cancelar; se conserva su revocación al regresar de manual/competitivo. El permiso debe concederse desde principal para usarlo allí. [3] mantiene el desbloqueo legado.
+D0123:
+D0124: -AUD-10 continúa permitiendo victorias intencionales para probar puntuación normal; no se escribe score por conceder o por ingresar al tablero completo. Persistencia, formatos y tiempos no cambian. Validación manual de esta pantalla en Zorin pendiente; 19 registros pendientes preservados y BD-02.2.A permanece en 15/18 manuales aprobadas.
+D0125: +AUD-10 continúa permitiendo victorias intencionales para probar puntuación normal; no se escribe score por conceder o por ingresar al tablero completo. Persistencia, formatos y tiempos no cambian. Validación aceptada por el autor en Zorin OS, Dell Latitude 3410, el 04/12/2026; C cerrada dentro de su alcance, con observación evolutiva M02 para diseño BD-02.4.D; 19 registros pendientes preservados y BD-02.2.A permanece en 15/18 manuales aprobadas.
+D0126: +
+D0127: +
+D0128: +**Cierre BD-02.4.C aprobado el 04/12/2026. Commit validado: `850ee79f518a7e2ebba56508556761cabbf519a3`.** El autor confirmó funcionamiento satisfactorio y compilación sin errores ni advertencias en Zorin OS, Dell Latitude 3410. M01: 3/3; M03: 8/8; M04: 2/2 subcomprobaciones aprobadas. M02: comportamiento visual aprobado, con observación funcional; M05–M08: aceptación general, sin registros individuales. No se declara una batería manual M01–M08 de 8/8 ni se atribuyen esos recorridos a Codex. Confirmados resolución automática desde principal e ingreso posterior al tablero resuelto. C queda CERRADA dentro de su alcance; la observación evolutiva se analiza como BD-02.4.D, solo diseño, independiente de los 19 pendientes. Se conservan los 35 Mermaid y BD-02.2.A en 15/18.
+D0129: +
+D0130: +## BD-02.4.D — implementación local del 04/12/2026; O12 pendiente
+D0131: +
+D0132: +Base de código `850ee79f518a7e2ebba56508556761cabbf519a3`, rama `integration/backdoor-17-18`; implementación autorizada, sin commit ni publicación. El cierre aprobado de BD-02.4.C y sus resultados manuales se conservan. Las menciones anteriores a D como diseño describen ese antecedente; esta sección registra su implementación posterior. Fuente incremental externa: `INFORME_IMPLEMENTACION_BD_02_04_D_20261204.txt`, entregada en `/workspace/` y todavía no incorporada a `docs/informes/`.
+D0133: +
+D0134: +Compilación GCC 14.2, C++17 `-Wall -Wextra -pthread`, sin errores ni advertencias. Nueva batería: 207/207 casos instrumentados, cuatro recorridos completos con PTY y cinco recuperaciones en procesos nuevos conformes. Se observan las banderas y matrices directamente en el arnés; los recorridos PTY comprueban consola, navegación y ranking ficticio. O12 queda pendiente del autor en Zorin OS; los resultados manuales de C no se trasladan a D. Los tiempos conservan sus limitaciones. Se mantienen los 19 pendientes, INC-EOF-01 ALTA/PENDIENTE, ARQ-14 P3/PENDIENTE y BD-02.2.A en 15/18.
+D0135: +
+D0136: +### Recorrido de permisos administrativos D
+D0137: +
+D0138: +1. Autenticarse como SuperUsuario y abrir `[18]`. ACTIVO/INACTIVO refleja P/R real, en verde/rojo. No es el nivel de acceso ni el estado de una partida.
+D0139: +2. Elegir 1 o 2. Si estaba inactivo se habilita. Si ya estaba activo, confirmar S/N para revocar o conservar solo ese permiso; se preservan el otro y S.
+D0140: +3. En 3, elegir explícitamente habilitar ambos, deshabilitar ambos o volver. Únicamente habilitar ambos mantiene el desbloqueo histórico S=false; revocar no restituye S ni cambia el tablero.
+D0141: +4. Después del resultado y su pausa, seguir en permisos (N2). 0 vuelve al BackDoor general sin pausa; su 0 vuelve al contexto. Si se estaba en el conjunto, su 0 vuelve antes a permisos.
+D0142: +5. En el principal, `[ACTIVADO]` verde junto a 2/8 significa P/R administrativo true; no habilitación normal de la opción. El indicador se actualiza al redibujar. No se limpia adicionalmente la pantalla al consumir R.
+D0143: +
+D0144: +Los permisos conservan todos los consumos y revocaciones existentes. Desde manual/competitivo, R puede revocarse al volver al principal. Las victorias intencionales de prueba mantienen el ranking normal de AUD-10, con datos ficticios durante pruebas. Guardar no serializa P/R y la carga aceptada los revoca. No cambia la protección de fijas ni la continuidad.
+D0145: +
+D0146: +Los ejemplos y textos C anteriores se conservan como antecedente cerrado; el comportamiento vigente D se describe aquí y en FL-11/12, ED-04 y UI-NAV. El código 98 no se extiende a estos selectores. O12 sigue pendiente de validación visual/manual por el autor.
+D0147: diff --git a/docs/diagramas/ESTADOS.md b/docs/diagramas/ESTADOS.md
+D0148: index 6ff6752..b220ab4 100644
+D0149: --- a/docs/diagramas/ESTADOS.md
+D0150: +++ b/docs/diagramas/ESTADOS.md
+D0151: @@ -151,12 +151,18 @@ COMPROBADO ESTÁTICAMENTE; alcance: [H §9, L1295–L1299](../informes/INFORME_A
+D0152:
+D0153:  ```mermaid
+D0154:  flowchart TD
+D0155: -    evento["Evento documentado"] --> concesion["BackDoor [18]: SU autenticado; guardia interna ≥ 1"]
+D0156: -    concesion --> elegir{"Selector interno 0/1/2/3"}
+D0157: -    elegir -->|"0, inválida o EOF previo a línea completa"| conservar["No escribir banderas; retorno según flujo"]
+D0158: -    elegir -->|"1"| permisoP["P=true; R y S previos"]
+D0159: -    elegir -->|"2"| permisoR["R=true; P y S previos"]
+D0160: -    elegir -->|"3"| E09["E09 conjunto histórico: P=true; R=true; SODOKU_RESUELTO=false"]
+D0161: +    evento["Evento documentado"] --> concesion["BackDoor 18: SU autenticado; guardia interna ≥ 1"]
+D0162: +    concesion --> elegir{"Selector 0/1/2/3"}
+D0163: +    elegir -->|"0, inválida o EOF incompleto"| conservar["No nueva escritura de banderas"]
+D0164: +    elegir -->|"1 o 2"| activo{"Permiso seleccionado activo"}
+D0165: +    activo -->|"No"| habilitar["Solo seleccionado=true; otro permiso y S previos"]
+D0166: +    activo -->|"Sí"| sn{"S/N válido"}
+D0167: +    sn -->|"S"| revocarManual["Solo seleccionado=false; otro permiso y S previos"]
+D0168: +    sn -->|"N"| conservar
+D0169: +    elegir -->|"3"| conjunto{"Administración conjunta"}
+D0170: +    conjunto -->|"1"| E09["P=true; R=true; S=false: desbloqueo histórico S2"]
+D0171: +    conjunto -->|"2"| revocarAmbos["P=false; R=false; S previo"]
+D0172: +    conjunto -->|"0, inválida o EOF incompleto"| conservar
+D0173:      evento --> ambos["Carga aceptada o ruta nueva por menú"]
+D0174:      ambos --> cero["Ambos permisos=false"]
+D0175:      evento --> resolucion["Manual, juego, intento permitido de [8], helper de limpieza o salida de menú"]
+D0176: @@ -173,7 +179,7 @@ Este diagrama agrupa eventos por asignación documentada; no impone un orden ni
+D0177:
+D0178:  | Evento | Efecto documentado que debe conservarse | Evidencia |
+D0179:  | --- | --- | --- |
+D0180: -| `[18]` permitido | Selector local: 1 concede P, 2 concede R, 3 ambos y S=false; 0 conserva todo. Las individuales preservan el otro permiso y S. | [informe de implementación BD-02.4.C](../informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt#L1-L80); conjunto histórico en [H L1295–L1299](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1295-L1299) |
+D0181: +| `[18]` permitido, evolución D | Individuales: habilitar si false; si true, S revoca y N conserva solo el elegido. Conjunto explícito: 1 ambos=true y S=false, 2 ambos=false y S previo, 0 sin cambios. N2 permanece en permisos tras resultado/pausa. | D: `src/backdoor.cpp:553–676` y auxiliar `745–777`; antecedente [informe de implementación BD-02.4.C](../informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt#L1-L80); conjunto histórico en [H L1295–L1299](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1295-L1299) |
+D0182:  | Carga aceptada | Ambos permisos `false`; una carga rechazada no pasa por esa aplicación. | [H §9, L1325–L1326](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1325-L1326) |
+D0183:  | Nueva partida por menú | Ambos `false` antes del selector; cancelar puede conservar esa revocación. | [H §9, L1327–L1327](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1327-L1327); [H §11, L1377–L1382](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1377-L1382) |
+D0184:  | Limpieza del menú | El helper revoca resolución y el menú revoca pruebas. | [H §9, L1328–L1328](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1328-L1328) |
+D0185: @@ -266,8 +272,27 @@ Base `088bc10c88f2d201fe2d788c8fcf3a7377abf1af`. Se conservan el reconocimiento
+D0186:
+D0187:  ## BD-02.4.C — estados del selector, sin normalizar ARQ-03
+D0188:
+D0189: -Base `a422500`, implementación local 03/12/2026; [informe de implementación BD-02.4.C](../informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt#L1-L80). Para estados previos `(p,r,s)`, las salidas son: 0 `(p,r,s)`; 1 `(true,r,s)`; 2 `(p,true,s)`; 3 `(true,true,false)`. Las concesiones son acumulativas e idempotentes; no cambian M/C/N, matrices, nivel, fallos o tiempos. Los 32 casos de la tabla aprobada fueron comprobados sobre el código, no solo sobre el modelo.
+D0190: +Base `a422500`, implementación del 03/12/2026 publicada en `850ee79f518a7e2ebba56508556761cabbf519a3`, cierre aprobado el 04/12/2026; [informe de implementación BD-02.4.C](../informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt#L1-L80). Para estados previos `(p,r,s)`, las salidas son: 0 `(p,r,s)`; 1 `(true,r,s)`; 2 `(p,true,s)`; 3 `(true,true,false)`. Las concesiones son acumulativas e idempotentes; no cambian M/C/N, matrices, nivel, fallos o tiempos. Los 32 casos de la tabla aprobada fueron comprobados sobre el código, no solo sobre el modelo.
+D0191:
+D0192:  ED-04 es el único diagrama de estados modificado; los otros cinco se conservan. El permiso P basta para ingresar a un completo coincidente aun con S=true; no basta para reanudar un parcial bloqueado por S=true. R no necesita bajar S para autorizar [8]. La opción 3 conserva ese efecto histórico para compatibilidad. No se reinterpreta S como indicador universal de victoria.
+D0193:
+D0194:  Consumos y revocaciones de ED-03/ED-04/ED-05 siguen iguales: [8] consume R; aceptarlo pone S=true y P=false; nueva partida y carga aceptada revocan permisos; retornar de manual/competitivo revoca R. Guardar después de 1/2 conserva VICTORIA previo; después de 3 escribe 0, sin formato nuevo. Carga y tiempos conservan sus limitaciones. No hay filtro de puntuación de pruebas ni nueva bandera de sesión. Se conservan 19 pendientes y los cierres previos; BD-02.2.A sigue en 15/18 manuales.
+D0195: +
+D0196: +
+D0197: +**Cierre BD-02.4.C aprobado el 04/12/2026. Commit validado: `850ee79f518a7e2ebba56508556761cabbf519a3`.** El autor confirmó funcionamiento satisfactorio y compilación sin errores ni advertencias en Zorin OS, Dell Latitude 3410. M01: 3/3; M03: 8/8; M04: 2/2 subcomprobaciones aprobadas. M02: comportamiento visual aprobado, con observación funcional; M05–M08: aceptación general, sin registros individuales. No se declara una batería manual M01–M08 de 8/8 ni se atribuyen esos recorridos a Codex. Confirmados resolución automática desde principal e ingreso posterior al tablero resuelto. C queda CERRADA dentro de su alcance; la observación evolutiva se analiza como BD-02.4.D, solo diseño, independiente de los 19 pendientes. Se conservan los 35 Mermaid y BD-02.2.A en 15/18.
+D0198: +
+D0199: +## BD-02.4.D — implementación local del 04/12/2026; O12 pendiente
+D0200: +
+D0201: +Base de código `850ee79f518a7e2ebba56508556761cabbf519a3`, rama `integration/backdoor-17-18`; implementación autorizada, sin commit ni publicación. El cierre aprobado de BD-02.4.C y sus resultados manuales se conservan. Las menciones anteriores a D como diseño describen ese antecedente; esta sección registra su implementación posterior. Fuente incremental externa: `INFORME_IMPLEMENTACION_BD_02_04_D_20261204.txt`, entregada en `/workspace/` y todavía no incorporada a `docs/informes/`.
+D0202: +
+D0203: +Compilación GCC 14.2, C++17 `-Wall -Wextra -pthread`, sin errores ni advertencias. Nueva batería: 207/207 casos instrumentados, cuatro recorridos completos con PTY y cinco recuperaciones en procesos nuevos conformes. Se observan las banderas y matrices directamente en el arnés; los recorridos PTY comprueban consola, navegación y ranking ficticio. O12 queda pendiente del autor en Zorin OS; los resultados manuales de C no se trasladan a D. Los tiempos conservan sus limitaciones. Se mantienen los 19 pendientes, INC-EOF-01 ALTA/PENDIENTE, ARQ-14 P3/PENDIENTE y BD-02.2.A en 15/18.
+D0204: +
+D0205: +### Transiciones vigentes D
+D0206: +
+D0207: +Para estado previo `(p,r,s)`, `[1]` inactivo deja `(true,r,s)`; si ya está activo, S deja `(false,r,s)` y N conserva. `[2]` aplica la misma regla a R sin tocar P/S. `[3]/[1]` deja `(true,true,false)` incluso si ambos ya estaban activos; `[3]/[2]` deja `(false,false,s)` y `[3]/[0]` conserva `(p,r,s)`. No se recomputa S desde completitud ni se escribe S=true al revocar.
+D0208: +
+D0209: +Las entradas inválidas/EOF incompletos no aportan escrituras; una operación ya completada conserva su efecto aunque después haya EOF durante MSGPAUSA. No se cierra INC-EOF-01. Los eventos automáticos de ED-04 se mantienen: nueva/carga revocan P/R; retornos de modos, limpieza y el intento permitido de `[8]` conservan sus revocaciones; aceptar sobreescritura revoca P. La referencia de permiso no es una nueva bandera ni una sesión administrativa persistente.
+D0210: +
+D0211: +Fuentes actuales: `src/backdoor.cpp:553–676` y auxiliar `745–777`; definiciones P/R/S en `src/Sodoku.cpp:54/56/53`. Persistencia de S mediante VICTORIA sigue en `src/archivos.cpp:133`; P/R se revocan en carga aceptada L423/L426. Las tablas C anteriores son evidencia de ese commit; esta sección describe D posterior.
+D0212: +
+D0213: +Solo ED-04 cambia entre los seis diagramas. ED-01/01B/02/03/05 conservan continuidad, finales, carga, resolución y limpiezas. Se preservan ARQ-03, ARQ-14, tiempos e INC-EOF-01 como pendientes; revocar permisos no invalida un ranking ni deshace una solución aceptada.
+D0214: diff --git a/docs/diagramas/FLUJOS.md b/docs/diagramas/FLUJOS.md
+D0215: index e07e98a..cba561c 100644
+D0216: --- a/docs/diagramas/FLUJOS.md
+D0217: +++ b/docs/diagramas/FLUJOS.md
+D0218: @@ -299,7 +299,8 @@ flowchart TD
+D0219:      protegida -->|"break"| presentar
+D0220:      protegida -->|"return"| volver
+D0221:      protegida -->|"[18] autorizado"| permisos["Selector interno 0/1/2/3; detalle FL-12"]
+D0222: -    permisos -->|"0 sin pausa, o concesión con pausa"| presentar
+D0223: +    permisos -->|"0 sin pausa"| presentar
+D0224: +    permisos -->|"Operación o N: pausa compartida y N2"| permisos
+D0225:      permisos -->|"EOF antes de completar la línea: resetColor y return"| volver
+D0226:      opcion -->|"[100] y nivel ≥ 2"| fin["exit(0): terminar proceso"]
+D0227:  ```
+D0228: @@ -336,28 +337,41 @@ flowchart TD
+D0229:      error15 --> redibujar
+D0230:      error20 --> redibujar
+D0231:      pruebas["[18]"] --> nivel18{"Nivel ≥ 1"}
+D0232: -    nivel18 -->|"Sí"| selector{"Permisos administrativos: opción y línea completa"}
+D0233: +    nivel18 -->|"Sí"| selector["Mostrar P/R ACTIVO o INACTIVO; leer línea 0/1/2/3"]
+D0234:      nivel18 -->|"No"| rechazo["mostrarError incluye pausa; no conceder"]
+D0235:      rechazo --> redibujar
+D0236: -    selector -->|"0"| volver18["Sin escrituras ni pausa"]
+D0237: -    volver18 --> redibujar
+D0238: -    selector -->|"1"| soloP["modoPruebasHabilitado=true; conservar R y S"]
+D0239: -    selector -->|"2"| soloR["resolucionAutomaticaHabilitada=true; conservar P y S"]
+D0240: -    selector -->|"3"| ambos18["P=true; R=true; SODOKU_RESUELTO=false"]
+D0241: -    soloP --> pausa18["Mensaje o mensajes de concesión; resetColor; MSGPAUSA"]
+D0242: -    soloR --> pausa18
+D0243: +    selector -->|"0 sin pausa"| redibujar
+D0244: +    selector -->|"1 o 2"| activo{"Permiso elegido ya activo"}
+D0245: +    activo -->|"No"| habilitar["Solo permiso elegido=true; conservar el otro y S"]
+D0246: +    activo -->|"Sí"| sn{"Confirmación S/N completa"}
+D0247: +    sn -->|"S"| revocar["Solo permiso elegido=false; conservar el otro y S"]
+D0248: +    sn -->|"N"| conservar["Conservar ambos permisos y S"]
+D0249: +    sn -->|"Inválida"| errorSN["mostrarError incluye pausa; volver a preguntar S/N"]
+D0250: +    errorSN --> sn
+D0251: +    habilitar --> pausa18["Mensaje; resetColor; MSGPAUSA"]
+D0252: +    revocar --> pausa18
+D0253: +    conservar --> pausa18
+D0254: +    pausa18 -->|"N2: redibujar permisos"| selector
+D0255: +    selector -->|"3"| conjunto{"ADMINISTRACIÓN CONJUNTA: línea 0/1/2"}
+D0256: +    conjunto -->|"1"| ambos18["P=true; R=true; S=false: desbloqueo histórico"]
+D0257: +    conjunto -->|"2"| ninguno18["P=false; R=false; conservar S"]
+D0258: +    conjunto -->|"0 sin pausa"| selector
+D0259:      ambos18 --> pausa18
+D0260: -    pausa18 --> redibujar
+D0261: -    selector -->|"Inválida recuperable"| error18["mostrarError: una pausa incluida"]
+D0262: +    ninguno18 --> pausa18
+D0263: +    selector -->|"Inválida recuperable"| error18["mostrarError: pausa incluida"]
+D0264:      error18 --> selector
+D0265: -    selector -->|"EOF o error irrecuperable antes de línea completa"| eof18["resetColor; return al llamador; sin nueva concesión o pausa"]
+D0266: +    conjunto -->|"Inválida recuperable"| errorConjunto["mostrarError: pausa incluida"]
+D0267: +    errorConjunto --> conjunto
+D0268: +    selector -->|"EOF antes de línea completa"| eof18["resetColor; return; sin nueva escritura ni pausa"]
+D0269: +    conjunto -->|"EOF antes de línea completa"| eof18
+D0270: +    sn -->|"EOF o fallo antes de respuesta completa"| eof18
+D0271:  ```
+D0272:
+D0273:  `[15]` solo llama a `resetScores()` con confirmación `S`; el TXT no certifica aquí todas las respuestas malformadas. `[20]` regresa al submenú mediante `break`. Se conserva la retirada de las tres pausas redundantes en `[15]/[20]`, sin retiradas adicionales ni un número de Enter garantizado. `[16]` exporta sin guardia local y `[14]/[19]` no tienen implementación; son límites documentados, no correcciones propuestas ([H §10, L1340–L1368](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1340-L1368); [H §11, L1423–L1446](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1423-L1446)). El permiso nivel ≥1 de `[17]`, aunque solo se anunciaba en nivel 2, es un **antecedente histórico de H** ([H L1347](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1347)); la guardia integrada de AUD-12 exige **nivel ≥2**, con denegación a 0/1 ([N §2, L32–L57](../informes/INFORME_INCREMENTAL_AUD12_BACKDOOR_17.txt#L32-L57)).
+D0274:
+D0275:  Antecedente histórico A+B de `[18]` sobre `main` `5f82994`: el menú y los mensajes describen la habilitación de permisos administrativos de pruebas, sin afirmar que se haya iniciado `[2]` o ejecutado `[8]`. Se mantienen `nivelAcceso >= 1` y las asignaciones `SODOKU_RESUELTO=false`, `modoPruebasHabilitado=true` y `resolucionAutomaticaHabilitada=true` ([informe incremental A+B, §3, L38–L56](../informes/INFORME_INCREMENTAL_BACKDOOR_18_AB_20261126.txt#L38-L56)).
+D0276:
+D0277: -En la rama autorizada, `resetColor()` va seguido de `MSGPAUSA()`; en la denegada, `mostrarError()` incluye su pausa y no hay otra llamada común posterior. El `break` conserva el redibujado del submenú. Es una llamada a pausa por rama, sin garantizar un único Enter ni explicar por sí sola dos avisos observados en una ejecución permitida ([§5, L82–L96](../informes/INFORME_INCREMENTAL_BACKDOOR_18_AB_20261126.txt#L82-L96)). ARQ-14 y la incidencia independiente conservan su estado pendiente. El párrafo anterior distingue el antecedente histórico de `[17]` de su guardia integrada; H y sus etiquetas conservan el contenido original.
+D0278: +En el antecedente A+B, en la rama autorizada `resetColor()` va seguido de `MSGPAUSA()`; en la denegada, `mostrarError()` incluye su pausa y no hay otra llamada común posterior. El `break` conserva el redibujado del submenú. Es una llamada a pausa por rama, sin garantizar un único Enter ni explicar por sí sola dos avisos observados en una ejecución permitida ([§5, L82–L96](../informes/INFORME_INCREMENTAL_BACKDOOR_18_AB_20261126.txt#L82-L96)). ARQ-14 y la incidencia independiente conservan su estado pendiente. El párrafo anterior distingue el antecedente histórico de `[17]` de su guardia integrada; H y sus etiquetas conservan el contenido original.
+D0279:
+D0280:  ## Registro histórico y balance después del cierre ARQ-01
+D0281:
+D0282: @@ -421,10 +435,29 @@ Base `088bc10c88f2d201fe2d788c8fcf3a7377abf1af`. Se conservan el reconocimiento
+D0283:
+D0284:  ## BD-02.4.C — concesiones individuales y navegación de `[18]`
+D0285:
+D0286: -Implementación local sobre `a422500`, 03/12/2026; fuente: [informe de implementación BD-02.4.C](../informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt#L1-L80). FL-11/FL-12 incorporan el selector aprobado; no cambian los otros diez diagramas de flujo. `[1]` concede P sin cambiar R/S, `[2]` concede R sin cambiar P/S, `[3]` conserva el conjunto previo y baja S, `[0]` vuelve al BackDoor general sin pausa. Tras conceder se muestra una pausa y se redibuja el BackDoor; no se vuelve directamente a FILA. Salir con el 0 general sí retorna al llamador, que limpia MASCARA y continúa por FILA en manual/competitivo.
+D0287: +Implementación publicada en `850ee79f518a7e2ebba56508556761cabbf519a3` (base `a422500`, 03/12/2026), con cierre aprobado el 04/12/2026; fuente: [informe de implementación BD-02.4.C](../informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt#L1-L80). FL-11/FL-12 incorporan el selector aprobado; no cambian los otros diez diagramas de flujo. `[1]` concede P sin cambiar R/S, `[2]` concede R sin cambiar P/S, `[3]` conserva el conjunto previo y baja S, `[0]` vuelve al BackDoor general sin pausa. Tras conceder se muestra una pausa y se redibuja el BackDoor; no se vuelve directamente a FILA. Salir con el 0 general sí retorna al llamador, que limpia MASCARA y continúa por FILA en manual/competitivo.
+D0288:
+D0289:  La lectura valida toda la línea y conserva el salto para la pausa existente. Texto, sufijos, desbordamientos y números fuera de 0–3 no conceden permisos; `98/99/100` no son códigos especiales aquí. EOF antes de completar la línea retorna sin error ni pausa. EOF durante una pausa posterior a una concesión no revierte esa concesión: el helper y los riesgos generales de INC-EOF-01 quedan conservados.
+D0290:
+D0291:  FL-03 y FL-09 mantienen sus condiciones: completo significa no tener ceros y coincidir con SOLUCION, y P permite la confirmación; [8] usa M/R y consume R incluso al cancelar. En un parcial con curso y S=true, `[18]/[1]` no desbloquea reanudación; `[18]/[3]` conserva el desbloqueo legado. Al retornar de manual o competitivo R se revoca como antes, por lo que debe concederse desde el menú principal para usarlo allí.
+D0292:
+D0293:  FL-02/05/06, FL-07/08 y FL-10 conservan acceso 98, validaciones, protección de fijas, continuidad, persistencia y ranking normal. La finalidad AUD-10 sigue vigente: una victoria intencional posterior puede registrar puntuación normal; entrar al completo no concede victoria inmediata. ARQ-03, ARQ-14 e INC-EOF-01 no se cierran; 19 pendientes conservados, BD-02.2.A en 15/18 manuales.
+D0294: +
+D0295: +
+D0296: +**Cierre BD-02.4.C aprobado el 04/12/2026. Commit validado: `850ee79f518a7e2ebba56508556761cabbf519a3`.** El autor confirmó funcionamiento satisfactorio y compilación sin errores ni advertencias en Zorin OS, Dell Latitude 3410. M01: 3/3; M03: 8/8; M04: 2/2 subcomprobaciones aprobadas. M02: comportamiento visual aprobado, con observación funcional; M05–M08: aceptación general, sin registros individuales. No se declara una batería manual M01–M08 de 8/8 ni se atribuyen esos recorridos a Codex. Confirmados resolución automática desde principal e ingreso posterior al tablero resuelto. C queda CERRADA dentro de su alcance; la observación evolutiva se analiza como BD-02.4.D, solo diseño, independiente de los 19 pendientes. Se conservan los 35 Mermaid y BD-02.2.A en 15/18.
+D0297: +
+D0298: +## BD-02.4.D — implementación local del 04/12/2026; O12 pendiente
+D0299: +
+D0300: +Base de código `850ee79f518a7e2ebba56508556761cabbf519a3`, rama `integration/backdoor-17-18`; implementación autorizada, sin commit ni publicación. El cierre aprobado de BD-02.4.C y sus resultados manuales se conservan. Las menciones anteriores a D como diseño describen ese antecedente; esta sección registra su implementación posterior. Fuente incremental externa: `INFORME_IMPLEMENTACION_BD_02_04_D_20261204.txt`, entregada en `/workspace/` y todavía no incorporada a `docs/informes/`.
+D0301: +
+D0302: +Compilación GCC 14.2, C++17 `-Wall -Wextra -pthread`, sin errores ni advertencias. Nueva batería: 207/207 casos instrumentados, cuatro recorridos completos con PTY y cinco recuperaciones en procesos nuevos conformes. Se observan las banderas y matrices directamente en el arnés; los recorridos PTY comprueban consola, navegación y ranking ficticio. O12 queda pendiente del autor en Zorin OS; los resultados manuales de C no se trasladan a D. Los tiempos conservan sus limitaciones. Se mantienen los 19 pendientes, INC-EOF-01 ALTA/PENDIENTE, ARQ-14 P3/PENDIENTE y BD-02.2.A en 15/18.
+D0303: +
+D0304: +### Flujo vigente D frente al antecedente C
+D0305: +
+D0306: +D sustituye la concesión idempotente individual por administración del permiso seleccionado: si está inactivo se habilita; si está activo se pregunta S/N. La respuesta se valida completa antes de revocar. Los resultados válidos y N comparten una pausa y regresan a `[18]` (N2); no al BackDoor general. Los párrafos C anteriores conservan el comportamiento histórico de `850ee79`.
+D0307: +
+D0308: +`[3]` abre un selector explícito: 1 habilita ambos y baja S, 2 revoca ambos conservando S, 0 vuelve a permisos sin pausa. El 0 de permisos vuelve al BackDoor, y el 0 general vuelve al llamador. EOF previo a completar una selección/respuesta restaura color y retorna sin nueva escritura; EOF durante una pausa posterior no revierte una operación ya aceptada.
+D0309: +
+D0310: +Sitios actuales: `[18]` en `src/backdoor.cpp:553–676`; auxiliar `745–777`; pausa compartida `668–669`; rango conjunto `616–665`. En el principal, P/R solo decoran las filas `src/Sodoku.cpp:610–616` y `626–632`. Consumir R antes de confirmar `[8]` sigue en L785 y no limpia la pantalla adicionalmente: el indicador desaparece en el siguiente redibujado.
+D0311: +
+D0312: +Se revisan FL-02, FL-05 y FL-09: sin cambios de llamadas, validaciones o decisiones; los retornos de manual/juego siguen limpiando MASCARA y volviendo a FILA. Solo FL-11 y FL-12 cambian de sus 12 bloques. AUD-10 conserva ranking normal y no hay victoria instantánea por ingresar.
+D0313: diff --git a/docs/diagramas/FUNCIONES.md b/docs/diagramas/FUNCIONES.md
+D0314: index c25a973..f622f65 100644
+D0315: --- a/docs/diagramas/FUNCIONES.md
+D0316: +++ b/docs/diagramas/FUNCIONES.md
+D0317: @@ -522,7 +522,7 @@ flowchart LR
+D0318:      classDef sinEntradas fill:#fef3c7,stroke:#92400e,color:#111827
+D0319:  ```
+D0320:
+D0321: -## 4. Módulo `backdoor.cpp` — 2 funciones
+D0322: +## 4. Módulo `backdoor.cpp` — 2 funciones públicas; auxiliares internos documentados
+D0323:
+D0324:  | ID y rol | Firma completa | Implementación en `5c48cd4` | Declaración(es) compatible(s) | Ficha del TXT base |
+D0325:  | --- | --- | --- | --- | --- |
+D0326: @@ -606,7 +606,7 @@ La consolidación no modifica firmas, llamadas ni el cuerpo de autenticación. L
+D0327:  - Niveles reservados: base `55–64` -> actual `74–83`, sin cambios. Menú de nivel 2: base `65–97` -> actual `84–116`, idéntico. Las 14 condiciones de nivel mantienen sus umbrales.
+D0328:  - [17] actual `542–550`; [18] `551–564`, con `resetColor` `559`, `MSGPAUSA` `560` y `mostrarError` `562`. La autenticación se desplaza `-23` y conserva íntegro su cuerpo. Los llamadores de `Sodoku.cpp` no se modifican.
+D0329:
+D0330: -15 nodos representados; 17 pares de llamadas en BD-02.2.A. Fichas históricas de las llamadoras públicas: F33 ([L426–L442](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L426-L442)), F34 ([L443–L451](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L443-L451)).
+D0331: +BD-02.4.D representa 16 nodos y 19 pares de llamadas; el antecedente BD-02.2.A tenía 15 nodos y 17 pares. Fichas históricas de las llamadoras públicas: F33 ([L426–L442](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L426-L442)), F34 ([L443–L451](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L443-L451)).
+D0332:
+D0333:  ```mermaid
+D0334:  ---
+D0335: @@ -627,12 +627,15 @@ flowchart LR
+D0336:      F33["F33 subMenuBackDoor<br/>EOF de opción: return"]:::principal
+D0337:      F34["F34 validarNivelDeAcceso<br/>BD-01: 2 o -1"]:::auxiliar
+D0338:      BD_AUX_01["BD-AUX-01 mostrarCeldasFijas<br/>static; backdoor.cpp"]:::auxiliar
+D0339: +    BD_AUX_02["BD-AUX-02 administrarPermisoAdministrativo<br/>static; bool y respuesta por referencia"]:::auxiliar
+D0340:      F41["F41 limpiarPantalla<br/>varios.cpp"]:::externa
+D0341:      F42["F42 MSGPAUSA<br/>varios.cpp"]:::externa
+D0342:      F43["F43 colorTexto<br/>varios.cpp"]:::externa
+D0343:      F44["F44 resetColor<br/>varios.cpp"]:::externa
+D0344:
+D0345:      F33 -->|"BD-02.2.A: cuatro sitios"| BD_AUX_01
+D0346: +    F33 -->|"BD-02.4.D: permiso seleccionado"| BD_AUX_02
+D0347: +    BD_AUX_02 -.->|"Respuesta S/N inválida: pausa incluida"| F22
+D0348:      F33 -.->|L431| F43
+D0349:      F33 -.->|L432| F41
+D0350:      F33 -.->|L433| F22
+D0351: @@ -885,11 +888,11 @@ FILA: indicación/prompt `880/881`, reconocimiento 98 `885–886`. COLUMNA: indi
+D0352:  Llamadas vigentes de F19: `mostrarError` 890/911/926/943/966/979/988/997/1003/1011/1015/1019; `limpiarMascara` 891/912/927/944/948/953/967/980/990/999/1005/1024; `marcarFila` 897; `limpiarPantalla` 898/920; `autor` 899/921; `DibujarPantalla` 900/922; `marcarColumna` 918; `marcarInterseccion` 919; `numeroAgotadoGlobal` 996; `numeroPresenteEnCuadro` 1002; `validaHorizontal` 1010; `validaVertical` 1014; `validaRecuadro` 1018. Sin aristas nuevas en los 14 grafos de funciones.
+D0353:
+D0354:
+D0355: -## BD-02.4.C — submenú de permisos, implementación local del 03/12/2026
+D0356: +## BD-02.4.C — implementación publicada y cierre aprobado el 04/12/2026
+D0357:
+D0358: -Base `a422500ddf1e0512944c4967221e02dec3faaca2`; sin commit ni publicación. Fuente incremental: [informe de implementación BD-02.4.C](../informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt#L1-L80). Los mapas anteriores son históricos y sus etiquetas `Lnnn` conservan las líneas del informe original.
+D0359: +Base `a422500ddf1e0512944c4967221e02dec3faaca2`; implementación publicada en `850ee79f518a7e2ebba56508556761cabbf519a3`, validación manual aceptada por el autor y cierre aprobado el 04/12/2026. Fuente incremental: [informe de implementación BD-02.4.C](../informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt#L1-L80). Los mapas anteriores son históricos y sus etiquetas `Lnnn` conservan las líneas del informe original.
+D0360:
+D0361: -| Función | Base a422500 | Árbol local BD-02.4.C | Declaración conservada |
+D0362: +| Función | Base a422500 | Commit validado 850ee79 | Declaración conservada |
+D0363:  | --- | --- | --- | --- |
+D0364:  | F33 `void subMenuBackDoor(int nivelAcceso)` | `src/backdoor.cpp:67–582` | `src/backdoor.cpp:67–636` | `void subMenuBackDoor(int nivel);`, `src/backdoor.h:7`, `src/Sodoku.h:58` |
+D0365:  | F34 `int validarNivelDeAcceso()` | `src/backdoor.cpp:584–631` | `src/backdoor.cpp:638–685` | `src/backdoor.h:8` |
+D0366: @@ -901,3 +904,35 @@ F33 reutiliza `int opcion` de L69; no hay función de submenú ni símbolos prop
+D0367:  Sitios de llamadas propios de `[18]`: `limpiarPantalla` 555; `colorTexto` 556; `resetColor` 569/584/595/609; `mostrarError` 591/616; `MSGPAUSA` 610. No hay pares de llamadas nuevos: F33 ya llamaba esos helpers. Los 14 diagramas de funciones y sus aristas permanecen idénticos; tampoco cambian prototipos, referencias, constancias o linkage. Se mantienen 50 firmas públicas y 52 ocurrencias compatibles, más una auxiliar interna.
+D0368:
+D0369:  Autenticación: sus sitios pasan a `limpiarPantalla` 639, `colorTexto` 640/643/670/680, `resetColor` 648/663/674/682 y `MSGPAUSA` 672/683; solo se desplazan. Sus tres llamadores continúan en `Sodoku.cpp:174/420/863`, con llamadas al BackDoor en `176/422/865`. No cambian los ciclos de consumo/revocación, persistencia o ranking. BD-02.2.A sigue en 15/18 manuales; 19 registros pendientes conservados.
+D0370: +
+D0371: +
+D0372: +**Cierre BD-02.4.C aprobado el 04/12/2026. Commit validado: `850ee79f518a7e2ebba56508556761cabbf519a3`.** El autor confirmó funcionamiento satisfactorio y compilación sin errores ni advertencias en Zorin OS, Dell Latitude 3410. M01: 3/3; M03: 8/8; M04: 2/2 subcomprobaciones aprobadas. M02: comportamiento visual aprobado, con observación funcional; M05–M08: aceptación general, sin registros individuales. No se declara una batería manual M01–M08 de 8/8 ni se atribuyen esos recorridos a Codex. Confirmados resolución automática desde principal e ingreso posterior al tablero resuelto. C queda CERRADA dentro de su alcance; la observación evolutiva se analiza como BD-02.4.D, solo diseño, independiente de los 19 pendientes. Se conservan los 35 Mermaid y BD-02.2.A en 15/18.
+D0373: +
+D0374: +## BD-02.4.D — implementación local del 04/12/2026; O12 pendiente
+D0375: +
+D0376: +Base de código `850ee79f518a7e2ebba56508556761cabbf519a3`, rama `integration/backdoor-17-18`; implementación autorizada, sin commit ni publicación. El cierre aprobado de BD-02.4.C y sus resultados manuales se conservan. Las menciones anteriores a D como diseño describen ese antecedente; esta sección registra su implementación posterior. Fuente incremental externa: `INFORME_IMPLEMENTACION_BD_02_04_D_20261204.txt`, entregada en `/workspace/` y todavía no incorporada a `docs/informes/`.
+D0377: +
+D0378: +Compilación GCC 14.2, C++17 `-Wall -Wextra -pthread`, sin errores ni advertencias. Nueva batería: 207/207 casos instrumentados, cuatro recorridos completos con PTY y cinco recuperaciones en procesos nuevos conformes. Se observan las banderas y matrices directamente en el arnés; los recorridos PTY comprueban consola, navegación y ranking ficticio. O12 queda pendiente del autor en Zorin OS; los resultados manuales de C no se trasladan a D. Los tiempos conservan sus limitaciones. Se mantienen los 19 pendientes, INC-EOF-01 ALTA/PENDIENTE, ARQ-14 P3/PENDIENTE y BD-02.2.A en 15/18.
+D0379: +
+D0380: +### Firmas, censo y ubicaciones actuales
+D0381: +
+D0382: +Se verifican **50 funciones públicas**, **52 ocurrencias de prototipos públicos compatibles**, **2 auxiliares internos** y **52 implementaciones totales**. Las 50 firmas públicas únicas coinciden con las declaraciones: 50/50 y 52/52 por ocurrencia. La nueva declaración `static` no amplía la API pública ni se incorpora a headers. No se renumeran F01–F50.
+D0383: +
+D0384: +| Identificador | Firma completa | Ubicación actual | Declaración |
+D0385: +| --- | --- | --- | --- |
+D0386: +| BD-AUX-01 | `static void mostrarCeldasFijas(char simboloFija)` | `src/backdoor.cpp:48–65` | Definición interna conservada |
+D0387: +| F33 | `void subMenuBackDoor(int nivelAcceso)` | `src/backdoor.cpp:69–694` | `void subMenuBackDoor(int nivel);` en `src/backdoor.h:7` y `src/Sodoku.h:58` |
+D0388: +| F34 | `int validarNivelDeAcceso()` | `src/backdoor.cpp:696–743` | `src/backdoor.h:8`; cuerpo intacto |
+D0389: +| BD-AUX-02 | `static bool administrarPermisoAdministrativo(bool& permiso, int& respuesta)` | `src/backdoor.cpp:745–777` | Declaración interna idéntica en `src/backdoor.cpp:67` |
+D0390: +| F18 | `void menuPrincipal()` | `src/Sodoku.cpp:601–888` | `src/Sodoku.h:57` |
+D0391: +| F19 | `IngresoStatus procesarIngresoUsuario(int& fila, int& columna, int& valor)` | `src/Sodoku.cpp:890–1041` | `src/Sodoku.h:62–65`; cuerpo intacto |
+D0392: +
+D0393: +F33 recibe dos líneas antes de su definición y sustituye `[18]`, antes `551–618`, por `553–676`. Las otras herramientas anteriores a `[18]` se desplazan +2; `[19]` queda en `677–678`, `[20]` en `679–688`. F34 se desplaza +58 y conserva su cuerpo. El auxiliar nuevo se coloca al final conforme a CONVENCIONES; no se mueve BD-AUX-01.
+D0394: +
+D0395: +F33 llama a BD-AUX-02 en L609–610: el primer argumento selecciona la referencia a P/R antes de que el segundo, `opcion` de L71, se reutilice como respuesta. La referencia permanece ligada al mismo permiso. `true` significa operación completada, incluida N; `false` significa EOF/fallo. El llamador restaura color y retorna en L611–612. El auxiliar solo llama a `mostrarError()` (L769), cuya pausa está incluida; no llama directamente a `MSGPAUSA()`.
+D0396: +
+D0397: +P/R se dibujan directamente en L562–569. El selector conjunto está en L616–665. La pausa de resultado se comparte en L668–669 y N2 vuelve al selector. Las dos filas del principal son L610–616 y L626–632; desde la antigua L620 el desplazamiento total es +12. `configurarGameOver()` pasa a L1045–1090 y `main()` a L1095–1101, con cuerpos intactos.
+D0398: +
+D0399: +Solo B1 cambia entre los 14 diagramas de funciones. Se agregan los pares F33→BD-AUX-02 y BD-AUX-02→F22; los demás pares y las etiquetas históricas `Lnnn` se conservan. La seguridad de acceso sigue en F33; el helper no autentica ni cambia niveles.
+D0400: +
+D0401: +Mapa de llamadores tras D: autenticación en `src/Sodoku.cpp:174/420/875` y entrada a BackDoor en `176/422/877`; los dos primeros pares no se desplazan. Sitios actuales de F34: `limpiarPantalla` 697; `colorTexto` 698/701/728/738; `resetColor` 706/721/732/740; `MSGPAUSA` 730/741. Solo cambian ubicaciones; el cuerpo de autenticación permanece idéntico.
+D0402: diff --git a/docs/diagramas/INTERFAZ.md b/docs/diagramas/INTERFAZ.md
+D0403: index 049dce7..e26ea84 100644
+D0404: --- a/docs/diagramas/INTERFAZ.md
+D0405: +++ b/docs/diagramas/INTERFAZ.md
+D0406: @@ -240,9 +240,9 @@ Ubicaciones: `src/backdoor.cpp:55–64`, `src/archivos.cpp:30–35` y `src/vario
+D0407:  La incidencia **INC-5C48CD4-01** permanece separada: los TXT no permiten asignar su doble salida a un `case` concreto ni declararla reproducida o duplicada de ARQ-14 ([I §8, L298–L322](../informes/INFORME_ACTUALIZACION_ARQUITECTURA_5c48cd4.txt#L298-L322)).
+D0408:
+D0409:
+D0410: -### BD-02.4.C — pantalla interna aprobada de permisos
+D0411: +### BD-02.4.C — pantalla histórica aprobada de permisos, conservada como antecedente
+D0412:
+D0413: -Implementación local del 03/12/2026, base `a422500`; [informe de implementación BD-02.4.C](../informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt#L1-L80). El menú general y la guardia de `[18]` permanecen intactos; solo SuperUsuario alcanza herramientas por autenticación normal.
+D0414: +Implementación del 03/12/2026, base `a422500`, publicada en `850ee79f518a7e2ebba56508556761cabbf519a3`; cierre aprobado el 04/12/2026; [informe de implementación BD-02.4.C](../informes/INFORME_IMPLEMENTACION_BD_02_04_C_20261203.txt#L1-L80). El menú general y la guardia de `[18]` permanecen intactos; solo SuperUsuario alcanza herramientas por autenticación normal.
+D0415:
+D0416:  ```text
+D0417:  ========================================
+D0418: @@ -258,7 +258,7 @@ Seleccione una opción:
+D0419:
+D0420:  1 muestra únicamente el primer mensaje de A+B y concede P; 2 solo el segundo y concede R. Ambas preservan el otro permiso y S. 3 conserva ambos mensajes y las asignaciones conjuntas con S=false. Conceder no inicia el juego ni resuelve; después de una llamada a pausa se vuelve al menú BackDoor. 0 interno no cambia banderas ni agrega pausa, y no abandona el BackDoor. Su 0 general sí vuelve al contexto llamador.
+D0421:
+D0422: -El selector rechaza texto, sufijos, desbordamientos y números fuera de 0–3, incluido 100; mostrarError incluye una pausa y permite reintentar. EOF antes de completar la línea retorna del BackDoor sin concesión ni pausa. Se mantienen los riesgos del helper después de una selección válida, sin garantía universal del número de Enter. R concedido desde manual/competitivo se revoca al retornar al principal. La validación visual manual en Zorin de este submenú está pendiente; no se trasladan las aprobaciones de A+B/C a esta pantalla nueva.
+D0423: +El selector rechaza texto, sufijos, desbordamientos y números fuera de 0–3, incluido 100; mostrarError incluye una pausa y permite reintentar. EOF antes de completar la línea retorna del BackDoor sin concesión ni pausa. Se mantienen los riesgos del helper después de una selección válida, sin garantía universal del número de Enter. R concedido desde manual/competitivo se revoca al retornar al principal. El autor aprobó esta pantalla y el funcionamiento de C en Zorin OS, Dell Latitude 3410, el 04/12/2026. Es evidencia comunicada para este commit, no una extrapolación de A+B/C. La observación funcional M02 sobre administrar estados/revocación se trata como evolución BD-02.4.D, solo en diseño, sin alterar la pantalla implementada durante este cierre.
+D0424:
+D0425:  ## 9. UI-08 — Mensajes y pausas
+D0426:
+D0427: @@ -309,7 +309,12 @@ flowchart LR
+D0428:      admin -->|"return normal o EOF del lector general"| menu
+D0429:      admin -->|"[100] autorizado"| fin["Proceso terminado"]
+D0430:      admin -->|"[18] permitido"| permisos["Permisos administrativos: 0/1/2/3"]
+D0431: -    permisos -->|"0 sin pausa, o conceder con pausa"| admin
+D0432: +    permisos -->|"0 sin pausa"| admin
+D0433: +    permisos -->|"Individual: operar o N; pausa; N2"| permisos
+D0434: +    permisos -->|"3"| conjunto["Administración conjunta: 1/2/0"]
+D0435: +    conjunto -->|"1 o 2: resultado y pausa; N2"| permisos
+D0436: +    conjunto -->|"0 sin pausa"| permisos
+D0437: +    conjunto -->|"EOF incompleto; contexto de esta vista"| menu
+D0438:      permisos -->|"EOF antes de línea completa; contexto de esta vista"| menu
+D0439:      manual -->|"Retorno normal o EOF en fila"| menu
+D0440:      juego -->|"Retorno normal o EOF en fila"| menu
+D0441: @@ -382,3 +387,70 @@ BD-02.3.A actualiza los tres mensajes literales de UI-03: la indicación aparece
+D0442:  Base `088bc10c88f2d201fe2d788c8fcf3a7377abf1af`. Se conservan el reconocimiento oculto de 98, la salida 0, la cancelación 99 en VALOR y el rechazo por rango sin contar fallos en FILA/COLUMNA. Solo cambian los tres mensajes de presentación; 10 no adquiere un código especial. Autenticación, permisos, errores, pausas, datos y banderas quedan intactos. El menú principal [98] está fuera de este cambio.
+D0443:
+D0444:  [Informe incremental completo: cambios, líneas y equivalencia antes/después](../informes/INFORME_INCREMENTAL_BD_02_03_A_20261202.txt). Las 10/10 pruebas manuales comunicadas por el autor cierran BD-02.3/INC-JUG-02 en 088bc10; BD-02.3.A queda **CERRADA el 02/12/2026**, con **3/3 pruebas manuales satisfactorias en Zorin OS** confirmadas por el autor sobre `1b27c5801cdb23c13d3969ea01be962d4dd415d7`: compilación sin advertencias, presentación correcta, cancelación por fuera de rango sin penalización y acceso oculto 98 operativo. Esta evidencia manual complementa las pruebas aisladas anteriores; no fue ejecutada por Codex. La implementación publicada en 1b27c58 actualizó solo tres rótulos de presentación de FL-06; este cierre conserva íntegros los 35 Mermaid, sin nuevos cambios de decisiones, relaciones o etiquetas. Quedan 19 pendientes del conjunto previo al alta de INC-JUG-02; esta incidencia queda cerrada. No se cierran las restantes, incluidos tiempos e INC-EOF-01 ALTA/PENDIENTE. [Informe de cierre y observación ARQ-14](../informes/INFORME_CIERRE_BD_02_03_A_20261202.txt).
+D0445: +
+D0446: +
+D0447: +**Cierre BD-02.4.C aprobado el 04/12/2026. Commit validado: `850ee79f518a7e2ebba56508556761cabbf519a3`.** El autor confirmó funcionamiento satisfactorio y compilación sin errores ni advertencias en Zorin OS, Dell Latitude 3410. M01: 3/3; M03: 8/8; M04: 2/2 subcomprobaciones aprobadas. M02: comportamiento visual aprobado, con observación funcional; M05–M08: aceptación general, sin registros individuales. No se declara una batería manual M01–M08 de 8/8 ni se atribuyen esos recorridos a Codex. Confirmados resolución automática desde principal e ingreso posterior al tablero resuelto. C queda CERRADA dentro de su alcance; la observación evolutiva se analiza como BD-02.4.D, solo diseño, independiente de los 19 pendientes. Se conservan los 35 Mermaid y BD-02.2.A en 15/18.
+D0448: +
+D0449: +## BD-02.4.D — implementación local del 04/12/2026; O12 pendiente
+D0450: +
+D0451: +Base de código `850ee79f518a7e2ebba56508556761cabbf519a3`, rama `integration/backdoor-17-18`; implementación autorizada, sin commit ni publicación. El cierre aprobado de BD-02.4.C y sus resultados manuales se conservan. Las menciones anteriores a D como diseño describen ese antecedente; esta sección registra su implementación posterior. Fuente incremental externa: `INFORME_IMPLEMENTACION_BD_02_04_D_20261204.txt`, entregada en `/workspace/` y todavía no incorporada a `docs/informes/`.
+D0452: +
+D0453: +Compilación GCC 14.2, C++17 `-Wall -Wextra -pthread`, sin errores ni advertencias. Nueva batería: 207/207 casos instrumentados, cuatro recorridos completos con PTY y cinco recuperaciones en procesos nuevos conformes. Se observan las banderas y matrices directamente en el arnés; los recorridos PTY comprueban consola, navegación y ranking ficticio. O12 queda pendiente del autor en Zorin OS; los resultados manuales de C no se trasladan a D. Los tiempos conservan sus limitaciones. Se mantienen los 19 pendientes, INC-EOF-01 ALTA/PENDIENTE, ARQ-14 P3/PENDIENTE y BD-02.2.A en 15/18.
+D0454: +
+D0455: +### UI-01 — indicadores administrativos del principal
+D0456: +
+D0457: +Ejemplo con P=true y R=false, no una disponibilidad ordinaria:
+D0458: +
+D0459: +```text
+D0460: +[  2 ] Modo competitivo (con niveles) [ACTIVADO]
+D0461: +[  8 ] Resolver automáticamente
+D0462: +```
+D0463: +
+D0464: +La etiqueta se muestra en verde exclusivamente con P/R=true. Cuando el flag es false no se agrega INACTIVO, bloqueo, EN TESTEO u otra etiqueta. Solo estas dos filas pierden EN TESTEO; las demás opciones no cambian. Un `[8]` libre puede ser permitido sin etiqueta, y la etiqueta de `[2]` no evita otras guardias de la partida. D4 recalcula en cada redibujado; no borra el menú ya emitido al consumir R antes de confirmar.
+D0465: +
+D0466: +### UI-07 — estados y administración explícita
+D0467: +
+D0468: +Ejemplo con P activo y R inactivo; estado verde/rojo, respectivamente:
+D0469: +
+D0470: +```text
+D0471: +========================================
+D0472: +       PERMISOS ADMINISTRATIVOS
+D0473: +========================================
+D0474: +[ 1 ] Ingreso a tablero resuelto    ACTIVO
+D0475: +[ 2 ] Resolución automática         INACTIVO
+D0476: +[ 3 ] Administrar ambos permisos
+D0477: +[ 0 ] Volver al BackDoor
+D0478: +========================================
+D0479: +Seleccione una opción:
+D0480: +```
+D0481: +
+D0482: +Un permiso inactivo se habilita directamente. Si ya está activo, se identifica primero el permiso y se muestra:
+D0483: +
+D0484: +```text
+D0485: +El permiso ya se encuentra habilitado.
+D0486: +¿Desea deshabilitarlo? (S/N):
+D0487: +```
+D0488: +
+D0489: +S/s revoca solo el seleccionado, N/n conserva; el otro permiso y SODOKU_RESUELTO se mantienen. Se valida la línea completa y se repregunta tras un error con su pausa incluida. No se admiten números ni 98 en esta confirmación.
+D0490: +
+D0491: +```text
+D0492: +========================================
+D0493: +       ADMINISTRACIÓN CONJUNTA
+D0494: +========================================
+D0495: +[ 1 ] Habilitar ambos permisos
+D0496: +[ 2 ] Deshabilitar ambos permisos
+D0497: +[ 0 ] Volver a permisos
+D0498: +========================================
+D0499: +Habilitar ambos conserva el desbloqueo historico de reanudacion.
+D0500: +Seleccione una opción:
+D0501: +```
+D0502: +
+D0503: +El encabezado conjunto y sus opciones se presentan en verde; se restaura el color antes del aviso y el prompt. 1 habilita ambos con S=false; 2 revoca ambos conservando S; 0 vuelve al selector de permisos sin pausa. Tras cada resultado y su pausa se permanece en permisos (N2).
+D0504: +
+D0505: +### UI-08 — pausas, retornos y evidencia
+D0506: +
+D0507: +Las operaciones válidas y N llaman una vez a MSGPAUSA; mostrarError ya contiene su propia pausa de error. Se distingue llamada de pausa de número de Enter: el helper conserva ignore/get y no se garantiza un único Enter en todos los contextos. El test de niveles reservados necesita dos lecturas por no existir extracción previa; no se cambió ese comportamiento.
+D0508: +
+D0509: +Los tres ceros desde el conjunto son selecciones: conjunto→permisos→BackDoor→contexto. No agregan pausas. EOF detectado antes de completar la nueva entrada retorna sin nueva escritura o pausa, con los límites ya descritos para operaciones previamente aceptadas. La maqueta es trazable a `src/backdoor.cpp:553–676`; las filas principales a `src/Sodoku.cpp:610–616` y `626–632`.
+D0510: +
+D0511: +Se conserva un único UI-NAV y 35 bloques totales en el proyecto. Los cuatro recorridos PTY verificaron mensajes, navegación, consumo y ranking ficticio con eco de credenciales desactivado; no sustituyen O12 de colores/alineación/Enter en Zorin OS.
+D0512: diff --git a/src/Sodoku.cpp b/src/Sodoku.cpp
+D0513: index 7a3be44..7fccac7 100644
+D0514: --- a/src/Sodoku.cpp
+D0515: +++ b/src/Sodoku.cpp
+D0516: @@ -607,7 +607,13 @@ void menuPrincipal() {
+D0517:          autor();
+D0518:          cout << "=========== 🕹️ MODO JUEGO ===========" << endl;
+D0519:          cout << "[  1 ] Ingreso manual de datos." << endl;
+D0520: -        cout << "[  2 ] Modo competitivo (con niveles).              [EN TESTEO]" << endl;
+D0521: +        cout << "[  2 ] Modo competitivo (con niveles)";
+D0522: +        if (modoPruebasHabilitado) {
+D0523: +            colorTexto("verde");
+D0524: +            cout << " [ACTIVADO]";
+D0525: +            resetColor();
+D0526: +        }
+D0527: +        cout << endl;
+D0528:          cout << "[  3 ] Limpiar tablero completo." << endl;
+D0529:          cout << "[  4 ] Mejores tiempos registrados.                 [ 85% DE COMPLETADO]" << endl; // Scores
+D0530:          cout << endl;
+D0531: @@ -617,7 +623,13 @@ void menuPrincipal() {
+D0532:          cout << endl;
+D0533:          cout << "=========== ✔️ VALIDACIONES ===========" << endl;
+D0534:          cout << "[  7 ] Validar Sudoku completo.                     [ESTA DESARROLLADO, FALTA IMPLEMENTAR]" << endl;
+D0535: -        cout << "[  8 ] Resolver automáticamente.                    [EN TESTEO]" << endl;
+D0536: +        cout << "[  8 ] Resolver automáticamente";
+D0537: +        if (resolucionAutomaticaHabilitada) {
+D0538: +            colorTexto("verde");
+D0539: +            cout << " [ACTIVADO]";
+D0540: +            resetColor();
+D0541: +        }
+D0542: +        cout << endl;
+D0543:          cout << endl;
+D0544:          cout << "=========== 🛠️ OTROS ===========" << endl;
+D0545:          cout << "[  9 ] Ver créditos del juego.                      [EN DESARROLLO]" << endl;
+D0546: diff --git a/src/backdoor.cpp b/src/backdoor.cpp
+D0547: index abbec87..8f156c3 100644
+D0548: --- a/src/backdoor.cpp
+D0549: +++ b/src/backdoor.cpp
+D0550: @@ -64,6 +64,8 @@ static void mostrarCeldasFijas(char simboloFija)
+D0551:      }
+D0552:  }
+D0553:
+D0554: +static bool administrarPermisoAdministrativo(bool& permiso, int& respuesta);
+D0555: +
+D0556:  void subMenuBackDoor(int nivelAcceso) {
+D0557:      colorTexto("verde");
+D0558:      int opcion;
+D0559: @@ -557,9 +559,15 @@ void subMenuBackDoor(int nivelAcceso) {
+D0560:                      cout << "========================================\n";
+D0561:                      cout << "       PERMISOS ADMINISTRATIVOS\n";
+D0562:                      cout << "========================================\n";
+D0563: -                    cout << "[ 1 ] Habilitar ingreso a tablero resuelto\n";
+D0564: -                    cout << "[ 2 ] Habilitar resolución automática\n";
+D0565: -                    cout << "[ 3 ] Habilitar ambos permisos\n";
+D0566: +                    cout << "[ 1 ] Ingreso a tablero resuelto    ";
+D0567: +                    colorTexto(modoPruebasHabilitado ? "verde" : "rojo");
+D0568: +                    cout << (modoPruebasHabilitado ? "ACTIVO" : "INACTIVO") << "\n";
+D0569: +                    resetColor();
+D0570: +                    cout << "[ 2 ] Resolución automática         ";
+D0571: +                    colorTexto(resolucionAutomaticaHabilitada ? "verde" : "rojo");
+D0572: +                    cout << (resolucionAutomaticaHabilitada ? "ACTIVO" : "INACTIVO") << "\n";
+D0573: +                    resetColor();
+D0574: +                    cout << "[ 3 ] Administrar ambos permisos\n";
+D0575:                      cout << "[ 0 ] Volver al BackDoor\n";
+D0576:                      cout << "========================================\n";
+D0577:                      cout << "Seleccione una opción: " << std::flush;
+D0578: @@ -596,19 +604,69 @@ void subMenuBackDoor(int nivelAcceso) {
+D0579:                          break;
+D0580:                      }
+D0581:
+D0582: -                    if (opcion == 1 || opcion == 3) {
+D0583: -                        cout << "Permiso habilitado para solicitar ingreso de pruebas en [2] cuando el tablero esté completo." << endl;
+D0584: -                        if (opcion == 3)
+D0585: -                            SODOKU_RESUELTO = false;
+D0586: -                        modoPruebasHabilitado = true;
+D0587: +                    if (opcion == 1 || opcion == 2) {
+D0588: +                        cout << (opcion == 1 ? "Ingreso a tablero resuelto\n" : "Resolución automática\n");
+D0589: +                        if (!administrarPermisoAdministrativo(
+D0590: +                                opcion == 1 ? modoPruebasHabilitado : resolucionAutomaticaHabilitada, opcion)) {
+D0591: +                            resetColor();
+D0592: +                            return;
+D0593: +                        }
+D0594:                      }
+D0595: -                    if (opcion == 2 || opcion == 3) {
+D0596: -                        resolucionAutomaticaHabilitada = true;
+D0597: -                        cout << "Permiso habilitado para un intento de [8] en contexto competitivo; se consume incluso si se cancela.\n";
+D0598: +                    else { // Administracion conjunta explicita aprobada.
+D0599: +                        while (true) {
+D0600: +                            colorTexto("verde");
+D0601: +                            cout << "========================================\n";
+D0602: +                            cout << "       ADMINISTRACIÓN CONJUNTA\n";
+D0603: +                            cout << "========================================\n";
+D0604: +                            cout << "[ 1 ] Habilitar ambos permisos\n";
+D0605: +                            cout << "[ 2 ] Deshabilitar ambos permisos\n";
+D0606: +                            cout << "[ 0 ] Volver a permisos\n";
+D0607: +                            cout << "========================================\n";
+D0608: +                            resetColor();
+D0609: +                            cout << "Habilitar ambos conserva el desbloqueo historico de reanudacion.\n";
+D0610: +                            cout << "Seleccione una opción: " << std::flush;
+D0611: +                            if (!(cin >> opcion) || cin.eof()) {
+D0612: +                                if (cin.eof() || cin.bad()) {
+D0613: +                                    resetColor();
+D0614: +                                    return;
+D0615: +                                }
+D0616: +                                cin.clear();
+D0617: +                                opcion = -1;
+D0618: +                            }
+D0619: +                            while (cin.peek() == ' ' || cin.peek() == '\t' || cin.peek() == '\r')
+D0620: +                                cin.get();
+D0621: +                            if (cin.peek() != '\n')
+D0622: +                                opcion = -1;
+D0623: +                            while (cin.peek() != '\n') {
+D0624: +                                if (cin.eof() || cin.fail()) {
+D0625: +                                    resetColor();
+D0626: +                                    return;
+D0627: +                                }
+D0628: +                                cin.get();
+D0629: +                            }
+D0630: +                            if (opcion < 0 || opcion > 2) {
+D0631: +                                mostrarError("Opción inválida. Use 0, 1 o 2.");
+D0632: +                                continue;
+D0633: +                            }
+D0634: +                            if (opcion == CODIGO_SALIR_MENU)
+D0635: +                                break;
+D0636: +                            if (opcion == 1) {
+D0637: +                                modoPruebasHabilitado = true;
+D0638: +                                resolucionAutomaticaHabilitada = true;
+D0639: +                                SODOKU_RESUELTO = false;
+D0640: +                                cout << "Ambos permisos habilitados; desbloqueo historico conservado.\n";
+D0641: +                            } else {
+D0642: +                                modoPruebasHabilitado = false;
+D0643: +                                resolucionAutomaticaHabilitada = false;
+D0644: +                                cout << "Ambos permisos deshabilitados.\n";
+D0645: +                            }
+D0646: +                            break;
+D0647: +                        }
+D0648: +                        if (opcion == CODIGO_SALIR_MENU)
+D0649: +                            continue;
+D0650:                      }
+D0651:                      resetColor();
+D0652:                      MSGPAUSA();
+D0653: -                    break;
+D0654:                  }
+D0655:              }
+D0656:              else
+D0657: @@ -682,4 +740,38 @@ int validarNivelDeAcceso() {
+D0658:      resetColor();
+D0659:      MSGPAUSA();
+D0660:      return -1;
+D0661: -}
+D0662: \ No newline at end of file
+D0663: +}
+D0664: +
+D0665: +static bool administrarPermisoAdministrativo(bool& permiso, int& respuesta)
+D0666: +{
+D0667: +    if (!permiso) {
+D0668: +        permiso = true;
+D0669: +        cout << "Permiso habilitado.\n";
+D0670: +        return true;
+D0671: +    }
+D0672: +    while (true) {
+D0673: +        cout << "El permiso ya se encuentra habilitado.\n";
+D0674: +        cout << "¿Desea deshabilitarlo? (S/N): " << std::flush;
+D0675: +        cin >> std::ws;
+D0676: +        respuesta = cin.get();
+D0677: +        if (cin.eof() || cin.fail())
+D0678: +            return false;
+D0679: +        while (cin.peek() == ' ' || cin.peek() == '\t' || cin.peek() == '\r')
+D0680: +            cin.get();
+D0681: +        if (cin.peek() != '\n')
+D0682: +            respuesta = 0;
+D0683: +        while (cin.peek() != '\n') {
+D0684: +            if (cin.eof() || cin.fail())
+D0685: +                return false;
+D0686: +            cin.get();
+D0687: +        }
+D0688: +        if (respuesta != 'S' && respuesta != 's' && respuesta != 'N' && respuesta != 'n') {
+D0689: +            mostrarError("Respuesta inválida. Ingrese S o N.");
+D0690: +            continue;
+D0691: +        }
+D0692: +        if (respuesta == 'S' || respuesta == 's')
+D0693: +            permiso = false;
+D0694: +        cout << (permiso ? "El permiso permanece habilitado.\n" : "Permiso deshabilitado.\n");
+D0695: +        return true;
+D0696: +    }
+D0697: +}
+
+13. ESTADO GIT Y ENTREGA
+========================
+HEAD y rama iniciales conservados, refs locales/remotas en el checkout sin cambios.
+No se realiza fetch/push ni se afirma una verificacion remota nueva de GitHub.
+main permanece intacta; indice vacio, sin commits nuevos. Estado final:
+ M docs/CHANGELOG_Sodoku_C++.md
+ M docs/CONVENCIONES.md
+ M docs/DIRECTIVAS.md
+ M docs/UX.md
+ M docs/diagramas/ESTADOS.md
+ M docs/diagramas/FLUJOS.md
+ M docs/diagramas/FUNCIONES.md
+ M docs/diagramas/INTERFAZ.md
+ M src/Sodoku.cpp
+ M src/backdoor.cpp
+?? AUDITORIA_SODOKU_094.txt
+El archivo AUDITORIA_SODOKU_094.txt sigue preexistente, intacto y excluido.
+No hay partidas, scores, binarios, ZIP o informes nuevos dentro del arbol de Git.
+
+Entregables durables, fuera del repositorio:
+- /workspace/INFORME_IMPLEMENTACION_BD_02_04_D_20261204.txt (este informe completo).
+- /workspace/DIFF_IMPLEMENTACION_BD_02_04_D_20261204.diff (parche exacto).
+- /workspace/EVIDENCIAS_BD_02_04_D_20261204.zip (pruebas, builds registrados,
+  planes, resultados, SVG/PNG, inventario y verificaciones; sin binarios/objetos).
+- /workspace/SHA256_BD_02_04_D_20261204.txt (integridad de la entrega).
+- Directorio /workspace/BD02_04_D_IMPLEMENTACION_20261204/ con toda la evidencia;
+  build/ conserva localmente los ejecutables usados, fuera de Git y del ZIP.
+
+Los resultados nuevos estan identificados como D y no reutilizan aprobaciones
+anteriores como si fueran nuevas ejecuciones. Las dos incidencias del arnes se
+conservan y explican; no motivaron cambios extra en el codigo autorizado.
+
+TAREA FINALIZADA dentro del alcance autorizado: implementacion, compilacion,
+O01-O11, documentos, diagramas, informe y diff entregados. O12 y la aprobacion
+manual del autor son el unico paso restante para cerrar BD-02.4.D; no se declara
+cerrada por estos resultados automaticos. Publicacion tambien requiere autorizacion.
+No quedan operaciones ni procesos de prueba en ejecucion.
+
+FIN DE LA TAREA — NO QUEDAN OPERACIONES EN EJECUCIÓN. ESPERO AUTORIZACIÓN DEL AUTOR.

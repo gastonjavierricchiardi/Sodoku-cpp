@@ -58,3 +58,9 @@ Desfijar todas lsa celdas [12] esta OK, pero debería fijar todas las celdas ocu
 ---
 
 al mostrar 15 borrar todos los rankings, debería mostrarlos antes de continuar
+
+para versiones posteriores, al momento de fila erronea o columna erronea... regresa a la base, y no me gusta.
+
+lo desgloso para recordarlo despues... cuando pones fila -> ok y columna erronea -> regresa a fila. en vez de quedar en columna
+
+---

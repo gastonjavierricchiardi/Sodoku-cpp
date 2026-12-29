@@ -1,10 +1,12 @@
 # Plan de documentación gráfica — Sodoku C++
 
+> **P4 + D10 — normalizacion autorizada aplicada el 15/12/2026.** Se conservan P4, v0.9.4, DIRECTIVAS v1.4 y el balance15cerradas/5pendientes. Validacion manual y Windows real pendientes; sin cierre o publicacion.
+
 - **Versión del plan:** 1.0 (propuesta)
 - **Fecha:** 19/11/2026
-- **Versión del proyecto de referencia:** v0.9.4 (pendiente de verificar)
+- **Versión del proyecto de referencia:** v0.9.4 (verificada en base 9ea43f3; P4 conserva esta version)
 - **Estado:** pendiente de aprobación e implementación
-- **Ubicación sugerida en el repositorio:** `docs/PLAN_DIAGRAMAS.md`
+- **Ubicación sugerida en el repositorio:** `docs/PLAN_DIAGRAMAS_SODOKU.md`
 
 ## 1. Diseño de la documentación gráfica
 
@@ -22,7 +24,7 @@ Sodoku-cpp/
 └── docs/
     ├── DIRECTIVAS.md             # Existente; preservar y actualizar si se aprueba
     ├── UX.md                     # Existente; referencia de interfaz
-    ├── PLAN_DIAGRAMAS.md         # Este plan
+    ├── PLAN_DIAGRAMAS_SODOKU.md         # Este plan
     └── diagramas/
         ├── README.md             # Índice navegable y estado de verificación
         ├── ARQUITECTURA.md       # Diagrama maestro y dependencias entre módulos
@@ -124,7 +126,7 @@ La fase A es de análisis. Las fases B, C y D requieren aprobación previa. Cada
 ```text
 Proyecto: Sodoku-cpp.
 
-Lee docs/PLAN_DIAGRAMAS.md y las instrucciones existentes aplicables:
+Lee docs/PLAN_DIAGRAMAS_SODOKU.md y las instrucciones existentes aplicables:
 AGENTS.md, docs/DIRECTIVAS.md, docs/CONVENCIONES.md y docs/UX.md,
 si existen. No reemplaces sus contenidos.
 
@@ -176,7 +178,7 @@ Integrar este bloque con las instrucciones existentes; no sobrescribir el archiv
 ```markdown
 ## Documentacion grafica obligatoria
 
-- Consulta docs/PLAN_DIAGRAMAS.md y docs/diagramas/README.md.
+- Consulta docs/PLAN_DIAGRAMAS_SODOKU.md y docs/diagramas/README.md.
 - Antes de cerrar un cambio, evalua su impacto en arquitectura, funciones,
   flujos, estados e interfaz. Si afecta un diagrama, propone actualizarlo
   junto con el cambio de codigo, dentro de la misma rama y PR.
@@ -201,7 +203,7 @@ Version del programa: pendiente
 Revision del codigo analizado: pendiente
 Informe TXT: pendiente
 Seccion y lineas: pendiente
-Fecha de ultima verificacion: pendiente
+Fecha de ultima verificacion documental: 15/12/2026, sin adelantar fases/publicacion
 Estado: PENDIENTE DE VERIFICACION
 ```
 
@@ -260,3 +262,38 @@ flowchart TD
 **Estatus de cumplimiento del plan:** propuesta documental, sin auditoría de código. Correspondencia de funciones y observaciones: no calculables hasta recibir el TXT vigente. No se han creado ramas, archivos en el repositorio ni automatizaciones. Los ejemplos Mermaid no se han renderizado en GitHub en esta instancia.
 
 **Siguiente paso:** confirmar la incorporación del plan y autorizar a Codex a realizar la fase A con el informe vigente.
+
+## Paquete 4 — implementacion tecnica 15/12/2026; aceptacion pendiente
+
+Base 9ea43f3c7402c50f35170601057fcec8d42dac2f, rama integration/backdoor-17-18.
+Prevalecen las decisiones definitivas del autor: D02 solo terminal, D04 publico
+en ambos modos, D06 reservas [14]/[19] conservadas. Programa v0.9.4 / DIRECTIVAS v1.4;
+v0.9.5 se establecera solo tras validacion integral/publicacion autorizada.
+Registro P4 previo a D10 (el cierre de incidencias sigue pendiente):20 originales = 15 cerradas
+y 5 pendientes (ARQ-08/12/13/17/18). Windows real PENDIENTE; O12 historico 14/17
+mas 3 parciales y BD-02.2.A 15/18 se conservan, sin certificar pruebas adicionales.
+Informe unico externo: INFORME_IMPLEMENTACION_PAQUETE_4_20261215.txt en /workspace/;
+no se agrega un enlace ficticio a un TXT aun no incorporado al repositorio.
+TXT historicos y sus etiquetas Lnnn intactos; la nueva trazabilidad los complementa.
+
+P4 mantiene las fases/historia del plan y35Mermaid; solo actualiza contratos
+afectados. Ruta vigente docs/PLAN_DIAGRAMAS_SODOKU.md; no se mueve este documento.
+La revision de nombres es inventario para autorizacion futura, no un cambio de API.
+
+## D10 — normalizacion de15identificadores, 15/12/2026
+
+Se actualizan nombres y referencias vigentes, conservando registros previos e informes historicos.
+
+[Tabla completa de15renombrados autorizados y alcance](CONVENCIONES.md#d10-normalizacion-autorizada).
+
+La global CARACTERPAUSA se conserva; solo su parametro homonimo y declaracion
+usan caracterPausa. ANCHO es local al menu. scores.txt mantiene nombre y contenido.
+Las21modificaciones P4 previas se preservan; pantalla.cpp y varios.h se suman
+por referencias necesarias:23archivos modificados, sin stage/commit/publicacion.
+La normalizacion no modifica tipos, valores, funciones disponibles, algoritmos,
+formatos, mensajes, colores o version. Las fichas historicas conservan nombres
+originales; los rotulos actuales usan la equivalencia, sin renumerar Lnnn/Fnn.
+Balance15cerradas/5pendientes; Windows real y aceptacion manual pendientes.
+Informe unico externo: INFORME_NORMALIZACION_D10_PAQUETE_4_20261215.txt.
+El informe P4 anterior se conserva integro; no se agregan enlaces a un TXT externo
+aun no incorporado al repositorio.

@@ -1,0 +1,1233 @@
+INFORME_ANALISIS_OBS_P4_02_20261217.txt
+SODOKU C++ v0.9.4 — OBS-P4-02 — Comandos de salida administrativos
+Fecha de análisis: 17/12/2026, UTC.
+Modalidad: diagnóstico histórico y técnico; ninguna implementación.
+Repositorio: /workspace/Sodoku-cpp
+Rama: integration/backdoor-17-18
+HEAD: e09b59c3b2437baef771ce8d4e83410f4082cbff
+Directivas consultadas: docs/DIRECTIVAS.md v1.4, especialmente §7 y §8.
+Entrega: un único TXT consolidado, fuera del árbol del repositorio.
+
+Convención: Lx–Ly son líneas físicas del archivo y revisión expresamente indicados.
+Cuando no se indica otro commit, la revisión es el HEAD anterior.
+En ejemplos, \n representa un Enter; \r\n representa CRLF; \t, un tabulador.
+FILA/COLUMNA/VALOR designan campos de entrada; no variables globales nuevas.
+No se incluyen credenciales ni valores de claves administrativas.
+
+1. RESULTADO Y ALCANCE DE LAS COMPROBACIONES
+============================================
+
+1.1. Resultado principal
+Los pares 0 0 de BackDoor [8]/[11] y el triple 0 0 0 de [10] ya existen en
+el primer commit disponible del archivo. No se encontró en los antecedentes
+consultados una decisión original que explique por qué se eligió esa diferencia.
+La correspondencia entre cantidad de ceros y cantidad de campos es comprobable;
+atribuirle una intención de diseño original sería una hipótesis.
+
+Sí existe una decisión posterior expresa de PRESERVAR las tres modalidades,
+incluyendo entradas agrupadas y separadas: diseño del paquete 2, contrato 10,
+y sus pruebas P2-T13/P2-T14. No fueron introducidas por leerEntero ni por P4/D10.
+El criterio v1.4 permite reconsiderarlas: la aprobación histórica demuestra el
+contrato anterior, no obliga a conservarlo ante una nueva decisión del autor.
+
+1.2. Comportamiento actual
+[8] y [11] leen dos enteros antes de evaluar 0 0; [10] lee tres antes de evaluar
+0 0 0. Un primer 0 aislado NO cancela inmediatamente esas herramientas.
+Las lecturas siguientes de coordenadas/valor no son llamadas a msgPausa.
+La salida local reconocida no ejecuta pausa y vuelve al selector del BackDoor.
+VALOR=0 con coordenadas válidas en [10] borra el contenido de esa celda.
+
+1.3. Riesgo principal de una simplificación
+Agregar una salida anticipada al primer 0, sin un contrato de consumo de entrada,
+podría dejar los otros ceros pendientes. El selector del BackDoor puede leerlos
+como su propia opción 0 y regresar también al contexto llamador.
+No basta cambiar el if de salida: hay que resolver los límites del registro,
+la precedencia de 100 y la compatibilidad con entradas de varias líneas.
+
+1.4. Evidencias y límites
+E1 COMPROBADO AHORA: lectura estática del código, historia Git, informes y docs;
+comparaciones de contenido, firmas, hashes, referencias, estado Git y Mermaid.
+E2 RECUPERADO: 12 resultados funcionales aprobados de P2-T13/T14, sus planes de
+entrada, salidas, instantáneas y registros de finalización; NO reejecutados hoy.
+E3 DEDUCCIÓN ESTÁTICA: trazas nuevas de buffer y comandos, identificadas como tales.
+E4 PROPUESTO/PENDIENTE: pruebas nuevas, alternativas y Windows real; no ejecutadas.
+No se compiló ni ejecutó el juego, un arnés o ejecutable de prueba en esta tarea.
+No se confunden resultados recuperados con pruebas de ejecución nuevas del HEAD.
+No se consultaron nuevos issues/PR remotos: el alcance histórico comprobado es
+Git local completo y los informes/directivas/documentación disponibles.
+No se afirma haber agotado fuentes históricas externas que no estén disponibles.
+
+2. ESTADO INICIAL, FUENTES E INTEGRIDAD
+=======================================
+
+HEAD y rama verificados sin checkout ni fetch. Repositorio no superficial.
+Estado inicial de git status --porcelain: vacío (árbol e índice limpios).
+Referencia origin/integration/backdoor-17-18: e09b59c3b2437baef771ce8d4e83410f4082cbff.
+Coincide con HEAD; es la referencia local remota disponible, no una consulta de red.
+Referencia origin/main: fff8ff03f2b1bd0978faccea0b33ffa821369170.
+Stash existente conservado sin aplicar ni modificar.
+Inventario inicial: 74 archivos fuera de .git, con SHA-256 individual.
+Mermaid: 35 bloques inventariados, con SHA-256 individual de sus cuerpos.
+Las once fuentes/headers actuales coinciden con los hashes conservados de D10.
+
+Fuentes documentales principales:
+A. /workspace/INFORME_ANALISIS_DISENO_PAQUETE_2_20261210.txt:
+   L315–L332: contrato de lectura; L326–L327: conservar pares/triple y formas.
+   L655–L656: definiciones de P2-T13 y P2-T14.
+   Está recuperado fuera del repositorio; no se lo incorpora ni duplica aquí.
+B. docs/informes/INFORME_IMPLEMENTACION_PAQUETE_2_20261210.txt:
+   L199–L203: 100 con sufijos y preservación de grupos normales.
+   L336–L337: campos intermedios true / campo final que consume la línea.
+   L784–L787: controles de 100 sin romper grupos.
+   L909–L911: 8 resultados T13 y 4 resultados T14.
+   L1124–L1146: resultados individuales recuperados.
+C. docs/informes/INFORME_CIERRE_DEFINITIVO_PAQUETE_2_20261211.txt:
+   L21–L36: alcance de la validación manual comunicada por el autor.
+   L51–L80: batería anterior y evidencias; no son pruebas nuevas de esta tarea.
+   L105–L110: salida administrativa y grupos conservados.
+D. docs/DIRECTIVAS.md:L127–L159: control documental y prohibición de ejecutar
+   sin autorización expresa; L175: antecedente de pruebas de coordenadas.
+   L253–L265: protocolo obligatorio de finalización.
+E. docs/diagramas/FLUJOS.md:L566–L581: contrato de lectura, pausa y salida 100.
+   docs/diagramas/INTERFAZ.md:L585: significados locales de 0/0 0/0 0 0.
+F. Informes de implementación P4 y normalización D10 y evidencias externas de
+   D10, usados para contrastar el contenido actual, sin reescribir antecedentes.
+
+Los informes históricos no sustituyen la lectura del código actual solicitada.
+Las ubicaciones antiguas solo se aplican a sus respectivos commits.
+
+3. RECONSTRUCCIÓN HISTÓRICA
+===========================
+
+3.1. Primera aparición comprobable
+Commit inicial: d2a8414a5dfe7fc717578037b34563f6c05463ca.
+Mensaje: init: Sodoku C++.
+Fecha de autor y committer: 2026-03-03T22:31:33-03:00.
+Equivale al 04/03/2026 a las 01:31:33 UTC. Se conserva el huso original para
+no confundir esta fecha con comentarios internos o documentación de 2025.
+Git no demuestra cuándo se escribió el código antes de su incorporación.
+
+Archivo src/backdoor.cpp en ese commit:
+[8] L298–L368; ayuda 0 0 L305; lecturas L324/L326; salida L328.
+[10] L377–L414; ayuda 0 0 0 L384; lecturas L389/L391/L393; salida L395.
+[11] L415–L461; ayuda 0 0 L422; lecturas L438/L440; salida L441.
+En [10], L398 permite VALOR=0 y L403 lo escribe en MATRIZ.
+Ya existían estos controles antes de AUD-10, BD-01, paquete 2 y P4.
+
+Fragmentos originales mínimos, sin credenciales:
+
+Commit d2a8414 / src/backdoor.cpp / case 8:
+
+L0323 |                     cout << "\nIngrese Fila (1–9): ";
+L0324 |                     cin >> fila;
+L0325 |                     cout << "Ingrese Columna (1–9): ";
+L0326 |                     cin >> columna;
+L0327 | 
+L0328 |                     if (fila == 0 && columna == 0)
+L0329 |                         break;
+L0330 | 
+L0331 |                     if (fila < 1 || fila > TAM || columna < 1 || columna > TAM) {
+L0332 |                         mostrarError("Coordenadas fuera de rango.");
+L0333 |                         continue;
+
+Commit d2a8414 / src/backdoor.cpp / case 10:
+
+L0388 |                     cout << "Ingrese Fila (1–9): ";
+L0389 |                     cin >> fila;
+L0390 |                     cout << "Ingrese Columna (1–9): ";
+L0391 |                     cin >> columna;
+L0392 |                     cout << "Ingrese Valor (1–9 o 0 para borrar): ";
+L0393 |                     cin >> valor;
+L0394 | 
+L0395 |                     if (fila == 0 && columna == 0 && valor == 0)
+L0396 |                         break;
+L0397 | 
+L0398 |                     if (fila < 1 || fila > TAM || columna < 1 || columna > TAM || valor < 0 || valor > TAM) {
+L0399 |                         mostrarError("Valores fuera de rango.");
+L0400 |                         continue;
+L0401 |                     }
+L0402 | 
+L0403 |                     MATRIZ[fila - 1][columna - 1] = valor;
+L0404 | 
+
+Commit d2a8414 / src/backdoor.cpp / case 11:
+
+L0437 |                     cout << "\nIngrese Fila (1–9): ";
+L0438 |                     cin >> fila;
+L0439 |                     cout << "Ingrese Columna (1–9): ";
+L0440 |                     cin >> columna;
+L0441 |                     if (fila == 0 && columna == 0)
+L0442 |                         break;
+L0443 |                     if (fila < 1 || fila > TAM || columna < 1 || columna > TAM) {
+L0444 |                         mostrarError("Coordenadas fuera de rango.");
+L0445 |                         continue;
+
+3.2. Seguimiento de todas las revisiones ancestras que modifican backdoor.cpp
+Se recorrieron 18 revisiones, no solo los dos extremos. En todas se comprueba
+la misma condición de salida completa de cada una de las tres herramientas.
+Los rangos son los cases completos; no implican que todo su contenido sea igual.
+Fecha: autor, con huso conservado. Las divergencias de fecha de committer no
+se utilizan para atribuir intenciones funcionales.
+SHA | Fecha de autor | Mensaje | cases [8] / [10] / [11]
+
+d2a8414a5dfe7fc717578037b34563f6c05463ca | 2026-03-03T22:31:33-03:00 | init: Sodoku C++ | L298–L368 / L377–L414 / L415–L461
+
+01c20ffb1c00aec324a9f0ce382d15f537873027 | 2026-11-11T12:07:23Z | fix: confirm test mode after BackDoor authorization (AUD-10) | L298–L368 / L377–L414 / L415–L461
+
+7b3fdcc24486cf2539207e1b1652396f162c0b37 | 2026-11-11T20:18:08Z | fix: restrict automatic solving by game mode (issue #19) | L299–L369 / L378–L415 / L416–L462
+
+4a36440a44dd04ab447fe7147a57f0afd1fbb828 | 2026-11-13T12:24:00Z | fix: enforce BackDoor permissions and read-only rankings (AUD-11) | L300–L370 / L379–L416 / L417–L463
+
+6cc9136969a1bc3f98cc46c5e608f9aae880a4f4 | 2026-11-17T21:15:23Z | fix: remove duplicate BackDoor pauses (AUD-11) | L300–L370 / L379–L416 / L417–L463
+
+ad8f06c13ae40d2659453a6a36cda9e79acff549 | 2026-11-30T17:07:47Z | fix: integrate BackDoor [17] and [18] corrections | L301–L371 / L380–L417 / L418–L464
+
+e7eb362374e95b62f75fe529415673d9d73d7bfc | 2026-12-01T18:16:17Z | fix: BD-01 simplify BackDoor SuperUser authentication | L303–L373 / L382–L419 / L420–L466
+
+43ffc871e12138d63b7c61d11643f07340ed976e | 2026-12-01T19:18:06Z | refactor: BD-02.1 simplify disabled BackDoor levels | L272–L342 / L351–L388 / L389–L435
+
+2a69a16a51a24868323cdd3bfd9589104399dffc | 2026-12-01T23:02:52Z | refactor: reuse CELDAFIJA rendering and protect Windows max | L276–L337 / L346–L383 / L384–L421
+
+850ee79f518a7e2ebba56508556761cabbf519a3 | 2026-12-04T12:16:04Z | feat(backdoor): BD-02.4.C permisos administrativos independientes | L276–L337 / L346–L383 / L384–L421
+
+3099d8d9cd445f8ec50c6245eeaacdfa27ec98e9 | 2026-12-04T15:49:19Z | feat(backdoor): publish BD-02.4.D and reporting v1.3 | L278–L339 / L348–L385 / L386–L423
+
+2dc9bf89de84e008ba2738518f5b24f1cf78142a | 2026-12-05T21:40:49-03:00 | feat: integrate package 1 - game continuity and administrative permissions | L279–L340 / L349–L386 / L387–L424
+
+6d2ce11015924aa83eecab0ccd47f00339da68b2 | 2026-12-08T13:43:07Z | fix: preserve fixed cells during clear and mark empty fixed cells | L281–L342 / L351–L388 / L389–L426
+
+abeb62557bf493948af8f4cf2d3fc0f420e44a4e | 2026-12-08T14:45:27Z | feat(backdoor): confirm free-cell clearing with board previews | L311–L372 / L381–L418 / L419–L456
+
+e72a71d40d30739369b3438d3dd11ee9b763b3d9 | 2026-12-08T16:14:55Z | style(backdoor): separate board and fixed-cell displays | L311–L372 / L381–L418 / L419–L456
+
+30deece7282a63bf86ca13e9435a358402bc6b62 | 2026-12-11T18:21:23Z | fix: unify input handling and BackDoor exit (package 2) | L309–L420 / L429–L517 / L518–L589
+
+0dfe0c97a1973d3dfa97653b3e6b98d52ed7d6b5 | 2026-12-12T14:28:51Z | fix: implement package 3 persistence and victory timing | L309–L420 / L429–L517 / L518–L589
+
+e09b59c3b2437baef771ce8d4e83410f4082cbff | 2026-12-15T22:27:58Z | feat: implementar paquete 4 y normalizar identificadores D10 | L309–L420 / L429–L517 / L518–L589
+
+3.3. Hitos que explican el estado actual
+- BD-02.2.A, 2a69a16a51a2: se reutiliza mostrarCeldasFijas; no se unifican salidas.
+- Base previa a P2, 259bc8894fccb819738c67ebf511e2430e3f2810:
+  [8] L311–L372; [10] L381–L418; [11] L419–L456, aún con cin >>.
+- P2, 30deece7282a63bf86ca13e9435a358402bc6b62:
+  cambia la lectura y añade 100, EOF y validaciones estrictas, conservando las
+  condiciones 0 0 / 0 0 0 y la entrada agrupada/separada explícitamente aprobadas.
+- P4/D10, HEAD e09b59c: conserva la semántica. MSGPAUSA se llama ahora msgPausa;
+  [11] se presenta como Desfijar; no se introduce una nueva modalidad de salida.
+
+3.4. Qué puede afirmarse sobre una decisión del autor
+HECHO: diseño P2 L326 ordena preservar las modalidades; T13/T14 las verifican.
+HECHO: el informe de implementación aprobado registra esos resultados.
+HECHO: el cierre P2 mantiene los grupos y la salida 100 sin modificar esta regla.
+NO DEMOSTRADO: una decisión expresa al crear el código inicial que justifique
+por qué [10] debía pedir tres ceros en vez de permitir dos o uno.
+HIPÓTESIS: se eligió el registro completo de dos coordenadas o de tres datos
+porque las comparaciones se colocaron después de todas sus lecturas.
+No se debe convertir esta explicación técnica plausible en intención histórica.
+
+3.5. Comparación normalizada P2 → HEAD
+Se compararon los cases completos [8], [10], [11] y los cuerpos de leerEntero
+y MSGPAUSA/msgPausa. Para comparar lógica se retiraron comentarios, literales
+de texto y espacios, y se normalizó únicamente el renombrado de la pausa.
+Resultado: los cinco cuerpos normalizados coinciden. No es identidad binaria,
+ni una certificación general de todos los cambios de P3/P4, sino evidencia de
+que estos contratos concretos no cambiaron entre P2 y el HEAD solicitado.
+
+4. FUNCIONES, PROTOTIPOS, CONSTANTES Y ESTADO INVOLUCRADO
+=========================================================
+
+Firma | Implementación actual | Declaración / alcance
+void subMenuBackDoor(int nivelAcceso) | backdoor.cpp:L72–L907 | backdoor.h:L7 y Sodoku.h:L55, parámetro declarado nivel.
+bool leerEntero(int& destino, bool permitirMasCampos) | varios.cpp:L310–L345 | varios.h:L28, segundo parámetro por defecto false.
+void msgPausa() | varios.cpp:L107–L113 | varios.h:L27.
+void mostrarError(string mensaje) | archivos.cpp:L30–L35 | archivos.h:L12; string es std::string en este contexto.
+static bool leerConfirmacionBackDoor(int& respuesta) | backdoor.cpp:L985–L1012 | declaración interna backdoor.cpp:L70.
+IngresoStatus procesarIngresoUsuario(int& fila, int& columna, int& valor) | Sodoku.cpp:L1005–L1177 | Sodoku.h:L59–L62.
+void modoIngresoManual() | Sodoku.cpp:L161–L204 | Sodoku.h:L42.
+void jugarPartida(int nivel) | Sodoku.cpp:L280–L553 | Sodoku.h:L45.
+void menuPrincipal() | Sodoku.cpp:L652–L1003 | Sodoku.h:L54.
+int seleccionarDificultad() | Sodoku.cpp:L206–L244 | Sodoku.h:L43.
+void configurarGameOver() | Sodoku.cpp:L1181–L1252 | conservar su contrato propio.
+void cargarPartidaDesdeArchivo() | archivos.cpp:L173–L548; selector L193–L205 | archivos.h:L14.
+
+Los nombres de parámetros distintos entre prototipo y definición de subMenu
+no cambian su firma. Las cuatro funciones de lectura/pausa/dispatch/error
+verificadas directamente tienen declaración e implementación compatibles:
+4/4 (100% de ese subconjunto); no se pretende auditar aquí todo el proyecto.
+Los auxiliares static conservan linkage interno, sin API nueva.
+
+CODIGO_SALIR_MENU representa 0; CODIGO_SALIR, 99; CODIGO_BACKDOOR, 98;
+CODIGO_SALIDA_TOTAL, 100. Definiciones: src/constantes.h:L18–L21. Sus significados dependen del contexto.
+Los ceros de pares/triple se comparan como enteros literales en estos cases.
+No se cambia ningún símbolo ni su valor.
+
+Efectos de las operaciones, distintos de su salida local:
+[8] escribe CELDAFIJA[fila-1][columna-1]=true, previa confirmación si está vacía.
+[11] escribe esa marca false; no cambia el valor de la celda.
+[10] escribe MATRIZ[fila-1][columna-1]=valor, también si valor es cero.
+La edición administrativa conserva las guardias y puede afectar una celda fija;
+no equivale a la entrada pública que protege CELDAFIJA.
+Las salidas completas 0 0 / 0 0 0 se resuelven antes de indexar matrices.
+No escriben SOLUCION, permisos, intentos, dificultad ni banderas de continuidad.
+No actualizan ni guardan ranking. No debe confundirse salida local con un reset.
+El tiempo puede seguir transcurriendo según el contexto de juego ya existente;
+no se evalúa ni cambia aquí esa política.
+
+5. LECTURA, PAUSA Y CONTROL DEL BUFFER: CÓDIGO ACTUAL
+=====================================================
+
+Fuente actual: src/varios.cpp:L310–L345
+
+L0310 | bool leerEntero(int& destino, bool permitirMasCampos) {
+L0311 |     if (std::cin.eof() || std::cin.bad())
+L0312 |         return false;
+L0313 | 
+L0314 |     int candidato = 0;
+L0315 |     if (!(std::cin >> candidato)) {
+L0316 |         if (std::cin.eof() || std::cin.bad())
+L0317 |             return false;
+L0318 |         std::cin.clear();
+L0319 |         std::cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
+L0320 |         return false;
+L0321 |     }
+L0322 |     if (std::cin.eof() || std::cin.bad())
+L0323 |         return false;
+L0324 | 
+L0325 |     // La salida total siempre requiere una linea propia, incluso entre campos.
+L0326 |     if (permitirMasCampos && candidato != CODIGO_SALIDA_TOTAL &&
+L0327 |         (std::cin.peek() == ' ' || std::cin.peek() == '\t' ||
+L0328 |          std::cin.peek() == '\r' || std::cin.peek() == '\n')) {
+L0329 |         destino = candidato;
+L0330 |         return true;
+L0331 |     }
+L0332 | 
+L0333 |     while (std::cin.peek() == ' ' || std::cin.peek() == '\t' ||
+L0334 |            std::cin.peek() == '\r')
+L0335 |         std::cin.get();
+L0336 |     if (std::cin.eof() || std::cin.bad())
+L0337 |         return false;
+L0338 |     if (std::cin.peek() != '\n') {
+L0339 |         std::cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
+L0340 |         return false;
+L0341 |     }
+L0342 |     std::cin.get();
+L0343 |     destino = candidato;
+L0344 |     return true;
+L0345 | }
+
+Fuente actual: src/varios.cpp:L107–L113
+
+L0107 | void msgPausa() {
+L0108 |     // Cada lectura completa consume su linea; la pausa espera un nuevo Enter.
+L0109 |     if (std::cin.eof() || std::cin.bad() || std::cin.fail())
+L0110 |         return;
+L0111 |     std::cout << "Presione Enter para continuar..." << std::flush;
+L0112 |     std::cin.ignore((std::numeric_limits<std::streamsize>::max)(), '\n');
+L0113 | }
+
+Fuente actual: src/archivos.cpp:L30–L35
+
+L0030 | void mostrarError(string mensaje) {
+L0031 |     colorTexto("rojo");
+L0032 |     cout << mensaje << endl;
+L0033 |     resetColor();
+L0034 |     msgPausa();
+L0035 | }
+
+5.1. Contrato exacto de leerEntero
+- Lee un entero con extracción formateada; omite espacios iniciales, incluso
+  líneas vacías. Una línea vacía no es un comando 0 ni un Enter de cancelación.
+- Fallo léxico/desbordamiento ordinario: clear + ignore hasta fin de línea,
+  devuelve false y el llamador decide el error y su pausa.
+- EOF/bad: devuelve false sin intentar repetir indefinidamente la entrada.
+- permitirMasCampos=true: si el entero no es 100 y termina con espacio, tab,
+  CR o LF, entrega el dato SIN consumir ese separador. El próximo campo puede
+  estar en la misma línea o en otra. No se valida aún el resto de campos.
+- false (valor predeterminado): después del entero solo admite espacios
+  horizontales/CR y un LF final. Consume ese LF; rechaza y drena datos sobrantes
+  en esa misma línea. No drena líneas posteriores de la cola.
+- 100 fuerza la validación final aun con true: no admite sufijos posteriores.
+- Un token que termina directamente en EOF, sin LF, no se acepta como lectura
+  completa. Los callers comprueban EOF y retornan antes de usarlo.
+
+Por ello, 0 0 y 0 0 0 no son cadenas ni códigos especiales del lector:
+son dos/tres números interpretados por el case correspondiente.
+0abc, 0.0 y un entero desbordado no se convierten silenciosamente en salida.
+00, +0 y -0 son numéricamente cero con la extracción existente; no hay motivo
+para prometer una restricción a la grafía de un único carácter sin nuevo diseño.
+
+5.2. msgPausa y mostrarError
+Una lectura final exitosa ya consumió la línea de datos. msgPausa imprime el
+aviso y consume hasta el siguiente LF: normalmente un nuevo Enter del usuario.
+No interpreta comandos, no exige que la línea esté vacía y no consume toda la
+cola de entrada. Si se pega una línea con 100/0/99 durante la pausa, será acuse,
+no orden administrativa. Esto está expresamente preservado por P2.
+Si el flujo ya está eof/bad/fail, la pausa no imprime ni espera.
+mostrarError contiene su propia pausa. No debe agregarse otra al mismo error.
+Si se suministran varias líneas anticipadas, algunas pueden ser acuses y otras
+lecturas siguientes; no se puede afirmar que el buffer global queda siempre vacío.
+
+La petición de COLUMNA después de FILA=0 y la de VALOR después de 0 0 en [10]
+son lecturas de datos pendientes, no dobles llamadas a msgPausa.
+Esto no reabre ARQ-14 ni atribuye un fallo nuevo a la pausa compartida.
+
+6. CASES ACTUALES COMPLETOS Y ORDEN DE LOS CONTROLES
+====================================================
+
+Fuente actual: src/backdoor.cpp:L309–L420
+
+L0309 |         case 8: // [ 8 ] Fijar celda por coordenada
+L0310 |             if (nivelAcceso >= 1) {
+L0311 |                 int fila, columna;
+L0312 |                 do {
+L0313 |                     limpiarPantalla();
+L0314 |                     colorTexto("cyan");
+L0315 |                     cout << "📌 FIJAR CELDA POR COORDENADA\n";
+L0316 |                     cout << "(Ingrese 0 0 para salir)\n\n";
+L0317 |                     resetColor();
+L0318 | 
+L0319 |                     mostrarMatriz(MATRIZ, "MATRIZ EN JUEGO");
+L0320 | 
+L0321 |                     // Mostrar matriz de celdas fijas
+L0322 |                     cout << "\n🔒 Estado de CELDAFIJA (celdas fijas = 1):\n\n";
+L0323 |                     mostrarCeldasFijas('1');
+L0324 | 
+L0325 |                     cout << "\nIngrese Fila (1–9): ";
+L0326 |                     if (!leerEntero(fila, true)) {
+L0327 |                         if (cin.eof() || cin.bad()) {
+L0328 |                             resetColor();
+L0329 |                             return;
+L0330 |                         }
+L0331 |                         mostrarError("Coordenadas fuera de rango.");
+L0332 |                         continue;
+L0333 |                     }
+L0334 |                     if (fila == CODIGO_SALIDA_TOTAL) {
+L0335 |                         if (nivelAcceso >= 2) {
+L0336 |                             resetColor();
+L0337 |                             cout << "Saliendo del BackDoor y del programa..." << endl;
+L0338 |                             std::exit(0);
+L0339 |                         } else {
+L0340 |                             mostrarError("Nivel insuficiente para salida total.");
+L0341 |                             break;
+L0342 |                         }
+L0343 |                     }
+L0344 |                     cout << "Ingrese Columna (1–9): ";
+L0345 |                     if (!leerEntero(columna)) {
+L0346 |                         if (cin.eof() || cin.bad()) {
+L0347 |                             resetColor();
+L0348 |                             return;
+L0349 |                         }
+L0350 |                         mostrarError("Coordenadas fuera de rango.");
+L0351 |                         continue;
+L0352 |                     }
+L0353 |                     if (columna == CODIGO_SALIDA_TOTAL) {
+L0354 |                         if (nivelAcceso >= 2) {
+L0355 |                             resetColor();
+L0356 |                             cout << "Saliendo del BackDoor y del programa..." << endl;
+L0357 |                             std::exit(0);
+L0358 |                         } else {
+L0359 |                             mostrarError("Nivel insuficiente para salida total.");
+L0360 |                             break;
+L0361 |                         }
+L0362 |                     }
+L0363 | 
+L0364 |                     if (fila == 0 && columna == 0)
+L0365 |                         break;
+L0366 | 
+L0367 |                     if (fila < 1 || fila > TAM || columna < 1 || columna > TAM) {
+L0368 |                         mostrarError("Coordenadas fuera de rango.");
+L0369 |                         continue;
+L0370 |                     }
+L0371 | 
+L0372 |                     if (CELDAFIJA[fila - 1][columna - 1]) {
+L0373 |                         colorTexto("amarillo");
+L0374 |                         cout << "\n⚠️  La celda [" << fila << "," << columna << "] ya estaba marcada como fija.\n";
+L0375 |                     } else {
+L0376 |                         if (MATRIZ[fila - 1][columna - 1] == 0) {
+L0377 |                             colorTexto("amarillo");
+L0378 |                             cout << "\n🤔 Estás fijando una celda vacía… ¿te parece lógico?\n";
+L0379 |                             cout << "😎 Bueno, sos el admin... así que adelante si querés.\n";
+L0380 | 
+L0381 |                             int confirmacion;
+L0382 |                             cout << "\n¿Deseás fijarla igual?\n[0 = Sí / 1 = No]: ";
+L0383 |                             if (!leerEntero(confirmacion)) {
+L0384 |                                 if (cin.eof() || cin.bad()) {
+L0385 |                                     resetColor();
+L0386 |                                     return;
+L0387 |                                 }
+L0388 |                                 mostrarError("Confirmacion invalida. Use 0 o 1.");
+L0389 |                                 continue;
+L0390 |                             }
+L0391 |                             if (confirmacion == CODIGO_SALIDA_TOTAL) {
+L0392 |                                 if (nivelAcceso >= 2) {
+L0393 |                                     resetColor();
+L0394 |                                     cout << "Saliendo del BackDoor y del programa..." << endl;
+L0395 |                                     std::exit(0);
+L0396 |                                 } else {
+L0397 |                                     mostrarError("Nivel insuficiente para salida total.");
+L0398 |                                     continue;
+L0399 |                                 }
+L0400 |                             }
+L0401 |                             if (confirmacion != 0) {
+L0402 |                                 colorTexto("rojo");
+L0403 |                                 cout << "\n❌ Operación cancelada. La celda no fue fijada.\n";
+L0404 |                                 resetColor();
+L0405 |                                 msgPausa();
+L0406 |                                 continue;
+L0407 |                             }
+L0408 |                         }
+L0409 | 
+L0410 |                         CELDAFIJA[fila - 1][columna - 1] = true;
+L0411 |                         colorTexto("verde");
+L0412 |                         cout << "\n✅ Celda [" << fila << "," << columna << "] marcada como fija correctamente.\n";
+L0413 |                     }
+L0414 |                     resetColor();
+L0415 |                     msgPausa();
+L0416 |                 } while (true);
+L0417 |             } else {
+L0418 |                 mostrarError("Nivel insuficiente para esta opción.");
+L0419 |             }
+L0420 |             break;
+
+Fuente actual: src/backdoor.cpp:L429–L517
+
+L0429 |         case 10: // [ 10  ] Editar MATRIZ manualmente
+L0430 |             if (nivelAcceso >= 2) {
+L0431 |                 int fila, columna, valor;
+L0432 |                 do {
+L0433 |                     limpiarPantalla();
+L0434 |                     colorTexto("amarillo");
+L0435 |                     cout << "✏️  EDICIÓN MANUAL DE MATRIZ\n";
+L0436 |                     cout << "(Ingrese 0 0 0 para salir)\n\n";
+L0437 |                     resetColor();
+L0438 |                     mostrarMatriz(MATRIZ, "MATRIZ EN JUEGO");
+L0439 |                     // Mostrar estado actual de la fila editada opcionalmente
+L0440 |                     cout << "Ingrese Fila (1–9): ";
+L0441 |                     if (!leerEntero(fila, true)) {
+L0442 |                         if (cin.eof() || cin.bad()) {
+L0443 |                             resetColor();
+L0444 |                             return;
+L0445 |                         }
+L0446 |                         mostrarError("Valores fuera de rango.");
+L0447 |                         continue;
+L0448 |                     }
+L0449 |                     if (fila == CODIGO_SALIDA_TOTAL) {
+L0450 |                         if (nivelAcceso >= 2) {
+L0451 |                             resetColor();
+L0452 |                             cout << "Saliendo del BackDoor y del programa..." << endl;
+L0453 |                             std::exit(0);
+L0454 |                         } else {
+L0455 |                             mostrarError("Nivel insuficiente para salida total.");
+L0456 |                             break;
+L0457 |                         }
+L0458 |                     }
+L0459 |                     cout << "Ingrese Columna (1–9): ";
+L0460 |                     if (!leerEntero(columna, true)) {
+L0461 |                         if (cin.eof() || cin.bad()) {
+L0462 |                             resetColor();
+L0463 |                             return;
+L0464 |                         }
+L0465 |                         mostrarError("Valores fuera de rango.");
+L0466 |                         continue;
+L0467 |                     }
+L0468 |                     if (columna == CODIGO_SALIDA_TOTAL) {
+L0469 |                         if (nivelAcceso >= 2) {
+L0470 |                             resetColor();
+L0471 |                             cout << "Saliendo del BackDoor y del programa..." << endl;
+L0472 |                             std::exit(0);
+L0473 |                         } else {
+L0474 |                             mostrarError("Nivel insuficiente para salida total.");
+L0475 |                             break;
+L0476 |                         }
+L0477 |                     }
+L0478 |                     cout << "Ingrese Valor (1–9 o 0 para borrar): ";
+L0479 |                     if (!leerEntero(valor)) {
+L0480 |                         if (cin.eof() || cin.bad()) {
+L0481 |                             resetColor();
+L0482 |                             return;
+L0483 |                         }
+L0484 |                         mostrarError("Valores fuera de rango.");
+L0485 |                         continue;
+L0486 |                     }
+L0487 |                     if (valor == CODIGO_SALIDA_TOTAL) {
+L0488 |                         if (nivelAcceso >= 2) {
+L0489 |                             resetColor();
+L0490 |                             cout << "Saliendo del BackDoor y del programa..." << endl;
+L0491 |                             std::exit(0);
+L0492 |                         } else {
+L0493 |                             mostrarError("Nivel insuficiente para salida total.");
+L0494 |                             break;
+L0495 |                         }
+L0496 |                     }
+L0497 | 
+L0498 |                     if (fila == 0 && columna == 0 && valor == 0)
+L0499 |                         break;
+L0500 | 
+L0501 |                     if (fila < 1 || fila > TAM || columna < 1 || columna > TAM || valor < 0 || valor > TAM) {
+L0502 |                         mostrarError("Valores fuera de rango.");
+L0503 |                         continue;
+L0504 |                     }
+L0505 | 
+L0506 |                     MATRIZ[fila - 1][columna - 1] = valor;
+L0507 | 
+L0508 |                     colorTexto("verde");
+L0509 |                     cout << "✅ Celda [" << fila << "," << columna << "] actualizada con valor " << valor << ".\n";
+L0510 |                     resetColor();
+L0511 |                     msgPausa();
+L0512 | 
+L0513 |                 } while (true);
+L0514 |             } else {
+L0515 |                 mostrarError("Nivel insuficiente para esta opción.");
+L0516 |             }
+L0517 |             break;
+
+Fuente actual: src/backdoor.cpp:L518–L589
+
+L0518 |         case 11: // [ 11  ] Desfijar celda por coordenada
+L0519 |             if (nivelAcceso >= 2) {
+L0520 |                 int fila, columna;
+L0521 |                 do {
+L0522 |                     limpiarPantalla();
+L0523 |                     colorTexto("cyan");
+L0524 |                     cout << "✏️  DESFIJAR CELDA POR COORDENADA\n";
+L0525 |                     cout << "(Ingrese 0 0 para salir)\n\n";
+L0526 |                     resetColor();
+L0527 |                     mostrarMatriz(MATRIZ, "MATRIZ EN JUEGO");
+L0528 |                     // Mostrar matriz de celdas fijas
+L0529 |                     cout << "\n🔒 Estado de CELDAFIJA (celdas fijas = 1):\n\n";
+L0530 |                     mostrarCeldasFijas('1');
+L0531 |                     cout << "\nIngrese Fila (1–9): ";
+L0532 |                     if (!leerEntero(fila, true)) {
+L0533 |                         if (cin.eof() || cin.bad()) {
+L0534 |                             resetColor();
+L0535 |                             return;
+L0536 |                         }
+L0537 |                         mostrarError("Coordenadas fuera de rango.");
+L0538 |                         continue;
+L0539 |                     }
+L0540 |                     if (fila == CODIGO_SALIDA_TOTAL) {
+L0541 |                         if (nivelAcceso >= 2) {
+L0542 |                             resetColor();
+L0543 |                             cout << "Saliendo del BackDoor y del programa..." << endl;
+L0544 |                             std::exit(0);
+L0545 |                         } else {
+L0546 |                             mostrarError("Nivel insuficiente para salida total.");
+L0547 |                             break;
+L0548 |                         }
+L0549 |                     }
+L0550 |                     cout << "Ingrese Columna (1–9): ";
+L0551 |                     if (!leerEntero(columna)) {
+L0552 |                         if (cin.eof() || cin.bad()) {
+L0553 |                             resetColor();
+L0554 |                             return;
+L0555 |                         }
+L0556 |                         mostrarError("Coordenadas fuera de rango.");
+L0557 |                         continue;
+L0558 |                     }
+L0559 |                     if (columna == CODIGO_SALIDA_TOTAL) {
+L0560 |                         if (nivelAcceso >= 2) {
+L0561 |                             resetColor();
+L0562 |                             cout << "Saliendo del BackDoor y del programa..." << endl;
+L0563 |                             std::exit(0);
+L0564 |                         } else {
+L0565 |                             mostrarError("Nivel insuficiente para salida total.");
+L0566 |                             break;
+L0567 |                         }
+L0568 |                     }
+L0569 |                     if (fila == 0 && columna == 0)
+L0570 |                         break;
+L0571 |                     if (fila < 1 || fila > TAM || columna < 1 || columna > TAM) {
+L0572 |                         mostrarError("Coordenadas fuera de rango.");
+L0573 |                         continue;
+L0574 |                     }
+L0575 |                     if (CELDAFIJA[fila - 1][columna - 1]) {
+L0576 |                         CELDAFIJA[fila - 1][columna - 1] = false;
+L0577 |                         colorTexto("verde");
+L0578 |                         cout << "\n✅ Celda fija [" << fila << "," << columna << "] fue desmarcada.\n";
+L0579 |                     } else {
+L0580 |                         colorTexto("amarillo");
+L0581 |                         cout << "\n⚠️  La celda [" << fila << "," << columna << "] no estaba marcada como fija.\n";
+L0582 |                     }
+L0583 |                     resetColor();
+L0584 |                     msgPausa();
+L0585 |                 } while (true);
+L0586 |             } else {
+L0587 |                 mostrarError("Nivel insuficiente para esta opción.");
+L0588 |             }
+L0589 |             break;
+
+6.1. Mapa de orden y rangos actuales
+[8]: guardia >=1 L310; FILA true L326 y 100 L334–L343;
+COLUMNA final L345 y 100 L353–L362; par L364–L365; rango L367–L370;
+acceso a CELDAFIJA recién L372. Confirmación de fija vacía L381–L407;
+pausa de operación L415. 0 en esa confirmación significa SÍ, no salir.
+[10]: guardia >=2 L430; FILA true L441 y 100 L449–L458;
+COLUMNA true L460 y 100 L468–L477; VALOR final L479 y 100 L487–L496;
+triple L498–L499; rango L501–L504; escritura L506; pausa L511.
+[11]: guardia >=2 L519; FILA true L532 y 100 L540–L549;
+COLUMNA final L551 y 100 L559–L568; par L569–L570; rango L571–L574;
+escritura de la marca L576; pausa L584.
+
+6.2. Profundidad de los retornos
+break de la condición 0 0 / 0 0 0 sale del do de la herramienta, y el break
+del case permite redibujar el BackDoor. No ejecuta msgPausa ni vuelve al juego.
+0 en el selector raíz del BackDoor retorna de subMenuBackDoor (L139–L143).
+EOF durante una lectura de herramienta también retorna de subMenuBackDoor,
+restaurando color y sin error/pausa; no equivale al break local de coordenadas.
+100 autorizado llama std::exit(0), no es un retorno al selector ni un guardado.
+
+Llamadores actuales, sin cambiar autenticación ni limpieza de MASCARA:
+- Modo manual, Sodoku.cpp:L187–L192: autentica, llama, limpia y continúa en FILA.
+- Competitivo, L448–L455: autentica, llama, limpia; si conserva el contexto
+  competitivo/partida activa continúa; si se reemplazó/resetó, retorna.
+- Principal, L987–L996: autentica, llama y conserva el bucle principal.
+Una futura salida de coordenadas con un único 0 debería usar la misma salida
+local, no return del submenú ni exit del programa.
+
+6.3. VALOR=0 no es un comando universal
+En [10], fila y columna válidas + valor cero borran el contenido incluso de
+una fija administrativa, sin desfijarla. Sigue siendo posible una fija vacía.
+El triple de cancelación usa coordenadas inválidas 0,0 y valor0; por eso no
+se confunde con borrar una celda válida. Pero esto NO demuestra que tres ceros
+sean indispensables: un par 0,0 también se podría distinguir de coordenadas
+válidas si el autor decidiera cambiar el punto de salida.
+Transformar todo VALOR=0 en cancelar destruiría una capacidad existente.
+En cambio, el formulario público tiene otro contrato para 0/99 y protección
+de fijas; no debe recibir por extensión una política administrativa nueva.
+
+7. TABLA DE TRAZAS ACTUALES: AGRUPADAS, SEPARADAS Y MIXTAS
+==========================================================
+
+Resultados deducidos del código actual, NO ejecuciones nuevas.
+Supuesto: se está ante FILA de la herramienta indicada y el flujo está sano.
+La columna "cola" se refiere solo a datos ya suministrados, no a teclas futuras.
+ID | Herramienta / entrada | Resultado estático / consumo
+S01 | [8]/[11] 0 0\n | Consume ambos y LF; vuelve a BackDoor; cero pausas.
+S02 | [8]/[11] 0\n0\n | Solicita COLUMNA tras primer0; misma salida; 2 Enter.
+S03 | [8]/[11] 0 \n 0\n | Mismo resultado; whitespace inicial/separador válido.
+S04 | [8]/[11] 0\t0\r\n | Mismo par; CR horizontal y LF aceptados.
+S05 | [8]/[11] 0\n, sin cerrar stdin | Espera COLUMNA; no es salida inmediata.
+S06 | [8]/[11] 0\n seguido EOF | Retorna del BackDoor sin pausa; no indexa.
+S07 | [8]/[11] 0 0 0\n | Campo final ve un tercer0: error de coordenada, drena esa línea y una pausa; no sale localmente.
+S08 | [8]/[11] 0\n0\n0\n | Los primeros dos salen de herramienta; tercero es opción0 del BackDoor y retorna al llamador.
+S09 | [8]/[11] 0 0 13\n | Extra13 en MISMA línea: rechazo, no ejecución de case13.
+S10 | [8]/[11] 0 0\n13\n0\n | Par sale; la línea13 ya es selector y 0 puede confirmar su reset. Riesgo de entrada pegada, no defecto demostrado del lector.
+S11 | [10] 0 0 0\n | Triple completo; vuelve a BackDoor; ninguna pausa.
+S12 | [10] 0\n0\n0\n | Tres campos/Enter; mismo resultado.
+S13 | [10] 0 0\n0\n | Dos líneas; mismo resultado.
+S14 | [10] 0\n0 0\n | Dos líneas; mismo resultado.
+S15 | [10] 0 0\n, flujo abierto | Espera VALOR; no sale todavía.
+S16 | [10] 0 0\n seguido EOF | Retorna del BackDoor, sin escribir ni pausar.
+S17 | [10] 0 0 0 13\n | Sufijo extra en campo final; rechazo y una pausa, no case13.
+S18 | [10] 1 2 0\n | Vacía MATRIZ[0][1]; conserva CELDAFIJA/SOLUCION; una pausa de éxito.
+S19 | [10] 1 2\n0\n | Igual a S18; el0 de VALOR sigue siendo dato.
+S20 | [10] 1\n2 0\n | Igual a S18, modalidad mixta.
+S21 | [10] 1\n2\n0\n | Igual a S18, tres entradas.
+S22 | [10] 0 1 0\n / 1 0 0\n | No es triple; error de rango antes de indexar.
+S23 | [8]/[11] 0 1\n / 1 0\n | No es par; error de rango antes de indexar.
+S24 | Cualquier FILA: 0abc\n | Entero parcial/sufijo no admitido; error, no salida.
+S25 | Cualquier FILA: 0.0\n | Rechazo estricto, no conversión a salida válida.
+S26 | [8]/[11] 0 abc\n | FILA true entrega0; COLUMNA falla; descarta resto actual, error con una pausa.
+S27 | [10] 1 2 99\n | VALOR fuera de rango;99 no cancela este editor.
+S28 | Principal público, VALOR99 completo | CANCELAR, sin pausa extra; contrato distinto.
+
+Una salida correcta solo garantiza consumir el registro que le corresponde.
+No garantiza que no haya más comandos legítimos o pegados en líneas posteriores.
+No usar estas trazas para dar por realizada una prueba manual o certificar Windows.
+
+8. PRECEDENCIA DE 100, CONTENIDO SOBRANTE Y SEGURIDAD
+=====================================================
+
+8.1. 100 sigue siendo exclusivo del BackDoor, con nivel >=2
+Todos los campos relevantes verifican 100 después de validar la lectura y antes
+del par/triple, rango e índices. Niveles0/1 están reservados y retornan antes
+del selector por la ruta normal; no se propone habilitarlos.
+Las guardias históricas de [8]>=1 y [10]/[11]>=2 se mantienen tal cual.
+Que [8] tenga >=1 no permite entrar al nivel1 reservado mediante autenticación.
+100 en msgPausa es acuse; en contraseña es un candidato numérico, no salida.
+99 no se agrega a herramientas que actualmente no lo tienen.
+
+8.2. Precisión necesaria sobre "línea propia"
+El comentario de leerEntero:L325 dice "linea propia". La comprobación efectiva
+valida que no haya datos DESPUÉS del entero100 en lo que resta de la línea.
+No puede detectar los campos que ya fueron consumidos de esa misma línea.
+Este matiz concuerda con FLUJOS:L578 que dice "sin datos posteriores".
+No se modifica el comentario ni se abre otra observación en esta tarea.
+
+Trazas estáticas, no nuevas pruebas:
+Q01 | FILA100 0\n | Rechazo: el100 tiene sufijo0; no std::exit.
+Q02 | FILA100abc\n o100.0\n | Rechazo, no std::exit.
+Q03 | [8]/[11] 1 100\n | FILA1 ya consumida; COLUMNA100 sin sufijo: salida total >=2.
+Q04 | [8]/[11] 0 100\n | También salida total >=2:100 precede al par/rango.
+Q05 | [10] 1 100\n | COLUMNA100 termina línea; salida total antes de pedir VALOR.
+Q06 | [10] 1 100 0\n | COLUMNA100 tiene sufijo0: rechazo.
+Q07 | [10] 1 1 100\n | VALOR100 sin sufijo: salida total >=2.
+Q08 | [10] 0 0 100\n | VALOR100 sin sufijo: salida total; no error de coordenadas.
+Q09 | [10] 100 0 0\n | FILA100 tiene datos posteriores: rechazo.
+Q10 | Cualquier campo100\n, sin otros datos en ese campo | Salida total con guardia.
+
+Una propuesta de 0 inmediato debe decir qué sucede con Q04 y Q08.
+Ignorar ciegamente el resto de la línea tras el primer0 suprimiría un100 que
+actualmente se ejecuta. Examinar100 en una entrada malformada tampoco debe
+conceder salida donde hoy se rechaza por sufijo. No relajar T36 del paquete2.
+
+8.3. Datos sobrantes y ejecución accidental al regresar
+Con el contrato actual, el último campo consume/rechaza el resto de su línea;
+las salidas bien formadas no dejan ceros de ESA línea en el selector.
+Si ya hay otra línea completa en stdin, el siguiente selector puede leerla.
+Eso es inevitable con entradas por pipe/script y posible al pegar varias líneas.
+No hay forma general de adivinar si el siguiente0 significa "resto de salida
+antigua" o "salir también del BackDoor" sin un contrato explícito.
+Un ignore hasta LF solo vacía la línea actual; no limpia todo lo que pueda
+llegar después. Vaciar indiscriminadamente el flujo puede perder órdenes
+legítimas o bloquear. No se recomienda fflush(stdin), APIs de consola ajenas
+al diseño ni sondeos de cola como solución automática multiplataforma.
+
+8.4. Conservación del estado
+Salir localmente no debe ejecutar una operación, puntuar, cambiar permisos,
+dificultad ni continuidad. El selector raíz y el contexto llamador son fronteras
+diferentes; no transformar un break de herramienta en return global.
+Una entrada administrativa válida puede modificar MATRIZ o CELDAFIJA según la
+herramienta, incluso celdas fijas vacías: esa capacidad debe conservarse.
+
+9. OTRAS OPCIONES CON MECANISMOS PARECIDOS Y LÍMITES
+====================================================
+
+Contexto | Ubicación actual | Significado de los números
+BackDoor raíz | backdoor.cpp:L130–L153 |0 retorna al contexto llamador;100 sale del programa >=2.
+BackDoor[8] fija vacía | L381–L407 |0=SÍ; no es salida.100>=2 sale total; respuesta no0 distinta de100 cancela la fijación.
+BackDoor[10] editor | L479–L506 |VALOR0 es dato;99 fuera de rango;100 antes del rango.
+BackDoor[12] quitar todas | L590–L653 |0=SÍ,1=NO,2=SALIR;100>=2 total.
+BackDoor[13] reset | L654–L706 |0 confirma reset,1 cancela;100>=2 total.
+BackDoor[7] y [15] | L272–L308 / L709 en adelante |S/N mediante helper;0 no se convierte en N;100>=2 total.
+BackDoor[18] | L770 en adelante |0 de selector vuelve al BackDoor;0 conjunto vuelve al selector de permisos; confirmaciones S/N tienen su contrato.
+Ingreso manual/competitivo FILA | Sodoku.cpp:L1013–L1028 |0=ERROR_SALIR;98=BACKDOOR antes de rango;otros fuera de rango cancelan sin fallo.
+Ingreso manual/competitivo COLUMNA | L1038–L1053 |0=ERROR_SALIR;98=BACKDOOR antes de rango;lectura estricta de un entero por línea.
+Celda pública ocupada | L1085–L1094 |0 cancela edición;2 borra si las validaciones previas lo permiten.
+Ingreso público VALOR | L1102–L1122 |98=BackDoor;99=CANCELAR;0=ERROR_SALIR;1..9 dato. No es editor administrativo.
+Dificultad | Sodoku.cpp:L206–L244 |Opción0 cancela selección; nivel interno0 de fácil no es el comando público de dificultad.
+Cargar archivo | archivos.cpp:L193–L205 |0 o99 cancela selector sin cargar;no salida administrativa100.
+Configurar Game Over | Sodoku.cpp:L1194–L1250 |0 cancela;primer0 también descarta el resto de SU línea (comentario L1204);100 configura100 intentos, no salida total.
+Pausa compartida | varios.cpp:L107–L113 |Cualquier línea es acuse;sin interpretación de0/99/100.
+Autenticación | backdoor.cpp:L909–L945 |0000 siempre rechazada;ni0 ni100 son comandos de cancelación/salida administrativa.
+
+Ejemplo de configuración Game Over: 0 0 0 en una línea cancela por el primer0
+y descarta los otros datos de esa línea. Esa excepción consta en el contrato P2.
+No es un triple administrativo y no habilita aplicar la misma estrategia a [8],
+[10] o [11] sin analizar el 100 que puede estar después de una coordenada.
+
+Por tanto no existe un único contrato global de0. Una simplificación debe
+quedar limitada a coordenadas de las tres herramientas, no a todos los lectores,
+confirmaciones, contraseñas o pausas. No se propone cambiar las otras opciones.
+
+10. VERIFICACIONES RECUPERADAS Y RESULTADOS DE ESTA INTERVENCIÓN
+================================================================
+
+10.1. Evidencia funcional recuperada, NO reejecutada
+Origen: /workspace/PAQUETE_2_IMPLEMENTACION_20261210/.
+Archivo resultados.json, SHA-256:
+f547b246a9b5736668f7e70a1e6d833d277f02612ac7235b7b4599146095234d
+Se verificaron el hash del archivo maestro, los registros result.json, sus
+input.plan y stdout.log, el consumo de pasos y los campos de resultado.
+Las entradas se decodificaron de los planes; no se alimentaron al juego hoy.
+Son pruebas aisladas de subMenuBackDoor con nivel administrativo preparado;
+no se equiparan a autenticación ni a recorridos nuevos de aplicación completa.
+
+ID | Grupo | Pausas registradas | Pasos usados/total | Retorno normal | Estado/datos | Resultado anterior
+
+13-8-True-False | P2-T13 | 1 | 6/6 | True | instantánea directa=True, archivos iguales=True | APROBADA
+
+13-8-True-True | P2-T13 | 0 | 3/3 | True | instantánea directa=True, archivos iguales=True | APROBADA
+
+13-8-False-False | P2-T13 | 1 | 7/7 | True | instantánea directa=True, archivos iguales=True | APROBADA
+
+13-8-False-True | P2-T13 | 0 | 4/4 | True | instantánea directa=True, archivos iguales=True | APROBADA
+
+13-11-True-False | P2-T13 | 1 | 5/5 | True | instantánea directa=True, archivos iguales=True | APROBADA
+
+13-11-True-True | P2-T13 | 0 | 3/3 | True | instantánea directa=True, archivos iguales=True | APROBADA
+
+13-11-False-False | P2-T13 | 1 | 6/6 | True | instantánea directa=True, archivos iguales=True | APROBADA
+
+13-11-False-True | P2-T13 | 0 | 4/4 | True | instantánea directa=True, archivos iguales=True | APROBADA
+
+14-True-0 | P2-T14 | 1 | 5/5 | True | instantánea directa=True, archivos iguales=True | APROBADA
+
+14-True-3 | P2-T14 | 1 | 5/5 | True | instantánea directa=True, archivos iguales=True | APROBADA
+
+14-False-0 | P2-T14 | 1 | 7/7 | True | instantánea directa=True, archivos iguales=True | APROBADA
+
+14-False-3 | P2-T14 | 1 | 7/7 | True | instantánea directa=True, archivos iguales=True | APROBADA
+
+Los True/False en IDs son parámetros del arnés, no respuestas S/N del usuario.
+T13 cubre herramienta8/11 × agrupada/separada × salida sola/operación previa.
+T14 cubre agrupada/separada × editar con valor0/3, seguida de la salida triple.
+Las pausas registradas en operaciones previas no pertenecen a la salida0 0/000.
+Ejemplos literales recuperados de los planes:
+
+13-8-True-True:
+
+  Seleccione una opción:  → "8\n"
+
+  Ingrese Fila (1–9):  → "0 0\n"
+
+  Seleccione una opción:  → "0\n"
+
+13-8-False-True:
+
+  Seleccione una opción:  → "8\n"
+
+  Ingrese Fila (1–9):  → "0\n"
+
+  Ingrese Columna (1–9):  → "0\n"
+
+  Seleccione una opción:  → "0\n"
+
+14-True-0:
+
+  Seleccione una opción:  → "10\n"
+
+  Ingrese Fila (1–9):  → "1 1 0\n"
+
+  Presione Enter para continuar... → "\n"
+
+  Ingrese Fila (1–9):  → "0 0 0\n"
+
+  Seleccione una opción:  → "0\n"
+
+14-False-0:
+
+  Seleccione una opción:  → "10\n"
+
+  Ingrese Fila (1–9):  → "1\n"
+
+  Ingrese Columna (1–9):  → "1\n"
+
+  Ingrese Valor (1–9 o 0 para borrar):  → "0\n"
+
+  Presione Enter para continuar... → "\n"
+
+  Ingrese Fila (1–9):  → "0 0 0\n"
+
+  Seleccione una opción:  → "0\n"
+
+10.2. Resumen de resultados recuperados
+P2-T13: 8/8 aprobadas; P2-T14: 4/4 aprobadas; total seleccionado:12/12.
+No se presenta el conjunto de841 registros históricos como pruebas nuevas ni
+como841 procesos; su alcance completo no se reaudita en OBS-P4-02.
+El cierre manual del paquete2 no afirma que el autor probara cada par/triple:
+L21–L36 de su informe delimita los recorridos manuales realmente comunicados.
+
+10.3. Verificaciones nuevas de análisis, sin ejecutar el programa
+- Rama, HEAD, árbol limpio, refs, stash e inventario de archivos: comprobados.
+- Historia completa disponible;18 cambios ancestrales de backdoor examinados.
+- En18/18 se conserva cada condición de salida original.
+- Comparación normalizada de [8]/[10]/[11]/leerEntero/pausa:5/5 equivalentes a P2.
+- Archivos de evidencia T13/T14 recuperados:12/12 registros con pasos completos.
+- Once fuentes/headers de D10 coincidentes con sus hashes conservados:11/11.
+- Trazas S01–S28 y Q01–Q10: razonamiento estático del código, no pruebas runtime.
+- Validación Mermaid de esta intervención: integridad por hash,35/35 intactos.
+  No se ejecutó renderer ni se atribuye una validación nueva de sintaxis/render.
+- Compilaciones nuevas:0; ejecuciones de juego/arnés nuevas:0.
+- Pruebas nuevas de Windows/Linux sobre alternativas:0, pendientes de autorización.
+
+No se declara aprobado lo que solo se dedujo o propuso. Las evidencias auxiliares
+se conservan en /workspace/OBS_P4_02_ANALISIS_20261217/, fuera del repositorio.
+
+11. ALTERNATIVAS COMPARADAS Y RECOMENDACIÓN POR OPCIÓN
+======================================================
+
+La evaluación supone conservar permisos, autenticación, ranking y capacidades
+administrativas. Ninguna alternativa está implementada ni autorizada por este TXT.
+No se proponen firmas ni símbolos propios nuevos para una fase todavía de análisis.
+
+11.A. Un único0 como salida local de coordenadas
+Contrato recomendado si el autor la elige:0 completo en FILA o COLUMNA cancela
+la herramienta; VALOR0 de [10] con coordenadas válidas sigue siendo borrado.
+No se extiende a confirmaciones de fija vacía, selectores, [12], [13], S/N o pausas.
+
+Ventajas:
+- Reduce pasos y homogeneiza la expectativa al abandonar un ingreso de coordenadas.
+- Evita pedir COLUMNA/VALOR cuando ya se decidió salir mediante un0 independiente.
+- No exige eliminar la capacidad de editar ceros ni cambiar las guardias.
+Desventajas/riesgos:
+- No es compatible sin más con los grupos heredados de varias líneas.
+- Un if anticipado con leerEntero(...,true) puede dejar el separador y los otros
+  campos; el siguiente0 puede ejecutar la salida del menú raíz.
+- Descartar ciegamente todo lo posterior al0 cambia Q04/Q08 y oculta entradas
+  malformadas; no debe usarse como atajo para evitar validaciones.
+- Tratar también VALOR0 como salida destruye la edición de una celda vacía.
+
+Diseño mínimo a estudiar, no código aplicado:
+1) Conservar lectura válida/EOF y prioridad de100 con nivel>=2.
+2) Admitir0 como cancelación anticipada cuando ese campo termina la línea sin
+   más tokens; consumir solo su separador final y salir del do local.
+3) Si hay campos agrupados después de ese0 en la misma línea, continuar por
+   el registro heredado y sus validaciones estrictas, incluyendo100.
+   Así no se traga silenciosamente "0 abc" ni "0 100".
+4) No transformar el último VALOR0 de una coordenada válida en cancelar.
+5) No cambiar globalmente leerEntero para que todo0 cancele: tiene usos de dato
+   y confirmación en muchas funciones.
+
+Límite insalvable de compatibilidad automática:
+Con0 inmediato, una antigua secuencia0\n0\n ya termina al primer0; el siguiente
+puede ser una orden legítima del menú o un resto de la secuencia antigua.
+No se puede diferenciar sin esperar/consumir líneas que pueden ser intencionales.
+La forma mixta de [10] "0 0\n0\n" también podría dejar el último0 después de
+cancelar al terminar COLUMNA. Eso debe aceptarse expresamente o mantenerse D.
+El diseño híbrido preservaría muchos grupos de una línea, NO todas las
+combinaciones heredadas de líneas. No prometer compatibilidad total.
+
+Entradas representativas con la propuesta híbrida, sujetas a aprobación:
+0\n → salida local inmediata desde FILA/COLUMNA.
+0 0\n → [8]/[11] salida por par;[10] podría salir al terminar COLUMNA0.
+0 0 0\n → [10] mantiene triple por registro agrupado;[8]/[11] sigue sufijo inválido.
+0\n0\n → primer0 cancela; segundo ya pertenece al menú (cambio deliberado).
+0 100\n → no cancelar anticipadamente ni descartar100: mantener su evaluación.
+1 2 0\n → [10] conserva borrado y pausa de operación.
+
+Recomendación A: preferible como objetivo de experiencia de usuario si el autor
+aprueba el nuevo contrato y la transición de scripts/entradas separadas.
+No basta una sustitución literal de condición. Requiere pruebas específicas de
+consumo,100,EOF y retorno local. Si se exige conservar TODAS las formas antiguas,
+no elegir0 inmediato; conservar D.
+
+11.B. Unificar en0 0
+Contrato: [8]/[11] iguales; [10] reconoce coordenadas0,0 sin exigir VALOR.
+VALOR0 con fila/columna1..9 sigue borrando. El par no colisiona con esa operación.
+Ventajas:
+- Misma cantidad de coordenadas de salida para las tres herramientas.
+- Cambio localizado principalmente en [10], sin tercer dato ficticio en [8]/[11].
+- Dos Enter separados o uno agrupado; más corto que triple separado.
+Desventajas/riesgos:
+- Sigue sin permitir salir inmediatamente con un único0.
+- Adelantar el break en [10] puede dejar el tercer0 heredado en el menú raíz.
+- La forma antigua0 0 100 obliga a decidir precedencia: antes ejecuta100.
+- Compatibilidad total con un tercer0 que llegue en otra línea es ambigua,
+  igual que A; consumirlo preventivamente podría consumir una orden nueva.
+
+Entradas y contrato a precisar:
+[10]0 0\n debería salir sin pedirVALOR;1 2 0\n seguiría borrando.
+[10]0 0 0\n requiere reconocer/consumir el triple heredado en esa línea o
+rechazarlo de modo controlado; nunca dejar el último0 para el selector.
+[10]0 0\n0\n exige decisión expresa sobre el último0, sin lectura extra implícita.
+[10]0 0 100\n debe conservar prioridad100 si se exige contrato P2 sin cambios.
+
+Recomendación B: alternativa intermedia razonable si se quiere unificar registros
+completos con menor cambio de interfaz. Menos directa que A y tampoco conserva
+por sí sola todas las modalidades del triple. No es una corrección obligatoria.
+
+11.C. Unificar en0 0 0
+Contrato: [10] igual; [8]/[11] requerirían un tercer campo/control no necesario
+para su operación real de dos coordenadas, o una lectura especial de secuencia.
+Ventajas:
+- Una única secuencia literal para las tres herramientas.
+- Conserva la salida actual de [10] y la distinción con VALOR0 en coordenadas válidas.
+Desventajas/riesgos:
+- Agrega un campo sin función de dominio a fijar/desfijar.
+- Más Enter si se ingresa separado; un par válido anterior quedaría incompleto.
+- El tercer dato podría consumir una orden que antes pertenecía al menú.
+- Ese nuevo campo también necesitaría100,EOF,validación y definición de errores.
+- No resuelve mejor los residuos, las entradas mixtas ni la simplicidad de uso.
+Recomendación C: no adoptar como política universal. El costo de interacción y
+validación no se justifica por la mera uniformidad del texto de salida.
+Mantener el triple únicamente en [10] corresponde a D, no a esta unificación.
+
+11.D. Conservar el comportamiento actual
+Contrato: pares para herramientas de dos campos; triple para el editor de tres.
+Ventajas:
+- Respeta exactamente P2-T13/T14 y sus formas agrupadas, separadas y mixtas.
+- El último campo valida y consume la línea antes del retorno al selector.
+- No introduce nuevas lecturas, síntomas de cola ni cambios de permisos.
+- Los tres comandos ya permiten salir con un solo Enter si se escriben agrupados.
+Desventajas:
+- Requiere recordar dos modalidades;0 solo sigue pidiendo datos.
+- Puede parecer inconsistente con el0 de otros formularios/menús.
+- No evita órdenes posteriores pegadas en otras líneas; ninguna política debe
+  afirmar que adivina la intención del resto del stdin.
+Recomendación D: opción de menor riesgo inmediato mientras no se apruebe un
+contrato nuevo. No hay evidencia de que la diferencia por sí misma sea un
+error lógico. No se la defiende solo por antigüedad, sino por contrato completo,
+validación de registro, capacidades de edición y regresiones ya verificadas.
+
+11.E. Comparación breve
+Alternativa | Enter mínimos separados | Cambio en [10] VALOR0 | Riesgo principal | Evaluación
+A:0 local en coordenadas |1 |Conservar borrado |Restos de secuencias antiguas/precedencia100 |Preferible UX, previa decisión explícita.
+B:par uniforme |2 |Conservar borrado |Tercer0 heredado queda en cola |Intermedia, no libre de transición.
+C:triple uniforme |3 |Conservar borrado |Tercer campo artificial en [8]/[11] |Desaconsejada.
+D:actual par/triple |2/3 |Ya borra |Confusión si se suministra solo0 |Conservar hasta autorización de nueva política.
+En una línea completa A/B/C/D pueden requerir un solo Enter; la diferencia
+no debe exagerarse contando tokens agrupados como pausas o Enter separados.
+
+Recomendación final: considerar A acotada a FILA/COLUMNA como mejora futura,
+aceptando expresamente su cambio de navegación para entradas antiguas multilínea.
+Si el requisito es preservarlas todas, conservar D. No implementar una mezcla
+que anuncie0 inmediato y a la vez espere datos adicionales indefinidamente.
+
+12. LINUX, WINDOWS Y PRUEBAS MÍNIMAS POR ALTERNATIVA
+====================================================
+
+12.1. Diferencias de plataforma: hechos y pendientes
+HECHO de código: leerEntero/msgPausa no tienen bifurcaciones Windows/Linux.
+Se acepta CR horizontal antes de LF. La forma protegida (max)() evita la macro
+max en esos auxiliares; no se propone volver a tocar compatibilidad P4.
+Deducción: grupos y validación deberían compartir semántica con stdin de texto,
+pero eso no acredita el comportamiento real de cada consola o biblioteca.
+Linux suele entregar una línea al pulsar Enter en modo canónico. Ctrl+D en línea
+vacía puede producir EOF; con datos previos puede entregarlos antes. Windows
+suele usar Ctrl+Z/Enter para EOF en consola de texto; depende de terminal/runtime.
+Pegado, eco, CRLF, redirecciones y disponibilidad de datos pueden diferir.
+No se ejecutaron verificaciones nuevas en Windows ni en Linux con el juego.
+Windows real continúa pendiente; no se declara resuelto por análisis de CRLF.
+
+12.2. Batería común propuesta, NO EJECUTADA en esta intervención
+Usar solo fixtures/copias ficticias y arnés externo; nunca partidas/ranking reales.
+Observar mensajes y límites de retorno, no solo exitcode ni ausencia de crash.
+Registrar qué lee el selector y qué consume la pausa, con entradas/instantáneas.
+
+C01 | [8]/[11] pares en una línea y separadas: resultado y número real de pausas.
+C02 | [10] triple en una línea, tres líneas y ambas particiones mixtas.
+C03 | [10]1 2 0 en las cuatro particiones: vaciar libre y fija; conservar marca/SOLUCION.
+C04 | Coordenada0 parcial y coordenada inválida/negativa: sin índices -1 ni escritura.
+C05 | Entradas0abc,0.0,desborde,tabuladores,CRLF,espacios finales y líneas vacías.
+C06 | EOF antes de fila,entre campos,al final sinLF y durante pausa: sin bucle ni acción pendiente.
+C07 | 100 válido en cada campo;100 1,100abc,100.0,100 0 0 rechazados con una pausa.
+C08 | Prefijos ya consumidos:0 100,1 100,0 0 100,1 100 0; preservar precedencia real y nivel>=2.
+C09 | Secuencia válida seguida de0 o13 en misma línea frente a otra línea: sin acciones no previstas por el contrato elegido.
+C10 | 0/99/100 suministrados a msgPausa: acuse, jamás comando; una sola espera de línea.
+C11 | 99 público VALOR y carga conservan cancelación;99 editor administrativo conserva error.
+C12 | Invocación normal SuperUsuario y llamadas aisladas niveles0/1: herramientas no accesibles en niveles reservados.
+C13 | Llamadas desde principal/manual/competitivo: salida local vuelve al selector,0 raíz vuelve al contexto,100 sale total.
+C14 | Comparar MATRIZ,SOLUCION,CELDAFIJA,MASCARA,nivel,intentos,banderas,permisos y hashes de archivos; separar cambios deliberados de operación.
+C15 | Repetir con consola Linux, Windows real y stdin redirigido, tiempos límite y logs sin credenciales.
+
+12.3. Mínimos específicos A: si se autoriza0 inmediato
+A01 | FILA0 completo: no solicitar COLUMNA; conservar datos;volver solo al BackDoor.
+A02 | FILA válida/COLUMNA0: no solicitar VALOR en [10]; mismo retorno local.
+A03 | VALOR0 con coordenadas válidas: BORRAR, no salir; respetar fija administrativa vacía.
+A04 | Casos0 0,000 agrupados y0\n0\n,0 0\n0\n: verificar exactamente la compatibilidad elegida, sin ejecutar un resto involuntario.
+A05 | 0abc y0 abc: error completo, no bypass del lector.
+A06 | Q04/Q08 y100 con sufijos: respetar prioridad100 sin conceder salida en entradas inválidas.
+A07 | EOF y línea vacía después del primer0: no esperar un segundo campo cuando el contrato dice inmediato.
+Criterio: no aprobar A hasta documentar qué ocurre con líneas antiguas ya encoladas.
+
+12.4. Mínimos específicos B: par uniforme
+B01 | [10]0 0 completo: no preguntar VALOR ni dejar un LF de datos como acuse.
+B02 | [10]triple heredado agrupado/separado/mixto: salida o rechazo conforme al contrato, sin tercer0 ejecutado accidentalmente.
+B03 | [10]0 0 100: conservar prioridad o declarar cambio previamente autorizado; no suprimirlo implícitamente.
+B04 | Editar VALOR0,EOF al segundo campo,sufijos y lecturas agrupadas válidas.
+
+12.5. Mínimos específicos C: triple uniforme
+U01 | [8]/[11] tercer dato/control nunca modifica MATRIZ/CELDAFIJA.
+U02 | Par antiguo incompleto: no tomar una orden siguiente inadvertidamente como confirmación.
+U03 |100 yEOF en el tercer campo con mismas guardias;par/triple más datos inválidos.
+U04 | [10]VALOR0 y sus operaciones siguen idénticos.
+El costo de estas pruebas nuevas refuerza que C carece de ventaja funcional clara.
+
+12.6. Mínimos específicos D: conservar
+D01 | Repetir P2-T13/T14 sobre el HEAD final con snapshots directos.
+D02 | Agregar los casos mixtos S03/S04/S13/S14/S19/S20 no separados como grupos propios en las12 evidencias seleccionadas.
+D03 | Distinguir espera legítima de campo tras0 de pausa redundante.
+D04 | Misma línea/otra línea tras par/triple y100 prefijado/sufijado.
+D05 | Validación Windows real con LF/CRLF y EOF de su terminal.
+
+Los IDs de esta sección son propuestas de prueba, no altas de incidencias.
+Cualquier ejecución futura requerirá la autorización que corresponda al alcance.
+
+13. IMPACTO POTENCIAL DOCUMENTAL Y SOBRE LOS 35 MERMAID
+=======================================================
+
+No se modifica ningún documento ni bloque ahora. El impacto siguiente solo
+aplicaría si se autoriza cambiar la política. Mantener la cantidad35 no obliga
+a conservar una etiqueta inexacta en una implementación futura; exige trazabilidad.
+
+Documento | Resultado potencial | Motivo y referencias
+ARQUITECTURA.md (2 bloques) |SIN IMPACTO estructural |No cambian módulos, globales o persistencia en las alternativas acotadas. Si una solución posterior añadiera API/callgraph no autorizados, reevaluar antes.
+FUNCIONES.md (14 bloques) |ACTUALIZAR |F33 subMenuBackDoor, llamadas a leerEntero/pausa y rangos; la firma pública puede seguir igual. D10 ya renombró la pausa. No sustituir Lnnn históricas como si fueran líneas actuales.
+FLUJOS.md (12 bloques) |ACTUALIZAR |FL-11/FL-12, niveles de retorno,0/100 y consumo de registro; revisar entradas/retornos de FL-02/FL-05 sin cambiar jugabilidad. FL-06 conserva el contrato público, no extenderle la salida administrativa.
+ESTADOS.md (6 bloques) |SIN IMPACTO en banderas/transiciones de partida |Cancelación local no crea/cierra una partida ni revoca permisos. Verificar ED-01 y fronteras con ED-05; si cambia la profundidad de retorno, no sería la alternativa acotada aquí recomendada.
+INTERFAZ.md (1 bloque) |ACTUALIZAR |UI-07/UI-08/UI-NAV, ayudas0 0/000, secuencia de prompts y aclaración de pausa/acuse; no cambiar otros colores, mensajes ni pantallas por extensión.
+
+Total actual:2+14+12+6+1=35, comprobados por integridad de cuerpos.
+No se ejecuta hoy renderer: ningún Mermaid fue editado. La implementación futura
+requeriría validación de sintaxis y render de los bloques que cambien.
+
+Otros documentos potencialmente afectados, sin editar:
+- UX.md: contrato local de salida y tratamiento de entradas agrupadas/mixtas.
+- DIRECTIVAS.md: registrar decisión y compatibilidad nueva, preservando v1.4 y antecedentes.
+- CONVENCIONES.md: aclarar el contrato reutilizado si cambia la forma de lectura.
+- CHANGELOG_Sodoku_C++.md: solo si se implementa un cambio aprobado.
+- TXT históricos de P2/P4/D10: SIN MODIFICACIÓN retrospectiva. Sus pruebas
+  describen su revisión; adaptar expectativas de una batería futura por separado.
+- Registros de pendientes: sin cierres ni altas automáticas por esta evaluación.
+No se interviene en otras observaciones de P4 ni se inicia otro paquete.
+
+14. HALLAZGOS, HIPÓTESIS Y DECISIONES QUE QUEDAN PARA EL AUTOR
+==============================================================
+
+H01 COMPROBADO: par/triple heredados del primer commit disponible; no creados en P2.
+H02 COMPROBADO: preservación posterior expresa en P2 y12 resultados recuperados aprobados.
+H03 COMPROBADO: primer0 no cancela inmediatamente; faltan datos del registro completo.
+H04 COMPROBADO: el último lector consume/rechaza la línea actual; las líneas posteriores permanecen.
+H05 COMPROBADO: VALOR0 válido en [10] borra y debe conservarse como capacidad administrativa.
+H06 DEDUCCIÓN ESTÁTICA: salida temprana ingenua puede dejar ceros interpretados como opciones raíz.
+H07 DEDUCCIÓN ESTÁTICA:100 con prefijo consumido se admite si no tiene sufijo pendiente; no reinterpretar "línea propia" más allá del código.
+H08 NO DEMOSTRADO: intención original de elegir aridad2/3; solo hipótesis de implementación por registro completo.
+H09 PENDIENTE: comprobación interactiva nueva de cola/CRLF/EOF en Windows y alternativas no implementadas.
+
+Decisiones concretas, para una autorización futura, no preguntas bloqueantes:
+1. Elegir A/B/C/D; recomendación preferente A acotada, D si se exige compatibilidad total multilínea.
+2. Si A: definir0 en FILA y COLUMNA, excluyendo expresamente VALOR0 de [10].
+3. Aprobar el tratamiento de formas antiguas separadas/mixtas y las entradas ya encoladas.
+4. Preservar la precedencia actual de100 y el rechazo de sufijos, o autorizar explícitamente otro contrato; aquí se recomienda preservarlos.
+5. Autorizar una implementación y pruebas por separado, conservando los límites de permisos/pausa/retorno.
+
+OBS-P4-02 queda ANALIZADA, sin cierre funcional ni solución aplicada.
+No hay base suficiente para declarar defecto el solo hecho de usar pares/triple.
+El riesgo de modificación ingenua sí está identificado y sustentado en el lector.
+No se recatalogan ARQ-14/ARQ-15/INC-EOF-01 ya cerradas ni se registra una incidencia
+duplicada por la espera del segundo o tercer campo.
+Balance original conservado:15 cerradas y5 pendientes;P4 aún pendiente de aceptación manual según su registro.
+O12 histórico14/17 y tres parciales;BD-02.2.A15/18: sin reinterpretación ni cierre.
+Windows real permanece pendiente. No se altera programa v0.9.4 ni directivasv1.4.
+
+15. CUMPLIMIENTO, COMPROBACIONES FINALES Y CIERRE
+=================================================
+
+Estado final: TAREA FINALIZADA (diagnóstico exclusivamente).
+Resultado: reconstrucción histórica, código/rangos exactos, contratos de lectura,
+trazas estáticas,12 verificaciones recuperadas, otras salidas, cuatro alternativas,
+recomendaciones, pruebas futuras e impacto documental entregados en este TXT.
+
+Cambios realizados:
+- En el repositorio: NINGUNO, ni código, docs, datos, headers, versión o diagramas.
+- Fuera del repositorio: este informe y evidencias auxiliares de análisis en
+  /workspace/OBS_P4_02_ANALISIS_20261217/; no son entregas separadas exigidas.
+
+Verificación final (2026-12-17T14:22:18.322923+00:00):
+- Rama integration/backdoor-17-18, HEAD e09b59c3b2437baef771ce8d4e83410f4082cbff: sin cambios.
+- Los 74 archivos inventariados, incluidos datos, están byte a byte iguales
+  según SHA-256; sin archivos nuevos en el árbol ni eliminados.
+- Los 35 Mermaid mantienen los mismos cuerpos/hashes:35/35 intactos.
+- Referencias Git locales/remotas y stash idénticos al inicio.
+- git status --porcelain: vacío; índice y árbol limpios.
+- git diff --check: código0, sin salida ni advertencias.
+- git diff --cached --check: código0, sin cambios preparados ni advertencias.
+- git diff: vacío. No hay diff de implementación porque no se implementó nada.
+- No stage,checkout,fetch,stash apply,commit,push,PR,merge ni cambio en main.
+- No se compiló ni ejecutó juego/arnés ni se modificaron datos originales.
+- No hay comandos prolongados, procesos de prueba ni operaciones en ejecución.
+
+Directivas §7: fuente y revisión identificadas; funciones/firmas y llamadas
+revisadas dentro del alcance; impacto de los cinco documentos evaluado; no se
+reescribieron informes históricos; pendientes y limitaciones expresos.
+Directivas §8: estado,resultado,cambios,verificaciones,pendientes y repositorio
+informados. No se atribuyen aprobación manual ni ejecución a un análisis estático.
+
+Pendientes: elección del autor, contrato de compatibilidad y eventual autorización
+de implementación/ejecución; validación real Windows cuando corresponda.
+Limitación histórica: no se demuestra intención anterior al primer commit ni
+se certifican fuentes externas no consultadas. No impide terminar el diagnóstico.
+
+FIN DE LA TAREA — NO QUEDAN OPERACIONES EN EJECUCIÓN. ESPERO AUTORIZACIÓN DEL AUTOR.

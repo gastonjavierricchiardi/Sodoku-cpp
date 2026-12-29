@@ -1,0 +1,265 @@
+INFORME_INCREMENTAL_BD_02_01_20261201.txt
+SODOKU C++ v0.9.4 — BD-02.1
+Fecha: 01/12/2026 (America/Buenos_Aires).
+Modalidad: implementación local autorizada, sin publicación.
+Rama inicial y final: integration/backdoor-17-18.
+Commit base y HEAD final: 67779d2a11c548e15c1a3a953d5624ee1e8defdb.
+No existe commit nuevo de esta implementación.
+
+1. ALCANCE Y EVIDENCIA
+
+Se reemplazaron exclusivamente los cases 0 y 1 del switch de nivelAcceso
+que presenta los menús de subMenuBackDoor(). No se modificó el switch de
+herramientas, aunque también contenga opciones numéricas 1 y 2.
+La entrada normal continúa autenticando solo SuperUsuario conforme a BD-01.
+Una llamada directa con nivel administrativo 0/1 termina antes del selector.
+
+Evidencia histórica conservada, sin reescribir:
+- docs/informes/INFORME_ARQUITECTURA_SODOKU.txt: L426–L451, F33/F34;
+  L1179–L1187, administración y retorno; L1189–L1197, pausas/consola.
+- INFORME_INCREMENTAL_AUD12_BACKDOOR_17.txt: L32–L93, [17].
+- INFORME_INCREMENTAL_BACKDOOR_18_AB_20261126.txt: L38–L96, [18] A+B.
+- INFORME_INCREMENTAL_BACKDOOR_18_C_REVISION_ZORIN_20261126.txt:
+  L5–L45, antecedente de visibilidad C y pruebas anteriores.
+Los últimos tres informes están en docs/informes/.
+Contraste actual: diff autorizado sobre el commit base indicado arriba.
+Las ubicaciones del código nuevo no sustituyen las líneas de los TXT históricos.
+
+2. ESTADO INICIAL DEL REPOSITORIO
+
+Rama y base verificadas antes de editar; ningún archivo versionado modificado.
+AUDITORIA_SODOKU_094.txt estaba sin seguimiento y se conserva intacto.
+No se cambió de rama, no se movieron referencias y no se modificó main.
+
+3. CAMBIO EXACTO DE CÓDIGO
+
+Archivo único de código modificado: src/backdoor.cpp.
+Switch de nivelAcceso: L54. Cases anteriores: L55–L95 (41 líneas).
+Cases nuevos: L55–L64 (10 líneas).
+Se sustituyen los menús y sus break por identificación, error y return.
+
+Fragmento posterior literal, incluyendo indentación existente:
+        case 0:
+            // 2026-12-01: Reservado para futuros niveles de usuario.
+            cout << "BACKDOOR - Nivel 0 (Usuario Inicial)\n";
+            mostrarError("Nivel de acceso deshabilitado.");
+            return;
+        case 1:
+            // 2026-12-01: Reservado para futuros niveles de usuario.
+            cout << "BACKDOOR - Nivel 1 (Usuario Medio)\n";
+            mostrarError("Nivel de acceso deshabilitado.");
+            return;
+
+L55–L59: nivel 0; identificación L57, mostrarError L58, return L59.
+L60–L64: nivel 1; identificación L62, mostrarError L63, return L64.
+Comentarios fechados, en español; ningún identificador nuevo.
+Indentación existente en múltiplos de cuatro espacios conservada.
+No se agregan includes, funciones, variables, tipos ni constantes declaradas.
+
+4. REDUCCIÓN Y DESPLAZAMIENTOS
+
+Cases de presentación 0/1: 41 -> 10 líneas; reducción neta 31 (75,61 %).
+Archivo completo: 685 -> 654 líneas lógicas; reducción neta 31 (4,53 %).
+Diff de código: 8 líneas agregadas y 39 eliminadas; saldo -31.
+El archivo conserva su terminación original sin salto de línea final.
+Desde el antiguo case 2 (L96) hasta el final, desplazamiento uniforme -31.
+El contenido completo de ese sufijo se comprobó idéntico, byte por byte.
+También se comprobó idéntico todo el prefijo anterior al primer case 0.
+
+Mapa base -> revisión local, siempre en src/backdoor.cpp:
+- subMenuBackDoor: L48–L636 -> L48–L605.
+- case 2 de presentación: L96–L128 -> L65–L97; íntegramente conservado.
+- Error de nivel no válido: L130 -> L99; default conservado.
+- Prompt de herramienta: L135 -> L104.
+- Lectura general de opción: L137 -> L106.
+- Switch de herramienta: L165 -> L134.
+- case 17: L596–L604 -> L565–L573; cuerpo y guardia intactos.
+- case 18: L605–L618 -> L574–L587; cuerpo, banderas y guardia intactos.
+- [18] resetColor/MSGPAUSA/mostrarError: L613/614/616 -> L582/583/585.
+- validarNivelDeAcceso: L638–L685 -> L607–L654; contenido idéntico.
+Los demás sitios del sufijo se obtienen restando 31 a su línea base.
+No hay desplazamientos de código en otros archivos.
+
+5. FUNCIONES, DECLARACIONES Y LLAMADAS
+
+F33: void subMenuBackDoor(int nivelAcceso)
+Implementación actual: src/backdoor.cpp:L48–L605.
+Prototipos compatibles, sin cambios:
+    void subMenuBackDoor(int nivel);
+    src/backdoor.h:L7 y src/Sodoku.h:L58.
+El nombre distinto del parámetro en el prototipo no altera la firma.
+
+F34: int validarNivelDeAcceso()
+Implementación actual: src/backdoor.cpp:L607–L654, sin cambio funcional.
+Declaración: int validarNivelDeAcceso(); en src/backdoor.h:L8.
+Autenticación, validación numérica, EOF y retornos de BD-01 intactos.
+
+Helper reutilizado: void mostrarError(string mensaje)
+Implementación: src/archivos.cpp:L30–L35; declaración src/archivos.h:L12.
+Llama colorTexto L31, imprime mensaje L32, resetColor L33 y MSGPAUSA L34.
+void MSGPAUSA(): src/varios.cpp:L106–L111; prototipo src/varios.h:L27.
+Imprime la pausa L108, usa cin.ignore L109 y cin.get L110.
+Estos helpers no se modificaron.
+
+Se añaden dos sitios F33 -> mostrarError (L58/L63), no un nuevo par de llamadas.
+B1 conserva 14 nodos y 16 pares entre funciones públicas.
+No se añade llamada directa a MSGPAUSA en los cases reservados.
+Retorno por return de función; no es un break que continúe al selector.
+Los llamadores conservados en Sodoku.cpp autentican/abren submenú en:
+- modo manual: L174/L176;
+- modo competitivo: L421/L423;
+- menú principal: L864/L866.
+No se modifica ningún llamador ni la visibilidad de [98].
+
+6. VALIDACIÓN ESTÁTICA Y ESTADO COMPARTIDO
+
+Nivel 0: identificación -> mostrarError (incluye pausa) -> return L59.
+Nivel 1: identificación -> mostrarError (incluye pausa) -> return L64.
+Ninguna de estas rutas alcanza prompt L104, lectura L106 ni despacho L134.
+La afirmación se refiere al flujo tras retornar del helper; no certifica
+interacción de terminal, cantidad de Enter ni cobertura transversal de EOF.
+Nivel 2: mismo menú, mismas herramientas, guardias y ruta general de lectura.
+Otros niveles: default conserva el rechazo y el retorno existentes.
+
+Las variables de acceso y sus declaraciones externas permanecen intactas.
+No se incluyen credenciales ni sus valores en este informe.
+No cambian MATRIZ, SOLUCION, CELDAFIJA, MASCARA ni banderas de partida.
+Los nuevos cases no escriben datos de partida ni rankings; operan sobre consola.
+La pausa compartida lee cin como antes; sus riesgos siguen en INC-EOF-01.
+El bloqueo de 0/1 en el submenú no cambia las dificultades del Sudoku.
+Las guardias de [17], [18], [15], [20] y [100] no se modificaron.
+
+7. CONTROL DOCUMENTAL — DIRECTIVAS.MD, SECCIÓN 7
+
+ARQUITECTURA.md: SIN IMPACTO. Mismos módulos, dependencias, pares de llamadas,
+estado global y persistencia. Archivo y dos diagramas sin cambios.
+FUNCIONES.md: ACTUALIZAR; realizado. Mapa nuevo F33/F34, desplazamientos,
+nuevos sitios de mostrarError y distinción respecto de los mapas históricos.
+El diagrama B1 no cambia: el par de llamada ya existía.
+FLUJOS.md: ACTUALIZAR; realizado. FL-11 representa la llamada interna reservada
+0/1, error con pausa y return previo al selector. Se aclara en FL-12 que las
+guardias internas conservadas no habilitan entradas desde esos niveles.
+ESTADOS.md: ACTUALIZAR nota contextual; realizado. Se documenta ausencia de
+cambios en las partidas y permisos. ED-04 y los seis gráficos quedan intactos.
+INTERFAZ.md: ACTUALIZAR; realizado. Se registran textos nuevos de 0/1 y se
+separa la visibilidad histórica C de la situación actual. UI-NAV no cambia,
+porque su ruta autenticada ya admitía solo nivel 2. Menú de SuperUsuario intacto.
+
+Documentos de apoyo actualizados dentro del mismo alcance:
+- DIRECTIVAS.md: prueba interna 0/1 ajustada al retorno previo al selector.
+- CONVENCIONES.md: alcance histórico de niveles frente a la reserva actual.
+- UX.md: comportamiento visible de invocación directa a niveles reservados.
+- CHANGELOG_Sodoku_C++.md: entrada local BD-02.1, versión v0.9.4 conservada.
+Este TXT es evidencia incremental nueva; no reescribe informes anteriores.
+Las actualizaciones documentales fueron autorizadas en la solicitud BD-02.1.
+
+8. DIAGRAMAS, REFERENCIAS E INCIDENCIAS
+
+35 diagramas conservados: ARQUITECTURA 2, FUNCIONES 14, FLUJOS 12,
+ESTADOS 6, INTERFAZ 1. Se modifica únicamente FL-11; otros 34 bloques idénticos.
+Validación ejecutada: 35/35 parseados y renderizados con Mermaid en Chromium,
+35 SVG comprobados como XML válido. No se ejecutó ningún binario del juego.
+No se alteraron las etiquetas Lnnn que remiten a los informes históricos.
+Los enlaces con rangos de líneas se contrastaron con sus archivos de destino.
+Las 19 filas históricas de observaciones permanecen idénticas en cada registro.
+INC-EOF-01.md permanece idéntico a la base: ALTA/PENDIENTE, grupos A–F.
+Total conservado: 19 registros históricos más INC-EOF-01 (20 pendientes).
+No se declara resuelta ninguna otra incidencia ni se cambia su prioridad.
+El cierre y las pruebas de BD-01 mantienen su trazabilidad propia;
+no se reutilizan como ejecución funcional de BD-02.1.
+
+9. COMPILACIÓN EJECUTADA
+
+Compilador: g++ (Debian 14.2.0-19) 14.2.0.
+Desde /workspace/Sodoku-cpp:
+g++ -std=c++17 -Wall -Wextra -pthread src/Sodoku.cpp src/archivos.cpp \
+    src/backdoor.cpp src/pantalla.cpp src/varios.cpp \
+    -o /tmp/sodoku-bd02-01-o0wpdjnp/sodoku
+Resultado: código de salida 0; sin errores ni advertencias emitidas.
+Se compilaron y enlazaron los cinco módulos C++.
+El binario permanece fuera del árbol versionado y no se ejecutó.
+No se ejecutaron juegos, pruebas dinámicas ni fixtures de partidas.
+Los auxiliares de validación documental no son pruebas funcionales del juego.
+
+10. PRUEBAS MÍNIMAS PROPUESTAS — TODAS PENDIENTES DE EJECUCIÓN
+
+P01: invocación aislada de subMenuBackDoor(0), con entrada controlada.
+Esperado: identificación literal, un mostrarError y retorno; no prompt ni
+lectura de opción ni ejecución de herramienta. Observar matrices y banderas.
+P02: igual con nivel 1; mismo resultado con su identificación correspondiente.
+P03: en esas invocaciones, precolocar opciones 17/18/100 en el stream y
+verificar que no se interpretan como herramienta. Distinguir consumo del
+stream por la pausa existente de lectura mediante el selector.
+P04: autenticar SuperUsuario desde los tres contextos; confirmar menú idéntico,
+salida [0] y retorno al contexto original. Usar datos de partida aislados.
+P05: confirmar en nivel 2 [17], [18] y guardias de herramientas conservadas;
+para pruebas con efectos sobre datos, usar únicamente copias aisladas.
+P06: regresión BD-01: credenciales retiradas, entrada incorrecta, EOF cubierto
+y ausencia de exposición de credenciales. No probar ni cerrar grupos A–F aquí.
+P07: prueba de interfaz Zorin OS: identificación de niveles reservados,
+mensaje y pausa del helper. No presumir un único Enter en todos los contextos.
+P08: comparar directamente datos/flags y originales antes y después de P01/P02;
+no aprobar integridad solo porque el proceso no falla.
+No se concede ejecución en esta entrega; se respetó la prohibición del usuario.
+
+11. ARCHIVOS Y RANGOS DEL DIFF
+
+Los rangos siguientes son los hunks sin contexto de git diff --unified=0;
+el formato Lx,n expresa inicio y cantidad de líneas, no un rango inclusivo.
+
+docs/CHANGELOG_Sodoku_C++.md
+    Hunks: base L8,0 -> actual L9,12
+docs/CONVENCIONES.md
+    Hunks: base L161,0 -> actual L162,2
+docs/DIRECTIVAS.md
+    Hunks: base L67 -> actual L67; base L69 -> actual L69
+docs/UX.md
+    Hunks: base L54,0 -> actual L55
+docs/diagramas/ESTADOS.md
+    Hunks: base L16,0 -> actual L17,2
+docs/diagramas/FLUJOS.md
+    Hunks: base L265,0 -> actual L266,2; base L278 -> actual L280,3; base L281,0 -> actual L286,2
+docs/diagramas/FUNCIONES.md
+    Hunks: base L578,0 -> actual L579,13
+docs/diagramas/INTERFAZ.md
+    Hunks: base L214 -> actual L214; base L216 -> actual L216,17
+src/backdoor.cpp
+    Hunks: base L56,16 -> actual L56,4; base L73,23 -> actual L61,4
+
+docs/informes/INFORME_INCREMENTAL_BD_02_01_20261201.txt
+    Documento nuevo completo; fuera del índice, sin commit.
+
+Resumen de cambios versionados (el TXT nuevo aún no aparece en git diff):
+ docs/CHANGELOG_Sodoku_C++.md | 12 +++++++++++
+ docs/CONVENCIONES.md         |  2 ++
+ docs/DIRECTIVAS.md           |  4 ++--
+ docs/UX.md                   |  1 +
+ docs/diagramas/ESTADOS.md    |  2 ++
+ docs/diagramas/FLUJOS.md     |  8 +++++++-
+ docs/diagramas/FUNCIONES.md  | 13 ++++++++++++
+ docs/diagramas/INTERFAZ.md   | 20 +++++++++++++++++--
+ src/backdoor.cpp             | 47 ++++++++------------------------------------
+ 9 files changed, 65 insertions(+), 44 deletions(-)
+Además: este informe nuevo completo. Auditoría preexistente excluida.
+
+12. CUMPLIMIENTO Y ESTADO FINAL
+
+IMPLEMENTADO Y VERIFICADO ESTÁTICAMENTE: reemplazo exacto de cases 0/1,
+retorno previo al selector, menú de SuperUsuario intacto, prefijo y sufijo
+protegidos idénticos; compilación correcta y 35 Mermaid válidos.
+PENDIENTE: pruebas funcionales y manuales específicas de BD-02.1; no ejecutadas.
+Firmas: conservadas. Inventario histórico 50 firmas implementadas frente a
+50 firmas únicas declaradas, 52 ocurrencias compatibles de prototipos:
+100 % de correspondencia, sin altas ni cambios de firma en esta tarea.
+Esta métrica no acredita cobertura funcional nueva.
+
+No se modificaron otros .cpp, ningún .h, partidas, scores.txt ni .gitignore.
+No se incorporaron símbolos propios nuevos ni se corrigieron otras incidencias.
+No se cambiaron versión, autenticación aprobada ni acceso visible [98].
+Todos los cambios de esta entrega permanecen sin stage.
+HEAD y referencias Git permanecen en su estado inicial; no hay commit nuevo.
+AUDITORIA_SODOKU_094.txt continúa sin seguimiento, intacto y ajeno a la entrega.
+Verificación git diff --check: satisfactoria, sin advertencias.
+Informe nuevo comprobado sin espacios finales ni marcadores de conflicto.
+No se realizaron commits, push, PR, merge ni cambios de rama.
+Se detiene BD-02.1 para revisión y autorización posterior.

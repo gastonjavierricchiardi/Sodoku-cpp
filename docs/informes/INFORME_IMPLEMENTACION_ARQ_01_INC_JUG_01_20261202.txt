@@ -1,0 +1,398 @@
+INFORME_IMPLEMENTACION_ARQ_01_INC_JUG_01_20261202.txt
+SODOKU C++ v0.9.4 — Implementación local autorizada
+Fecha: 02/12/2026 (America/Buenos_Aires).
+Rama: integration/backdoor-17-18.
+Commit base y HEAD: 2a69a16a51a24868323cdd3bfd9589104399dffc.
+Revisión nueva: árbol de trabajo sin commit, pendiente de revisión.
+No se realizaron commit, push, PR, merge ni cambios de rama.
+
+1. RESULTADO Y ALCANCE
+
+Se implementaron exclusivamente las propuestas A y B aprobadas:
+A: eliminar partidaEnCurso=false en la entrada de jugarPartida.
+B: inicializar CELDAFIJA=false durante la copia de SOLUCION, después de
+comprobar éxito de la generación. El helper fijarCeldasActuales conserva su cuerpo.
+Solo se modifican dos fuentes: src/Sodoku.cpp y src/varios.cpp.
+No se introducen funciones, variables, tipos, constantes ni nuevas llamadas propias.
+backdoor.cpp, autenticación, permisos, headers y formato de archivos intactos.
+No se corrigen duración acumulada, doble generación, EOF transversal ni otras
+incidencias. No se inicia BD-02.2.B.
+
+Compilación correcta con C++17 -Wall -Wextra -pthread.
+Resultados del alcance de continuidad/máscara/persistencia de datos:
+52/52 escenarios instrumentados conformes, más 3/3 procesos de la aplicación
+completa (55 escenarios/procesos de comprobación, 0 fallidos, 0 timeouts).
+Se observaron directamente 70 ciclos de reanudación consecutiva, sin pérdida
+de datos ni nuevas generaciones. Un escenario agrupa varios ciclos; no se suman
+los 70 a los 55 para inflar el número de pruebas.
+Las tres cargas tras reinicio de proceso conservaron los cinco campos exigidos.
+Los tiempos persistidos no se restauran: se informa separadamente en §7.
+El diagnóstico anterior fue incorporado íntegro; no se cierran automáticamente
+otras observaciones ni se considera definitivo el cierre antes de revisión.
+
+2. VERIFICACIÓN PREVIA DE partidaEnCurso
+
+Se buscaron todas las referencias en los .cpp y .h antes de editar.
+No se detectó una incompatibilidad que requiriese ampliar A en las rutas
+normales del contrato y sus pruebas. Se preservan todos los finales y el descarte.
+Las líneas de la columna base son anteriores a la eliminación autorizada.
+
+Referencia | Base | Actual | Evaluación
+Definición global false | Sodoku.cpp:51 | 51 | Inicialización, conservada.
+Declaración extern | Sodoku.h:24 | 24 | No es una asignación; header intacto.
+Asignación comentada | Sodoku.cpp:276 | 276 | Comentario inactivo, no se ejecuta.
+Copia local esReanudar | Sodoku.cpp:311 | 311 | Consulta conservada.
+Descenso al entrar | Sodoku.cpp:312 | eliminado | Única asignación eliminada.
+Nueva generada true | Sodoku.cpp:342 | 341 | Conservada.
+Game Over false | Sodoku.cpp:386 | 385 | Conservada.
+Victoria false | Sodoku.cpp:467 | 466 | Conservada.
+Activación de pruebas true | Sodoku.cpp:688 | 687 | Conservada; contexto activo administrativo.
+Consulta del menú | Sodoku.cpp:693 | 692 | Conservada; no cambia su lógica.
+Descarte/ruta nueva false | Sodoku.cpp:715 | 714 | Conservada antes de iniciar otra partida.
+Candidato de carga true | archivos.cpp:232 | 232 | Conservado para incompletas.
+Candidato completo false | archivos.cpp:375 | 375 | Conservado para completa reconocida.
+Aplicación del candidato | archivos.cpp:418 | 418 | Conservada.
+Consulta de carga resuelta | archivos.cpp:428 | 428 | Conservada.
+
+La rama administrativa de tablero completo con permiso de pruebas conserva
+su contrato previo de contexto activo; no se equipara a victoria registrada.
+No se amplían ni revocan permisos bajo esta corrección.
+El descarte N en una incompleta pone false; si después se crea otra partida,
+esta pasa a true tras generar. Se probó también N y cancelar dificultad:
+se conserva false y no se genera, distinguiendo ese final del nuevo contexto.
+La salida 0 del bucle competitivo es suspensión, no ese descarte deliberado.
+No se asigna el significado de victoria a SODOKU_RESUELTO en todos los caminos;
+las otras observaciones sobre estados siguen pendientes.
+
+3. CAMBIOS EXACTOS DE FUENTE
+
+A — src/Sodoku.cpp, base L311–L312; actual L311:
+ANTERIOR:
+    bool esReanudar = partidaEnCurso;
+    partidaEnCurso = false;
+POSTERIOR:
+    bool esReanudar = partidaEnCurso;
+Saldo: una línea eliminada. La copia local sigue decidiendo la generación;
+se conserva true al reanudar y al suspender. No se agrega una asignación de
+reactivación en los finales ni en el cargador.
+
+B — src/varios.cpp, base L150–L153; actual L150–L155:
+ANTERIOR:
+    // Paso 2: Copiar solución a MATRIZ (para trabajar sobre ella)
+    for (int i = 0; i < TAM; i++)
+        for (int j = 0; j < TAM; j++)
+            MATRIZ[i][j] = SOLUCION[i][j];
+POSTERIOR:
+    // Paso 2: Copiar solución a MATRIZ (para trabajar sobre ella)
+    for (int i = 0; i < TAM; i++)
+        for (int j = 0; j < TAM; j++) {
+            MATRIZ[i][j] = SOLUCION[i][j];
+            CELDAFIJA[i][j] = false;
+        }
+Saldo: dos líneas netas agregadas, reutilizando i/j existentes.
+La guarda de éxito de L145–L148 precede íntegramente al bloque y no cambia.
+La rama de generación fallida no se provocó dinámicamente; se verificó
+estáticamente la ubicación posterior al retorno por fracaso.
+Saldo conjunto de las fuentes: +3/-2, una línea neta agregada.
+Se conservan los finales de archivo originales, indentación de cuatro espacios,
+capitalización y comentarios existentes. No se modifica ningún .h.
+
+La generación nueva limpia las marcas anteriores y la llamada existente al
+helper fija las pistas. Cargar/reanudar no llama a ese generador y conserva
+marcas guardadas. BackDoor [8] sigue pudiendo fijar una celda vacía tras
+confirmación; fijarCeldasActuales sigue siendo acumulativo en menú [10]/[20].
+La doble llamada de generación de solución permanece, expresamente fuera de alcance.
+
+4. FUNCIONES, FIRMAS, LLAMADAS Y UBICACIONES
+
+Las 51 implementaciones conservan su identidad: 50 funciones externas y la
+auxiliar interna de BD-02.2.A. Las 50 firmas públicas únicas y sus 52 ocurrencias
+de prototipos siguen compatibles (100 %); no cambia constancia, referencia,
+retorno ni parámetros. La auxiliar static y sus cuatro llamadas no se modifican.
+
+Firma | Ubicación actual | Prototipo(s) conservado(s)
+void jugarPartida(int nivel) | Sodoku.cpp:303–502 | Sodoku.h:48
+void fijarCeldasActuales() | Sodoku.cpp:542–549 | Sodoku.h:52
+void menuPrincipal() | Sodoku.cpp:601–876 | Sodoku.h:57
+IngresoStatus procesarIngresoUsuario(int& fila, int& columna, int& valor) | Sodoku.cpp:878–1024 | Sodoku.h:62–65
+void configurarGameOver() | Sodoku.cpp:1028–1073 | Sodoku.h:68
+int main() | Sodoku.cpp:1078–1084 | Sodoku.h:59
+void generarTableroAleatorio(int nivel) | varios.cpp:140–183 | varios.h:33 y Sodoku.h:43
+bool generarSodokuResuelto() | varios.cpp:187–195 | varios.h:34
+void vaciarCeldas(int nivel) | varios.cpp:199–237 | varios.h:37
+bool esSeguro(int matriz[TAM][TAM], int fila, int columna, int numero) | varios.cpp:239–259 | varios.h:36
+bool resolverSudoku(int matriz[TAM][TAM]) | varios.cpp:261–281 | varios.h:35
+void configurarConsola() | varios.cpp:284–297 | varios.h:40
+Los archivos de la tabla están en src/. Otros siete helpers de Sodoku posteriores
+a la edición se desplazan -1 sin cambiar sus cuerpos.
+Las líneas base posteriores a Sodoku.cpp:L312 se desplazan -1; las posteriores
+a varios.cpp:L153, +2. Las anteriores permanecen, salvo los dos fragmentos editados.
+No se agrega ni elimina un par de llamadas; los grafos de funciones conservan aristas.
+
+Las escrituras nuevas solo afectan CELDAFIJA en la generación exitosa.
+A conserva una bandera existente; victoria, Game Over, descarte, carga,
+revocaciones de permisos y operaciones administrativas conservan su código.
+Los estados completos MATRIZ/SOLUCION/CELDAFIJA/nivel/intentos y el acumulador
+se observaron en los puntos de entrada y suspensión del arnés.
+
+5. CONTINUIDAD Y NUEVAS PARTIDAS
+
+Tres dificultades x tres variantes (sin BackDoor, consulta, fijación vacía):
+9 escenarios, cada uno con seis sesiones y cinco reanudaciones.
+45/45 ciclos conservaron MATRIZ, SOLUCION, CELDAFIJA, nivel, fallos y acumulador.
+Solo hubo una generación inicial por escenario, ninguna en las reanudaciones.
+El fallo lógico real de la primera sesión dejó un contador no nulo que se
+mantuvo; no se limitó la prueba a preservar ceros o comprobar ausencia de crash.
+Las fijaciones administrativas de la primera sesión persistieron en todas las
+reanudaciones, sin regenerar y sin ampliar permisos.
+
+Dificultades x máscaras anteriores limpia/completa/mixta:
+9/9 inicios nuevos terminaron con cero vacías fijas; pistas 41/31/21 y vacías
+40/50/60 respectivamente. También se descartaron las 24 marcas heredadas del
+control anterior, y [8] pudo fijar deliberadamente otra vacía: quedaron una.
+Victorias y Game Over conservaron false. N de abandono se probó tanto seguido
+de otra partida como seguido de cancelar la selección, con false en el descarte.
+
+El tiempo acumulado en memoria se comprobó contra un reloj externo controlado
+al enlazar time(), sin cambiar fuente del proyecto. Cada salida sumó su delta
+de sesión exacto y el acumulador se mantuvo al entrar en la siguiente.
+Eso no constituye calibración exhaustiva del reloj físico/horarios de Zorin.
+No se reinicia la duración al iniciar otro tablero: comportamiento previo intacto.
+
+6. ANEXO OBLIGATORIO DE PERSISTENCIA
+
+Se ejecutó el siguiente recorrido real en cada dificultad:
+1. Partida incompleta de prueba; jugada correcta mediante jugarPartida.
+2. Ingreso al BackDoor por valor 98, autenticación real de SuperUsuario,
+   [8] sobre otra celda vacía y confirmación 0. Sin exponer credenciales.
+3. Suspensión por 0; guardarPartidaEnArchivo real, sin cambiar formato.
+4. Terminar el proceso escritor.
+5. Lanzar otro proceso de prueba con estado inicial equivalente a los globales
+   del programa recién iniciado; menú [5], cargador real y selección del archivo.
+6. Comparar los cinco campos y ejecutar seis sesiones con cinco reanudaciones
+   posteriores, conservando la marca administrativa vacía.
+
+Nivel | Cinco campos iguales | Generaciones al cargar/reanudar | Duración RAM escritor | DURACION_S archivo | Duración RAM al cargar
+0 | SI | 0 | 128 | 0 | 0
+1 | SI | 0 | 128 | 0 | 0
+2 | SI | 0 | 128 | 0 | 0
+
+Los escritores y lectores fueron procesos del arnés independientes con el código
+real enlazado; el main original se renombró solo en esos objetos, no en el proyecto.
+No se imitó un reinicio mediante reasignaciones dentro del mismo proceso escritor.
+Además se lanzaron tres procesos de la aplicación completa compilada, uno por
+archivo recuperado. Su main, menú y cargador reales mostraron seis ofertas de
+reanudación, sin nueva selección de dificultad ni mensajes de generación.
+En esos tres procesos se verificaron mensajes y archivos; la comparación interna
+exacta pertenece a los lectores instrumentados, no se declara observada allí.
+
+Otros controles:
+- Legado compatible: Nivel + 18 filas, sin datos internos; SOLUCION/intentos se
+  inicializan en cero y la máscara se conserva. Cinco reanudaciones sin generar.
+- Archivo consistente con 25 vacías fijas guardadas: las 25 se preservaron al
+  cargar y en cinco reanudaciones. No se normaliza la máscara por estar vacía.
+- Resueltas completas en tres dificultades: carga con curso false, tablero visible,
+  rechazo del ingreso ordinario por [2], cero sesiones nuevas y cero generaciones.
+- Siete inválidos: sin cabecera Nivel, MATRIZ fuera de rango, CELDAFIJA fuera de
+  rango, SOLUCION truncada, INTENTOS negativo, INTENTOS con texto y MATRIZ truncada.
+  Rechazo sin modificar los estados previos ni el archivo; cero generaciones.
+- Un archivo de solo 18 filas sin Nivel no es compatible con el cargador actual;
+  se comprueba como rechazo, sin alterar el formato para aceptarlo.
+
+Total de ciclos observados directamente: 70, de los cuales 45 corresponden a
+partidas nuevas y 25 a archivos recuperados (15 nativos, 5 legado y 5 con 25 marcas).
+Los marcadores externos de entrada a generarTableroAleatorio registraron cero
+en todas las cargas/reanudaciones; el control positivo de cada partida nueva
+registró una llamada. No se infiere esa ausencia solo de ver tableros similares.
+Los marcadores cuentan el generador de tablero, no corrigen ni ocultan la doble
+generación interna de solución preexistente.
+
+7. TIEMPOS PERSISTIDOS — LIMITACIÓN CONFIRMADA, SIN CORREGIR
+
+src/archivos.cpp permanece byte por byte idéntico a la base.
+Su guardado escribe INICIO con la hora de guardado (L136–L140) y
+DURACION_S: 0 literal (L141), sin serializar duracionAcumulada real.
+El cargador no aplica INICIO/DURACION_S; la nueva instancia conserva sus ceros.
+En los tres ensayos nativos: 128 segundos simulados en RAM -> 0 en archivo ->
+0 al cargar. Otro fixture con DURACION_S:777 tampoco restauró ese valor.
+Las fechas de archivo de 2027 en el ensayo provienen del reloj controlado;
+no son la fecha real de ejecución, ni implican modificación del filtro de archivos.
+
+La conservación de tiempo EN MEMORIA durante reanudaciones sí fue verificada.
+La RESTAURACIÓN DE TIEMPOS DESDE ARCHIVO no está resuelta y no se presenta
+como resultado aprobado. No se cambia formato, contador, reloj, doble generación
+ni validación temporal. Los checks que constatan esa limitación son observaciones,
+no convierten la limitación en una corrección de persistencia temporal.
+Mantener esta cuestión separada de ARQ-01/INC-JUG-01, como ordenó el usuario.
+
+8. RESULTADOS DETALLADOS
+
+Los IDs L0/L1/L2 son dificultad interna, no nivel administrativo.
+free/fixed/mixed identifican máscaras anteriores limpia/completa/mixta.
+Cada fila exige datos/estados/mensajes y generaciones esperados, no solo retorno 0.
+Los tres native-cli tienen la limitación de observabilidad indicada en §6.
+
+ID | Generaciones observadas | Estado del criterio probado | Comprobaciones
+cycle-plain-L0 | 1 | APROBADA | six_sessions; resume_offers; generations; no_repeat_difficulty
+cycle-consult-L0 | 1 | APROBADA | six_sessions; resume_offers; generations; no_repeat_difficulty
+cycle-admin-L0 | 1 | APROBADA | six_sessions; resume_offers; generations; no_repeat_difficulty
+new-L0-free | 1 | APROBADA | one_generation; clean_mask; correct_clues; active
+new-L0-fixed | 1 | APROBADA | one_generation; clean_mask; correct_clues; active
+new-L0-mixed | 1 | APROBADA | one_generation; clean_mask; correct_clues; active
+direct-resume-L0 | 0 | APROBADA | fields_preserved; active; no_generation
+gameover-L0 | 0 | APROBADA | terminal; no_generation; matrices_kept
+victory-L0 | 0 | APROBADA | terminal; solved; no_generation
+abandon-L0 | 1 | APROBADA | discard_false; then_new_active
+abandon-cancel-L0 | 0 | APROBADA | discard_false; abandoned
+cycle-plain-L1 | 1 | APROBADA | six_sessions; resume_offers; generations; no_repeat_difficulty
+cycle-consult-L1 | 1 | APROBADA | six_sessions; resume_offers; generations; no_repeat_difficulty
+cycle-admin-L1 | 1 | APROBADA | six_sessions; resume_offers; generations; no_repeat_difficulty
+new-L1-free | 1 | APROBADA | one_generation; clean_mask; correct_clues; active
+new-L1-fixed | 1 | APROBADA | one_generation; clean_mask; correct_clues; active
+new-L1-mixed | 1 | APROBADA | one_generation; clean_mask; correct_clues; active
+direct-resume-L1 | 0 | APROBADA | fields_preserved; active; no_generation
+gameover-L1 | 0 | APROBADA | terminal; no_generation; matrices_kept
+victory-L1 | 0 | APROBADA | terminal; solved; no_generation
+abandon-L1 | 1 | APROBADA | discard_false; then_new_active
+abandon-cancel-L1 | 0 | APROBADA | discard_false; abandoned
+cycle-plain-L2 | 1 | APROBADA | six_sessions; resume_offers; generations; no_repeat_difficulty
+cycle-consult-L2 | 1 | APROBADA | six_sessions; resume_offers; generations; no_repeat_difficulty
+cycle-admin-L2 | 1 | APROBADA | six_sessions; resume_offers; generations; no_repeat_difficulty
+new-L2-free | 1 | APROBADA | one_generation; clean_mask; correct_clues; active
+new-L2-fixed | 1 | APROBADA | one_generation; clean_mask; correct_clues; active
+new-L2-mixed | 1 | APROBADA | one_generation; clean_mask; correct_clues; active
+direct-resume-L2 | 0 | APROBADA | fields_preserved; active; no_generation
+gameover-L2 | 0 | APROBADA | terminal; no_generation; matrices_kept
+victory-L2 | 0 | APROBADA | terminal; solved; no_generation
+abandon-L2 | 1 | APROBADA | discard_false; then_new_active
+abandon-cancel-L2 | 0 | APROBADA | discard_false; abandoned
+admin-after-new | 2 | APROBADA | previous_marks_removed; admin_allowed; one_explicit_mark
+load-25-admin | 0 | APROBADA | six_sessions; resume_offers; generations; no_repeat_difficulty
+load-legacy | 0 | APROBADA | six_sessions; resume_offers; generations; no_repeat_difficulty; legacy_defaults; legacy_mask_kept
+load-solved-L0 | 0 | APROBADA | solved_not_active; blocked_play; complete
+load-solved-L1 | 0 | APROBADA | solved_not_active; blocked_play; complete
+load-solved-L2 | 0 | APROBADA | solved_not_active; blocked_play; complete
+invalid-no-header | 0 | APROBADA | state_preserved; no_generation; input_not_written
+invalid-matrix-range | 0 | APROBADA | state_preserved; no_generation; input_not_written
+invalid-fixed-range | 0 | APROBADA | state_preserved; no_generation; input_not_written
+invalid-solution-truncated | 0 | APROBADA | state_preserved; no_generation; input_not_written
+invalid-attempts-negative | 0 | APROBADA | state_preserved; no_generation; input_not_written
+invalid-attempts-text | 0 | APROBADA | state_preserved; no_generation; input_not_written
+invalid-matrix-truncated | 0 | APROBADA | state_preserved; no_generation; input_not_written
+persist-write-L0 | 0 | APROBADA | state_preserved_on_save; played_correct_move; one_admin_empty; suspended; attempts_level; no_generation; file_created
+persist-read-L0 | 0 | APROBADA | six_sessions; resume_offers; generations; no_repeat_difficulty; restart_global_defaults; roundtrip_five_fields; admin_fixed_empty_kept; times_not_restored
+persist-write-L1 | 0 | APROBADA | state_preserved_on_save; played_correct_move; one_admin_empty; suspended; attempts_level; no_generation; file_created
+persist-read-L1 | 0 | APROBADA | six_sessions; resume_offers; generations; no_repeat_difficulty; restart_global_defaults; roundtrip_five_fields; admin_fixed_empty_kept; times_not_restored
+persist-write-L2 | 0 | APROBADA | state_preserved_on_save; played_correct_move; one_admin_empty; suspended; attempts_level; no_generation; file_created
+persist-read-L2 | 0 | APROBADA | six_sessions; resume_offers; generations; no_repeat_difficulty; restart_global_defaults; roundtrip_five_fields; admin_fixed_empty_kept; times_not_restored
+native-cli-L0 | 0 observadas por mensajes | APROBADA | 6 ofertas de reanudación; sin dificultad nueva; archivos intactos
+native-cli-L1 | 0 observadas por mensajes | APROBADA | 6 ofertas de reanudación; sin dificultad nueva; archivos intactos
+native-cli-L2 | 0 observadas por mensajes | APROBADA | 6 ofertas de reanudación; sin dificultad nueva; archivos intactos
+
+No hubo fallos ni timeouts. Quedan pendientes la revisión del autor, las pruebas
+manuales físicas de esta revisión y los riesgos fuera del alcance autorizado.
+No se trasladan aprobaciones previas de BD-01/BD-02 a nuevos comportamientos.
+
+9. CONTROL DOCUMENTAL — DIRECTIVAS.MD SECCIÓN 7
+
+ARQUITECTURA.md: SIN IMPACTO; no se modifica. Mismos módulos, dependencias,
+variables, interfaces y relaciones; el cambio es de asignaciones locales.
+FUNCIONES.md: ACTUALIZAR; realizado. Mapa nuevo de ubicaciones, firmas y cuerpos
+conservados; sus 14 diagramas de llamadas mantienen nodos/aristas y etiquetas H.
+FLUJOS.md: ACTUALIZAR; realizado. FL-04 retira el descenso a false, conserva true
+al reanudar y muestra la máscara reconstruida después de éxito. Se actualizan
+notas de suspensión/finales, sin tocar la doble generación.
+ESTADOS.md: ACTUALIZAR; realizado. Contrato de curso y contraste entre E02/E03
+actual e histórico; tabla y notas coherentes, sin nuevas transiciones de permisos.
+INTERFAZ.md: ACTUALIZAR; realizado. Reanudar repetidamente, descartar, cargar y
+preservar marcas, con límites de la persistencia temporal. UI-NAV se conserva.
+
+También se actualizan CHANGELOG (dos cambios diferenciados), CONVENCIONES, UX,
+DIRECTIVAS (§7.6) y README de diagramas como registro de las dos evidencias TXT.
+ARQ-01 permanece PENDIENTE en la tabla, con corrección local probada y cierre
+sujeto a revisión; las demás filas históricas no cambian. INC-JUG-01 se traza
+como seguimiento independiente ya conocido, sin renumerar registros ni crear
+un issue. Los 20 registros de línea base continúan sin cierres automáticos;
+ese seguimiento adicional no se confunde con un registro histórico duplicado.
+INC-EOF-01 permanece ALTA/PENDIENTE y su documento no se modifica.
+
+Diagnóstico incorporado: docs/informes/INFORME_REVISION_ARQ_01_INC_JUG_01_20261202.txt.
+428 líneas; SHA-256 9a252a001d90fefdae1cd6e8ca30549a068b1858ef4c5aeb9d1fa2b64b4cb4bb.
+Es idéntico al original externo, incluidos propuestas y estados de su sesión;
+la evidencia de esta implementación se identifica por separado, sin reescribirlo.
+Los TXT históricos preexistentes permanecen intactos.
+
+Mermaid: 35/35 sintaxis y renderizado correctos, 35 SVG comprobados como XML.
+Único bloque cambiado: FL-04; los otros 34 permanecen idénticos a la base.
+Ninguna etiqueta Lnnn de evidencia histórica se modifica. No se crean módulos,
+funciones, tipos o constantes para actualizar los diagramas.
+Los enlaces y rangos se contrastan con los informes existentes y nuevos.
+
+10. ARCHIVOS Y RANGOS
+
+Los rangos Lx,n de los hunks indican inicio y cantidad de líneas.
+docs/CHANGELOG_Sodoku_C++.md
+    base L8,0 -> actual L9,20
+docs/CONVENCIONES.md
+    base L219,0 -> actual L220,6
+docs/DIRECTIVAS.md
+    base L170,0 -> actual L171,13
+docs/UX.md
+    base L75,0 -> actual L76,2; base L87 -> actual L89; base L101,0 -> actual L104,2
+docs/diagramas/ESTADOS.md
+    base L26,0 -> actual L27,3; base L31 -> actual L34; base L48 -> actual L51; base L102 -> actual L105; base L163 -> actual L166; base L209 -> actual L212
+docs/diagramas/FLUJOS.md
+    base L99,3 -> actual L99,2; base L104 -> actual L103; base L110 -> actual L109; base L134 -> actual L133; base L324 -> actual L323
+docs/diagramas/FUNCIONES.md
+    base L660,0 -> actual L661,21
+docs/diagramas/INTERFAZ.md
+    base L262,0 -> actual L263,6; base L297 -> actual L303
+docs/diagramas/README.md
+    base L38,0 -> actual L39,10
+src/Sodoku.cpp
+    base L312 -> actual L311,0
+src/varios.cpp
+    base L152 -> actual L152; base L153,0 -> actual L154,2
+
+Nuevos informes completos:
+- docs/informes/INFORME_REVISION_ARQ_01_INC_JUG_01_20261202.txt (diagnóstico íntegro).
+- docs/informes/INFORME_IMPLEMENTACION_ARQ_01_INC_JUG_01_20261202.txt (este archivo).
+Resumen de cambios versionados, excluidos esos dos TXT sin seguimiento:
+ docs/CHANGELOG_Sodoku_C++.md | 20 ++++++++++++++++++++
+ docs/CONVENCIONES.md         |  6 ++++++
+ docs/DIRECTIVAS.md           | 13 +++++++++++++
+ docs/UX.md                   |  6 +++++-
+ docs/diagramas/ESTADOS.md    | 13 ++++++++-----
+ docs/diagramas/FLUJOS.md     | 13 ++++++-------
+ docs/diagramas/FUNCIONES.md  | 21 +++++++++++++++++++++
+ docs/diagramas/INTERFAZ.md   |  8 +++++++-
+ docs/diagramas/README.md     | 10 ++++++++++
+ src/Sodoku.cpp               |  1 -
+ src/varios.cpp               |  4 +++-
+ 11 files changed, 99 insertions(+), 16 deletions(-)
+
+11. COMPILACIÓN, AISLAMIENTO Y ESTADO FINAL
+
+GCC Debian 14.2.0; -std=c++17 -Wall -Wextra -pthread.
+Los cinco módulos reales, arnés y binario completo compilaron/enlazaron
+correctamente, sin errores ni advertencias en la compilación final.
+Instrumentación y dependencias de validación Mermaid instaladas solo en el
+siguiente directorio temporal, sin modificar configuración del proyecto:
+/tmp/sodoku-impl-arq01-incjug01-vcn39ynd
+
+compilacion.json: comandos; cases.json/results.json: 52 escenarios;
+verification.json: criterios y los 70 ciclos; native_cli.json: tres procesos
+completos; persist-L0/L1/L2 dentro de runs/: guardados y lectura entre procesos;
+entries.json/mermaid.json: diagramas y validación, con SVG independientes.
+Las credenciales se usaron solo en memoria para autenticación real y no se
+muestran en los informes ni en los registros de entrada.
+
+Originales y ranking intactos. Solo las copias de scores de victoria cambian
+como efecto autorizado del juego; guardar crea exclusivamente archivos aislados.
+No se modifica backdoor.cpp, archivos.cpp, headers, .gitignore ni configuración.
+Revisión en memoria del tiempo no implica corrección de su formato persistido.
+Todos los cambios permanecen sin stage; rama y HEAD no cambian.
+AUDITORIA_SODOKU_094.txt sigue sin seguimiento, intacto y excluido.
+git diff --check correcto, incluidos los TXT nuevos comprobados por separado.
+No se realizaron commits, push, PR, merge ni cambios de rama.
+Se entrega para revisión. No se declara cerrado automáticamente otro pendiente.

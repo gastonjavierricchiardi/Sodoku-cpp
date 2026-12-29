@@ -1,4 +1,4 @@
-// archivos.h = v:0.9.4
+// archivos.h = v:0.9.5
 #ifndef ARCHIVOS_H
 #define ARCHIVOS_H
 #include "constantes.h"
@@ -12,7 +12,7 @@ vector<string> listarArchivosGuardados();
 void mostrarError(string mensaje);
 void guardarPartidaEnArchivo();
 void cargarPartidaDesdeArchivo();
-bool sudokuValido(int matriz[TAM][TAM]); // Se usa en menuBackDoor() de Sodoku.cpp
+bool sudokuValido(int matriz[TAM][TAM]); // Consistencia parcial/completa; usado por carga, menus y resolvedor.
 void exportarMatrizACSV();
 // ─── Score Retro v0.9 ───
 // Registro de score para cada partida
@@ -24,13 +24,13 @@ struct ScoreEntry {
     int erroresPermitidos; // nuevo
     char timestamp[16];    // ← un único timestamp
 };
-// Declaración externa del arreglo de scores, para que otros módulos lo vean
-extern ScoreEntry scores[3][5];
+// Declaración externa del arreglo de SCORES, para que otros módulos lo vean
+extern ScoreEntry SCORES[3][5];
 // Prototipos de funciones de score (antes eran static en .cpp)
 //  ─── Score Retro v0.9 ───
 void cargarScores();
 void actualizarScores(const ScoreEntry& entrada);
-void guardarScores();
-void resetScores();
+bool guardarScores();
+bool resetScores();
 
 #endif // ARCHIVOS_H

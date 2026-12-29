@@ -1,11 +1,11 @@
-// varios.h = v:0.9.4
+// varios.h = v:0.9.5
 #ifndef VARIOS_H
 #define VARIOS_H
 #include <string>
 using namespace std;
 #pragma once
 #include <random>
-extern std::mt19937 rng;
+extern std::mt19937 RNG;
 // Fin RANDOM
 #ifdef _WIN32
 // Evitar macro y tipos innecesarios
@@ -24,13 +24,14 @@ extern std::mt19937 rng;
 
 // Funciones generales de utilidad
 void autor();
-void MSGPAUSA();
+void msgPausa();
+bool leerEntero(int& destino, bool permitirMasCampos = false);
 void limpiarPantalla();
 void colorTexto(const std::string& color);
 void resetColor();
 
 // Jugabilidad
-void generarTableroAleatorio(int nivel);
+bool generarTableroAleatorio(int nivel);
 bool generarSodokuResuelto();
 bool resolverSudoku(int matriz[TAM][TAM]);
 bool esSeguro(int matriz[TAM][TAM], int fila, int columna, int numero);
