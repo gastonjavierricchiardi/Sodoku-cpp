@@ -1,3 +1,7 @@
+> **[Sodoku C++ v0.9.5](NOTAS_v0.9.5.md) · 29/12/2026 · DIRECTIVAS v1.7.** Las secciones fechadas previas documentan versiones anteriores.
+
+La versión se centraliza en `src/constantes.h`. Build usa las macros del compilador. Para v0.9.5, `FECHA_VERSION` y `HORA_VERSION` registran la recepción de la aprobación del autor en Buenos Aires (UTC−3), con mes abreviado en inglés, día de dos dígitos, año de cuatro y hora HH:MM:SS. GitHub registra por separado la publicación de la Release. El programa interpreta los valores con la hora local del equipo. [Compilación nativa](COMPILACION_WINDOWS.md).
+
 > **Revisión vigente OBS-P4-07 a 11 — 23/12/2026.** Programa v0.9.4; DIRECTIVAS v1.6. Los cambios nuevos se verificaron automáticamente y su aceptación manual sigue pendiente. El autor validó la base `3f0dd77` en Zorin OS y Windows 11 entre el 21 y el 22/12/2026; esa evidencia no certifica los cambios nuevos ni el script para PowerShell 5.1. Se conservan 15 incidencias cerradas y 5 pendientes, sin publicación. Las secciones fechadas anteriores mantienen su carácter histórico.
 
 ---
@@ -15,7 +19,7 @@
 # 📘 CONVENCIONES INTERNAS DE DESARROLLO – PROYECTO "Sodoku C++"
 
 👤 **Autor:** Gastón Ricchiardi
-🗓 **Última revisión:** 23 de diciembre de 2026 — alineada con DIRECTIVAS v1.6 (antecedentes: 17 y 15 de diciembre de 2026; 6 de agosto de 2025)
+🗓 **Última revisión:** 29 de diciembre de 2026 — alineada con DIRECTIVAS v1.7. Antecedentes del 28, 23, 17 y 15 de diciembre de 2026 y del 6 de agosto de 2025.
 📌 **Versión mínima aplicable:** v:0.8.4
 
 ---

@@ -8,6 +8,8 @@ param(
 $ErrorActionPreference = 'Stop'
 $previousPath = $env:PATH
 $temporaryExecutable = $null
+$defaultOutput = -not $PSBoundParameters.ContainsKey('OutputPath')
+$backup = $null
 
 try {
     $projectRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
@@ -38,14 +40,15 @@ try {
     }
     $compiler = (Get-Item -LiteralPath $CompilerPath).FullName
 
-    if ([string]::IsNullOrWhiteSpace($OutputPath)) {
-        $outputDirectory = Join-Path ([System.IO.Path]::GetTempPath()) ('Sodoku-cpp-build-' + [guid]::NewGuid().ToString('N'))
-        $OutputPath = Join-Path $outputDirectory 'sodoku.exe'
+    if ($defaultOutput) {
+        $OutputPath = Join-Path (Join-Path $projectRoot 'src') 'sodoku.exe'
+    } elseif ([string]::IsNullOrWhiteSpace($OutputPath)) {
+        throw 'OutputPath no puede estar vacio.'
     } elseif (-not [System.IO.Path]::IsPathRooted($OutputPath)) {
         $OutputPath = Join-Path (Get-Location).Path $OutputPath
     }
     $destination = [System.IO.Path]::GetFullPath($OutputPath)
-    if (Test-Path -LiteralPath $destination) {
+    if (-not $defaultOutput -and (Test-Path -LiteralPath $destination)) {
         throw "El destino ya existe; no se sobrescribira: $destination"
     }
     $outputDirectory = [System.IO.Path]::GetDirectoryName($destination)
@@ -69,8 +72,40 @@ try {
         throw 'El ejecutable nuevo esta vacio.'
     }
 
-    # Move de dos argumentos rechaza destinos existentes, incluso ante una colision tardia.
-    [System.IO.File]::Move($temporaryExecutable, $destination)
+    # Verificar las firmas DOS y PE antes de sustituir el ejecutable anterior.
+    $reader = [System.IO.BinaryReader]::new([System.IO.File]::OpenRead($temporaryExecutable))
+    try {
+        if ($reader.BaseStream.Length -lt 64 -or $reader.ReadUInt16() -ne 0x5A4D) {
+            throw 'La salida no es un ejecutable Windows.'
+        }
+        $reader.BaseStream.Position = 60
+        $offset = $reader.ReadInt32()
+        if ($offset -lt 64 -or $offset -gt ($reader.BaseStream.Length - 24)) {
+            throw 'Cabecera PE incompleta.'
+        }
+        $reader.BaseStream.Position = $offset
+        if ($reader.ReadUInt32() -ne 0x4550) {
+            throw 'Firma PE incorrecta.'
+        }
+    } finally {
+        $reader.Dispose()
+    }
+
+    if ($defaultOutput -and [System.IO.File]::Exists($destination)) {
+        $backup = $temporaryExecutable + '.bak'
+        try {
+            [System.IO.File]::Replace($temporaryExecutable, $destination, $backup)
+        } catch {
+            if ([System.IO.File]::Exists($backup) -and -not [System.IO.File]::Exists($destination)) {
+                [System.IO.File]::Move($backup, $destination)
+            }
+            throw "No se pudo reemplazar $destination. Cierre el juego si esta en uso o bloqueado y revise los permisos. $($_.Exception.Message)"
+        }
+        [System.IO.File]::Delete($backup)
+    } else {
+        # Un destino explicito nunca se sobrescribe, incluso ante una colision tardia.
+        [System.IO.File]::Move($temporaryExecutable, $destination)
+    }
     Write-Output "Compilacion completada: $destination"
 } catch {
     [Console]::Error.WriteLine('Error de compilacion: ' + $_.Exception.Message)

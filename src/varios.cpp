@@ -1,4 +1,4 @@
-// varios.cpp = v:0.9.4
+// varios.cpp = v:0.9.5
 #include <algorithm>
 // #include <cstdlib>   // conserva si aún usas rand(), si no bórralo
 #include <ctime>
@@ -34,34 +34,6 @@ using std::string;
 ///////////////////////////////////////////////////////////////////////////////////////
 
 void autor() {
-    string fechaStr = FECHA_VERSION;
-    string horaStr = HORA_VERSION;
-    string mesStr = fechaStr.substr(0, 3);
-    int dia = stoi(fechaStr.substr(4, 2));
-    int anio = stoi(fechaStr.substr(7, 4));
-    int hora = stoi(horaStr.substr(0, 2));
-    int minuto = stoi(horaStr.substr(3, 2));
-    int segundo = stoi(horaStr.substr(6, 2));
-    string meses[] = {"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"};
-    int mes = 0;
-    for (int i = 0; i < 12; i++)
-        if (mesStr == meses[i]) {
-            mes = i;
-            break;
-        }
-    tm fechaVersion = {};
-    fechaVersion.tm_year = anio - 1900;
-    fechaVersion.tm_mon = mes;
-    fechaVersion.tm_mday = dia;
-    fechaVersion.tm_hour = hora;
-    fechaVersion.tm_min = minuto;
-    fechaVersion.tm_sec = segundo;
-    fechaVersion.tm_isdst = -1;
-    time_t tiempoVersion = mktime(&fechaVersion);
-    time_t ahora = time(0);
-    double segundosTranscurridos = difftime(ahora, tiempoVersion);
-    int horas = segundosTranscurridos / 3600;
-    int minutos = ((int)segundosTranscurridos % 3600) / 60;
     colorTexto("cyan");
     cout << "Sodoku C++ v:" << VERSION << endl; // Version centralizada en constantes.h
     cout << "Desarrollado por: Gaston Ricchiardi" << endl;
@@ -69,11 +41,44 @@ void autor() {
     cout << "Testeo:" << endl;
     cout << "buscamos testers: gastonj@hotmail.com" << endl;
 //    cout << "+ Tiago" << endl;
-    cout << "\U0001F4E6 Build: " << FECHA_VERSION << " - " << HORA_VERSION << endl;
-    cout << "⏱️ Tiempo desde versión: "; // Movi un espacio a la izq porque estaba raro
-    if (horas > 0)
-        cout << horas << "h ";
-    cout << minutos << "min" << endl;
+    cout << "\U0001F4E6 Build: " << __DATE__ << " - " << __TIME__ << endl;
+    if (FECHA_VERSION[0] && HORA_VERSION[0]) {
+        string fechaStr = FECHA_VERSION;
+        string horaStr = HORA_VERSION;
+        string mesStr = fechaStr.substr(0, 3);
+        int dia = stoi(fechaStr.substr(4, 2));
+        int anio = stoi(fechaStr.substr(7, 4));
+        int hora = stoi(horaStr.substr(0, 2));
+        int minuto = stoi(horaStr.substr(3, 2));
+        int segundo = stoi(horaStr.substr(6, 2));
+        string meses[] = {"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"};
+        int mes = 0;
+        for (int i = 0; i < 12; i++)
+            if (mesStr == meses[i]) {
+                mes = i;
+                break;
+            }
+        tm fechaVersion = {};
+        fechaVersion.tm_year = anio - 1900;
+        fechaVersion.tm_mon = mes;
+        fechaVersion.tm_mday = dia;
+        fechaVersion.tm_hour = hora;
+        fechaVersion.tm_min = minuto;
+        fechaVersion.tm_sec = segundo;
+        fechaVersion.tm_isdst = -1;
+        time_t tiempoVersion = mktime(&fechaVersion);
+        time_t ahora = time(0);
+        double segundosTranscurridos = difftime(ahora, tiempoVersion);
+        int horas = segundosTranscurridos / 3600;
+        int minutos = ((int)segundosTranscurridos % 3600) / 60;
+        cout << "Publicación: " << FECHA_VERSION << " - " << HORA_VERSION << endl;
+        cout << "⏱️ Tiempo desde versión: ";
+        if (horas > 0)
+            cout << horas << "h ";
+        cout << minutos << "min" << endl;
+    } else {
+        cout << "Publicación pendiente. Tiempo desde versión: no disponible" << endl;
+    }
     cout << "----------------------------------------" << endl;
     resetColor();
 }

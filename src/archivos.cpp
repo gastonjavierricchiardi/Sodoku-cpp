@@ -1,4 +1,4 @@
-// Archivos.cpp = v:0.9.4
+// Archivos.cpp = v:0.9.5
 #include <algorithm>
 #include <climits> // para INT_MAX (VER SI MOVERLO)
 #include <cstring> // para strncpy, strlen

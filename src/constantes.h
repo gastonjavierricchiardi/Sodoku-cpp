@@ -1,10 +1,10 @@
-// constantes.h = v:0.9.4
+// constantes.h = v:0.9.5
 #pragma once
 using namespace std;
 // ───────────────── Versión y compilación ────────────────
-#define FECHA_VERSION "Jun 17 2025"
-#define HORA_VERSION "00:00:00"
-#define VERSION "0.9.4"
+#define FECHA_VERSION "Dec 29 2026" // Fecha de aprobacion de la version
+#define HORA_VERSION "08:52:54" // Hora de Buenos Aires (UTC-3)
+#define VERSION "0.9.5"
 
 // ───────────────── Tamaño del tablero ───────────────────
 constexpr int TAM = 9;

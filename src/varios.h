@@ -1,4 +1,4 @@
-// varios.h = v:0.9.4
+// varios.h = v:0.9.5
 #ifndef VARIOS_H
 #define VARIOS_H
 #include <string>

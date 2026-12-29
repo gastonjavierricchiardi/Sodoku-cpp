@@ -1,3 +1,28 @@
+> **[Sodoku C++ v0.9.5](../NOTAS_v0.9.5.md) · 29/12/2026 · DIRECTIVAS v1.7.** Las secciones fechadas previas documentan versiones anteriores.
+
+## Cierre técnico del paquete 4 — 29/12/2026
+
+Base de prueba en integración `e3806633c574024e4e83465e5b47528c7346032a`. El autor aprobó el cierre de ARQ-08, ARQ-12 y ARQ-13. El balance pasa de 15 cerradas y 5 pendientes a **18 cerradas y 2 pendientes**. Ambos pendientes se mantienen en seguimiento para la publicación de fuentes.
+
+| Registro | Estado aprobado | Evidencia y límites |
+| --- | --- | --- |
+| ARQ-08 | Cerrada | Control de rango en `sudokuValido`, comprobación terminal de `resolverSudoku` y prevalidación de [8]. Regresiones P4 recuperadas, 69/69 y 16/16 con sanitizadores, incluidos tableros completos inválidos. No se exige unicidad matemática. |
+| ARQ-12 | Cerrada | La fijación pública está autorizada. Se probaron la fijación acumulativa, el aviso sin cambios y la protección de vacías fijas. La herramienta [20] mantiene su nivel. |
+| ARQ-13 | Cerrada | Principal [7] valida y [9] muestra créditos. BackDoor [11] anuncia la desfijación. [14] y [19] permanecen reservadas por decisión expresa. Se verificaron las confirmaciones y los retornos. |
+| ARQ-17 | Pendiente | La compilación completa funciona en ambas plataformas sobre la base. Persisten dependencias de inclusión y `using namespace std` en las seis cabeceras. No se certifica su autonomía. |
+| ARQ-18 | Pendiente | Se separaron la compilación y la referencia de la versión. El autor fijó el 29/12/2026 a las 08:52:54 en Buenos Aires como hora de aprobación. El cierre requiere comprobar la antigüedad y verificar la publicación en GitHub. |
+
+### Validación del autor sobre e380663
+
+- DELL Latitude 3410, Zorin OS. Avance rápido y compilación C++17 satisfactorios. Z03.1 a Z03.20 completadas sin fallas funcionales comunicadas. Se probaron fijación, desfijación, editor, vacías fijas, S/N y rechazo de respuestas numéricas anteriores, cancelaciones, Hard Reset, victoria, ranking, permisos y salida total. G28 quedó segundo con 00:57 y cero errores.
+- HP OMEN, Windows 11, Windows PowerShell 5.1.26100.10248 y MinGW-w64 GCC 15.2.0. Compilación nativa de 3.751.718 bytes. W01 a W15 recorridas, con conformidad provisional de W11. Se descartan las observaciones de binarios anteriores. Se recompiló como `src/sodoku.exe` y se reiniciaron los recorridos sin fallas funcionales demostradas. G28 quedó primero con 00:15 y cero errores. El script anterior se probó con espacios, restauración de PATH, destinos existentes, compilador ausente y error deliberado.
+- El autor probó por separado el script nuevo en OMEN con los fuentes de `e380663`. Al ejecutarlo sin parámetros desde `scripts` compiló en `src/sodoku.exe`. El 29/12/2026 se aceptó ese alcance. Los 11 controles de la revisión nueva se simularon en PowerShell sobre Linux. La compilación en OMEN no certifica el bloqueo real del EXE ni la compilación nativa de los metadatos finales de v0.9.5.
+- En competitivo [8] consume R. Tras el ranking, N conserva los permisos activos, sin renovar R si se consumió. S revoca P y R. Se comprobó otra victoria con ambos activos sin volver a consumir R y se conservaron el tablero y las marcas en memoria. Cancelar dificultad no demostró revocar por sí solo. La secuencia histórica sin aislar conserva su incertidumbre.
+
+**OBS-P4-12, estética postergada.** Hard Reset [13] muestra solo MATRIZ. Una fija vacía puede aparecer como punto. Evaluar en el futuro la vista de [20]. No se implementa ni se suma al balance original.
+
+Se revisaron los apuntes del autor en Zorin y en main. La petición de conservar la fila al corregir una columna queda para otra versión. Se conservan los antecedentes de O12 y BD-02.2.A.
+
 > **Revisión vigente OBS-P4-07 a 11 — 23/12/2026.** Programa v0.9.4; DIRECTIVAS v1.6. Los cambios nuevos se verificaron automáticamente y su aceptación manual sigue pendiente. El autor validó la base `3f0dd77` en Zorin OS y Windows 11 entre el 21 y el 22/12/2026; esa evidencia no certifica los cambios nuevos ni el script para PowerShell 5.1. Se conservan 15 incidencias cerradas y 5 pendientes, sin publicación. Las secciones fechadas anteriores mantienen su carácter histórico.
 
 # Registro de finalización v1.4 — cierre actualizado el 14/12/2026

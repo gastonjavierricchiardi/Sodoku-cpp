@@ -1,3 +1,33 @@
+# Sodoku C++ v0.9.5
+
+Juego de consola en C++17 con ingreso libre, modo competitivo, guardado de partidas y ranking. Esta versión del 29 de diciembre de 2026 incluye código fuente, documentación y scripts de compilación. La distribución de ejecutables queda pendiente de la firma digital.
+
+[Notas de v0.9.5](docs/NOTAS_v0.9.5.md) · [Compilación Windows](docs/COMPILACION_WINDOWS.md) · [Diagramas](docs/diagramas/README.md) · [Validación y pendientes](docs/incidencias/REGISTRO_FINALIZACION_V14.md).
+
+## Compilar en Linux o Zorin OS
+
+Desde la raíz, con GCC y un directorio de salida nuevo, para probar sin mezclar datos con partidas anteriores:
+
+```bash
+destino=$(mktemp -d) && g++ -std=c++17 -Wall -Wextra -pthread src/archivos.cpp src/pantalla.cpp src/varios.cpp src/Sodoku.cpp src/backdoor.cpp -o "$destino/sodoku" && (cd "$destino" && ./sodoku)
+```
+
+El programa busca partidas y ranking en el directorio de ejecución. Conservá ese directorio si querés reanudar la prueba. El script histórico `scripts/build_linux.sh` genera `sodoku` en la raíz.
+
+## Compilar en Windows 11
+
+En Windows PowerShell 5.1, desde la carpeta `scripts`:
+
+```powershell
+.\build_windows.ps1
+```
+
+Con MinGW-w64, el destino predeterminado es `src/sodoku.exe`. Cerrá el juego antes de recompilar. Un destino explícito existente se rechaza.
+
+## Antecedentes de v0.9.4
+
+Las instrucciones y los estados que siguen corresponden a versiones anteriores. Para v0.9.5 usá las instrucciones de arriba.
+
 > **Revisión vigente OBS-P4-07 a 11 — 23/12/2026.** Programa v0.9.4; DIRECTIVAS v1.6. Los cambios nuevos se verificaron automáticamente y su aceptación manual sigue pendiente. El autor validó la base `3f0dd77` en Zorin OS y Windows 11 entre el 21 y el 22/12/2026; esa evidencia no certifica los cambios nuevos ni el script para PowerShell 5.1. Se conservan 15 incidencias cerradas y 5 pendientes, sin publicación. Las secciones fechadas anteriores mantienen su carácter histórico.
 
 # Sodoku C++

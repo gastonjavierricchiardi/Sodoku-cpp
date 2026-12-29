@@ -1,4 +1,4 @@
-// Pantalla.cpp = v:0.9.4
+// Pantalla.cpp = v:0.9.5
 // #include <algorithm> // para random_shuffle
 #include <climits> // para INT_MAX
 #include <ctime>

@@ -1,4 +1,4 @@
-// Sodoku.h = v:0.9.4
+// Sodoku.h = v:0.9.5
 #ifndef SODOKU_H
 #define SODOKU_H
 

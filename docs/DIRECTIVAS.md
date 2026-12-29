@@ -1,3 +1,7 @@
+> **[Sodoku C++ v0.9.5](NOTAS_v0.9.5.md) · 29/12/2026 · DIRECTIVAS v1.7.** Las secciones fechadas previas documentan versiones anteriores.
+
+**Actualización de la directiva:** v1.7 — 28/12/2026. Rige la excepción de §7.14 sobre la revisión v1.6.
+
 > **Revisión vigente OBS-P4-07 a 11 — 23/12/2026.** Programa v0.9.4; DIRECTIVAS v1.6. Los cambios nuevos se verificaron automáticamente y su aceptación manual sigue pendiente. El autor validó la base `3f0dd77` en Zorin OS y Windows 11 entre el 21 y el 22/12/2026; esa evidencia no certifica los cambios nuevos ni el script para PowerShell 5.1. Se conservan 15 incidencias cerradas y 5 pendientes, sin publicación. Las secciones fechadas anteriores mantienen su carácter histórico.
 
 ---
@@ -130,7 +134,7 @@ Además de la prueba de modificación/borrado de celdas, conviene cubrir al meno
 
 ## 7. Control de impacto documental y mantenimiento de diagramas
 
-**Actualización de la directiva:** v1.6 — 23/12/2026 (antecedentes: v1.5 — 17/12/2026; v1.4 — 05/12/2026; v1.3 — 04/12/2026; v1.2 — 03/12/2026; v1.1 — 25/11/2026; v1.0 — 17/07/2025). Se normalizan las confirmaciones y los requisitos de compilación nativa por autorización de OBS-P4-07 a 11. Se conservan la metodología v1.3, el enfoque v1.4 y el programa v0.9.4.
+**Antecedente de la directiva:** v1.6 — 23/12/2026 (antecedentes: v1.5 — 17/12/2026; v1.4 — 05/12/2026; v1.3 — 04/12/2026; v1.2 — 03/12/2026; v1.1 — 25/11/2026; v1.0 — 17/07/2025). Se normalizan las confirmaciones y los requisitos de compilación nativa por autorización de OBS-P4-07 a 11. Se conservan la metodología v1.3, el enfoque v1.4 y el programa v0.9.4.
 **Linea base de documentacion:** commit `7e46428eeaae248b0536fcb173c3604f77c3646a` de `main`, con 35 diagramas Mermaid aprobados.
 **Alcance:** toda modificacion autorizada de jugabilidad, funciones, llamadas, variables globales, permisos, estados, persistencia o interfaz del programa.
 
@@ -273,9 +277,13 @@ Conservar la metodología §7.10: un único TXT consolidado por intervención; e
 4. Compilación con PowerShell 5.1: resolver la raíz desde `PSScriptRoot`, admitir rutas con espacios y conservar el directorio del usuario, sin requerir administrador ni cambios de políticas. Comprobar inmediatamente el resultado del compilador y la existencia de un archivo nuevo no vacío; no inferir éxito de Git ni de un ejecutable anterior. No sobrescribir binarios. Si se ajusta `PATH`, restaurarlo incluso ante un error. No ejecutar el juego ni distribuir artefactos. [Contrato y uso](COMPILACION_WINDOWS.md).
 5. Separar la evidencia manual de la base `3f0dd77` (Zorin OS y Windows 11, 21–22/12/2026) de las pruebas automáticas y de la aceptación de OBS-P4-07 a 11 y del script nuevo. La evidencia real de Windows sobre la base no acredita PowerShell 5.1 ni el estado nuevo. Balance: 15 incidencias cerradas y 5 pendientes; sin cierres automáticos, publicación, cambio a v0.9.5 ni distribución de ejecutables. Conservar los informes históricos y el protocolo de la sección 8.
 
+### 7.14. Excepción de compilación nativa — v1.7, 28/12/2026
+
+Esta revisión sustituye únicamente la prohibición general de sobrescritura de §7.13.4 para el destino predeterminado de Windows. Sin OutputPath, permitir reemplazar `src/sodoku.exe` solo tras éxito del compilador y validación del temporal nuevo en la misma carpeta. Proteger el anterior ante errores, informar bloqueos y retirar los temporales. Todo destino explícito conserva la protección contra sobrescritura. Preservar PATH, directorio y políticas de seguridad. Registrar por separado la aceptación real del ajuste. Se conservan el protocolo de cierre y el informe único. [Procedimiento](COMPILACION_WINDOWS.md).
+
 ## 8. Protocolo obligatorio de finalización de tareas de Codex
 
-Revisión documental v1.6 — 23/12/2026; se conserva íntegro el protocolo vigente. Al concluir una tarea, Codex debe informar expresamente uno de los siguientes estados:
+Revisión documental v1.7 — 28/12/2026; se conserva íntegro el protocolo vigente. Al concluir una tarea, Codex debe informar expresamente uno de los siguientes estados:
 
 - **TAREA FINALIZADA:** todos los objetivos fueron cumplidos.
 - **TAREA PARCIALMENTE FINALIZADA:** indicar qué falta completar.

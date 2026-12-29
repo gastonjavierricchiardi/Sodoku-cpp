@@ -1,3 +1,20 @@
+> **[Sodoku C++ v0.9.5](../NOTAS_v0.9.5.md) · 29/12/2026 · DIRECTIVAS v1.7.** Las secciones fechadas previas documentan versiones anteriores.
+
+F40 conserva la firma `void autor()` (varios.h L26) y sus llamadores. El cálculo de antigüedad se ejecuta solo con fecha y hora de publicación disponibles. Ubicaciones vigentes en src/varios.cpp, sin renumerar referencias históricas.
+
+- L36 · `void autor()`
+- L92 · `void limpiarPantalla()`
+- L112 · `void msgPausa()`
+- L121 · `void colorTexto(const std::string& color)`
+- L141 · `void resetColor()`
+- L147 · `bool generarTableroAleatorio(int nivel)`
+- L202 · `bool generarSodokuResuelto()`
+- L214 · `void vaciarCeldas(int nivel)`
+- L254 · `bool esSeguro(int matriz[TAM][TAM], int fila, int columna, int numero)`
+- L276 · `bool resolverSudoku(int matriz[TAM][TAM])`
+- L299 · `void configurarConsola()`
+- L315 · `bool leerEntero(int& destino, bool permitirMasCampos)`
+
 > **Revisión vigente OBS-P4-07 a 11 — 23/12/2026.** Programa v0.9.4; DIRECTIVAS v1.6. Los cambios nuevos se verificaron automáticamente y su aceptación manual sigue pendiente. El autor validó la base `3f0dd77` en Zorin OS y Windows 11 entre el 21 y el 22/12/2026; esa evidencia no certifica los cambios nuevos ni el script para PowerShell 5.1. Se conservan 15 incidencias cerradas y 5 pendientes, sin publicación. Las secciones fechadas anteriores mantienen su carácter histórico.
 
 # Funciones y llamadas de Sodoku C++

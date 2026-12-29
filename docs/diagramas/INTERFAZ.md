@@ -1,6 +1,10 @@
+> **[Sodoku C++ v0.9.5](../NOTAS_v0.9.5.md) · 29/12/2026 · DIRECTIVAS v1.7.** Las secciones fechadas previas documentan versiones anteriores.
+
+UI-NAV distingue Build de la fecha de publicación. La referencia histórica a la fecha fija corresponde a versiones anteriores.
+
 > **Revisión vigente OBS-P4-07 a 11 — 23/12/2026.** Programa v0.9.4; DIRECTIVAS v1.6. Los cambios nuevos se verificaron automáticamente y su aceptación manual sigue pendiente. El autor validó la base `3f0dd77` en Zorin OS y Windows 11 entre el 21 y el 22/12/2026; esa evidencia no certifica los cambios nuevos ni el script para PowerShell 5.1. Se conservan 15 incidencias cerradas y 5 pendientes, sin publicación. Las secciones fechadas anteriores mantienen su carácter histórico.
 
-# Interfaz de consola y navegación — Sodoku C++ v0.9.4
+# Interfaz de consola y navegación — Sodoku C++ v0.9.5
 
 > **P4 + D10 — normalizacion autorizada aplicada el 15/12/2026.** Se conservan P4, v0.9.4, DIRECTIVAS v1.4 y el balance15cerradas/5pendientes. Validacion manual y Windows real pendientes; sin cierre o publicacion.
 
@@ -64,7 +68,7 @@ Evidencia: [H §7.1–7.3, L1057–L1083](../informes/INFORME_ARQUITECTURA_SODOK
 +-----------------------------------------------------------+
 ```
 
-`autor()` presenta versión, créditos y tiempo calculado desde una fecha fija. El incremental registra cambios de créditos sin transcribir su contenido; la maqueta conserva ese límite. No se atribuye una fecha de compilación real a la marca de versión ([H §3, L479–L485](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L479-L485); [H §1, L62–L70](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L62-L70); [I §1, L29–L46](../informes/INFORME_ACTUALIZACION_ARQUITECTURA_5c48cd4.txt#L29-L46)).
+En el informe histórico, `autor()` presentaba versión, créditos y tiempo calculado desde una fecha fija. El incremental registra cambios de créditos sin transcribir su contenido; la maqueta conserva ese límite. No se atribuye una fecha de compilación real a la marca de versión ([H §3, L479–L485](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L479-L485); [H §1, L62–L70](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L62-L70); [I §1, L29–L46](../informes/INFORME_ACTUALIZACION_ARQUITECTURA_5c48cd4.txt#L29-L46)).
 
 Entrar a `[1]` conserva el contexto competitivo de los datos existentes. `[7]/[9]` no se muestran como funcionalidades terminadas. La fijación pública `[10]` y la herramienta administrativa `[20]` tienen alcances de acceso distintos; no se elimina esa diferencia al dibujar ([H §7.2, L1063–L1069](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1063-L1069); [H §10, L1357–L1361](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1357-L1361)).
 
@@ -325,7 +329,7 @@ flowchart LR
     menu --> carga["[5] Carga"]
     menu --> guarda["[6] Guardado"]
     menu --> consulta["[7] Consulta invalido, parcial o completo"]
-    menu --> creditos["[9] autor y una pausa"]
+    menu --> creditos["[9] Créditos, compilación y estado de publicación. Una pausa"]
     consulta --> menu
     creditos --> menu
     menu --> resolver["[8] Resolución"]

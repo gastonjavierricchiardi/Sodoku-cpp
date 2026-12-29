@@ -1,5 +1,5 @@
 // Version, fecha y hora centralizadas en constantes.h.
-// Sudoku C++ v:0.9.4
+// Sodoku C++ v:0.9.5
 // #include <algorithm> // para random_shuffle
 #include <algorithm>
 #include <climits>
