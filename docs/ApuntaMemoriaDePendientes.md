@@ -64,3 +64,5 @@ para versiones posteriores, al momento de fila erronea o columna erronea... regr
 lo desgloso para recordarlo despues... cuando pones fila -> ok y columna erronea -> regresa a fila. en vez de quedar en columna
 
 ---
+
+en modo juego, cuando se aumenta el nro de intentos fallidos, debería decir contra que estamos jugando.

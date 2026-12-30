@@ -1,0 +1,1173 @@
+SODOKU C++ v0.9.5
+Informe consolidado de cierre y publicación · 29 de diciembre de 2026
+Autor del proyecto · Gaston Ricchiardi
+Colaboración · Desirée Benitez
+
+PUBLICACIÓN VERIFICADA
+https://github.com/gastonjavierricchiardi/Sodoku-cpp/releases/tag/v0.9.5
+
+GitHub Release 502330283 · Latest · pública · sin marcar como versión preliminar.
+Aprobación técnica recibida el 29/12/2026 a las 08:52:54 de Buenos Aires.
+Publicación de GitHub el 29/12/2026 a las 09:05:59 de Buenos Aires (12:05:59 UTC).
+Los créditos usan como fecha de la versión la aprobación del autor. Build toma
+la fecha y la hora del compilador. La hora de GitHub se registra por separado.
+
+La distribución incluye código, documentación y scripts. No se adjuntó ningún
+ejecutable o instalador. La firma digital queda fuera de esta entrega.
+Incidencias aprobadas · 18 cerradas y 2 pendientes. DIRECTIVAS v1.7.
+GitHub conserva 95 commits en una sola rama, main. Las 24 ramas autorizadas
+se eliminaron tras comprobar su integración. El detalle figura en la sección 7.
+
+1. Historial publicado
+──────────────────────
+
+Repositorio · https://github.com/gastonjavierricchiardi/Sodoku-cpp
+Base de integración        e3806633c574024e4e83465e5b47528c7346032a
+Commit de integración      222a68cc09538d6da9ed9c2f00453640bdcfb9bf
+Main anterior              fff8ff03f2b1bd0978faccea0b33ffa821369170
+Commit de la versión       0758bb419c06354add57a2d65054441c059448f6
+Main tras unir historiales b0acd2ed1fd1940de2979b540319b671dea4c4e2
+Árbol de la versión        86aa2497dd777bd995be3a2a06b3ea2fb1121f22
+Tag anotado v0.9.5         0665855541432a0579519c05a3bd4b5c97105378
+Destino del tag            0758bb419c06354add57a2d65054441c059448f6
+
+Se validaron la autoría y el correo noreply autorizado en los tres commits
+y en el tag. No se reescribió el historial. La rama de integración contenía
+27 commits propios tras el cierre y main tenía uno. El merge preservó ambos
+recorridos. Los apuntes de main recibieron las seis líneas de Zorin, sin
+eliminar las tres propuestas previas. La observación nueva pide mantener
+la fila elegida al corregir una columna errónea. Queda para otra versión.
+
+Las seis partidas que main ya había retirado no volvieron a incorporarse.
+La matriz CSV y scores.txt ya estaban versionados. Se conservaron en Git
+y se excluyeron de las descargas con export-ignore. Esas exclusiones no
+ocultan los archivos en el repositorio público ni en un clon completo.
+
+2. Control de distribución
+──────────────────────────
+
+ZIP · 72 archivos · 1024408 bytes
+https://github.com/gastonjavierricchiardi/Sodoku-cpp/archive/refs/tags/v0.9.5.zip
+SHA-256 de la descarga comprobada
+7a22673ba81a23bf5b46222786fda8cfa9acf71f12b7ebb26c0d5337a8a5198c
+TAR.GZ · 72 archivos · 949974 bytes
+https://github.com/gastonjavierricchiardi/Sodoku-cpp/archive/refs/tags/v0.9.5.tar.gz
+SHA-256 de la descarga comprobada
+81bd5a3ff4e6b295e37808a99322fe6e703afb6c6a6c464528160aa082efddd0
+Ambos paquetes se descargaron desde GitHub. Se verificaron las rutas y
+el contenido de cada archivo frente al árbol exportado por Git. Los 72
+coinciden en ambos formatos. En src hay 5 módulos C++ y 6 cabeceras.
+No se encontraron binarios, instaladores, partidas, rankings ni CSV.
+El hash de un contenedor generado nuevamente puede variar por compresión.
+La comparación de contenido se efectuó sobre cada archivo descomprimido.
+
+3. Compilación, validación y alcance de las pruebas
+───────────────────────────────────────────────────
+
+Se contrastó el diff de 26 archivos del primer control con la base publicada.
+Los 26 identificadores de contenido coincidieron. La candidata final incorpora
+la hora del autor, el cierre documental, las pruebas confirmadas y la regla de
+descargas. Entre las fuentes recuperadas y la candidata solo difieren las dos
+líneas que completan FECHA_VERSION y HORA_VERSION en constantes.h L5–6.
+
+Prueba mínima realizada en una carpeta de trabajo aislada
+GCC 14.2.0, C++17, -Wall -Wextra -pthread, cinco módulos.
+Resultado de compilación y ejecución 0. Cero diagnósticos del compilador.
+Se eligió [9], se pulsó Enter una vez y se salió por [0].
+Se observó v0.9.5, Build Dec 29 2026 - 08:55:03, referencia Dec 29 2026 -
+08:52:54 y 2 minutos transcurridos. Se comprobó la antigüedad en las tres
+apariciones, con TZ de Buenos Aires, y no hubo errores por stderr.
+El código fuente de la publicación es idéntico al compilado.
+
+HP OMEN · Windows 11 · Windows PowerShell 5.1 · MinGW-w64 15.2.0
+El autor ejecutó .\build_windows.ps1 en scripts, sin parámetros. Informó
+compilación correcta en src\sodoku.exe sobre la base e380663. Tras el bloqueo
+inicial de la copia descargada se desbloqueó solo ese archivo. Esta evidencia
+corresponde al script nuevo con los fuentes disponibles en OMEN. Los 11 controles
+de la nueva revisión se simularon en PowerShell sobre Linux. No se acreditó
+un bloqueo real del EXE en Windows ni la compilación nativa del estado final
+del 29/12. El autor aceptó estas limitaciones para distribuir las fuentes.
+
+Evidencia previa conservada y sin doble contabilización
+Zorin Z03.1–20. Windows W01–15, con W11 provisional. G28 registró 00:57 en
+Zorin y 00:15 en OMEN. Se descartaron resultados de binarios obsoletos.
+El resolvedor competitivo consume R. Tras la victoria N mantiene lo que siga
+activo y S revoca ambos permisos. El bloqueo de una celda vacía fija funciona.
+La vista del borrado completo [13] sigue pendiente de ajuste estético (OBS-P4-12).
+
+Diagramas y enlaces
+Los 35 bloques de docs/diagramas son idénticos a los que se analizaron y
+renderizaron en el primer control. Se heredó ese renderizado. Respecto de
+e380663 cambia una etiqueta de créditos en UI-NAV. El plan histórico conserva
+sus ejemplos aparte. El nuevo control de destinos locales comprobó 861 enlaces
+y rangos en el árbol y en la selección de archivos exportada, sin errores.
+Su recuento se hizo por aparición y no se suma a las 849 referencias previas.
+
+4. Incidencias, convenciones y aceptación
+─────────────────────────────────────────
+
+ARQ-08 · Cerrada. Rango, validación terminal y protección de [8].
+ARQ-12 · Cerrada. Fijación pública acumulativa y protección de vacías fijas.
+ARQ-13 · Cerrada. Créditos, validación, menús y confirmaciones.
+ARQ-17 · Pendiente. Dependencias entre cabeceras y directiva de espacio de nombres.
+ARQ-18 · Pendiente en la versión publicada. La prueba del reloj y la publicación
+ya aportan evidencia. La decisión formal sobre su cierre corresponde al autor.
+OBS-P4-12 se posterga y queda fuera del balance original de 20 incidencias.
+
+Se mantuvieron las guardias de nivel. No hubo funciones, constantes, tipos
+ni globales nuevos respecto de la base. Se conservó la convención D10.
+Los cambios mantienen la indentación de cuatro espacios, identificadores
+sin tildes y comentarios en español. Las seis cabeceras conservan sus guardas.
+La presencia anterior de using namespace std en las seis incumple la regla
+de estilo y se mantiene documentada en ARQ-17.
+
+Control de declaraciones y definiciones
+La comprobación de la base registró 53/53 declaraciones compatibles para
+51/51 nombres públicos (100 %) y tres funciones static internas. La revisión
+del diff conserva todas las firmas. Se confirmó el enlace de los cinco módulos.
+No se repitió una auditoría completa del proyecto ni se cambiaron reglas del juego.
+
+5. Inventario de implementación y declaraciones
+───────────────────────────────────────────────
+
+Fuentes del inventario · Informe OBS-P4-07 a 11, líneas 273–389 y 472–536,
+y primer control v0.9.5, líneas 11–13 y 388–401. El único cuerpo actualizado
+desde e380663 es void autor(), declarado en src/varios.h L26 e implementado
+en src/varios.cpp L36–84. Muestra los créditos y la compilación y calcula la
+antigüedad con los metadatos aprobados. Llama a colorTexto, stoi, mktime,
+time, difftime y resetColor. Las demás definiciones de varios.cpp posteriores
+a autor() se desplazan cinco líneas. El resto conserva su posición.
+
+Firmas y rangos de las 54 definiciones
+src/Sodoku.cpp L67–84  void limpiarTablero()
+    Reinicia el tablero y el contexto de una partida.
+
+src/Sodoku.cpp L86–93  void generarMascara(int fila, int columna, char mascara[TAM][TAM])
+    Marca la fila y la columna de una coordenada para su presentación.
+
+src/Sodoku.cpp L95–118  void mostrarMatriz(int matriz[TAM][TAM], std::string titulo)
+    Muestra el contenido de una matriz con su título.
+
+src/Sodoku.cpp L120–124  void generarMascaraCompletaPausa(char caracterPausa)
+    Prepara la máscara de la pausa usando el carácter recibido.
+
+src/Sodoku.cpp L126–157  void dibujarPantalla()
+    Presenta el tablero, la máscara y el estado de los números.
+
+src/Sodoku.cpp L161–204  void modoIngresoManual()
+    Gestiona el ingreso libre de jugadas.
+
+src/Sodoku.cpp L206–244  int seleccionarDificultad()
+    Ofrece los niveles y la cancelación al iniciar una partida.
+
+src/Sodoku.cpp L247–276  void iniciarJuego()
+    Decide si continúa una partida o inicia el proceso para una nueva.
+
+src/Sodoku.cpp L280–578  void jugarPartida(int nivel)
+    Procesa jugadas, intentos, duración activa, victoria y ranking.
+
+src/Sodoku.cpp L590–596  bool validaHorizontal(int matriz[TAM][TAM], int fila, int valor)
+    Comprueba si el valor cumple la regla de la fila.
+
+src/Sodoku.cpp L598–604  bool validaVertical(int matriz[TAM][TAM], int columna, int valor)
+    Comprueba si el valor cumple la regla de la columna.
+
+src/Sodoku.cpp L606–616  bool validaRecuadro(int matriz[TAM][TAM], int fila, int columna, int valor)
+    Comprueba si el valor cumple la regla del bloque de 3 por 3.
+
+src/Sodoku.cpp L618–625  void fijarCeldasActuales()
+    Fija las celdas ocupadas conservando las marcas existentes.
+
+src/Sodoku.cpp L627–633  bool hayCeldasFijas()
+    Detecta si ya hay marcas de fijación en el tablero.
+
+src/Sodoku.cpp L635–647  bool numeroAgotadoGlobal(int numero)
+    Determina si un número está agotado en el tablero completo.
+
+src/Sodoku.cpp L649–661  bool numeroPresenteEnCuadro(int fila, int columna, int numero)
+    Comprueba la presencia del valor en el bloque de la coordenada.
+
+src/Sodoku.cpp L663–674  int cantidadRestante(int numero)
+    Calcula cuántas apariciones faltan para completar el número.
+
+src/Sodoku.cpp L677–1071  void menuPrincipal()
+    Presenta el menú y dirige la operación elegida. Llama a hayCeldasFijas, dibujarPantalla, fijarCeldasActuales y msgPausa, entre otras.
+
+src/Sodoku.cpp L1073–1245  IngresoStatus procesarIngresoUsuario(int& fila, int& columna, int& valor)
+    Gestiona la lectura de coordenadas y valor y devuelve el estado de ingreso.
+
+src/Sodoku.cpp L1249–1320  void configurarGameOver()
+    Permite configurar el límite de intentos.
+
+src/Sodoku.cpp L1325–1331  int main()
+    Es el punto de entrada de la aplicación.
+
+src/archivos.cpp L30–35  void mostrarError(string mensaje)
+    Presenta un error y su pausa correspondiente.
+
+src/archivos.cpp L37–54  string generarNombreArchivo()
+    Construye el nombre de una partida para su grabación.
+
+src/archivos.cpp L57–82  vector<string> listarArchivosGuardados()
+    Enumera las partidas disponibles para cargar.
+
+src/archivos.cpp L85–170  void guardarPartidaEnArchivo()
+    Guarda una partida protegiendo los archivos existentes.
+
+src/archivos.cpp L173–548  void cargarPartidaDesdeArchivo()
+    Valida la partida candidata y solicita autorización antes de sustituir una partida activa.
+
+src/archivos.cpp L551–599  bool sudokuValido(int matriz[TAM][TAM])
+    Comprueba el rango y los conflictos del tablero.
+
+src/archivos.cpp L601–632  void exportarMatrizACSV()
+    Escribe una representación de la matriz en formato CSV.
+
+src/archivos.cpp L637–693  void cargarScores()
+    Recupera el ranking almacenado.
+
+src/archivos.cpp L698–716  void actualizarScores(const ScoreEntry& entrada)
+    Incorpora una entrada al ranking de su nivel.
+
+src/archivos.cpp L721–771  bool guardarScores()
+    Guarda el ranking y devuelve el resultado de la escritura.
+
+src/archivos.cpp L776–797  bool resetScores()
+    Restablece el ranking e informa el resultado.
+
+src/backdoor.cpp L50–101  static void mostrarCeldasFijas(char simboloFija, bool mostrarValores = false)
+    Muestra las fijaciones mediante símbolos o valores. Usa colorTexto, resetColor y numeroAgotadoGlobal en la vista de valores.
+
+src/backdoor.cpp L106–970  void subMenuBackDoor(int nivelAcceso)
+    Gestiona las opciones por nivel. Usa mostrarCeldasFijas, leerConfirmacionBackDoor, fijarCeldasActuales y mostrarError.
+
+src/backdoor.cpp L972–1008  int validarNivelDeAcceso()
+    Determina el nivel de acceso al menú administrativo.
+
+src/backdoor.cpp L1010–1044  static bool administrarPermisoAdministrativo(bool& permiso, int& respuesta, int nivelAcceso)
+    Gestiona el permiso indicado. Usa leerConfirmacionBackDoor y mostrarError.
+
+src/backdoor.cpp L1048–1077  static bool leerConfirmacionBackDoor(int& respuesta, bool permitirSalida)
+    Interpreta la confirmación administrativa y, si procede, la salida.
+
+src/pantalla.cpp L24–28  void limpiarMascara(char mascara[TAM][TAM])
+    Borra las marcas visuales de la máscara.
+
+src/pantalla.cpp L30–34  void marcarFila(int fila)
+    Señala la fila seleccionada.
+
+src/pantalla.cpp L36–40  void marcarColumna(int columna)
+    Señala la columna seleccionada.
+
+src/pantalla.cpp L42–44  void marcarInterseccion(int fila, int columna)
+    Marca la intersección de fila y columna.
+
+src/pantalla.cpp L49–85  void mostrarScores(int nivel)
+    Presenta las posiciones del ranking de la dificultad indicada.
+
+src/varios.cpp L36–84  void autor()
+    Muestra créditos, compilación, referencia de versión y tiempo transcurrido. Las llamadas se detallan arriba.
+
+src/varios.cpp L92–108  void limpiarPantalla()
+    Limpia la pantalla de la consola.
+
+src/varios.cpp L112–118  void msgPausa()
+    Espera la confirmación para continuar.
+
+src/varios.cpp L121–138  void colorTexto(const std::string& color)
+    Aplica el color de texto solicitado.
+
+src/varios.cpp L141–143  void resetColor()
+    Restablece el color de la consola.
+
+src/varios.cpp L147–198  bool generarTableroAleatorio(int nivel)
+    Genera un tablero de la dificultad solicitada.
+
+src/varios.cpp L202–210  bool generarSodokuResuelto()
+    Construye una matriz resuelta para crear el tablero.
+
+src/varios.cpp L214–252  void vaciarCeldas(int nivel)
+    Vacía celdas de acuerdo con el nivel seleccionado.
+
+src/varios.cpp L254–274  bool esSeguro(int matriz[TAM][TAM], int fila, int columna, int numero)
+    Comprueba si un candidato es admisible en una posición.
+
+src/varios.cpp L276–296  bool resolverSudoku(int matriz[TAM][TAM])
+    Busca una solución por retroceso con esSeguro y valida el resultado terminal con sudokuValido.
+
+src/varios.cpp L299–312  void configurarConsola()
+    Prepara la consola al iniciar la aplicación.
+
+src/varios.cpp L315–350  bool leerEntero(int& destino, bool permitirMasCampos)
+    Lee un entero y controla la aceptación de campos adicionales.
+Se indican las llamadas principales documentadas para la función modificada y los flujos de interés. Para las demás se conserva la referencia a docs/diagramas/FUNCIONES.md. El detalle no cubierto por los informes aportados queda PENDIENTE DE VERIFICACIÓN.
+Prototipos de cabeceras y correspondencia
+src/Sodoku.h:L37 | void limpiarTablero() | implementación src/Sodoku.cpp:L67 | COMPATIBLE
+src/Sodoku.h:L38 | void generarMascara(int fila, int columna, char mascara[TAM][TAM]) | implementación src/Sodoku.cpp:L86 | COMPATIBLE
+src/Sodoku.h:L39 | void generarMascaraCompletaPausa(char caracterPausa) | implementación src/Sodoku.cpp:L120 | COMPATIBLE
+src/Sodoku.h:L40 | bool generarTableroAleatorio(int nivel) | implementación src/varios.cpp:L147 | COMPATIBLE
+src/Sodoku.h:L41 | void dibujarPantalla() | implementación src/Sodoku.cpp:L126 | COMPATIBLE
+src/Sodoku.h:L42 | void modoIngresoManual() | implementación src/Sodoku.cpp:L161 | COMPATIBLE
+src/Sodoku.h:L43 | int seleccionarDificultad() | implementación src/Sodoku.cpp:L206 | COMPATIBLE
+src/Sodoku.h:L44 | void iniciarJuego() | implementación src/Sodoku.cpp:L247 | COMPATIBLE
+src/Sodoku.h:L45 | void jugarPartida(int nivel) | implementación src/Sodoku.cpp:L280 | COMPATIBLE
+src/Sodoku.h:L46 | bool validaHorizontal(int matriz[TAM][TAM], int fila, int valor) | implementación src/Sodoku.cpp:L590 | COMPATIBLE
+src/Sodoku.h:L47 | bool validaVertical(int matriz[TAM][TAM], int columna, int valor) | implementación src/Sodoku.cpp:L598 | COMPATIBLE
+src/Sodoku.h:L48 | bool validaRecuadro(int matriz[TAM][TAM], int fila, int columna, int valor) | implementación src/Sodoku.cpp:L606 | COMPATIBLE
+src/Sodoku.h:L49 | void fijarCeldasActuales() | implementación src/Sodoku.cpp:L618 | COMPATIBLE
+src/Sodoku.h:L50 | bool hayCeldasFijas() | implementación src/Sodoku.cpp:L627 | COMPATIBLE
+src/Sodoku.h:L51 | bool numeroAgotadoGlobal(int numero) | implementación src/Sodoku.cpp:L635 | COMPATIBLE
+src/Sodoku.h:L52 | bool numeroPresenteEnCuadro(int fila, int columna, int numero) | implementación src/Sodoku.cpp:L649 | COMPATIBLE
+src/Sodoku.h:L53 | int cantidadRestante(int numero) | implementación src/Sodoku.cpp:L663 | COMPATIBLE
+src/Sodoku.h:L54 | void menuPrincipal() | implementación src/Sodoku.cpp:L677 | COMPATIBLE
+src/Sodoku.h:L55 | void subMenuBackDoor(int nivel) | implementación src/backdoor.cpp:L106 | COMPATIBLE
+src/Sodoku.h:L56 | int main() | implementación src/Sodoku.cpp:L1325 | COMPATIBLE
+src/Sodoku.h:L57 | void mostrarMatriz(int matriz[TAM][TAM], std::string titulo) | implementación src/Sodoku.cpp:L95 | COMPATIBLE
+src/Sodoku.h:L59 | IngresoStatus procesarIngresoUsuario( int& fila, int& columna, int& valor) | implementación src/Sodoku.cpp:L1073 | COMPATIBLE
+src/Sodoku.h:L65 | void configurarGameOver() | implementación src/Sodoku.cpp:L1249 | COMPATIBLE
+src/archivos.h:L10 | string generarNombreArchivo() | implementación src/archivos.cpp:L37 | COMPATIBLE
+src/archivos.h:L11 | vector<string> listarArchivosGuardados() | implementación src/archivos.cpp:L57 | COMPATIBLE
+src/archivos.h:L12 | void mostrarError(string mensaje) | implementación src/archivos.cpp:L30 | COMPATIBLE
+src/archivos.h:L13 | void guardarPartidaEnArchivo() | implementación src/archivos.cpp:L85 | COMPATIBLE
+src/archivos.h:L14 | void cargarPartidaDesdeArchivo() | implementación src/archivos.cpp:L173 | COMPATIBLE
+src/archivos.h:L15 | bool sudokuValido(int matriz[TAM][TAM]) | implementación src/archivos.cpp:L551 | COMPATIBLE
+src/archivos.h:L16 | void exportarMatrizACSV() | implementación src/archivos.cpp:L601 | COMPATIBLE
+src/archivos.h:L31 | void cargarScores() | implementación src/archivos.cpp:L637 | COMPATIBLE
+src/archivos.h:L32 | void actualizarScores(const ScoreEntry& entrada) | implementación src/archivos.cpp:L698 | COMPATIBLE
+src/archivos.h:L33 | bool guardarScores() | implementación src/archivos.cpp:L721 | COMPATIBLE
+src/archivos.h:L34 | bool resetScores() | implementación src/archivos.cpp:L776 | COMPATIBLE
+src/backdoor.h:L7 | void subMenuBackDoor(int nivel) | implementación src/backdoor.cpp:L106 | COMPATIBLE
+src/backdoor.h:L8 | int validarNivelDeAcceso() | implementación src/backdoor.cpp:L972 | COMPATIBLE
+src/pantalla.h:L7 | void limpiarMascara(char mascara[TAM][TAM]) | implementación src/pantalla.cpp:L24 | COMPATIBLE
+src/pantalla.h:L8 | void marcarFila(int fila) | implementación src/pantalla.cpp:L30 | COMPATIBLE
+src/pantalla.h:L9 | void marcarColumna(int columna) | implementación src/pantalla.cpp:L36 | COMPATIBLE
+src/pantalla.h:L10 | void marcarInterseccion(int fila, int columna) | implementación src/pantalla.cpp:L42 | COMPATIBLE
+src/pantalla.h:L11 | void mostrarScores(int nivel) | implementación src/pantalla.cpp:L49 | COMPATIBLE
+src/varios.h:L26 | void autor() | implementación src/varios.cpp:L36 | COMPATIBLE
+src/varios.h:L27 | void msgPausa() | implementación src/varios.cpp:L112 | COMPATIBLE
+src/varios.h:L28 | bool leerEntero(int& destino, bool permitirMasCampos = false) | implementación src/varios.cpp:L315 | COMPATIBLE
+src/varios.h:L29 | void limpiarPantalla() | implementación src/varios.cpp:L92 | COMPATIBLE
+src/varios.h:L30 | void colorTexto(const std::string& color) | implementación src/varios.cpp:L121 | COMPATIBLE
+src/varios.h:L31 | void resetColor() | implementación src/varios.cpp:L141 | COMPATIBLE
+src/varios.h:L34 | bool generarTableroAleatorio(int nivel) | implementación src/varios.cpp:L147 | COMPATIBLE
+src/varios.h:L35 | bool generarSodokuResuelto() | implementación src/varios.cpp:L202 | COMPATIBLE
+src/varios.h:L36 | bool resolverSudoku(int matriz[TAM][TAM]) | implementación src/varios.cpp:L276 | COMPATIBLE
+src/varios.h:L37 | bool esSeguro(int matriz[TAM][TAM], int fila, int columna, int numero) | implementación src/varios.cpp:L254 | COMPATIBLE
+src/varios.h:L38 | void vaciarCeldas(int nivel) | implementación src/varios.cpp:L214 | COMPATIBLE
+src/varios.h:L41 | void configurarConsola() | implementación src/varios.cpp:L299 | COMPATIBLE
+El auxiliar interno leerConfirmacionBackDoor se declara en backdoor.cpp L104.
+Los tres auxiliares de ese módulo mantienen alcance interno. La verificación
+compara las firmas admitiendo nombres distintos para los parámetros.
+
+6. Variables globales del inventario previo
+───────────────────────────────────────────
+
+MASCARA: char[TAM][TAM] · src/Sodoku.cpp:L47 · Máscara visual del tablero
+MATRIZ: int[TAM][TAM] · src/Sodoku.cpp:L48 · Valores actuales
+CELDAFIJA: bool[TAM][TAM] · src/Sodoku.cpp:L49 · Estado de fijación
+SOLUCION: int[TAM][TAM] · src/Sodoku.cpp:L50 · Referencia para la resolución
+CARACTERPAUSA: char · src/Sodoku.cpp:L51 · Carácter de pausa
+END_GAME: int · src/Sodoku.cpp:L52 · Límite de intentos
+PARTIDA_EN_CURSO: bool · src/Sodoku.cpp:L53 · Continuidad de la partida
+NIVEL_CARGADO: int · src/Sodoku.cpp:L54 · Dificultad cargada
+SODOKU_RESUELTO: bool · src/Sodoku.cpp:L55 · Estado de resolución
+MODO_PRUEBAS_HABILITADO: bool · src/Sodoku.cpp:L56 · Permiso para pruebas sobre un tablero resuelto
+MODO_COMPETITIVO: bool · src/Sodoku.cpp:L57 · Modo de juego
+RESOLUCION_AUTOMATICA_HABILITADA: bool · src/Sodoku.cpp:L58 · Permiso de resolución automática
+INTENTOS_FALLIDOS: int · src/Sodoku.cpp:L59 · Intentos fallidos
+TS_SESION_INICIO: time_t · src/Sodoku.cpp:L61 · Inicio de sesión
+DURACION_ACUMULADA: long · src/Sodoku.cpp:L62 · Duración acumulada
+SCORES: ScoreEntry[3][5] · src/archivos.cpp:L23 · Tabla de posiciones
+RNG: std::mt19937 · src/varios.cpp:L18 · Generador de números aleatorios
+No se transcriben valores de credenciales. Los informes históricos conservan las referencias de los módulos sin cambios.
+
+7. Estado de las ramas
+──────────────────────
+
+Resultado verificado en GitHub y con git ls-remote el 29/12/2026
+https://github.com/gastonjavierricchiardi/Sodoku-cpp/branches/all
+
+Única rama remota · main
+Último commit · b0acd2ed1fd1940de2979b540319b671dea4c4e2
+Árbol común de main y v0.9.5 · 86aa2497dd777bd995be3a2a06b3ea2fb1121f22
+Historial conservado · 95 commits alcanzables desde main
+Ramas remotas antes y después de la limpieza · 25 y 1
+Solicitudes de integración abiertas antes y después · 0
+Tag anotado y Release 502330283 · conservados y verificados
+
+Al publicarse la versión, el tag contenía 91 commits. Dos ramas aportaban
+tres antecedentes que no estaban en esa línea de historial.
+  fix/aud-12-backdoor-17          f4e4ded
+  fix/backdoor-18-mensajes-pausas e121e5e y 6716918
+
+El código y los informes de ambos trabajos ya estaban integrados en ad8f06c.
+La combinación automática de las dos ramas antiguas entre sí mostraba
+conflictos en FUNCIONES.md e INTERFAZ.md. Se preservaron las versiones de
+los diagramas incluidas en la publicación. Con autorización del autor se
+unieron las tres historias en b0acd2e, con padres 0758bb4, f4e4ded y 6716918.
+Ese commit suma los tres antecedentes y el propio merge. La comparación de
+archivos entre main y el tag quedó vacía. Se mantuvo el tag sobre 0758bb4.
+
+Antes del borrado se cotejó cada referencia con la lista aprobada y se verificó
+que cada commit era antecesor de la nueva main. Las 24 ramas tenían cero commits
+fuera de main. El autor autorizó expresamente el listado de las 24. GitHub
+confirmó cada eliminación y la consulta final devolvió únicamente main.
+El objeto del tag y su destino coinciden con los anteriores a la limpieza.
+Se volvió a verificar que los 24 commits de punta son alcanzables desde main.
+
+La revisión local se hizo en un repositorio bare aislado, sin árbol de trabajo
+asociado ni referencia de stash. Se conservaron las referencias del inventario
+local para la verificación. La limpieza se limitó a GitHub. No se consultaron
+ni eliminaron ramas locales, stashes, respaldos ni archivos de Zorin u OMEN
+durante la limpieza. La sincronización de esos equipos queda fuera del cierre.
+No se usó force, no se reescribió el historial y no se modificó la configuración
+global de Git.
+Inventario remoto en el momento de la publicación, antes del merge de historial
+Cada fila indica la rama y el commit de aquel momento, cuántos commits quedaban fuera del tag y su estado actual en GitHub. Ninguno queda fuera de main.
+Rama | Commit al publicar | Fuera del tag | Estado final
+chore/excluir-reporte | b0ecee48ea3d31c314c7355de6b16d35b315e953 | 0 | Eliminada en GitHub
+docs/actualizar-apuntes-aud-07 | 8ffa337a8323444d9ebdf2adcd351b9456ea9a58 | 0 | Eliminada en GitHub
+docs/actualizar-apuntes-aud-09 | 73f2bccb06e1244fbfea985a19c3bfcf717e6d7e | 0 | Eliminada en GitHub
+docs/apuntes-pendientes | 30a12d985aa58d61395dc41ea03483e4785750aa | 0 | Eliminada en GitHub
+docs/archivos-txt | f0bab5b03d472c34f052f6d6573ca2508e607465 | 0 | Eliminada en GitHub
+docs/aud-08-cancelacion-sin-penalizacion | 8597f07c5283ac77b4de183e612eeed2b4634a92 | 0 | Eliminada en GitHub
+docs/aud-09-codigo-cero-salida | b0dbd1302f71688f60d640bebe381d7a1152e7a3 | 0 | Eliminada en GitHub
+docs/diagramas-sodoku | 7e46428eeaae248b0536fcb173c3604f77c3646a | 0 | Eliminada en GitHub
+fix/aud-01-preservacion-estado | f0047de91a81e09eb071bd4b006429db17676b04 | 0 | Eliminada en GitHub
+fix/aud-02-iniciales | 028fae241dde7e14d2e516cb7c5b91c76106e4c7 | 0 | Eliminada en GitHub
+fix/aud-03-ranking | 71dedc5872caa20fc6b3ef9e24e3d0214cf0e0b5 | 0 | Eliminada en GitHub
+fix/aud-04-bandera-resuelto | 615a5d0776f612c17b64593d8f834f5e683e7deb | 0 | Eliminada en GitHub
+fix/aud-05-archivos-guardados | 9d0d1d6bda3d7868f12175d3714344f8136b99fa | 0 | Eliminada en GitHub
+fix/aud-06-submenu-backdoor | b3b56fd3dbffeb747664f459ee5b51a44dea987e | 0 | Eliminada en GitHub
+fix/aud-07-validacion-datos-internos | 16dbcadc0c3579ee7627773e5460702491fd2788 | 0 | Eliminada en GitHub
+fix/aud-10-modo-pruebas | 01c20ffb1c00aec324a9f0ce382d15f537873027 | 0 | Eliminada en GitHub
+fix/aud-11-permisos-backdoor | 6cc9136969a1bc3f98cc46c5e608f9aae880a4f4 | 0 | Eliminada en GitHub
+fix/aud-12-backdoor-17 | f4e4ded5e6f97d24efed07cd8121f259c66ea6d7 | 1 | Eliminada en GitHub
+fix/backdoor-18-mensajes-pausas | 671691875b4b403dae190546755a84000d59e63b | 2 | Eliminada en GitHub
+fix/issue-19-resolucion-por-modo | b0c150552f63346f7c4748bf08c3f5e1e375375f | 0 | Eliminada en GitHub
+fix/issue-19-resolucion-por-modo-clean | 7b3fdcc24486cf2539207e1b1652396f162c0b37 | 0 | Eliminada en GitHub
+fix/msgpausa-max-windows | 294eeec3c34030b0427403786088e555b631b67f | 0 | Eliminada en GitHub
+fix/visual-partida-resuelta | b6f77a05de080622e3ee098fc6cc8802e65c0084 | 0 | Eliminada en GitHub
+integration/backdoor-17-18 | 222a68cc09538d6da9ed9c2f00453640bdcfb9bf | 0 | Eliminada en GitHub
+main | 0758bb419c06354add57a2d65054441c059448f6 | 0 | Conservada y actualizada a b0acd2e
+
+8. Estadísticas y diff definitivo del cierre
+────────────────────────────────────────────
+
+Base e380663 a integración 222a68c · 27 archivos, +303 / −61.
+Main fff8ff0 a la publicación 0758bb4 · 60 archivos, +45.453 / −1.193.
+La comparación con main incluye el historial de paquetes e informes anteriores.
+Se agregaron 36 archivos y se modificaron 24. No se eliminó ninguno de main.
+
+El diff de cierre que sigue separa el trabajo nuevo de los cambios previos
+que ya estaban publicados en ambas ramas. Su base es la unión sin conflictos
+de fff8ff0 y e380663, árbol 070d343230600f68e657f5da70e56773abd653eb.
+Incluye las seis líneas de Zorin. Se reprodujo y verificó contra el árbol del tag.
+Resultado del cierre · 28 archivos, +309 / −61. git diff --check correcto.
+El diff total de main presenta 564 avisos de espacios en 13 TXT históricos
+conservados literalmente. El resto del diff de main pasa git diff --check.
+
+Estadísticas por archivo
+3	0	.gitattributes
+30	0	README.md
+6	0	docs/ApuntaMemoriaDePendientes.md
+15	0	docs/CHANGELOG_Sodoku_C++.md
+52	0	docs/COMPILACION_WINDOWS.md
+5	1	docs/CONVENCIONES.md
+10	2	docs/DIRECTIVAS.md
+24	0	docs/NOTAS_v0.9.5.md
+4	0	docs/UX.md
+4	0	docs/diagramas/ARQUITECTURA.md
+5	1	docs/diagramas/ESTADOS.md
+5	1	docs/diagramas/FLUJOS.md
+17	0	docs/diagramas/FUNCIONES.md
+7	3	docs/diagramas/INTERFAZ.md
+4	0	docs/diagramas/README.md
+25	0	docs/incidencias/REGISTRO_FINALIZACION_V14.md
+41	6	scripts/build_windows.ps1
+1	1	src/Sodoku.cpp
+1	1	src/Sodoku.h
+1	1	src/archivos.cpp
+1	1	src/archivos.h
+1	1	src/backdoor.cpp
+1	1	src/backdoor.h
+4	4	src/constantes.h
+1	1	src/pantalla.cpp
+1	1	src/pantalla.h
+39	34	src/varios.cpp
+1	1	src/varios.h
+INICIO DEL DIFF
+diff --git a/.gitattributes b/.gitattributes
+new file mode 100644
+index 0000000000000000000000000000000000000000..3591bb9ffdc1b92651aaf137965a65bc71f3b2ff
+--- /dev/null
++++ b/.gitattributes
+@@ -0,0 +1,3 @@
++/src/scores.txt export-ignore
++/src/matriz_20261203-090231.csv export-ignore
++/src/????????-??????.txt export-ignore
+diff --git a/README.md b/README.md
+index f6063fb3d2e375cfe2978ab4e7ec9892224a996a..6d4e3c754e26fdd49568d6d5e77079d0acfca51c 100644
+--- a/README.md
++++ b/README.md
+@@ -1,3 +1,33 @@
++# Sodoku C++ v0.9.5
++
++Juego de consola en C++17 con ingreso libre, modo competitivo, guardado de partidas y ranking. Esta versión del 29 de diciembre de 2026 incluye código fuente, documentación y scripts de compilación. La distribución de ejecutables queda pendiente de la firma digital.
++
++[Notas de v0.9.5](docs/NOTAS_v0.9.5.md) · [Compilación Windows](docs/COMPILACION_WINDOWS.md) · [Diagramas](docs/diagramas/README.md) · [Validación y pendientes](docs/incidencias/REGISTRO_FINALIZACION_V14.md).
++
++## Compilar en Linux o Zorin OS
++
++Desde la raíz, con GCC y un directorio de salida nuevo, para probar sin mezclar datos con partidas anteriores:
++
++```bash
++destino=$(mktemp -d) && g++ -std=c++17 -Wall -Wextra -pthread src/archivos.cpp src/pantalla.cpp src/varios.cpp src/Sodoku.cpp src/backdoor.cpp -o "$destino/sodoku" && (cd "$destino" && ./sodoku)
++```
++
++El programa busca partidas y ranking en el directorio de ejecución. Conservá ese directorio si querés reanudar la prueba. El script histórico `scripts/build_linux.sh` genera `sodoku` en la raíz.
++
++## Compilar en Windows 11
++
++En Windows PowerShell 5.1, desde la carpeta `scripts`:
++
++```powershell
++.\build_windows.ps1
++```
++
++Con MinGW-w64, el destino predeterminado es `src/sodoku.exe`. Cerrá el juego antes de recompilar. Un destino explícito existente se rechaza.
++
++## Antecedentes de v0.9.4
++
++Las instrucciones y los estados que siguen corresponden a versiones anteriores. Para v0.9.5 usá las instrucciones de arriba.
++
+ > **Revisión vigente OBS-P4-07 a 11 — 23/12/2026.** Programa v0.9.4; DIRECTIVAS v1.6. Los cambios nuevos se verificaron automáticamente y su aceptación manual sigue pendiente. El autor validó la base `3f0dd77` en Zorin OS y Windows 11 entre el 21 y el 22/12/2026; esa evidencia no certifica los cambios nuevos ni el script para PowerShell 5.1. Se conservan 15 incidencias cerradas y 5 pendientes, sin publicación. Las secciones fechadas anteriores mantienen su carácter histórico.
+ 
+ # Sodoku C++
+diff --git a/docs/ApuntaMemoriaDePendientes.md b/docs/ApuntaMemoriaDePendientes.md
+index 6d23a15a238ec424f17ac7c03376f6cb6e520192..06a61d4ecec5639e9d395a96bb0e499a079877c5 100644
+--- a/docs/ApuntaMemoriaDePendientes.md
++++ b/docs/ApuntaMemoriaDePendientes.md
+@@ -58,3 +58,9 @@ Desfijar todas lsa celdas [12] esta OK, pero debería fijar todas las celdas ocu
+ ---
+ 
+ al mostrar 15 borrar todos los rankings, debería mostrarlos antes de continuar
++
++para versiones posteriores, al momento de fila erronea o columna erronea... regresa a la base, y no me gusta.
++
++lo desgloso para recordarlo despues... cuando pones fila -> ok y columna erronea -> regresa a fila. en vez de quedar en columna
++
++---
+diff --git a/docs/CHANGELOG_Sodoku_C++.md b/docs/CHANGELOG_Sodoku_C++.md
+index 9c119b20890a14ff93592dd1ca2ad815b227d13a..18d7edaf588f39e694467b78d76b20e843730ede 100644
+--- a/docs/CHANGELOG_Sodoku_C++.md
++++ b/docs/CHANGELOG_Sodoku_C++.md
+@@ -1,3 +1,18 @@
++> **[Sodoku C++ v0.9.5](NOTAS_v0.9.5.md) · 29/12/2026 · DIRECTIVAS v1.7.** Las secciones fechadas previas documentan versiones anteriores.
++
++## Para jugar
++
++- **Paquete 1.** Al suspender y reanudar se conserva la partida. Cancelar una nueva partida mantiene el contexto anterior. Las partidas nuevas no heredan celdas fijas. Una F identifica una celda vacía protegida.
++- **Paquete 2.** Las lecturas rechazan respuestas incompletas y datos sobrantes. Las pausas consumen una sola línea. Se conserva la cancelación de jugadas con 99 y se controla el fin de la entrada.
++- **Paquete 3.** El tiempo activo se acumula entre sesiones y se congela con la última jugada válida. El resumen y el ranking usan la misma duración. La carga valida el candidato antes de ofrecer un reemplazo. Los archivos competitivos antiguos sin referencia o con referencia en cero admiten reconstrucción cuando tienen solución. Las referencias parciales o defectuosas se rechazan. Se protegen los guardados y el ranking frente a errores de escritura.
++- **Paquete 4.** La consulta de validez y los créditos están disponibles en el menú. Se comprueba el rango de los valores y la validez del tablero completo al terminar la resolución. La fijación pública conserva las marcas previas y evita confirmar una operación sin efecto.
++
++## Para administrar y desarrollar
++
++D10 normalizó 15 identificadores. Las revisiones posteriores aclaran las confirmaciones S/N y la representación de celdas en el editor. La autenticación de SuperUsuario y los permisos de prueba son independientes. El intento de resolución competitiva consume su permiso al iniciar el resolvedor. Después de la victoria, N conserva los permisos restantes y S los revoca. Las pruebas autorizadas mantienen el ranking normal.
++
++Se separaron los metadatos de compilación y publicación. PowerShell genera el ejecutable predeterminado en src y protege las salidas alternativas.
++
+ > **Revisión vigente OBS-P4-07 a 11 — 23/12/2026.** Programa v0.9.4; DIRECTIVAS v1.6. Los cambios nuevos se verificaron automáticamente y su aceptación manual sigue pendiente. El autor validó la base `3f0dd77` en Zorin OS y Windows 11 entre el 21 y el 22/12/2026; esa evidencia no certifica los cambios nuevos ni el script para PowerShell 5.1. Se conservan 15 incidencias cerradas y 5 pendientes, sin publicación. Las secciones fechadas anteriores mantienen su carácter histórico.
+ 
+ ## 🗂️ CHANGELOG – PROYECTO "Sodoku C++"
+diff --git a/docs/COMPILACION_WINDOWS.md b/docs/COMPILACION_WINDOWS.md
+index caed7cbf22b7d2b65e469a346d0c790fa01c0459..72494b51a72e702dffc351f4053b7eb63ad3c230 100644
+--- a/docs/COMPILACION_WINDOWS.md
++++ b/docs/COMPILACION_WINDOWS.md
+@@ -1,3 +1,55 @@
++# Compilación nativa de Sodoku C++ v0.9.5 en Windows
++
++Con Windows PowerShell 5.1 y MinGW-w64, desde la carpeta `scripts`, sin administrador:
++
++```powershell
++.\build_windows.ps1
++```
++
++El script resuelve la raíz desde `$PSScriptRoot`. Busca `C:\msys64\mingw64\bin\g++.exe` y después `g++.exe` en PATH. Admite rutas con espacios. Compila archivos.cpp, pantalla.cpp, varios.cpp, Sodoku.cpp y backdoor.cpp con `-std=c++17 -Wall -Wextra -pthread -static -lwinpthread`. No cambia el directorio ni las políticas de seguridad. Restaura PATH incluso al fallar. No ejecuta el juego.
++
++Sin `-OutputPath`, escribe en `src\sodoku.exe`. Primero compila a un temporal en el mismo directorio. Comprueba de inmediato el código de salida, el tamaño y las firmas MZ y PE. Esto comprueba la cabecera, no la firma digital ni la ejecución. Si existe el destino usa `File.Replace` con respaldo transitorio. Si el archivo está en uso, cerrá el juego y reintentá. Nunca borra primero el ejecutable anterior. Un destino explícito se protege incluso si se crea durante la compilación. Los destinos relativos se resuelven desde la carpeta de invocación.
++
++Ejemplo con ambos parámetros opcionales y destino nuevo:
++
++```powershell
++.\build_windows.ps1 -CompilerPath 'C:\msys64\mingw64\bin\g++.exe' -OutputPath (Join-Path $env:TEMP ([guid]::NewGuid().ToString() + '.exe'))
++```
++
++## Qué se comprobó en Windows
++
++El autor ejecutó el nuevo script sin parámetros en un HP OMEN con Windows 11, Windows PowerShell 5.1 y MinGW-w64 GCC 15.2.0. La compilación sobre los fuentes de `e380663` terminó en `src/sodoku.exe`. El autor aceptó este alcance el 29/12/2026 para distribuir las fuentes.
++
++Los 11 controles de error y sustitución de esta revisión se realizaron con un compilador simulado bajo PowerShell en Linux. Queda sin verificar el bloqueo real de un ejecutable en Windows con esta revisión. Las pruebas de la versión anterior se registran por separado.
++
++## Cómo repetir las pruebas de protección
++
++Usá una copia de prueba sin datos ni ejecutables personales. Ejecutá cada instrucción desde `scripts` en la misma consola.
++
++1. Primera compilación y recompilación. Comprobar dos éxitos, tamaño positivo y conservación del entorno.
++
++```powershell
++$ruta=$env:PATH; $dir=$PWD.Path; .\build_windows.ps1; .\build_windows.ps1; Get-Item ..\src\sodoku.exe; ($ruta -ceq $env:PATH) -and ($dir -ceq $PWD.Path)
++```
++
++2. Forzar un compilador ausente y un destino explícito ocupado. Esperar dos errores y el mismo hash.
++
++```powershell
++$exe=(Resolve-Path ..\src\sodoku.exe).Path; $previo=(Get-FileHash $exe).Hash; .\build_windows.ps1 -CompilerPath '.\inexistente.exe'; .\build_windows.ps1 -OutputPath $exe; $previo -eq (Get-FileHash $exe).Hash
++```
++
++3. Bloquear el archivo para escritura y reemplazo sin ejecutar el juego. Esperar error claro, hash intacto, PATH y carpeta sin cambios, y ninguna ruta temporal.
++
++```powershell
++$f=[IO.File]::Open($exe,'Open','Read','Read'); try { .\build_windows.ps1 } finally { $f.Dispose() }; ($previo -eq (Get-FileHash $exe).Hash) -and ($ruta -ceq $env:PATH) -and ($dir -ceq $PWD.Path); Get-ChildItem ..\src -Force -Filter '.sodoku-*'
++```
++
++4. En la copia descartable, provocar un error de compilación con un fuente inválido, confirmar que el hash se conserva y descartar solo la copia. Registrar resultado y versión. Ante un bloqueo de seguridad, registrar la limitación sin desactivar protecciones.
++
++Las pruebas reales anteriores se detallan en el [registro](incidencias/REGISTRO_FINALIZACION_V14.md). Los scripts históricos .sh se conservan. La distribución de binarios sigue suspendida.
++
++## Procedimiento histórico del 23/12/2026, sustituido para v0.9.5
++
+ # Compilación nativa Windows — OBS-P4-07 a 11
+ 
+ Programa v0.9.4; revisión del 23/12/2026; DIRECTIVAS v1.6. Este procedimiento permite compilar para pruebas; no distribuye ejecutables.
+diff --git a/docs/CONVENCIONES.md b/docs/CONVENCIONES.md
+index 3e800dc759749453ff15a094a4328023cb46615c..f281127b3734123f378acc2a57198cf92b54e66f 100644
+--- a/docs/CONVENCIONES.md
++++ b/docs/CONVENCIONES.md
+@@ -1,3 +1,7 @@
++> **[Sodoku C++ v0.9.5](NOTAS_v0.9.5.md) · 29/12/2026 · DIRECTIVAS v1.7.** Las secciones fechadas previas documentan versiones anteriores.
++
++La versión se centraliza en `src/constantes.h`. Build usa las macros del compilador. Para v0.9.5, `FECHA_VERSION` y `HORA_VERSION` registran la recepción de la aprobación del autor en Buenos Aires (UTC−3), con mes abreviado en inglés, día de dos dígitos, año de cuatro y hora HH:MM:SS. GitHub registra por separado la publicación de la Release. El programa interpreta los valores con la hora local del equipo. [Compilación nativa](COMPILACION_WINDOWS.md).
++
+ > **Revisión vigente OBS-P4-07 a 11 — 23/12/2026.** Programa v0.9.4; DIRECTIVAS v1.6. Los cambios nuevos se verificaron automáticamente y su aceptación manual sigue pendiente. El autor validó la base `3f0dd77` en Zorin OS y Windows 11 entre el 21 y el 22/12/2026; esa evidencia no certifica los cambios nuevos ni el script para PowerShell 5.1. Se conservan 15 incidencias cerradas y 5 pendientes, sin publicación. Las secciones fechadas anteriores mantienen su carácter histórico.
+ 
+ ---
+@@ -15,7 +19,7 @@
+ # 📘 CONVENCIONES INTERNAS DE DESARROLLO – PROYECTO "Sodoku C++"
+ 
+ 👤 **Autor:** Gastón Ricchiardi
+-🗓 **Última revisión:** 23 de diciembre de 2026 — alineada con DIRECTIVAS v1.6 (antecedentes: 17 y 15 de diciembre de 2026; 6 de agosto de 2025)
++🗓 **Última revisión:** 29 de diciembre de 2026 — alineada con DIRECTIVAS v1.7. Antecedentes del 28, 23, 17 y 15 de diciembre de 2026 y del 6 de agosto de 2025.
+ 📌 **Versión mínima aplicable:** v:0.8.4
+ 
+ ---
+diff --git a/docs/DIRECTIVAS.md b/docs/DIRECTIVAS.md
+index 3bec9fdf7ec4978f39ea78711b52217976a5c2ee..7bb50d5aefa8716d46654c1dfb24b7f8056baa77 100644
+--- a/docs/DIRECTIVAS.md
++++ b/docs/DIRECTIVAS.md
+@@ -1,3 +1,7 @@
++> **[Sodoku C++ v0.9.5](NOTAS_v0.9.5.md) · 29/12/2026 · DIRECTIVAS v1.7.** Las secciones fechadas previas documentan versiones anteriores.
++
++**Actualización de la directiva:** v1.7 — 28/12/2026. Rige la excepción de §7.14 sobre la revisión v1.6.
++
+ > **Revisión vigente OBS-P4-07 a 11 — 23/12/2026.** Programa v0.9.4; DIRECTIVAS v1.6. Los cambios nuevos se verificaron automáticamente y su aceptación manual sigue pendiente. El autor validó la base `3f0dd77` en Zorin OS y Windows 11 entre el 21 y el 22/12/2026; esa evidencia no certifica los cambios nuevos ni el script para PowerShell 5.1. Se conservan 15 incidencias cerradas y 5 pendientes, sin publicación. Las secciones fechadas anteriores mantienen su carácter histórico.
+ 
+ ---
+@@ -130,7 +134,7 @@ Además de la prueba de modificación/borrado de celdas, conviene cubrir al meno
+ 
+ ## 7. Control de impacto documental y mantenimiento de diagramas
+ 
+-**Actualización de la directiva:** v1.6 — 23/12/2026 (antecedentes: v1.5 — 17/12/2026; v1.4 — 05/12/2026; v1.3 — 04/12/2026; v1.2 — 03/12/2026; v1.1 — 25/11/2026; v1.0 — 17/07/2025). Se normalizan las confirmaciones y los requisitos de compilación nativa por autorización de OBS-P4-07 a 11. Se conservan la metodología v1.3, el enfoque v1.4 y el programa v0.9.4.
++**Antecedente de la directiva:** v1.6 — 23/12/2026 (antecedentes: v1.5 — 17/12/2026; v1.4 — 05/12/2026; v1.3 — 04/12/2026; v1.2 — 03/12/2026; v1.1 — 25/11/2026; v1.0 — 17/07/2025). Se normalizan las confirmaciones y los requisitos de compilación nativa por autorización de OBS-P4-07 a 11. Se conservan la metodología v1.3, el enfoque v1.4 y el programa v0.9.4.
+ **Linea base de documentacion:** commit `7e46428eeaae248b0536fcb173c3604f77c3646a` de `main`, con 35 diagramas Mermaid aprobados.
+ **Alcance:** toda modificacion autorizada de jugabilidad, funciones, llamadas, variables globales, permisos, estados, persistencia o interfaz del programa.
+ 
+@@ -273,9 +277,13 @@ Conservar la metodología §7.10: un único TXT consolidado por intervención; e
+ 4. Compilación con PowerShell 5.1: resolver la raíz desde `PSScriptRoot`, admitir rutas con espacios y conservar el directorio del usuario, sin requerir administrador ni cambios de políticas. Comprobar inmediatamente el resultado del compilador y la existencia de un archivo nuevo no vacío; no inferir éxito de Git ni de un ejecutable anterior. No sobrescribir binarios. Si se ajusta `PATH`, restaurarlo incluso ante un error. No ejecutar el juego ni distribuir artefactos. [Contrato y uso](COMPILACION_WINDOWS.md).
+ 5. Separar la evidencia manual de la base `3f0dd77` (Zorin OS y Windows 11, 21–22/12/2026) de las pruebas automáticas y de la aceptación de OBS-P4-07 a 11 y del script nuevo. La evidencia real de Windows sobre la base no acredita PowerShell 5.1 ni el estado nuevo. Balance: 15 incidencias cerradas y 5 pendientes; sin cierres automáticos, publicación, cambio a v0.9.5 ni distribución de ejecutables. Conservar los informes históricos y el protocolo de la sección 8.
+ 
++### 7.14. Excepción de compilación nativa — v1.7, 28/12/2026
++
++Esta revisión sustituye únicamente la prohibición general de sobrescritura de §7.13.4 para el destino predeterminado de Windows. Sin OutputPath, permitir reemplazar `src/sodoku.exe` solo tras éxito del compilador y validación del temporal nuevo en la misma carpeta. Proteger el anterior ante errores, informar bloqueos y retirar los temporales. Todo destino explícito conserva la protección contra sobrescritura. Preservar PATH, directorio y políticas de seguridad. Registrar por separado la aceptación real del ajuste. Se conservan el protocolo de cierre y el informe único. [Procedimiento](COMPILACION_WINDOWS.md).
++
+ ## 8. Protocolo obligatorio de finalización de tareas de Codex
+ 
+-Revisión documental v1.6 — 23/12/2026; se conserva íntegro el protocolo vigente. Al concluir una tarea, Codex debe informar expresamente uno de los siguientes estados:
++Revisión documental v1.7 — 28/12/2026; se conserva íntegro el protocolo vigente. Al concluir una tarea, Codex debe informar expresamente uno de los siguientes estados:
+ 
+ - **TAREA FINALIZADA:** todos los objetivos fueron cumplidos.
+ - **TAREA PARCIALMENTE FINALIZADA:** indicar qué falta completar.
+diff --git a/docs/NOTAS_v0.9.5.md b/docs/NOTAS_v0.9.5.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..af84119225621198470f6acb4447a6f2193b586d
+--- /dev/null
++++ b/docs/NOTAS_v0.9.5.md
+@@ -0,0 +1,24 @@
++# Sodoku C++ v0.9.5 — Notas de publicación
++
++**29 de diciembre de 2026.** Esta versión sucede a v0.9.4 e incluye las fuentes, la documentación y los scripts de compilación. La distribución de ejecutables e instaladores sigue suspendida hasta resolver la firma digital.
++
++La referencia de la versión en los créditos es la hora de aprobación del autor, 08:52:54 de Buenos Aires (UTC−3). GitHub registra por separado la hora de publicación. La compilación muestra su propia fecha y hora.
++
++## Para jugar
++
++- **Paquete 1.** Al suspender y reanudar se conserva la partida. Cancelar una nueva partida mantiene el contexto anterior. Las partidas nuevas no heredan celdas fijas. Una F identifica una celda vacía protegida.
++- **Paquete 2.** Las lecturas rechazan respuestas incompletas y datos sobrantes. Las pausas consumen una sola línea. Se conserva la cancelación de jugadas con 99 y se controla el fin de la entrada.
++- **Paquete 3.** El tiempo activo se acumula entre sesiones y se congela con la última jugada válida. El resumen y el ranking usan la misma duración. La carga valida el candidato antes de ofrecer un reemplazo. Los archivos competitivos antiguos sin referencia o con referencia en cero admiten reconstrucción cuando tienen solución. Las referencias parciales o defectuosas se rechazan. Se protegen los guardados y el ranking frente a errores de escritura.
++- **Paquete 4.** La consulta de validez y los créditos están disponibles en el menú. Se comprueba el rango de los valores y la validez del tablero completo al terminar la resolución. La fijación pública conserva las marcas previas y evita confirmar una operación sin efecto.
++
++## Para administrar y desarrollar
++
++D10 normalizó 15 identificadores. Las revisiones posteriores aclaran las confirmaciones S/N y la representación de celdas en el editor. La autenticación de SuperUsuario y los permisos de prueba son independientes. El intento de resolución competitiva consume su permiso al iniciar el resolvedor. Después de la victoria, N conserva los permisos restantes y S los revoca. Las pruebas autorizadas mantienen el ranking normal.
++
++El proyecto conserva cinco módulos C++17. Consultá las instrucciones de [Linux](../README.md) y [Windows](COMPILACION_WINDOWS.md). En Windows, el autor comprobó que el nuevo script sin parámetros compila en `src/sodoku.exe`. Los controles de fallos de esta revisión se simularon en Linux.
++
++Las descargas de fuentes excluyen el ranking y las matrices y partidas de prueba. Los archivos originales permanecen en el historial. El registro del proyecto conserva 18 incidencias cerradas y 2 pendientes.
++
++[Estado de aceptación e incidencias](incidencias/REGISTRO_FINALIZACION_V14.md) · [Diagramas](diagramas/README.md) · [Historial](CHANGELOG_Sodoku_C++.md).
++
++Sodoku C++ fue desarrollado por Gaston Ricchiardi con la colaboración de Desirée Benitez. [Licencia MIT](../LICENSE).
+diff --git a/docs/UX.md b/docs/UX.md
+index cadfbd289dbbfadfd67ec04f9ac262d8cd1d3a9e..04e03429a941387fed44ee0ae2ef4356428d3914 100644
+--- a/docs/UX.md
++++ b/docs/UX.md
+@@ -1,3 +1,7 @@
++> **[Sodoku C++ v0.9.5](NOTAS_v0.9.5.md) · 29/12/2026 · DIRECTIVAS v1.7.** Las secciones fechadas previas documentan versiones anteriores.
++
++El menú y [9] muestran los créditos, la fecha de compilación y la antigüedad de la versión. La fecha identificada como publicación en el programa corresponde a la aprobación del autor. [13] conserva la presentación anterior, registrada como OBS-P4-12.
++
+ > **Revisión vigente OBS-P4-07 a 11 — 23/12/2026.** Programa v0.9.4; DIRECTIVAS v1.6. Los cambios nuevos se verificaron automáticamente y su aceptación manual sigue pendiente. El autor validó la base `3f0dd77` en Zorin OS y Windows 11 entre el 21 y el 22/12/2026; esa evidencia no certifica los cambios nuevos ni el script para PowerShell 5.1. Se conservan 15 incidencias cerradas y 5 pendientes, sin publicación. Las secciones fechadas anteriores mantienen su carácter histórico.
+ 
+ ---
+diff --git a/docs/diagramas/ARQUITECTURA.md b/docs/diagramas/ARQUITECTURA.md
+index b3e0c13f306e85e29d615a3c7f65eeea0b210982..313d02a2b321de4cf7b5c4f754eabdf065aa6067 100644
+--- a/docs/diagramas/ARQUITECTURA.md
++++ b/docs/diagramas/ARQUITECTURA.md
+@@ -1,3 +1,7 @@
++> **[Sodoku C++ v0.9.5](../NOTAS_v0.9.5.md) · 29/12/2026 · DIRECTIVAS v1.7.** Las secciones fechadas previas documentan versiones anteriores.
++
++Se mantienen los cinco módulos y las dependencias. PowerShell es una herramienta externa de compilación.
++
+ # Arquitectura de Sodoku C++
+ 
+ > **P4 + D10 — normalizacion autorizada aplicada el 15/12/2026.** Se conservan P4, v0.9.4, DIRECTIVAS v1.4 y el balance15cerradas/5pendientes. Validacion manual y Windows real pendientes; sin cierre o publicacion.
+diff --git a/docs/diagramas/ESTADOS.md b/docs/diagramas/ESTADOS.md
+index a264a10fa62f488e67f7a782addfc104f7112a21..c89e5b8eb8204bcc63e1772f44aa7aa5d88813dc 100644
+--- a/docs/diagramas/ESTADOS.md
++++ b/docs/diagramas/ESTADOS.md
+@@ -1,6 +1,10 @@
++> **[Sodoku C++ v0.9.5](../NOTAS_v0.9.5.md) · 29/12/2026 · DIRECTIVAS v1.7.** Las secciones fechadas previas documentan versiones anteriores.
++
++La fecha de la versión se usa en los créditos. No cambia los estados de partida ni los permisos.
++
+ > **Revisión vigente OBS-P4-07 a 11 — 23/12/2026.** Programa v0.9.4; DIRECTIVAS v1.6. Los cambios nuevos se verificaron automáticamente y su aceptación manual sigue pendiente. El autor validó la base `3f0dd77` en Zorin OS y Windows 11 entre el 21 y el 22/12/2026; esa evidencia no certifica los cambios nuevos ni el script para PowerShell 5.1. Se conservan 15 incidencias cerradas y 5 pendientes, sin publicación. Las secciones fechadas anteriores mantienen su carácter histórico.
+ 
+-# Estados de las partidas — Sodoku C++ v0.9.4
++# Estados de las partidas — Sodoku C++ v0.9.5
+ 
+ > **P4 + D10 — normalizacion autorizada aplicada el 15/12/2026.** Se conservan P4, v0.9.4, DIRECTIVAS v1.4 y el balance15cerradas/5pendientes. Validacion manual y Windows real pendientes; sin cierre o publicacion.
+ 
+diff --git a/docs/diagramas/FLUJOS.md b/docs/diagramas/FLUJOS.md
+index 2a9713ff92f9d05ad7d670a25965de5e4eae855b..a73bffd8ff5bb02ce2a374c135fe9dd638117bb7 100644
+--- a/docs/diagramas/FLUJOS.md
++++ b/docs/diagramas/FLUJOS.md
+@@ -1,6 +1,10 @@
++> **[Sodoku C++ v0.9.5](../NOTAS_v0.9.5.md) · 29/12/2026 · DIRECTIVAS v1.7.** Las secciones fechadas previas documentan versiones anteriores.
++
++[9] conserva el mismo recorrido, una pausa y el retorno al menú.
++
+ > **Revisión vigente OBS-P4-07 a 11 — 23/12/2026.** Programa v0.9.4; DIRECTIVAS v1.6. Los cambios nuevos se verificaron automáticamente y su aceptación manual sigue pendiente. El autor validó la base `3f0dd77` en Zorin OS y Windows 11 entre el 21 y el 22/12/2026; esa evidencia no certifica los cambios nuevos ni el script para PowerShell 5.1. Se conservan 15 incidencias cerradas y 5 pendientes, sin publicación. Las secciones fechadas anteriores mantienen su carácter histórico.
+ 
+-# Flujos del programa — Sodoku C++ v0.9.4
++# Flujos del programa — Sodoku C++ v0.9.5
+ 
+ > **P4 + D10 — normalizacion autorizada aplicada el 15/12/2026.** Se conservan P4, v0.9.4, DIRECTIVAS v1.4 y el balance15cerradas/5pendientes. Validacion manual y Windows real pendientes; sin cierre o publicacion.
+ 
+diff --git a/docs/diagramas/FUNCIONES.md b/docs/diagramas/FUNCIONES.md
+index 124f83c4dec118bfe3955c73f97a74fbaa2d58f2..3b2ca32e60545c0bea0dac21f8f41ec4d6e9b12d 100644
+--- a/docs/diagramas/FUNCIONES.md
++++ b/docs/diagramas/FUNCIONES.md
+@@ -1,3 +1,20 @@
++> **[Sodoku C++ v0.9.5](../NOTAS_v0.9.5.md) · 29/12/2026 · DIRECTIVAS v1.7.** Las secciones fechadas previas documentan versiones anteriores.
++
++F40 conserva la firma `void autor()` (varios.h L26) y sus llamadores. El cálculo de antigüedad se ejecuta solo con fecha y hora de publicación disponibles. Ubicaciones vigentes en src/varios.cpp, sin renumerar referencias históricas.
++
++- L36 · `void autor()`
++- L92 · `void limpiarPantalla()`
++- L112 · `void msgPausa()`
++- L121 · `void colorTexto(const std::string& color)`
++- L141 · `void resetColor()`
++- L147 · `bool generarTableroAleatorio(int nivel)`
++- L202 · `bool generarSodokuResuelto()`
++- L214 · `void vaciarCeldas(int nivel)`
++- L254 · `bool esSeguro(int matriz[TAM][TAM], int fila, int columna, int numero)`
++- L276 · `bool resolverSudoku(int matriz[TAM][TAM])`
++- L299 · `void configurarConsola()`
++- L315 · `bool leerEntero(int& destino, bool permitirMasCampos)`
++
+ > **Revisión vigente OBS-P4-07 a 11 — 23/12/2026.** Programa v0.9.4; DIRECTIVAS v1.6. Los cambios nuevos se verificaron automáticamente y su aceptación manual sigue pendiente. El autor validó la base `3f0dd77` en Zorin OS y Windows 11 entre el 21 y el 22/12/2026; esa evidencia no certifica los cambios nuevos ni el script para PowerShell 5.1. Se conservan 15 incidencias cerradas y 5 pendientes, sin publicación. Las secciones fechadas anteriores mantienen su carácter histórico.
+ 
+ # Funciones y llamadas de Sodoku C++
+diff --git a/docs/diagramas/INTERFAZ.md b/docs/diagramas/INTERFAZ.md
+index 7953ef74eb1da2bdcca986bd7fd13ee9e71a3013..c23948ac7063627d8746957bca16e03024587b6c 100644
+--- a/docs/diagramas/INTERFAZ.md
++++ b/docs/diagramas/INTERFAZ.md
+@@ -1,6 +1,10 @@
++> **[Sodoku C++ v0.9.5](../NOTAS_v0.9.5.md) · 29/12/2026 · DIRECTIVAS v1.7.** Las secciones fechadas previas documentan versiones anteriores.
++
++UI-NAV distingue Build de la fecha de publicación. La referencia histórica a la fecha fija corresponde a versiones anteriores.
++
+ > **Revisión vigente OBS-P4-07 a 11 — 23/12/2026.** Programa v0.9.4; DIRECTIVAS v1.6. Los cambios nuevos se verificaron automáticamente y su aceptación manual sigue pendiente. El autor validó la base `3f0dd77` en Zorin OS y Windows 11 entre el 21 y el 22/12/2026; esa evidencia no certifica los cambios nuevos ni el script para PowerShell 5.1. Se conservan 15 incidencias cerradas y 5 pendientes, sin publicación. Las secciones fechadas anteriores mantienen su carácter histórico.
+ 
+-# Interfaz de consola y navegación — Sodoku C++ v0.9.4
++# Interfaz de consola y navegación — Sodoku C++ v0.9.5
+ 
+ > **P4 + D10 — normalizacion autorizada aplicada el 15/12/2026.** Se conservan P4, v0.9.4, DIRECTIVAS v1.4 y el balance15cerradas/5pendientes. Validacion manual y Windows real pendientes; sin cierre o publicacion.
+ 
+@@ -64,7 +68,7 @@ Evidencia: [H §7.1–7.3, L1057–L1083](../informes/INFORME_ARQUITECTURA_SODOK
+ +-----------------------------------------------------------+
+ ```
+ 
+-`autor()` presenta versión, créditos y tiempo calculado desde una fecha fija. El incremental registra cambios de créditos sin transcribir su contenido; la maqueta conserva ese límite. No se atribuye una fecha de compilación real a la marca de versión ([H §3, L479–L485](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L479-L485); [H §1, L62–L70](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L62-L70); [I §1, L29–L46](../informes/INFORME_ACTUALIZACION_ARQUITECTURA_5c48cd4.txt#L29-L46)).
++En el informe histórico, `autor()` presentaba versión, créditos y tiempo calculado desde una fecha fija. El incremental registra cambios de créditos sin transcribir su contenido; la maqueta conserva ese límite. No se atribuye una fecha de compilación real a la marca de versión ([H §3, L479–L485](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L479-L485); [H §1, L62–L70](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L62-L70); [I §1, L29–L46](../informes/INFORME_ACTUALIZACION_ARQUITECTURA_5c48cd4.txt#L29-L46)).
+ 
+ Entrar a `[1]` conserva el contexto competitivo de los datos existentes. `[7]/[9]` no se muestran como funcionalidades terminadas. La fijación pública `[10]` y la herramienta administrativa `[20]` tienen alcances de acceso distintos; no se elimina esa diferencia al dibujar ([H §7.2, L1063–L1069](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1063-L1069); [H §10, L1357–L1361](../informes/INFORME_ARQUITECTURA_SODOKU.txt#L1357-L1361)).
+ 
+@@ -325,7 +329,7 @@ flowchart LR
+     menu --> carga["[5] Carga"]
+     menu --> guarda["[6] Guardado"]
+     menu --> consulta["[7] Consulta invalido, parcial o completo"]
+-    menu --> creditos["[9] autor y una pausa"]
++    menu --> creditos["[9] Créditos, compilación y estado de publicación. Una pausa"]
+     consulta --> menu
+     creditos --> menu
+     menu --> resolver["[8] Resolución"]
+diff --git a/docs/diagramas/README.md b/docs/diagramas/README.md
+index e1199fccf8e9d1b673e553d62f49493fd26cf0a3..b079ed944894b1b2792a58ba3e499514f42ef764 100644
+--- a/docs/diagramas/README.md
++++ b/docs/diagramas/README.md
+@@ -1,3 +1,7 @@
++> **[Sodoku C++ v0.9.5](../NOTAS_v0.9.5.md) · 29/12/2026 · DIRECTIVAS v1.7.** Las secciones fechadas previas documentan versiones anteriores.
++
++35 diagramas. Solo cambia la etiqueta de créditos en UI-NAV. El mapa actualizado de varios.cpp figura en [Funciones](FUNCIONES.md).
++
+ > **Revisión vigente OBS-P4-07 a 11 — 23/12/2026.** Programa v0.9.4; DIRECTIVAS v1.6. Los cambios nuevos se verificaron automáticamente y su aceptación manual sigue pendiente. El autor validó la base `3f0dd77` en Zorin OS y Windows 11 entre el 21 y el 22/12/2026; esa evidencia no certifica los cambios nuevos ni el script para PowerShell 5.1. Se conservan 15 incidencias cerradas y 5 pendientes, sin publicación. Las secciones fechadas anteriores mantienen su carácter histórico.
+ 
+ # Documentación gráfica de Sodoku C++
+diff --git a/docs/incidencias/REGISTRO_FINALIZACION_V14.md b/docs/incidencias/REGISTRO_FINALIZACION_V14.md
+index c94d735c534ccb71c98be6bf5267b55bb2a3ed01..c894c351cec2fd3f89107d43afc4e383ea992844 100644
+--- a/docs/incidencias/REGISTRO_FINALIZACION_V14.md
++++ b/docs/incidencias/REGISTRO_FINALIZACION_V14.md
+@@ -1,3 +1,28 @@
++> **[Sodoku C++ v0.9.5](../NOTAS_v0.9.5.md) · 29/12/2026 · DIRECTIVAS v1.7.** Las secciones fechadas previas documentan versiones anteriores.
++
++## Cierre técnico del paquete 4 — 29/12/2026
++
++Base de prueba en integración `e3806633c574024e4e83465e5b47528c7346032a`. El autor aprobó el cierre de ARQ-08, ARQ-12 y ARQ-13. El balance pasa de 15 cerradas y 5 pendientes a **18 cerradas y 2 pendientes**. Ambos pendientes se mantienen en seguimiento para la publicación de fuentes.
++
++| Registro | Estado aprobado | Evidencia y límites |
++| --- | --- | --- |
++| ARQ-08 | Cerrada | Control de rango en `sudokuValido`, comprobación terminal de `resolverSudoku` y prevalidación de [8]. Regresiones P4 recuperadas, 69/69 y 16/16 con sanitizadores, incluidos tableros completos inválidos. No se exige unicidad matemática. |
++| ARQ-12 | Cerrada | La fijación pública está autorizada. Se probaron la fijación acumulativa, el aviso sin cambios y la protección de vacías fijas. La herramienta [20] mantiene su nivel. |
++| ARQ-13 | Cerrada | Principal [7] valida y [9] muestra créditos. BackDoor [11] anuncia la desfijación. [14] y [19] permanecen reservadas por decisión expresa. Se verificaron las confirmaciones y los retornos. |
++| ARQ-17 | Pendiente | La compilación completa funciona en ambas plataformas sobre la base. Persisten dependencias de inclusión y `using namespace std` en las seis cabeceras. No se certifica su autonomía. |
++| ARQ-18 | Pendiente | Se separaron la compilación y la referencia de la versión. El autor fijó el 29/12/2026 a las 08:52:54 en Buenos Aires como hora de aprobación. El cierre requiere comprobar la antigüedad y verificar la publicación en GitHub. |
++
++### Validación del autor sobre e380663
++
++- DELL Latitude 3410, Zorin OS. Avance rápido y compilación C++17 satisfactorios. Z03.1 a Z03.20 completadas sin fallas funcionales comunicadas. Se probaron fijación, desfijación, editor, vacías fijas, S/N y rechazo de respuestas numéricas anteriores, cancelaciones, Hard Reset, victoria, ranking, permisos y salida total. G28 quedó segundo con 00:57 y cero errores.
++- HP OMEN, Windows 11, Windows PowerShell 5.1.26100.10248 y MinGW-w64 GCC 15.2.0. Compilación nativa de 3.751.718 bytes. W01 a W15 recorridas, con conformidad provisional de W11. Se descartan las observaciones de binarios anteriores. Se recompiló como `src/sodoku.exe` y se reiniciaron los recorridos sin fallas funcionales demostradas. G28 quedó primero con 00:15 y cero errores. El script anterior se probó con espacios, restauración de PATH, destinos existentes, compilador ausente y error deliberado.
++- El autor probó por separado el script nuevo en OMEN con los fuentes de `e380663`. Al ejecutarlo sin parámetros desde `scripts` compiló en `src/sodoku.exe`. El 29/12/2026 se aceptó ese alcance. Los 11 controles de la revisión nueva se simularon en PowerShell sobre Linux. La compilación en OMEN no certifica el bloqueo real del EXE ni la compilación nativa de los metadatos finales de v0.9.5.
++- En competitivo [8] consume R. Tras el ranking, N conserva los permisos activos, sin renovar R si se consumió. S revoca P y R. Se comprobó otra victoria con ambos activos sin volver a consumir R y se conservaron el tablero y las marcas en memoria. Cancelar dificultad no demostró revocar por sí solo. La secuencia histórica sin aislar conserva su incertidumbre.
++
++**OBS-P4-12, estética postergada.** Hard Reset [13] muestra solo MATRIZ. Una fija vacía puede aparecer como punto. Evaluar en el futuro la vista de [20]. No se implementa ni se suma al balance original.
++
++Se revisaron los apuntes del autor en Zorin y en main. La petición de conservar la fila al corregir una columna queda para otra versión. Se conservan los antecedentes de O12 y BD-02.2.A.
++
+ > **Revisión vigente OBS-P4-07 a 11 — 23/12/2026.** Programa v0.9.4; DIRECTIVAS v1.6. Los cambios nuevos se verificaron automáticamente y su aceptación manual sigue pendiente. El autor validó la base `3f0dd77` en Zorin OS y Windows 11 entre el 21 y el 22/12/2026; esa evidencia no certifica los cambios nuevos ni el script para PowerShell 5.1. Se conservan 15 incidencias cerradas y 5 pendientes, sin publicación. Las secciones fechadas anteriores mantienen su carácter histórico.
+ 
+ # Registro de finalización v1.4 — cierre actualizado el 14/12/2026
+diff --git a/scripts/build_windows.ps1 b/scripts/build_windows.ps1
+index 03aaae9f367b61af69e64669619d4d2e90a17cdb..fea08c9207732146d7bdcdd11ffd3fa4523dd290 100644
+--- a/scripts/build_windows.ps1
++++ b/scripts/build_windows.ps1
+@@ -8,6 +8,8 @@ param(
+ $ErrorActionPreference = 'Stop'
+ $previousPath = $env:PATH
+ $temporaryExecutable = $null
++$defaultOutput = -not $PSBoundParameters.ContainsKey('OutputPath')
++$backup = $null
+ 
+ try {
+     $projectRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
+@@ -38,14 +40,15 @@ try {
+     }
+     $compiler = (Get-Item -LiteralPath $CompilerPath).FullName
+ 
+-    if ([string]::IsNullOrWhiteSpace($OutputPath)) {
+-        $outputDirectory = Join-Path ([System.IO.Path]::GetTempPath()) ('Sodoku-cpp-build-' + [guid]::NewGuid().ToString('N'))
+-        $OutputPath = Join-Path $outputDirectory 'sodoku.exe'
++    if ($defaultOutput) {
++        $OutputPath = Join-Path (Join-Path $projectRoot 'src') 'sodoku.exe'
++    } elseif ([string]::IsNullOrWhiteSpace($OutputPath)) {
++        throw 'OutputPath no puede estar vacio.'
+     } elseif (-not [System.IO.Path]::IsPathRooted($OutputPath)) {
+         $OutputPath = Join-Path (Get-Location).Path $OutputPath
+     }
+     $destination = [System.IO.Path]::GetFullPath($OutputPath)
+-    if (Test-Path -LiteralPath $destination) {
++    if (-not $defaultOutput -and (Test-Path -LiteralPath $destination)) {
+         throw "El destino ya existe; no se sobrescribira: $destination"
+     }
+     $outputDirectory = [System.IO.Path]::GetDirectoryName($destination)
+@@ -69,8 +72,40 @@ try {
+         throw 'El ejecutable nuevo esta vacio.'
+     }
+ 
+-    # Move de dos argumentos rechaza destinos existentes, incluso ante una colision tardia.
+-    [System.IO.File]::Move($temporaryExecutable, $destination)
++    # Verificar las firmas DOS y PE antes de sustituir el ejecutable anterior.
++    $reader = [System.IO.BinaryReader]::new([System.IO.File]::OpenRead($temporaryExecutable))
++    try {
++        if ($reader.BaseStream.Length -lt 64 -or $reader.ReadUInt16() -ne 0x5A4D) {
++            throw 'La salida no es un ejecutable Windows.'
++        }
++        $reader.BaseStream.Position = 60
++        $offset = $reader.ReadInt32()
++        if ($offset -lt 64 -or $offset -gt ($reader.BaseStream.Length - 24)) {
++            throw 'Cabecera PE incompleta.'
++        }
++        $reader.BaseStream.Position = $offset
++        if ($reader.ReadUInt32() -ne 0x4550) {
++            throw 'Firma PE incorrecta.'
++        }
++    } finally {
++        $reader.Dispose()
++    }
++
++    if ($defaultOutput -and [System.IO.File]::Exists($destination)) {
++        $backup = $temporaryExecutable + '.bak'
++        try {
++            [System.IO.File]::Replace($temporaryExecutable, $destination, $backup)
++        } catch {
++            if ([System.IO.File]::Exists($backup) -and -not [System.IO.File]::Exists($destination)) {
++                [System.IO.File]::Move($backup, $destination)
++            }
++            throw "No se pudo reemplazar $destination. Cierre el juego si esta en uso o bloqueado y revise los permisos. $($_.Exception.Message)"
++        }
++        [System.IO.File]::Delete($backup)
++    } else {
++        # Un destino explicito nunca se sobrescribe, incluso ante una colision tardia.
++        [System.IO.File]::Move($temporaryExecutable, $destination)
++    }
+     Write-Output "Compilacion completada: $destination"
+ } catch {
+     [Console]::Error.WriteLine('Error de compilacion: ' + $_.Exception.Message)
+diff --git a/src/Sodoku.cpp b/src/Sodoku.cpp
+index 2ad545cf7af5592548d1c24afb9f5a6a2bc658a7..c4bb6a62f23e3bb187fe75493f8e0524a228b2b7 100644
+--- a/src/Sodoku.cpp
++++ b/src/Sodoku.cpp
+@@ -1,5 +1,5 @@
+ // Version, fecha y hora centralizadas en constantes.h.
+-// Sudoku C++ v:0.9.4
++// Sodoku C++ v:0.9.5
+ // #include <algorithm> // para random_shuffle
+ #include <algorithm>
+ #include <climits>
+diff --git a/src/Sodoku.h b/src/Sodoku.h
+index cd4e23a2e985059958a6519997b2a28401affde5..5d3285c7c60e5236d8328874142730a6a5a85af3 100644
+--- a/src/Sodoku.h
++++ b/src/Sodoku.h
+@@ -1,4 +1,4 @@
+-// Sodoku.h = v:0.9.4
++// Sodoku.h = v:0.9.5
+ #ifndef SODOKU_H
+ #define SODOKU_H
+ 
+diff --git a/src/archivos.cpp b/src/archivos.cpp
+index f06a0d45f93b4b1477f939f66c52f04caf3a7f5a..b4df74f30551ba9c451bfc01cb3441e045e9b323 100644
+--- a/src/archivos.cpp
++++ b/src/archivos.cpp
+@@ -1,4 +1,4 @@
+-// Archivos.cpp = v:0.9.4
++// Archivos.cpp = v:0.9.5
+ #include <algorithm>
+ #include <climits> // para INT_MAX (VER SI MOVERLO)
+ #include <cstring> // para strncpy, strlen
+diff --git a/src/archivos.h b/src/archivos.h
+index 5a5fc4f582d28b9cd356ccba546681e95b5b98e3..cbb20930e55f84bb1003bedd33456c243e1e4ac4 100644
+--- a/src/archivos.h
++++ b/src/archivos.h
+@@ -1,4 +1,4 @@
+-// archivos.h = v:0.9.4
++// archivos.h = v:0.9.5
+ #ifndef ARCHIVOS_H
+ #define ARCHIVOS_H
+ #include "constantes.h"
+diff --git a/src/backdoor.cpp b/src/backdoor.cpp
+index 50e987c0ee13c05a1ea49f3dbe8061d53550949d..c9bf49bcf723e877a819e5f994ef7bd092909d69 100644
+--- a/src/backdoor.cpp
++++ b/src/backdoor.cpp
+@@ -1,4 +1,4 @@
+-// SubMenu Backdoor.cpp = v:0.9.4
++// SubMenu Backdoor.cpp = v:0.9.5
+ // #include <algorithm> // para random_shuffle
+ #include <chrono> // Para calcular el tiempo
+ // #include <cstdlib>   // exit() está aquí, sin importar el sistema
+diff --git a/src/backdoor.h b/src/backdoor.h
+index 2900e52814f60673c500d1b6c9e5c903319cb87f..7f3df0dfc6a445c37d9781493907039d700c6a44 100644
+--- a/src/backdoor.h
++++ b/src/backdoor.h
+@@ -1,4 +1,4 @@
+-// backdoor.h = v:0.9.4
++// backdoor.h = v:0.9.5
+ #ifndef BACKDOOR_H
+ #define BACKDOOR_H
+ 
+diff --git a/src/constantes.h b/src/constantes.h
+index bbf7e51db1107d9c5c6d71e192debd18cbebe5fb..7f41f80b96fed51d473783613b5b82604e1ccb07 100644
+--- a/src/constantes.h
++++ b/src/constantes.h
+@@ -1,10 +1,10 @@
+-// constantes.h = v:0.9.4
++// constantes.h = v:0.9.5
+ #pragma once
+ using namespace std;
+ // ───────────────── Versión y compilación ────────────────
+-#define FECHA_VERSION "Jun 17 2025"
+-#define HORA_VERSION "00:00:00"
+-#define VERSION "0.9.4"
++#define FECHA_VERSION "Dec 29 2026" // Fecha de aprobacion de la version
++#define HORA_VERSION "08:52:54" // Hora de Buenos Aires (UTC-3)
++#define VERSION "0.9.5"
+ 
+ // ───────────────── Tamaño del tablero ───────────────────
+ constexpr int TAM = 9;
+diff --git a/src/pantalla.cpp b/src/pantalla.cpp
+index d8ee5e21036bc795f4c69b4b324124061b1102df..349a173e3810faef83b522cf94ae13bb60fd7f9c 100644
+--- a/src/pantalla.cpp
++++ b/src/pantalla.cpp
+@@ -1,4 +1,4 @@
+-// Pantalla.cpp = v:0.9.4
++// Pantalla.cpp = v:0.9.5
+ // #include <algorithm> // para random_shuffle
+ #include <climits> // para INT_MAX
+ #include <ctime>
+diff --git a/src/pantalla.h b/src/pantalla.h
+index 259431a1ceaea71b70c10fdf12a9d6fbf877aa18..14d8650001df5305233540b6f11801c6ab1384ff 100644
+--- a/src/pantalla.h
++++ b/src/pantalla.h
+@@ -1,4 +1,4 @@
+-// pantalla.h = v:0.9.4
++// pantalla.h = v:0.9.5
+ #ifndef PANTALLA_H
+ #define PANTALLA_H
+ using namespace std;
+diff --git a/src/varios.cpp b/src/varios.cpp
+index bdbb15f872da476d157983eb360c31046265b245..003bd51c90a1fc6eb4fafa0a68bda569c24566b2 100644
+--- a/src/varios.cpp
++++ b/src/varios.cpp
+@@ -1,4 +1,4 @@
+-// varios.cpp = v:0.9.4
++// varios.cpp = v:0.9.5
+ #include <algorithm>
+ // #include <cstdlib>   // conserva si aún usas rand(), si no bórralo
+ #include <ctime>
+@@ -34,34 +34,6 @@ using std::string;
+ ///////////////////////////////////////////////////////////////////////////////////////
+ 
+ void autor() {
+-    string fechaStr = FECHA_VERSION;
+-    string horaStr = HORA_VERSION;
+-    string mesStr = fechaStr.substr(0, 3);
+-    int dia = stoi(fechaStr.substr(4, 2));
+-    int anio = stoi(fechaStr.substr(7, 4));
+-    int hora = stoi(horaStr.substr(0, 2));
+-    int minuto = stoi(horaStr.substr(3, 2));
+-    int segundo = stoi(horaStr.substr(6, 2));
+-    string meses[] = {"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"};
+-    int mes = 0;
+-    for (int i = 0; i < 12; i++)
+-        if (mesStr == meses[i]) {
+-            mes = i;
+-            break;
+-        }
+-    tm fechaVersion = {};
+-    fechaVersion.tm_year = anio - 1900;
+-    fechaVersion.tm_mon = mes;
+-    fechaVersion.tm_mday = dia;
+-    fechaVersion.tm_hour = hora;
+-    fechaVersion.tm_min = minuto;
+-    fechaVersion.tm_sec = segundo;
+-    fechaVersion.tm_isdst = -1;
+-    time_t tiempoVersion = mktime(&fechaVersion);
+-    time_t ahora = time(0);
+-    double segundosTranscurridos = difftime(ahora, tiempoVersion);
+-    int horas = segundosTranscurridos / 3600;
+-    int minutos = ((int)segundosTranscurridos % 3600) / 60;
+     colorTexto("cyan");
+     cout << "Sodoku C++ v:" << VERSION << endl; // Version centralizada en constantes.h
+     cout << "Desarrollado por: Gaston Ricchiardi" << endl;
+@@ -69,11 +41,44 @@ void autor() {
+     cout << "Testeo:" << endl;
+     cout << "buscamos testers: gastonj@hotmail.com" << endl;
+ //    cout << "+ Tiago" << endl;
+-    cout << "\U0001F4E6 Build: " << FECHA_VERSION << " - " << HORA_VERSION << endl;
+-    cout << "⏱️ Tiempo desde versión: "; // Movi un espacio a la izq porque estaba raro
+-    if (horas > 0)
+-        cout << horas << "h ";
+-    cout << minutos << "min" << endl;
++    cout << "\U0001F4E6 Build: " << __DATE__ << " - " << __TIME__ << endl;
++    if (FECHA_VERSION[0] && HORA_VERSION[0]) {
++        string fechaStr = FECHA_VERSION;
++        string horaStr = HORA_VERSION;
++        string mesStr = fechaStr.substr(0, 3);
++        int dia = stoi(fechaStr.substr(4, 2));
++        int anio = stoi(fechaStr.substr(7, 4));
++        int hora = stoi(horaStr.substr(0, 2));
++        int minuto = stoi(horaStr.substr(3, 2));
++        int segundo = stoi(horaStr.substr(6, 2));
++        string meses[] = {"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"};
++        int mes = 0;
++        for (int i = 0; i < 12; i++)
++            if (mesStr == meses[i]) {
++                mes = i;
++                break;
++            }
++        tm fechaVersion = {};
++        fechaVersion.tm_year = anio - 1900;
++        fechaVersion.tm_mon = mes;
++        fechaVersion.tm_mday = dia;
++        fechaVersion.tm_hour = hora;
++        fechaVersion.tm_min = minuto;
++        fechaVersion.tm_sec = segundo;
++        fechaVersion.tm_isdst = -1;
++        time_t tiempoVersion = mktime(&fechaVersion);
++        time_t ahora = time(0);
++        double segundosTranscurridos = difftime(ahora, tiempoVersion);
++        int horas = segundosTranscurridos / 3600;
++        int minutos = ((int)segundosTranscurridos % 3600) / 60;
++        cout << "Publicación: " << FECHA_VERSION << " - " << HORA_VERSION << endl;
++        cout << "⏱️ Tiempo desde versión: ";
++        if (horas > 0)
++            cout << horas << "h ";
++        cout << minutos << "min" << endl;
++    } else {
++        cout << "Publicación pendiente. Tiempo desde versión: no disponible" << endl;
++    }
+     cout << "----------------------------------------" << endl;
+     resetColor();
+ }
+diff --git a/src/varios.h b/src/varios.h
+index b5c3b94206d59ad8f7bbfa7077023519103c26ab..6f2f984b5fd7bd9e714e6faab1619db2b89193aa 100644
+--- a/src/varios.h
++++ b/src/varios.h
+@@ -1,4 +1,4 @@
+-// varios.h = v:0.9.4
++// varios.h = v:0.9.5
+ #ifndef VARIOS_H
+ #define VARIOS_H
+ #include <string>
+FIN DEL DIFF
+FIN DEL INFORME DE PUBLICACIÓN · SODOKU C++ v0.9.5 · TAREA FINALIZADA
